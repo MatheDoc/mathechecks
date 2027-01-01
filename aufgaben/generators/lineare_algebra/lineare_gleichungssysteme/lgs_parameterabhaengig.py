@@ -27,6 +27,10 @@ def _numerical_int(value: int) -> str:
     return f"{{1:NUMERICAL:={value}:0}}"
 
 
+def _r_feld(value: int) -> str:
+    return f"$r=$ {_numerical_int(value)}"
+
+
 def _koeff_term(coeff: int, var: str, is_first: bool) -> str:
     if coeff == 0:
         return ""
@@ -176,7 +180,7 @@ class LgsParameterabhaengigGenerator(TaskGenerator):
         # Gleichung mit r meist unten, sonst oben oder in der Mitte
         pos = rng.choice([2, 2, 2, 1, 0])
         zeilen.insert(pos, zeilen.pop())
-        frage_lgs = "\\( \\begin{align}" + "\\\\".join(zeilen) + "\\\\ \\end{align} \\)"
+        frage_lgs = "$$ \\begin{aligned}" + "\\\\".join(zeilen) + "\\end{aligned} $$"
         einleitung = "Gegeben ist das LGS mit dem Parameter $r \\in \\mathbb{R}$: " + frage_lgs
 
         if fall == "quadratisch":
@@ -186,7 +190,7 @@ class LgsParameterabhaengigGenerator(TaskGenerator):
                 "Bestimme den Wert von $r$, für den das LGS unendlich viele Lösungen hat.",
                 f"Gib an, wie viele Lösungen das LGS für $r={r_test}$ hat.",
             ]
-            antworten = [_numerical_int(r1), _numerical_int(r0), mc(_LOESUNGSARTEN, correct_index=1)]
+            antworten = [_r_feld(r1), _r_feld(r0), mc(_LOESUNGSARTEN, correct_index=1)]
         elif fall == "rechts":
             r_test = rng.choice([x for x in range(-5, 6) if x != r0])
             fragen = [
@@ -194,7 +198,7 @@ class LgsParameterabhaengigGenerator(TaskGenerator):
                 "Gib an, wie viele Lösungen das LGS für diesen Wert von $r$ hat.",
                 f"Gib an, wie viele Lösungen das LGS für $r={r_test}$ hat.",
             ]
-            antworten = [_numerical_int(r0), mc(_LOESUNGSARTEN, correct_index=2), mc(_LOESUNGSARTEN, correct_index=0)]
+            antworten = [_r_feld(r0), mc(_LOESUNGSARTEN, correct_index=2), mc(_LOESUNGSARTEN, correct_index=0)]
         else:
             r_test = rng.choice([x for x in range(-5, 6) if x != r0])
             fragen = [
@@ -203,6 +207,6 @@ class LgsParameterabhaengigGenerator(TaskGenerator):
                 f"Gib an, wie viele Lösungen das LGS für $r={r_test}$ hat.",
             ]
             art_r0 = 0 if fall == "keine" else 2
-            antworten = [_numerical_int(r0), mc(_LOESUNGSARTEN, correct_index=art_r0), mc(_LOESUNGSARTEN, correct_index=1)]
+            antworten = [_r_feld(r0), mc(_LOESUNGSARTEN, correct_index=art_r0), mc(_LOESUNGSARTEN, correct_index=1)]
 
         return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)

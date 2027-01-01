@@ -29,7 +29,7 @@ if not dateien:
     sys.exit(f"Keine Sammlungen unter {quelle}")
 for datei in dateien:
     zeilen = []
-    for nr, aufgabe in enumerate(json.loads(datei.read_text(encoding="utf-8")), 1):
+    for nr, aufgabe in enumerate(json.loads(datei.read_text(encoding="utf-8-sig")), 1):
         auftrag = ((aufgabe.get("visual") or {}).get("spec") or {}).get("auftrag", "")
         zeilen.append(f"## Aufgabe {nr}\n{aufgabe.get('einleitung', '')} {auftrag}".rstrip())
         if aufgabe.get("visual"):

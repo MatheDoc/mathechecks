@@ -291,6 +291,11 @@
     background: color-mix(in srgb, var(--rose) 11%, transparent);
 }
 
+/* Abstand für den stehenden Kartenfuß (zeigeRueckmeldung nach „Prüfen“) */
+:is(.cw-feedback, .cw-after) {
+    scroll-margin-bottom: 96px;
+}
+
 /* Aufdecken an Ort und Stelle: Platzhalter in der Größe des Inhalts, nichts verschiebt sich */
 .cw-verdeckt {
     position: relative;

@@ -1006,6 +1006,12 @@ function showFeedback(node, html, tone = "neutral") {
   typeset(node);
 }
 
+// Nach „Prüfen“: Auf schmalen Bildschirmen liegt die Rückmeldung sonst oft unter dem Kartenfuß.
+function zeigeRueckmeldung(node) {
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(() => node.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }));
+}
+
 function buildTextStep(step, ctx) {
   const { node, body } = stepShell(step);
   body.appendChild(el("div", "cw-text", step.text || ""));
@@ -1136,7 +1142,7 @@ function buildInputStep(step, ctx) {
     input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         event.preventDefault();
-        check();
+        checkButton.click();
       }
     });
     input.addEventListener("input", () => {
@@ -1223,7 +1229,10 @@ function buildInputStep(step, ctx) {
     }
   }
 
-  checkButton.addEventListener("click", check);
+  checkButton.addEventListener("click", () => {
+    check();
+    if (!feedback.hidden) zeigeRueckmeldung(feedback);
+  });
   body.append(eingabe, feedback);
   if (window.matchMedia?.("(pointer: fine)").matches) {
     queueMicrotask(() => fields[0]?.input.focus({ preventScroll: true }));
@@ -1363,6 +1372,7 @@ function buildMarkStep(step, ctx) {
     }
     attempts += 1;
     showFeedback(feedback, step.hinweis || "Noch nicht ganz.", "wrong");
+    zeigeRueckmeldung(feedback);
     if (attempts >= 2) {
       visual.stopSelection();
       visual.apply({ zeilen: Array.from(correct), bereich: step.bereich });
@@ -1472,7 +1482,11 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
         if (spec.danach) {
           const after = el("div", "cw-text cw-after", spec.danach);
           stepNode.querySelector(".cw-step__body").appendChild(after);
-          typeset(after).then(finishStep);
+          typeset(after).then(() => {
+            finishStep();
+            // Nur nach „Prüfen“, nicht nach Aufdecken oder Auswählen
+            if (spec.typ === "eingabe" || spec.typ === "markieren") zeigeRueckmeldung(after);
+          });
           return;
         }
         finishStep();

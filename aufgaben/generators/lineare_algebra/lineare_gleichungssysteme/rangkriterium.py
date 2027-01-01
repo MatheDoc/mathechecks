@@ -158,7 +158,7 @@ class LgsRangkriteriumGenerator(TaskGenerator):
                 tasks.append(
                     Task(
                         einleitung=(
-                            "Gegeben ist die bereits in Zeilenstufenform vorliegende "
+                            "Gegeben ist ein LGS in Zeilenstufenform durch seine "
                             r"erweiterte Koeffizientenmatrix $$(A\mid y)="
                             + _matrix_latex(matrix=matrix, cols=cols)
                         ),
@@ -166,7 +166,7 @@ class LgsRangkriteriumGenerator(TaskGenerator):
                             "Bestimme den Rang von $A$.",
                             r"Bestimme den Rang von $(A\mid y)$.",
                             "Bestimme $n$ (Anzahl der Unbekannten).",
-                            "Folgerung zur Lösungsmenge:",
+                            "Gib an, wie viele Lösungen das LGS hat.",
                         ],
                         antworten=[
                             _numerical_int(rank_a),

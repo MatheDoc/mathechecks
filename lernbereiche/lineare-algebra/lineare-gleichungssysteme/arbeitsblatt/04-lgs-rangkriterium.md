@@ -68,7 +68,7 @@ Eine Matrix ist in **Zeilenstufenform**, wenn in jeder Zeile das erste von null 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Gegeben ist die bereits in Zeilenstufenform vorliegende erweiterte Koeffizientenmatrix
+Gegeben ist ein LGS in Zeilenstufenform durch seine erweiterte Koeffizientenmatrix
 
 $$
 (A\mid y)=

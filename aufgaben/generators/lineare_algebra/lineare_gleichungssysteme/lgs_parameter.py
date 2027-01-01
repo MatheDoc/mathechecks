@@ -8,6 +8,7 @@ Alle Koeffizienten sind ganzzahlig.
 import random
 
 from aufgaben.core.models import Task
+from aufgaben.core.placeholders import eingabe_gruppe
 from aufgaben.generators.base import TaskGenerator
 
 
@@ -126,12 +127,12 @@ class LgsParameterGenerator(TaskGenerator):
         lgs_tex = "\\\\".join(eqs) + "\\\\"
         frage = f"\\( \\begin{{align}}{lgs_tex} \\end{{align}} \\)"
 
+        # Je Gleichung eine Zeile, sonst bricht sie am Handy vor „· t“ um
         antwort = (
-            f"\\( x_1=\\){_numerical_int(a1)}"
-            f"\\( +\\){_numerical_int(b1)}"
-            f"\\( \\cdot t \\quad x_2=\\){_numerical_int(a2)}"
-            f"\\( +\\){_numerical_int(b2)}"
-            f"\\( \\cdot t \\quad x_3=t \\)"
+            eingabe_gruppe(f"\\( x_1=\\){_numerical_int(a1)}\\( +\\){_numerical_int(b1)}\\( \\cdot t \\)")
+            + "<br>"
+            + eingabe_gruppe(f"\\( x_2=\\){_numerical_int(a2)}\\( +\\){_numerical_int(b2)}\\( \\cdot t \\)")
+            + "<br>\\( x_3=t \\)"
         )
 
         einleitung = (

@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/beispiele/04-lgs-rangkriterium.html
 ---
-Gegeben ist die bereits in Zeilenstufenform vorliegende erweiterte Koeffizientenmatrix
+Gegeben ist ein LGS in Zeilenstufenform durch seine erweiterte Koeffizientenmatrix
 
 $$
 (A\mid y)=
@@ -17,7 +17,7 @@ Bestimme $\operatorname{rg}(A)$, $\operatorname{rg}(A\mid y)$ und $n$ und gib mi
 
 **Lösung:**
 
-Der Rang ist die Anzahl der Zeilen, in denen nicht alle Elemente 0 sind.
+In Zeilenstufenform ist der Rang die Anzahl der Zeilen, in denen nicht alle Elemente 0 sind.
 
 Koeffizientenmatrix $A$ (ohne die Spalte hinter dem Strich):
 

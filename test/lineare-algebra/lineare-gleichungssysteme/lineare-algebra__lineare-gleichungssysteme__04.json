@@ -8,12 +8,12 @@
         {
             "frage": "In \\((A\\mid y)\\) tritt die Zeile \\((0\\;0\\mid1)\\) auf. Wie wirkt sie auf die Ränge?",
             "antworten": ["Sie erhöht \\(\\operatorname{rg}(A\\mid y)\\), aber nicht \\(\\operatorname{rg}(A)\\).", "Sie erhöht beide Ränge.", "Sie erhöht nur \\(\\operatorname{rg}(A)\\).", "Sie verändert keinen Rang."],
-            "fehler": ["Rechte Seite der Widerspruchszeile in \\(A\\) mitgezählt", "Erweiterte Spalte nicht berücksichtigt", "Nicht-Nullzeile der erweiterten Matrix übersehen"]
+            "fehler": ["Rechte Seite der Widerspruchszeile in \\(A\\) mitgezählt", "Spalte hinter dem Strich nicht berücksichtigt", "Nicht-Nullzeile der erweiterten Matrix übersehen"]
         },
         {
             "frage": "Die Koeffizientenmatrix \\(A\\) hat vier Spalten. Wie groß ist die Anzahl der Unbekannten \\(n\\)?",
             "antworten": ["\\(4\\)", "\\(3\\)", "\\(5\\)", "Nicht bestimmbar"],
-            "fehler": ["Zeilenzahl angenommen", "Erweiterte Spalte mitgezählt", "Spaltenzahl von \\(A\\) nicht genutzt"]
+            "fehler": ["Zeilenzahl angenommen", "Spalte hinter dem Strich mitgezählt", "Spaltenzahl von \\(A\\) nicht genutzt"]
         },
         {
             "frage": "Ein LGS hat \\(n\\) Unbekannte. Welche Rangbedingung bedeutet: genau eine Lösung?",
@@ -48,7 +48,7 @@
         {
             "frage": "Ein LGS hat drei Variablen und es gilt \\(\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=2\\). Welche Aussage ist richtig?",
             "antworten": ["Das LGS hat unendlich viele Lösungen.", "Zwei Gleichungen bedeuten genau zwei Lösungen.", "Das LGS ist eindeutig lösbar.", "Ohne die Anzahl der Gleichungen ist keine Aussage möglich."],
-            "fehler": ["Gleichungszahl als Lösungszahl gedeutet", "Rang ist kleiner als \\(n\\)", "Rangkriterium liefert bereits eine eindeutige Folgerung"]
+            "fehler": ["Gleichungszahl als Lösungszahl gedeutet", "Rang ist kleiner als \\(n\\)", "Anzahl der Gleichungen nicht nötig, die Ränge und \\(n\\) reichen aus"]
         }
     ]
 }

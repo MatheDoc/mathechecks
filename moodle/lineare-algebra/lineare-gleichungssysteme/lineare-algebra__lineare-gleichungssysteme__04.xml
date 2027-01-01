@@ -111,7 +111,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie erhöht nur \(\operatorname{rg}(A)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erweiterte Spalte nicht berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Spalte hinter dem Strich nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -164,7 +164,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erweiterte Spalte mitgezählt</p>]]></text>
+        <text><![CDATA[<p>Spalte hinter dem Strich mitgezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -541,7 +541,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ohne die Anzahl der Gleichungen ist keine Aussage möglich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rangkriterium liefert bereits eine eindeutige Folgerung</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Gleichungen nicht nötig, die Ränge und \(n\) reichen aus</p>]]></text>
       </feedback>
     </answer>
   </question>
