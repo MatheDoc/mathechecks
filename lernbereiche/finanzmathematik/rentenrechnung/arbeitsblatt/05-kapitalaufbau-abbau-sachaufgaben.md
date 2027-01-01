@@ -229,7 +229,7 @@ n&=\log_{1{,}0225}(1{,}0930)\approx 4{,}00
 \end{aligned}
 $$
 
-Nach etwa 4,00 Jahren ist das Kapital aufgebraucht.
+Das Kapital reicht für etwa 4,00 Jahre.
 
 c) Kapitalaufbau, vorschüssig, gesucht $\overline{E}_6$:
 

@@ -36,15 +36,27 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
             verkauf = index % 2 == 0
             reihenfolge = [0, 1, 2]
             random.Random(f"{seed}-{index}").shuffle(reihenfolge)
-            task = None
-            while task is None:
-                task = self._build(rng, sz, verkauf, reihenfolge)
-            tasks.append(task)
+            ergebnis = None
+            while ergebnis is None:
+                ergebnis = self._build(rng, sz, verkauf, reihenfolge)
+            # Unplausible Aufgaben aus einem eigenen Strom ersetzen, der übrige Pool bleibt gleich
+            ersatz = random.Random(f"{seed}-{index}-ersatz")
+            while ergebnis is None or not self._plausibel(sz, verkauf, *ergebnis[1:]):
+                ergebnis = self._build(ersatz, sz, verkauf, reihenfolge)
+            tasks.append(ergebnis[0])
         return tasks
+
+    @staticmethod
+    def _plausibel(sz: Szenario, verkauf: bool, preis: float, letzte_rate: int) -> bool:
+        """Kleine Beträge nicht über mehr als acht Jahre abzahlen, Kaufpreis passend zum Gegenstand."""
+        if sz.stufe.name == "privat_klein" and letzte_rate > 8:
+            return False
+        return verkauf or sz.kauf_max is None or preis <= sz.kauf_max
 
     def _build(
         self, rng: random.Random, sz: Szenario, verkauf: bool, reihenfolge: list[int]
-    ) -> Task | None:
+    ) -> tuple[Task, float, int] | None:
+        """Aufgabe, Sofortpreis und Jahr der letzten Rate."""
         stufe = sz.stufe
         p = sample_zinssatz(rng)
         q = q_of(p)
@@ -71,6 +83,7 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
         variante = rng.choice(("nach", "vor", "aufgeschoben"))
         if variante == "aufgeschoben":
             k_c = rng.randint(2, 4)
+            letzte_rate = k_c + n_c
             faktor = rentenbarwert(1.0, q, n_c, False) / q**k_c
             r_c = schoen(ziel_c / faktor, stufe)
             barwert_c = r_c * faktor
@@ -79,6 +92,7 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
             )
         else:
             vor = variante == "vor"
+            letzte_rate = n_c - 1 if vor else n_c
             faktor = rentenbarwert(1.0, q, n_c, vor)
             r_c = schoen(ziel_c / faktor, stufe)
             barwert_c = r_c * faktor
@@ -117,7 +131,7 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
             + f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
         )
 
-        return Task(
+        task = Task(
             einleitung=intro,
             fragen=[
                 *(f"Bestimme den Barwert von {labels[i]}." for i in gesucht),
@@ -128,3 +142,4 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
                 mc(labels, bestes),
             ],
         )
+        return task, basis, letzte_rate

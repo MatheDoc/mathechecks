@@ -39,10 +39,10 @@ _T_EN_AUF = (
     "{S} hat {zweck} bereits {k0} angespart und zahlt weitere {n} Jahre lang {zp} {r} auf dasselbe Konto ein. Das Guthaben wird mit {p} verzinst. Berechne das Guthaben am Ende der Laufzeit.",
 )
 _T_EN_AB = (
-    "{S} verfügt über {k0}, die zu {p} angelegt sind, und entnimmt daraus {n} Jahre lang {zp} {r} {ze}. Berechne den Betrag, der danach noch vorhanden ist.",
+    "{S} verfügt über {k0}, die zu {p} angelegt sind, und entnimmt daraus {n} Jahre lang {zp} {r} {ze}. Berechne den Betrag, der am Ende der Laufzeit noch vorhanden ist.",
 )
 _T_K0_AUF = (
-    "{S} möchte in {n} Jahren {zweck} über {en} verfügen und wird dafür {zp} {r} einzahlen ({p}). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+    "{S} möchte in {n} Jahren {zweck} über {en} verfügen und wird dafür {zp} {r} zu {p} einzahlen. Berechne den Betrag, der zusätzlich heute einmalig zum selben Zinssatz angelegt werden muss.",
 )
 _T_K0_AB = (
     "{S} möchte {n} Jahre lang {zp} {r} {ze} entnehmen und am Ende noch über {en} verfügen. Berechne den Betrag, der dafür heute zu {p} angelegt werden muss.",
@@ -54,8 +54,8 @@ _T_R_AB = (
     "{S} hat {k0} zu {p} angelegt. Nach {n} Jahren soll noch ein Restbetrag von {en} vorhanden sein. Berechne den Betrag, den {pron} {zp} {ze} entnehmen kann.",
 )
 _T_N_AB = (
-    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
-    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Berechne, nach wie vielen Jahren das Guthaben auf {en} gesunken ist.",
+    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Berechne, für wie viele Jahre das Kapital reicht.",
+    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Berechne, nach wie vielen Jahren noch ein Guthaben von {en} vorhanden ist.",
 )
 _T_N_AUF = (
     "{S} hat {zweck} {k0} zu {p} angelegt und zahlt zusätzlich {zp} {r} ein. Berechne, nach wie vielen Jahren ein Guthaben von {en} erreicht ist.",
@@ -64,7 +64,7 @@ _T_N_AUF = (
 
 def _fill(template: str, sz: Szenario, **werte) -> str:
     return template.format(
-        S=sz.subjekt, pron=sz.pron, zweck=sz.zweck_anlage, ze=renten_rahmen(sz).zweck_entnahme, **werte,
+        S=sz.pron.capitalize(), pron=sz.pron, zweck=sz.zweck_anlage, ze=renten_rahmen(sz).zweck_entnahme, **werte,
     )
 
 

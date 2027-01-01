@@ -33,6 +33,8 @@ class Szenario:
     # wo die Stufe zu groß ist, das Kapital (von, bis, Schritt). Bisher nur in den Sachaufgaben zum Zinseszins genutzt.
     anlage_jahre: tuple[int, int] = (3, 25)
     anlage_kapital: tuple[int, int, int] | None = None
+    # Höchster plausibler Kaufpreis für ``kauf_akk``, wo die Stufe zu groß ist (Kapitalvergleich mit Renten).
+    kauf_max: float | None = None
 
     @property
     def stufe(self) -> Stufe:
@@ -132,7 +134,7 @@ SZENARIEN: tuple[Szenario, ...] = (
         zweck_anlage="für die Sanierung des Vereinsheims",
         zweck_darlehen="für einen neuen Rasentraktor",
         verkauf_akk="den alten Vereinsbus",
-        kauf_akk="eine Flutlichtanlage",
+        kauf_akk="eine gebrauchte Flutlichtanlage",
         intro_anlage="Der Sportverein Blau-Weiß Hartmannsdorf legt Geld für die Sanierung des Vereinsheims zurück und berät in der Vorstandssitzung über die Geldanlage.",
         intro_darlehen="Der Sportverein Blau-Weiß Hartmannsdorf benötigt einen neuen Rasentraktor und holt Angebote für ein Darlehen ein.",
         darlehen_betrag=(8_000, 25_000, 1_000),
@@ -151,6 +153,7 @@ SZENARIEN: tuple[Szenario, ...] = (
         intro_darlehen="Die Schülerfirma „Grüne Kiste“ braucht einen Kühlschrank für den Verkaufsstand und überlegt, ihn über ein kleines Darlehen zu finanzieren.",
         darlehen_betrag=(5_000, 8_000, 500),
         darlehen_jahre=(2, 5),
+        kauf_max=3_000,
         anlage_jahre=(2, 6),
         anlage_kapital=(1_000, 4_000, 250),
     ),
@@ -420,7 +423,7 @@ def renten_rahmen(sz: Szenario) -> RentenRahmen:
 
 def renten_einleitung(sz: Szenario) -> str:
     """Einleitung für Sachaufgaben mit Sparen und Entnehmen: Sparziel und Entnahmezweck."""
-    return f"{sz.intro_anlage} Daneben prüft {sz.pron}, wie viel Kapital {sz.pron} {renten_rahmen(sz).zweck_entnahme} braucht."
+    return f"{sz.intro_anlage} Daneben plant {sz.pron} jährliche Entnahmen {renten_rahmen(sz).zweck_entnahme}."
 
 
 def _ziehe(rng: random.Random, bereich: tuple[int, int, int]) -> float:

@@ -176,7 +176,7 @@ n&=\log_{1{,}015}(1{,}1437)\approx 9{,}02
 \end{aligned}
 $$
 
-Sie kann den Betrag etwa 9,02 Jahre lang entnehmen.
+Das Kapital reicht für etwa 9,02 Jahre.
 
 b) Nachschüssig, Barwert, gesucht $R_0$:
 

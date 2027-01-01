@@ -169,7 +169,7 @@
     ]
   },
   {
-    "einleitung": "Der Sportverein Blau-Weiß Hartmannsdorf kauft eine Flutlichtanlage. Der Verkäufer bietet drei Zahlungsvarianten an:<ul><li>Angebot A: 10 500 € sofort.</li><li>Angebot B: 4 Jahreszahlungen von je 2 950 €, die erste Zahlung sofort.</li><li>Angebot C: 4 100 € sofort und 8 250 € in 6 Jahren.</li></ul>Für den Vergleich wird ein Zinssatz von 5 % zugrunde gelegt.",
+    "einleitung": "Der Sportverein Blau-Weiß Hartmannsdorf kauft eine gebrauchte Flutlichtanlage. Der Verkäufer bietet drei Zahlungsvarianten an:<ul><li>Angebot A: 10 500 € sofort.</li><li>Angebot B: 4 Jahreszahlungen von je 2 950 €, die erste Zahlung sofort.</li><li>Angebot C: 4 100 € sofort und 8 250 € in 6 Jahren.</li></ul>Für den Vergleich wird ein Zinssatz von 5 % zugrunde gelegt.",
     "fragen": [
       "Bestimme den Barwert von Angebot B.",
       "Bestimme den Barwert von Angebot C.",
@@ -208,29 +208,29 @@
     ]
   },
   {
-    "einleitung": "Der Musiker Jonas Reuter verkauft seine bisherige Bühnentechnik. Drei Interessenten machen folgende Angebote:<ul><li>Angebot A: 6 000 € sofort.</li><li>Angebot B: 8 Jahreszahlungen von je 910 €, die erste Zahlung am Ende des 5. Jahres.</li><li>Angebot C: 1 860 € sofort und 4 830 € in 6 Jahren.</li></ul>Für den Vergleich wird ein Zinssatz von 1,75 % zugrunde gelegt.",
+    "einleitung": "Der Musiker Jonas Reuter verkauft seine bisherige Bühnentechnik. Drei Interessenten machen folgende Angebote:<ul><li>Angebot A: 6 500 € sofort.</li><li>Angebot B: 5 Jahreszahlungen von je 1 440 €, die erste Zahlung in einem Jahr.</li><li>Angebot C: 2 750 € sofort und 5 120 € in 4 Jahren.</li></ul>Für den Vergleich wird ein Zinssatz von 5,5 % zugrunde gelegt.",
     "fragen": [
       "Bestimme den Barwert von Angebot B.",
       "Bestimme den Barwert von Angebot C.",
       "Entscheide, welches Angebot der Musiker Jonas Reuter aus finanzmathematischer Sicht annehmen sollte."
     ],
     "antworten": [
-      "{1:NUMERICAL:=6286,83:6,29}",
-      "{1:NUMERICAL:=6212,52:6,21}",
-      "{1:MC:~Angebot A~=Angebot B~Angebot C}"
+      "{1:NUMERICAL:=6149,21:6,15}",
+      "{1:NUMERICAL:=6882,95:6,88}",
+      "{1:MC:~Angebot A~Angebot B~=Angebot C}"
     ]
   },
   {
-    "einleitung": "Die Schülerfirma „Grüne Kiste“ kauft einen Lastenanhänger. Der Verkäufer bietet drei Zahlungsvarianten an:<ul><li>Angebot A: 13 500 € sofort.</li><li>Angebot B: 4 140 € sofort und 10 460 € in 2 Jahren.</li><li>Angebot C: 6 Jahreszahlungen von je 2 900 €, die erste Zahlung am Ende des 5. Jahres.</li></ul>Für den Vergleich wird ein Zinssatz von 4 % zugrunde gelegt.",
+    "einleitung": "Die Schülerfirma „Grüne Kiste“ kauft einen Lastenanhänger. Der Verkäufer bietet drei Zahlungsvarianten an:<ul><li>Angebot A: 2 500 € sofort.</li><li>Angebot B: 770 € sofort und 2 160 € in 4 Jahren.</li><li>Angebot C: 3 Jahreszahlungen von je 910 €, die erste Zahlung sofort.</li></ul>Für den Vergleich wird ein Zinssatz von 4,5 % zugrunde gelegt.",
     "fragen": [
       "Bestimme den Barwert von Angebot B.",
       "Bestimme den Barwert von Angebot C.",
       "Entscheide, welche Zahlungsvariante für die Schülerfirma „Grüne Kiste“ aus finanzmathematischer Sicht am günstigsten ist."
     ],
     "antworten": [
-      "{1:NUMERICAL:=13810,86:13,81}",
-      "{1:NUMERICAL:=12994,90:12,99}",
-      "{1:MC:~Angebot A~Angebot B~=Angebot C}"
+      "{1:NUMERICAL:=2581,29:2,58}",
+      "{1:NUMERICAL:=2614,13:2,61}",
+      "{1:MC:~=Angebot A~Angebot B~Angebot C}"
     ]
   },
   {

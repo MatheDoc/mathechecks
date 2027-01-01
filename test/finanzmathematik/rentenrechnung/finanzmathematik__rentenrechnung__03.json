@@ -8,7 +8,7 @@
         {
             "frage": "„Wie hoch ist das Guthaben nach der letzten Einzahlung?“ Welche Größe ist gesucht?",
             "antworten": ["Rentenendwert \\(R_n\\)", "Rentenbarwert \\(R_0\\)", "Rate \\(r\\)", "Laufzeit \\(n\\)"],
-            "fehler": ["Der Barwert bezieht sich auf heute", "Die Rate ist gegeben", "Die Laufzeit ist gegeben"]
+            "fehler": ["Der Barwert bezieht sich auf heute", "Gefragt ist ein Guthaben, keine einzelne Zahlung", "Gefragt ist ein Betrag, keine Zeit"]
         },
         {
             "frage": "„Welcher Betrag muss heute angelegt werden, um 10 Jahre lang 3 000 € entnehmen zu können?“ Welche Größe ist gesucht?",

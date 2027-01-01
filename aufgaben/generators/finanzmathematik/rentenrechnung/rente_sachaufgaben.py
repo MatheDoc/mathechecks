@@ -32,7 +32,7 @@ from aufgaben.generators.finanzmathematik.szenarien import (
 
 _T_RN = (
     "{S} zahlt {n} Jahre lang {zp} {r} auf ein Konto ein, das mit {p} verzinst wird. Berechne den Betrag, über den {pron} am Ende der Laufzeit verfügt.",
-    "{S} spart {zweck} und legt dafür {n} Jahre lang {zp} {r} zu {p} an. Berechne das Guthaben am Ende des letzten Jahres.",
+    "{S} spart {zweck} und legt dafür {n} Jahre lang {zp} {r} zu {p} an. Berechne das Guthaben am Ende der Laufzeit.",
 )
 _T_R0 = (
     "{S} möchte {n} Jahre lang {zp} {r} {ze} entnehmen können. Berechne den Betrag, der dafür heute zu {p} angelegt werden muss.",
@@ -48,13 +48,13 @@ _T_N_END = (
     "{S} zahlt {zweck} {zp} {r} auf ein mit {p} verzinstes Konto ein. Berechne, nach wie vielen Jahren ein Guthaben von {rn} erreicht ist.",
 )
 _T_N_BAR = (
-    "{S} legt {r0} zu {p} an und entnimmt daraus {zp} {r} {ze}. Berechne, wie viele Jahre lang {pron} diesen Betrag in voller Höhe entnehmen kann.",
+    "{S} legt {r0} zu {p} an und entnimmt daraus {zp} {r} {ze}. Berechne, für wie viele Jahre das Kapital reicht.",
 )
 
 
 def _fill(template: str, sz: Szenario, **werte) -> str:
     return template.format(
-        S=sz.subjekt, s=sz.subjekt_im_satz, pron=sz.pron, zweck=sz.zweck_anlage,
+        S=sz.pron.capitalize(), s=sz.pron, pron=sz.pron, zweck=sz.zweck_anlage,
         ze=renten_rahmen(sz).zweck_entnahme, **werte,
     )
 
