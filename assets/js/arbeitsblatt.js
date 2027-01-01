@@ -173,9 +173,9 @@ function zahlLoesung(wert, toleranz, ablesen) {
     return `${prefix}${zahl < 0 ? "−" : ""}${gruppiert}${nach ? "," + nach : ""}`;
 }
 
-// Intervalle „I_1=( ___ ; ___ ]“ (Monotonie, Krümmung): Auf Papier eine Lücke für das ganze Intervall samt
-// Klammern, denn vorgedruckte Klammern verraten die unbeschränkte Seite und das leere Feld.
-const INTERVALL = /\$I(?:_\d)?=[([]\$\{\d+:/;
+// Intervalle „I_1: von ___ bis ___“ (Monotonie, Krümmung): Auf Papier eine Lücke für das ganze Intervall samt
+// Klammern. Sie ergeben sich aus den Grenzen: rund bei ±∞, sonst eckig.
+const INTERVALL = /\$I(?:_\d)?\$: von \{\d+:/;
 function intervallDruck(roh) {
     const grenze = (feld) => {
         const wert = feld.replace(/^\{\d+:\w+:=|\}$/g, "").split(":")[0];
@@ -184,16 +184,20 @@ function intervallDruck(roh) {
         if (wert === "POS_INF") return "\\infty";
         return wert.replace(/,?0+$/, "").replace(",", "{,}") || "0";
     };
-    const teile = [...roh.matchAll(/\$(I(?:_\d)?)=([([])\$(\{[^}]*\})\$; ?\$(\{[^}]*\})\$([)\]])\$/g)];
+    const teile = [...roh.matchAll(/\$(I(?:_\d)?)\$: von (\{[^}]*\}) bis (\{[^}]*\})/g)].map(([, name, links, rechts]) => {
+        const von = grenze(links);
+        const bis = grenze(rechts);
+        if (von === null) return { name, intervall: null };
+        return { name, intervall: `${von === "-\\infty" ? "(" : "["}${von};${bis}${bis === "\\infty" ? ")" : "]"}` };
+    });
     const html = teile
-        .map(([, name, auf, links, rechts, zu]) => {
-            const wert = grenze(links) === null ? "–" : `$${auf}${grenze(links)};${grenze(rechts)}${zu}$`;
+        .map(({ name, intervall }) => {
+            const wert = intervall ? `$${intervall}$` : "–";
             return `<span style="display:inline-block; margin-right:6mm">$${name}=$ ${lueckeMit(wert, ' style="min-width:38mm"')}<span class="ab-optionen">${kreuzMit("existiert nicht", wert === "–")}</span></span>`;
         })
         .join("");
     const loesung = teile
-        .map(([, name, auf, links, rechts, zu]) =>
-            grenze(links) === null ? `$${name}$ existiert nicht` : `$${name}=${auf}${grenze(links)};${grenze(rechts)}${zu}$`)
+        .map(({ name, intervall }) => (intervall ? `$${name}=${intervall}$` : `$${name}$ existiert nicht`))
         .join(", ");
     return { html, loesung, raum: 4 };
 }

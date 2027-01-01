@@ -59,7 +59,7 @@ class AbleitungenBestimmenGenerator(TaskGenerator):
                     einleitung=(
                         "Gegeben:\n\n"
                         f"{align_equations(expressions)}\n\n"
-                        "Bestimme die gefragten Ableitungen jeweils in Normalform."
+                        "Bestimme jeweils in Normalform"
                     ),
                     fragen=[
                         "die erste Ableitung $ f'(x) $.",

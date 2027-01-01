@@ -425,9 +425,8 @@ def _build_task(
 
     task = Task(
         einleitung=(
-            "Die fünf Graphen $a$, $b$, $c$, $d$ und $e$ zeigen die Funktionen $f$, $f'$, $g$, $g'$ "
-            "sowie einen weiteren Graphen "
-            "in unbekannter Reihenfolge. "
+            "Vier der fünf Graphen $a$, $b$, $c$, $d$ und $e$ gehören zu den Funktionen $f$, $f'$, $g$ und $g'$, "
+            "einer gehört zu keiner davon. "
             f"Zusätzlich gilt ${anchor_name}({_latex_number(anchor_x)})={_latex_number(anchor_value)}$. "
             "Bestimme"
         ),

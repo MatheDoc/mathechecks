@@ -72,7 +72,7 @@ karten:
     text: '<p>Gegeben ist</p>$$f(x)=2x^3-3x^2-12x-4$$<p>auf $D=[-2;4]$, mit $f''(x)=6x^2-6x-12$.</p>'
     schritte:
       - typ: eingabe
-        frage: 'Bestimme die Kandidaten im Inneren aus $f''(x)=0$.'
+        frage: 'Bestimme die Kandidaten im Inneren aus $f''(x)=0$ in aufsteigender Reihenfolge.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }

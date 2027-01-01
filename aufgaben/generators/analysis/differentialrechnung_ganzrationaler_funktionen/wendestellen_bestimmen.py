@@ -80,7 +80,7 @@ def _build_task(case: PolynomialCase, xs: tuple[float, ...]) -> Task:
         einleitung=(
             f"Gegeben ist die Funktion $$ {polynomial_latex(case)}. $$ "
             "Gib die Stellen in aufsteigender Reihenfolge an. "
-            "Nicht immer werden alle Felder gebraucht. Bestimme"
+            "Gibt es eine Stelle oder einen Punkt nicht, kreuzt du „existiert nicht“ an, als Art wählst du „keine“. Bestimme"
         ),
         fragen=[
             "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",

@@ -2736,7 +2736,7 @@
             {
                 "cue": "Grenzen der Monotonieintervalle",
                 "frage": "Welche Stellen begrenzen die Monotonieintervalle von $f$?",
-                "response": "die Nullstellen von $f'$"
+                "response": "die Nullstellen von $f'$, sie gehören zu den Intervallen dazu"
             },
             {
                 "cue": "Vorzeichen von $f'$ im Intervall",
@@ -2842,7 +2842,7 @@
             {
                 "cue": "Grenzen der Krümmungsintervalle",
                 "frage": "Welche Stellen begrenzen die Krümmungsintervalle von $f$?",
-                "response": "die Nullstellen von $f''$"
+                "response": "die Nullstellen von $f''$, sie gehören zu den Intervallen dazu"
             },
             {
                 "cue": "Vorzeichen von $f''$ im Intervall",
@@ -2966,6 +2966,11 @@
                 "cue": "Punkt und Steigung übersetzen",
                 "frage": "Welche Gleichung liefert ein Punkt $P(x_P\\mid y_P)$, welche die Steigung $m$ bei $x_0$?",
                 "response": "Punkt: $f(x_P)=y_P$, Steigung: $f'(x_0)=m$"
+            },
+            {
+                "cue": "Sattelpunkt und Tangente übersetzen",
+                "frage": "Welche Gleichungen liefert ein bekannter Sattelpunkt, welche die Tangente $t(x)=mx+b$ an der Stelle $x_0$?",
+                "response": "Sattelpunkt: $f(x_S)=y_S$, $f'(x_S)=0$ und $f''(x_S)=0$, Tangente $t(x)=mx+b$ in $x_0$: $f(x_0)=t(x_0)$ und $f'(x_0)=m$"
             },
             {
                 "cue": "Anzahl der Gleichungen",

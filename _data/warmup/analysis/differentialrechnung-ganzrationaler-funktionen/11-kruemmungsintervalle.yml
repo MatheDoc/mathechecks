@@ -75,7 +75,7 @@ karten:
           - { loesung: -24, aria: 'Absolutglied' }
         hinweis: 'Zuerst $f''(x)=4x^3-6x^2-24x$, dann noch einmal ableiten.'
       - typ: eingabe
-        frage: 'Bestimme die Nullstellen von $f^{\prime\prime}$.'
+        frage: 'Bestimme die Nullstellen von $f^{\prime\prime}$ in aufsteigender Reihenfolge.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }

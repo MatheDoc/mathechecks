@@ -87,7 +87,7 @@ def _extrempunkt(f: PolynomialCase, x: float) -> list[Bedingung]:
 
 
 def _extremstelle(x: float) -> list[Bedingung]:
-    return [Bedingung(f"$f$ hat die Extremstelle $x={fmt(x)}$.", x, 1, 0.0)]
+    return [Bedingung(f"$f$ hat bei $x={fmt(x)}$ eine Extremstelle.", x, 1, 0.0)]
 
 
 def _wendepunkt(f: PolynomialCase, x: float) -> list[Bedingung]:
@@ -99,7 +99,7 @@ def _wendepunkt(f: PolynomialCase, x: float) -> list[Bedingung]:
 
 
 def _wendestelle(x: float) -> list[Bedingung]:
-    return [Bedingung(f"$f$ hat die Wendestelle $x={fmt(x)}$.", x, 2, 0.0)]
+    return [Bedingung(f"$f$ hat bei $x={fmt(x)}$ eine Wendestelle.", x, 2, 0.0)]
 
 
 def _tangente(f: PolynomialCase, x: float) -> list[Bedingung]:
@@ -413,7 +413,7 @@ def _build_task(steckbrief: Steckbrief) -> Task:
     return Task(
         einleitung=intro,
         fragen=[
-            "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+            "Gib den Ansatz an, der sich aus Grad und Symmetrie ergibt.",
             "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein.",
         ],
         antworten=[

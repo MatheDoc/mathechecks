@@ -3,13 +3,13 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__differentialrechnung-ganzrationaler-funktionen__08
-abschluss: '<p>Im Training gibst du die Intervalle mit ihren Grenzen ein, unbeschränkte Grenzen als $-\infty$ bzw. $+\infty$. Die Nullstellen von $f''$ gehören mit eckiger Klammer dazu. Hat $f''$ nur eine Nullstelle, gibt es je nur ein Intervall; das zweite Feld bekommt „keine Lösung“.</p>'
+abschluss: '<p>Im Training gibst du die Intervalle mit ihren Grenzen ein, unbeschränkte Grenzen als $-\infty$ bzw. $+\infty$. Die Nullstellen von $f''$ gehören zu den Intervallen dazu. Hat $f''$ nur eine Nullstelle, gibt es je nur ein Intervall; beim zweiten kreuzt du „existiert nicht“ an.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Das Vorzeichen von f′ entscheidet'
-    text: '<p>Der Graph zeigt</p>$$f(x)=x^3-3x^2$$<p>und seine Ableitung $f''(x)=3x^2-6x$.</p>'
+    text: '<p>Das Diagramm zeigt</p>$$f(x)=x^3-3x^2$$<p>und seine Ableitung $f''(x)=3x^2-6x$.</p>'
     visual:
       typ: graph
       funktionen:
@@ -68,7 +68,7 @@ karten:
     text: '<p>Gegeben ist</p>$$f(x)=-x^3+3x^2+9x-2.$$'
     schritte:
       - typ: eingabe
-        frage: 'Bestimme die Nullstellen von $f''(x)=-3x^2+6x+9$.'
+        frage: 'Bestimme die Nullstellen von $f''(x)=-3x^2+6x+9$ in aufsteigender Reihenfolge.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }

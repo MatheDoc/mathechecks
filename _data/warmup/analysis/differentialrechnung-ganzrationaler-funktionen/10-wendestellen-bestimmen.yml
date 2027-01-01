@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__differentialrechnung-ganzrationaler-funktionen__10
-abschluss: '<p>Im Training: $f^{\prime\prime}(x)=0$ lösen, mit $f^{\prime\prime\prime}$ die Art bestimmen ($&lt;0$ maximale, $&gt;0$ minimale Steigung), $y$-Werte mit $f$ berechnen. Fehlt ein Wendepunkt, wählst du „keine Lösung“.</p>'
+abschluss: '<p>Im Training: $f^{\prime\prime}(x)=0$ lösen, mit $f^{\prime\prime\prime}$ die Art bestimmen ($&lt;0$ maximale, $&gt;0$ minimale Steigung), $y$-Werte mit $f$ berechnen. Fehlt ein Wendepunkt, kreuzt du „existiert nicht“ an.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -68,7 +68,7 @@ karten:
     text: '<p>Gegeben ist</p>$$f(x)=x^4-4x^3+5$$<p>mit $f^{\prime\prime}(x)=12x^2-24x$ und $f^{\prime\prime\prime}(x)=24x-24$.</p>'
     schritte:
       - typ: eingabe
-        frage: 'Löse $f^{\prime\prime}(x)=0$.'
+        frage: 'Löse $f^{\prime\prime}(x)=0$. Gib die Stellen in aufsteigender Reihenfolge an.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }
@@ -116,4 +116,4 @@ karten:
           - 'Ja, bei $x=0$.'
         korrekt: 0
         hinweis: '$f^{\prime\prime}$ ist linear und hat nur eine Nullstelle.'
-        danach: '<p>Im Training wählst du dann bei $W_{\min}$ „keine Lösung“.</p>'
+        danach: '<p>Im Training kreuzt du dann bei $W_{\min}$ „existiert nicht“ an.</p>'

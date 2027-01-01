@@ -16,17 +16,13 @@ import random
 from aufgaben.core.latex import fmt
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import (
-    eingabe_gruppe,
-    interval_bound_analysis,
-    interval_bound_neg_inf,
-    interval_bound_pos_inf,
     numerical_opt_analysis,
     numerical_opt_none,
 )
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
     build_interval_input_note,
-    interval_delimiters,
+    interval_field,
 )
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
     PolynomialCase,
@@ -161,7 +157,7 @@ def _build_task(case: PolynomialCase, roots: dict[float, int], derivative_text: 
     function_text += f" $$ mit der Ableitung $$ {derivative_text}. $$ " if derivative_text else ". $$ "
     return Task(
         einleitung=(
-            f"{function_text}Gib Intervalle möglichst groß an. Nicht immer werden alle Felder gebraucht. {build_interval_input_note()} Bestimme"
+            f"{function_text}Gib Intervalle möglichst groß an. Gibt es eine Stelle oder ein Intervall nicht, kreuzt du „existiert nicht“ an. {build_interval_input_note()} Bestimme"
         ),
         fragen=[
             "die $x$-Werte aller Hochpunkte.",
@@ -174,8 +170,8 @@ def _build_task(case: PolynomialCase, roots: dict[float, int], derivative_text: 
             _x_value_answer(high_x, label="H"),
             _x_value_answer(low_x, label="T"),
             _x_value_answer(saddle_x, label="S"),
-            eingabe_gruppe(_render_interval(increasing)),
-            eingabe_gruppe(_render_interval(decreasing)),
+            interval_field(increasing),
+            interval_field(decreasing),
         ],
     )
 
@@ -201,14 +197,3 @@ def _classify(
 def _x_value_answer(value: float | None, *, label: str) -> str:
     placeholder = numerical_opt_none() if value is None else numerical_opt_analysis(value)
     return f"$x_{label}=${placeholder}"
-
-
-def _render_interval(interval: Interval | None) -> str:
-    if interval is None:
-        # Klammern wie bei einem echten Intervall, damit sie das leere Feld nicht verraten
-        return f"$I=[${numerical_opt_none()}$; ${numerical_opt_none()}$)$"
-    left, right = interval
-    left_bracket, right_bracket = interval_delimiters(left, right)
-    left_field = interval_bound_neg_inf() if left is None else interval_bound_analysis(left)
-    right_field = interval_bound_pos_inf() if right is None else interval_bound_analysis(right)
-    return f"$I={left_bracket}${left_field}$; ${right_field}${right_bracket}$"

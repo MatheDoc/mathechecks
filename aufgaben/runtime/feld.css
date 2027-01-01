@@ -444,6 +444,18 @@ html:not(.light) .answer-numopt-none {
     opacity: 1;
 }
 
+/* Lösungsschild am Feld, auch wenn das Häkchen darunter umbricht */
+.answer-field-group--numopt > .feld-loesung {
+    top: calc(var(--feld-hoehe) - 9px);
+}
+
+/* „existiert nicht“ bleibt auch am schmalen Feld einer Gruppe einzeilig */
+.eingabe-gruppe .feld-loesung {
+    left: 2px;
+    max-width: none;
+    padding-inline: 4px;
+}
+
 /* Eingabegruppe (Punkt, Intervall): ein Häkchen neben der Klammer statt je Feld (verbindeEingabeGruppe) */
 .eingabe-gruppe .answer-numopt-label {
     display: none;

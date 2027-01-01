@@ -12,17 +12,10 @@ from __future__ import annotations
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import (
-    eingabe_gruppe,
-    interval_bound_analysis,
-    interval_bound_neg_inf,
-    interval_bound_pos_inf,
-    numerical_opt_none,
-)
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
     build_interval_input_note,
-    interval_delimiters,
+    interval_field,
 )
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
     PolynomialCase,
@@ -128,7 +121,7 @@ def _build_task(case: PolynomialCase, roots: tuple[float, ...]) -> Task:
         einleitung=(
             f"Gegeben ist die Funktion $$ {polynomial_latex(case)}. $$ "
             "Gib möglichst große Intervalle von links nach rechts an. "
-            "Nicht immer werden alle Felder gebraucht. "
+            "Gibt es kein zweites Intervall, kreuzt du „existiert nicht“ an. "
             f"{build_interval_input_note()} Bestimme"
         ),
         fragen=[
@@ -142,66 +135,6 @@ def _build_task(case: PolynomialCase, roots: tuple[float, ...]) -> Task:
     )
 
 
-def _interval_slot_answer(
-    intervals: tuple[tuple[float | None, float | None], ...],
-) -> str:
-    entries: list[str] = []
-    sorted_intervals = tuple(intervals)
-    for index in range(2):
-        label = index + 1
-        interval_bounds = sorted_intervals[index] if index < len(sorted_intervals) else None
-        entries.append(eingabe_gruppe(_single_interval_answer(label, interval_bounds)))
-    return " <br> ".join(entries)
-
-
-def _single_interval_answer(
-    label: int,
-    interval_bounds: tuple[float | None, float | None] | None,
-) -> str:
-    if interval_bounds is None:
-        # Klammern wie bei einem echten Intervall, damit sie das leere Feld nicht verraten
-        return (
-            f"$I_{label}=[$"
-            f"{numerical_opt_none()}"
-            f"$; $"
-            f"{numerical_opt_none()}"
-            f"$)$"
-        )
-
-    left, right = interval_bounds
-    left_bracket, right_bracket = interval_delimiters(left, right)
-
-    if left is None and right is None:
-        return (
-            f"$I_{label}=($"
-            f"{interval_bound_neg_inf()}"
-            f"$; $"
-            f"{interval_bound_pos_inf()}"
-            f"$)$"
-        )
-
-    if left is None:
-        return (
-            f"$I_{label}=($"
-            f"{interval_bound_neg_inf()}"
-            f"$; $"
-            f"{interval_bound_analysis(right)}"
-            f"${right_bracket}$"
-        )
-
-    if right is None:
-        return (
-            f"$I_{label}={left_bracket}$"
-            f"{interval_bound_analysis(left)}"
-            f"$; $"
-            f"{interval_bound_pos_inf()}"
-            f"$)$"
-        )
-
-    return (
-        f"$I_{label}={left_bracket}$"
-        f"{interval_bound_analysis(left)}"
-        f"$; $"
-        f"{interval_bound_analysis(right)}"
-        f"${right_bracket}$"
-    )
+def _interval_slot_answer(intervals: tuple[Interval, ...]) -> str:
+    padded = (*intervals, None)[:2]
+    return " <br> ".join(interval_field(interval, name=f"I_{label}") for label, interval in enumerate(padded, start=1))

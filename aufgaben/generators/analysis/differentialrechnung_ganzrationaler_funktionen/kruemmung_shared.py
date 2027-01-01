@@ -1,4 +1,4 @@
-"""Gemeinsames für Check 10–12 (Wendestellen und Krümmung): einfache Funktionen 3. und 4. Grades, Intervallfelder.
+"""Gemeinsames für Check 10–12 (Wendestellen und Krümmung): einfache Funktionen 3. und 4. Grades.
 
 Alles ist ohne Raten und ohne Taschenrechner lösbar (docs/inhalte.md, „Zahlenwahl“):
 
@@ -11,16 +11,6 @@ from __future__ import annotations
 
 import random
 
-from aufgaben.core.placeholders import (
-    eingabe_gruppe,
-    interval_bound_analysis,
-    interval_bound_neg_inf,
-    interval_bound_pos_inf,
-    numerical_opt_none,
-)
-from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
-    interval_delimiters,
-)
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import PolynomialCase
 
 
@@ -92,14 +82,3 @@ def curvature_intervals(
         (left_curved if positive else right_curved).insert(0, bounds_pair)
         positive = not positive
     return tuple(left_curved), tuple(right_curved)
-
-
-def interval_field(interval: Interval | None, *, name: str = "I") -> str:
-    if interval is None:
-        # Klammern wie bei einem echten Intervall, damit sie das leere Feld nicht verraten
-        return eingabe_gruppe(f"${name}=[${numerical_opt_none()}$; ${numerical_opt_none()}$)$")
-    left, right = interval
-    left_bracket, right_bracket = interval_delimiters(left, right)
-    left_field = interval_bound_neg_inf() if left is None else interval_bound_analysis(left)
-    right_field = interval_bound_pos_inf() if right is None else interval_bound_analysis(right)
-    return eingabe_gruppe(f"${name}={left_bracket}${left_field}$; ${right_field}${right_bracket}$")

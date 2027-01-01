@@ -106,7 +106,7 @@ karten:
     text: '<p>Gegeben ist</p>$$f(x)=x^4-4x^3,\quad f''(x)=4x^3-12x^2.$$'
     schritte:
       - typ: eingabe
-        frage: 'Klammere aus und bestimme die Nullstellen von $f''$.'
+        frage: 'Klammere aus und bestimme die Nullstellen von $f''$ in aufsteigender Reihenfolge.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }

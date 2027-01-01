@@ -19,12 +19,12 @@ from aufgaben.core.placeholders import numerical_opt_analysis, numerical_opt_non
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
     build_interval_input_note,
+    interval_field,
 )
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.kruemmung_shared import (
     SMALL_VALUES,
     curvature_intervals,
     has_decimals,
-    interval_field,
 )
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
     PolynomialCase,
@@ -157,7 +157,7 @@ def _build_task(case: PolynomialCase, change_xs: tuple[float, ...], second_deriv
     )
     return Task(
         einleitung=(
-            f"{function_text}Gib Intervalle möglichst groß an. Nicht immer werden alle Felder gebraucht. "
+            f"{function_text}Gib Intervalle möglichst groß an. Gibt es eine Stelle oder ein Intervall nicht, kreuzt du „existiert nicht“ an. "
             f"{build_interval_input_note()} Bestimme"
         ),
         fragen=[

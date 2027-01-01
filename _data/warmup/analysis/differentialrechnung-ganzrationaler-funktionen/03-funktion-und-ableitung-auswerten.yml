@@ -84,14 +84,14 @@ karten:
     text: '<p>Gegeben ist</p>$$f(x)=x^3-3x^2+2,\quad f''(x)=3x^2-6x.$$'
     schritte:
       - typ: eingabe
-        frage: 'Bestimme alle Stellen, an denen $f$ den Wert $2$ hat.'
+        frage: 'Bestimme alle Stellen, an denen $f$ den Wert $2$ hat, in aufsteigender Reihenfolge.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }
           - { loesung: 3 }
         hinweis: '$x^3-3x^2=0$. Klammere $x^2$ aus.'
       - typ: eingabe
-        frage: 'Bestimme alle Stellen, an denen die Tangente die Steigung $9$ hat.'
+        frage: 'Bestimme alle Stellen, an denen die Tangente die Steigung $9$ hat, in aufsteigender Reihenfolge.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }

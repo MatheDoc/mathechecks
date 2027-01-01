@@ -8,12 +8,12 @@ from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
     build_interval_input_note,
+    interval_field,
 )
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.kruemmung_shared import (
     Interval,
     curvature_intervals,
     has_short_coefficients,
-    interval_field,
     sample_cubic,
     sample_quartic,
     shape,
@@ -76,7 +76,7 @@ def _build_task(case: PolynomialCase, xs: tuple[float, ...]) -> Task:
         einleitung=(
             f"Gegeben ist die Funktion $$ {polynomial_latex(case)}. $$ "
             "Gib möglichst große Intervalle von links nach rechts an. "
-            "Nicht immer werden alle Felder gebraucht. "
+            "Gibt es kein zweites Intervall, kreuzt du „existiert nicht“ an. "
             f"{build_interval_input_note()} Bestimme"
         ),
         fragen=[

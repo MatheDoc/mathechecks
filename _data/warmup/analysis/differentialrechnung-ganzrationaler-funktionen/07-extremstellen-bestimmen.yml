@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__differentialrechnung-ganzrationaler-funktionen__07
-abschluss: '<p>Im Training gehst du dieselben drei Schritte: $f''(x)=0$ lösen, mit $f^{\prime\prime}$ die Art bestimmen, $y$-Werte mit $f$ berechnen. Fehlt ein Hoch- oder Tiefpunkt, wählst du „keine Lösung“.</p>'
+abschluss: '<p>Im Training gehst du dieselben drei Schritte: $f''(x)=0$ lösen, mit $f^{\prime\prime}$ die Art bestimmen, $y$-Werte mit $f$ berechnen. Fehlt ein Hoch- oder Tiefpunkt, kreuzt du „existiert nicht“ an.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -64,7 +64,7 @@ karten:
     text: '<p>Gegeben ist</p>$$f(x)=2x^3-3x^2-12x+5$$<p>mit $f''(x)=6x^2-6x-12$ und $f^{\prime\prime}(x)=12x-6$.</p>'
     schritte:
       - typ: eingabe
-        frage: 'Löse $f''(x)=0$.'
+        frage: 'Löse $f''(x)=0$. Gib die Stellen in aufsteigender Reihenfolge an.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }
@@ -112,4 +112,4 @@ karten:
           - 'Er liegt bei $x=0$.'
         korrekt: 0
         hinweis: '$f''(x)=0$ hat nur eine Lösung.'
-        danach: '<p>Eine quadratische Funktion hat genau einen Extrempunkt, ihren Scheitelpunkt. Im Training wählst du beim Tiefpunkt „keine Lösung“.</p>'
+        danach: '<p>Eine quadratische Funktion hat genau einen Extrempunkt, ihren Scheitelpunkt. Im Training kreuzt du beim Tiefpunkt „existiert nicht“ an.</p>'

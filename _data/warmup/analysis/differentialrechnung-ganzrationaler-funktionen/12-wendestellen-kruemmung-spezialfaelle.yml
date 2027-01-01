@@ -96,7 +96,7 @@ karten:
     text: '<p>Gegeben ist</p>$$f(x)=0{,}5x^5-2{,}5x^4+x,\quad f^{\prime\prime}(x)=10x^3-30x^2.$$'
     schritte:
       - typ: eingabe
-        frage: 'Klammere aus und bestimme die Nullstellen von $f^{\prime\prime}$.'
+        frage: 'Klammere aus und bestimme die Nullstellen von $f^{\prime\prime}$ in aufsteigender Reihenfolge.'
         layout: zeile
         felder:
           - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }

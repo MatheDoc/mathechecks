@@ -388,7 +388,7 @@ def _build_task(case: _DerivativeGraphCase) -> Task:
         einleitung=(
             "Das Diagramm zeigt den Graphen der ersten Ableitungsfunktion $f'$ einer ganzrationalen "
             "Funktion $f$. Gib die $x$-Werte jeweils in aufsteigender Reihenfolge an. "
-            "Nicht immer werden alle Felder gebraucht."
+            "Gibt es eine Stelle nicht, kreuzt du „existiert nicht“ an."
         ),
         fragen=[
             "Bestimme die $x$-Werte aller Hochpunkte von $f$.",
