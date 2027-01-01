@@ -1,0 +1,72 @@
+id: waldkante-mb7-kochset
+kurz: Kochset
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+einleitung: |
+  Das Kochset gibt es in den Ausführungen Solo ($E_1$), Duo ($E_2$) und Familie ($E_3$). Aus den Rohstoffen $R_1$ und $R_2$ entstehen zuerst die Zwischenprodukte $Z_1$, $Z_2$ und $Z_3$, daraus dann die Kochsets. Die Tabellen geben an, wie viele Mengeneinheiten (ME) in der jeweiligen Stufe für je 1 ME benötigt werden.
+
+  $$\begin{array}{c|ccc} & Z_1 & Z_2 & Z_3 \\ \hline R_1 & 2 & 2 & 1 \\ R_2 & 4 & 4 & 3 \end{array}\qquad \begin{array}{c|ccc} & E_1 & E_2 & E_3 \\ \hline Z_1 & 0 & 3 & 2 \\ Z_2 & 2 & 1 & 3 \\ Z_3 & 3 & 1 & 0 \end{array}$$
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
+    punkte: 2
+    text: |
+      Berechnen Sie die Matrix, die den Rohstoffbedarf für je 1 ME der Kochsets angibt.
+
+      [Zur Kontrolle: $RE=\begin{pmatrix} 7 & 9 & 10 \\ 17 & 19 & 20 \end{pmatrix}$]
+    loesung: |
+      $RE=RZ\cdot ZE=\begin{pmatrix} 2 & 2 & 1 \\ 4 & 4 & 3 \end{pmatrix}\cdot\begin{pmatrix} 0 & 3 & 2 \\ 2 & 1 & 3 \\ 3 & 1 & 0 \end{pmatrix}$ (1 P)
+
+      $=\begin{pmatrix} 7 & 9 & 10 \\ 17 & 19 & 20 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 3
+    text: |
+      Ein Händler bestellt 50 ME von $E_1$, 40 ME von $E_2$ und 30 ME von $E_3$. Im Lager liegen 1 500 ME von $R_1$ und 2 100 ME von $R_2$. Untersuchen Sie, ob der Vorrat reicht, und geben Sie an, was gegebenenfalls nachbestellt werden muss.
+    loesung: |
+      $\begin{pmatrix} 7 & 9 & 10 \\ 17 & 19 & 20 \end{pmatrix}\cdot\begin{pmatrix} 50 \\ 40 \\ 30 \end{pmatrix}=\begin{pmatrix} 1\,010 \\ 2\,210 \end{pmatrix}$ (1 P)
+
+      Von $R_1$ ist genug da, denn $1\,010<1\,500$. (1 P)
+
+      Von $R_2$ fehlen $2\,210-2\,100=110$ ME, sie müssen nachbestellt werden. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 5
+    text: |
+      Die Tabelle enthält die Kosten und Preise in Geldeinheiten je ME (GE/ME), jeweils in der angegebenen Reihenfolge. Für die Bestellung fallen Fixkosten von 3 200 GE an.
+
+      $$\begin{array}{c|ccc} \text{Rohstoffkosten für }R_1,R_2 & 2 & 1 & \\ \text{Fertigungskosten für }Z_1,Z_2,Z_3 & 3 & 2 & 4 \\ \text{Fertigungskosten für }E_1,E_2,E_3 & 13 & 18 & 23 \\ \text{Verkaufspreise von }E_1,E_2,E_3 & 95 & 105 & 120 \end{array}$$
+
+      Ermitteln Sie die variablen Stückkosten der drei Ausführungen und den Gewinn, der mit der Bestellung erzielt wird.
+
+      [Zur Kontrolle: Die variablen Stückkosten betragen 60, 70 und 75 GE/ME.]
+    loesung: |
+      Rohstoffkosten: $\begin{pmatrix} 2 & 1 \end{pmatrix}\cdot RE=\begin{pmatrix} 31 & 37 & 40 \end{pmatrix}$ (1 P)
+
+      Fertigungskosten der Zwischenprodukte: $\begin{pmatrix} 3 & 2 & 4 \end{pmatrix}\cdot ZE=\begin{pmatrix} 16 & 15 & 12 \end{pmatrix}$ (1 P)
+
+      Variable Stückkosten: $\begin{pmatrix} 31 & 37 & 40 \end{pmatrix}+\begin{pmatrix} 16 & 15 & 12 \end{pmatrix}+\begin{pmatrix} 13 & 18 & 23 \end{pmatrix}=\begin{pmatrix} 60 & 70 & 75 \end{pmatrix}$ (1 P)
+
+      Deckungsbeitrag: $\begin{pmatrix} 35 & 35 & 45 \end{pmatrix}\cdot\begin{pmatrix} 50 \\ 40 \\ 30 \end{pmatrix}=4\,500$ (1 P)
+
+      $4\,500-3\,200=1\,300$: Der Gewinn beträgt 1 300 GE. (1 P)
+
+      Auch richtig: Gewinn als Erlös minus Gesamtkosten, $12\,550-11\,250=1\,300$
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    optional: true
+    punkte: 5
+    text: |
+      Später sind noch 490 ME von $R_1$ und 1 070 ME von $R_2$ übrig. Sie sollen vollständig zu Kochsets verarbeitet werden. Alle Möglichkeiten dafür beschreibt der Produktionsvektor
+
+      $$\vec m(t)=\begin{pmatrix} 28-t \\ 6+3t \\ 24-2t \end{pmatrix}.$$
+
+      Ermitteln Sie die Mengen, mit denen der Deckungsbeitrag möglichst groß wird.
+    loesung: |
+      Keine Menge darf negativ sein: $28-t\ge0$, $6+3t\ge0$ und $24-2t\ge0$ (1 P)
+
+      Daraus folgt $-2\le t\le12$. (1 P)
+
+      $DB(t)=\begin{pmatrix} 35 & 35 & 45 \end{pmatrix}\cdot\vec m(t)=2\,270-20t$ (1 P)
+
+      Der Deckungsbeitrag fällt mit wachsendem $t$, also ist er bei $t=-2$ am größten. (1 P)
+
+      $\vec m(-2)=\begin{pmatrix} 30 \\ 0 \\ 28 \end{pmatrix}$: Hergestellt werden 30 ME von $E_1$, 0 ME von $E_2$ und 28 ME von $E_3$. (1 P)

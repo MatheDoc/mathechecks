@@ -13,7 +13,7 @@ Beurteile:
 - **Teilaufgaben:** Eindeutig, für sich lösbar (auch wenn eine frühere nicht gelöst wurde), passender Operator, verrät keine die Lösung einer anderen?
 - **Fachlich:** Rechnungen, Begriffe, Einheiten, Rundung, Deutung im Sachzusammenhang, Lesbarkeit der Diagramme (Ablesewerte auf dem Gitter?).
 - **Musterlösung:** Vollständig, für Lernende nachvollziehbar, Teilpunkte so vergeben, dass man sich selbst korrigieren kann?
-- **Umfang:** Passen die Punkte zum Aufwand und alles zusammen in die angegebene Zeit? Geht Teil A wirklich ohne Rechner?
+- **Umfang:** Passen die Punkte zum Aufwand und alles zusammen in die angegebene Zeit? Geht Teil A wirklich ohne Rechner und ohne mühsames Rechnen mit Dezimalzahlen (schon $0{,}6^3$ ist zu viel)?
 - **Sprache und Satz.**
 
 Konventionen, nicht melden: Anrede „Sie“; ME und GE ohne Umrechnung; nicht ganzzahlige Mengen; Deckblattfelder mit Punkten; Leerraum am Seitenende.

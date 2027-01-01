@@ -7,7 +7,7 @@
    Entspricht waehle und mindestpunkte in bauen.py, sucht aber schrittweise statt alle Kombinationen zu bewerten. */
 (function (wurzel) {
   'use strict';
-  const JE_MINUTE = 40 / 90, ANTEIL_A = 0.25;
+  const JE_MINUTE = 40 / 90, ANTEIL_A = 0.25, FEHLT = 12, GROSS_B = 12;
   const TEILE = { ohne: 'A', mit: 'B', beides: 'AB' };
 
   const minutenFuer = punkte => Math.round(punkte / JE_MINUTE / 5) * 5;
@@ -17,6 +17,7 @@
     const teilaufgaben = a.teilaufgaben.map(t => ({ ...t, drin: t.checks.every(c => gewaehlt.has(c)) }));
     const drin = teilaufgaben.filter(t => t.drin);
     if (!drin.length) return null;
+    if (a.fest && teilaufgaben.some(t => !t.drin && !t.optional)) return null;   // Kern ganz oder gar nicht
     return { ...a, teilaufgaben, punkte: drin.reduce((s, t) => s + t.punkte, 0), checks: [...new Set(drin.flatMap(t => t.checks))] };
   }
   const kandidaten = (aufgaben, gewaehlt, hilfsmittel) =>
@@ -52,16 +53,19 @@
     return () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
 
+  /* Kleine Aufgaben in Teil B machen aus der Klausur eine Sammlung */
+  const klein = k => (k.teil === 'B' ? 1.5 * Math.max(0, GROSS_B - k.punkte) : 0);
+
   function strafe(ks, wahl, moeglich, pflicht, ziel, beides, laune) {
     let summe = 0, inA = 0, nennungen = 0, s = 0;
     const da = new Set();
     ks.forEach((k, i) => {
       if (!wahl[i]) return;
       summe += k.punkte; if (k.teil === 'A') inA += k.punkte;
-      nennungen += k.checks.length; k.checks.forEach(c => da.add(c)); s += laune[i];
+      nennungen += k.checks.length; k.checks.forEach(c => da.add(c)); s += laune[i] + klein(k);
     });
     if (!summe) return Infinity;
-    for (const c of moeglich) if (!da.has(c)) s += pflicht.has(c) ? 10000 : 25;
+    for (const c of moeglich) if (!da.has(c)) s += pflicht.has(c) ? 10000 : FEHLT;
     s += 2 * Math.max(0, Math.abs(summe - ziel) - 1) + 20 * Math.max(0, summe - 1.1 * ziel);
     if (beides) s += 80 * Math.abs(inA / summe - ANTEIL_A);
     return s + 2 * (nennungen - da.size);
@@ -71,12 +75,12 @@
     const n = ks.length, wuerfel = zufall(mischung * 7919), moeglich = new Set(ks.flatMap(k => k.checks));
     const laune = ks.map(() => (mischung > 1 ? 14 * wuerfel() : 0));   // andere Mischung: Vorlieben je Aufgabe
     // Stand wird schrittweise mitgerechnet (gleiche Bewertung wie strafe), sonst dauert es bei vielen Aufgaben zu lange
-    const nr = new Map([...moeglich].map((c, i) => [c, i])), fehlt = [...moeglich].map(c => (pflicht.has(c) ? 10000 : 25));
+    const nr = new Map([...moeglich].map((c, i) => [c, i])), fehlt = [...moeglich].map(c => (pflicht.has(c) ? 10000 : FEHLT));
     const checks = ks.map(k => k.checks.map(c => nr.get(c))), anzahl = new Array(nr.size);
     let w, summe, inA, doppelt, offen, vorliebe;
     function drehe(i) {
       const plus = !w[i], v = plus ? 1 : -1;
-      w[i] = plus; summe += v * ks[i].punkte; vorliebe += v * laune[i];
+      w[i] = plus; summe += v * ks[i].punkte; vorliebe += v * (laune[i] + klein(ks[i]));
       if (ks[i].teil === 'A') inA += v * ks[i].punkte;
       for (const c of checks[i]) {
         if (plus) { if (anzahl[c]++) doppelt++; else offen -= fehlt[c]; } else if (--anzahl[c]) doppelt--; else offen += fehlt[c];
@@ -105,6 +109,30 @@
     return beste ? ks.filter((_, i) => beste[i]) : [];
   }
 
+  const fasse = liste => {
+    const punkte = liste.reduce((s, k) => s + k.punkte, 0);
+    return { aufgaben: liste, punkte, minuten: minutenFuer(punkte), dabei: new Set(liste.flatMap(k => k.checks)) };
+  };
+  /* Klausur aus festen Kennungen, in der Reihenfolge des Bestands (nach Teil und Anspruch) */
+  const ausListe = ({ aufgaben, gewaehlt, hilfsmittel = 'beides' }, ids) =>
+    fasse(kandidaten(aufgaben, gewaehlt, hilfsmittel).filter(k => ids.includes(k.id)));
+  const lb = c => c.slice(0, c.lastIndexOf('__'));
+
+  /* Ähnlichste andere Aufgabe für denselben Teil; `gesehen`: war an dieser Stelle schon da */
+  function ersatz({ aufgaben, gewaehlt, hilfsmittel = 'beides' }, liste, id, gesehen = []) {
+    const alt = liste.find(k => k.id === id), rest = new Set(liste.filter(k => k.id !== id).flatMap(k => k.checks));
+    const wert = k => 6 * k.checks.filter(c => alt.checks.includes(c)).length - 3 * k.checks.filter(c => rest.has(c)).length - Math.abs(k.punkte - alt.punkte);
+    const auswahl = kandidaten(aufgaben, gewaehlt, hilfsmittel).filter(k => k.teil === alt.teil && !liste.some(l => l.id === k.id)
+      && !gesehen.includes(k.id) && Math.abs(k.punkte - alt.punkte) <= 6 && k.checks.some(c => alt.checks.some(d => lb(c) === lb(d))));
+    return auswahl.sort((a, b) => wert(b) - wert(a))[0] || null;
+  }
+  /* Alle weiteren Aufgaben für einen Teil, zuerst die mit den meisten fehlenden Checks */
+  function weitere({ aufgaben, gewaehlt, hilfsmittel = 'beides' }, liste, teil) {
+    const da = new Set(liste.flatMap(k => k.checks));
+    const wert = k => 10 * k.checks.filter(c => !da.has(c)).length - 3 * k.checks.filter(c => da.has(c)).length - Math.abs(k.punkte - (teil === 'A' ? 5 : 14));
+    return kandidaten(aufgaben, gewaehlt, hilfsmittel).filter(k => k.teil === teil && !liste.some(l => l.id === k.id)).sort((a, b) => wert(b) - wert(a));
+  }
+
   function erstelle({ aufgaben, gewaehlt, pflicht = new Set(), minuten, hilfsmittel = 'beides', mischung = 1 }) {
     const ziel = minuten * JE_MINUTE, punkte = l => l.reduce((s, k) => s + k.punkte, 0);
     let liste = suche(kandidaten(aufgaben, gewaehlt, hilfsmittel), pflicht, ziel, hilfsmittel === 'beides', mischung);
@@ -112,9 +140,9 @@
       const knapp = suche(kandidaten(aufgaben, pflicht, hilfsmittel), pflicht, ziel, hilfsmittel === 'beides', mischung);
       if (knapp.length && punkte(knapp) < punkte(liste)) liste = knapp;
     }
-    return { aufgaben: liste, punkte: punkte(liste), minuten: minutenFuer(punkte(liste)), dabei: new Set(liste.flatMap(k => k.checks)) };
+    return fasse(liste);
   }
 
-  const Klausur = { erstelle, mindestens, minutenFuer, _intern: { kandidaten, strafe, suche } };
+  const Klausur = { erstelle, ausListe, ersatz, weitere, mindestens, minutenFuer, _intern: { kandidaten, strafe, suche } };
   if (typeof module !== 'undefined') module.exports = Klausur; else wurzel.Klausur = Klausur;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -11,11 +11,11 @@ teilaufgaben:
     text: |
       Eine Maschine kann sofort mit 50 000 € oder in 2 Jahren mit 60 500 € bezahlt werden. Zeigen Sie, dass beide Zahlungen bei einem Zinssatz von 10 % gleichwertig sind.
     loesung: |
-      50 000 € wachsen in 2 Jahren auf $50\,000\cdot1{,}1^2$ € an. (1 P)
+      50 000 € wachsen in 2 Jahren auf $50\,000\cdot1{,}1^2$ € an. (1 P)
 
       $50\,000\cdot1{,}21=60\,500$ (1 P)
 
-      Auch richtig: Barwert $\frac{60\,500}{1{,}1^2}=50\,000$ €
+      Auch richtig: Barwert $\frac{60\,500}{1{,}1^2}=50\,000$ €
   - checks: [finanzmathematik__zinseszinsrechnung__04]
     punkte: 2
     text: |
@@ -35,8 +35,8 @@ teilaufgaben:
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 2
     text: |
-      Ein Betrag wird 2 Jahre lang zu 10 % und danach ein Jahr lang zu 5 % verzinst. Das Guthaben beträgt am Ende 127 050 €. Berechnen Sie, welcher Betrag angelegt wurde.
+      Ein Betrag wird ein Jahr lang zu 5 % und danach ein Jahr lang zu 10 % verzinst. Das Guthaben beträgt am Ende 231 000 €. Berechnen Sie, welcher Betrag angelegt wurde.
     loesung: |
-      Guthaben nach 2 Jahren: $\frac{127\,050}{1{,}05}=121\,000$ € (1 P)
+      Guthaben nach einem Jahr: $\frac{231\,000}{1{,}1}=210\,000$ € (1 P)
 
-      Angelegter Betrag: $\frac{121\,000}{1{,}21}=100\,000$ € (1 P)
+      Angelegter Betrag: $\frac{210\,000}{1{,}05}=200\,000$ € (1 P)

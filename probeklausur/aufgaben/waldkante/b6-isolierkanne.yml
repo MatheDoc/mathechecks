@@ -1,0 +1,59 @@
+id: waldkante-b6-isolierkanne
+kurz: Isolierkanne
+teil: B
+anspruch: 3
+fest: true
+einleitung: |
+  Die Isolierkanne „Glut“ zeigt außen die Temperatur des Getränks an. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin. Die Marktforschung hat ermittelt, dass bei einem Preis von 120 GE/ME genau 8 ME verkauft werden und bei 95 GE/ME genau 13 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Die Kosten werden beschrieben durch
+  $$K(x)=0{,}1x^3-2x^2+25x+200.$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Preis-Absatz-Funktion $p$ und die Gewinnfunktion $G$.
+
+      [Zur Kontrolle: $G(x)=-0{,}1x^3-3x^2+135x-200$]
+    loesung: |
+      Steigung: $m=\frac{95-120}{13-8}=-5$ (1 P)
+
+      $120=-5\cdot8+b$ ergibt $b=160$, also $p(x)=-5x+160$. (1 P)
+
+      $E(x)=p(x)\cdot x=-5x^2+160x$ (1 P)
+
+      $G(x)=E(x)-K(x)=-0{,}1x^3-3x^2+135x-200$ (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 3
+    text: |
+      Berechnen Sie, bei welchen Mengen die Waldkante GmbH Gewinn erzielt.
+    loesung: |
+      Ansatz: $G(x)=0$ (1 P)
+
+      Der Rechner liefert $x_1\approx1{,}54$ und $x_2\approx23{,}60$ (sowie eine negative Lösung, die entfällt). (1 P)
+
+      Dazwischen ist der Gewinn positiv, z. B. $G(10)=750$. Gewinn entsteht bei Mengen von etwa 1,54 ME bis etwa 23,60 ME. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 5
+    text: |
+      Ermitteln Sie den Preis, den die Waldkante GmbH für einen möglichst großen Gewinn verlangen sollte, und den zugehörigen Gewinn.
+
+      [Zur Kontrolle: Die gewinnmaximale Menge beträgt etwa 13,45 ME.]
+    loesung: |
+      $G'(x)=-0{,}3x^2-6x+135$ (1 P)
+
+      $G'(x)=0$ ergibt $x\approx13{,}45$; die negative Lösung entfällt. (1 P)
+
+      $G^{\prime\prime}(13{,}45)=-0{,}6\cdot13{,}45-6\approx-14{,}07<0$, also liegt ein Maximum vor. (1 P)
+
+      $p(13{,}45)=92{,}75$: Der Preis sollte etwa 92,75 GE/ME betragen. (1 P)
+
+      $G(13{,}45)\approx829{,}73$: Der Gewinn beträgt dann etwa 829,73 GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 3
+    text: |
+      Die Waldkante GmbH stellt die gewinnmaximale Menge her und verkauft sie. Eine Hotelkette im Ausland möchte zusätzlich 3 ME kaufen, will aber nur 45 GE/ME bezahlen. Der Verkauf im Inland ändert sich dadurch nicht. Ein Mitarbeiter sagt: „Das ist nicht einmal die Hälfte unseres Preises, das sollten wir ablehnen.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Zusätzlicher Erlös: $3\cdot45=135$ GE (1 P)
+
+      Zusätzliche Kosten: $K(16{,}45)-K(13{,}45)\approx515{,}19-417{,}76=97{,}43$ GE (1 P)
+
+      Der Gewinn steigt um etwa 37,57 GE. Die Aussage ist falsch: Entscheidend ist nicht der Preis im Inland, sondern ob der zusätzliche Erlös die zusätzlichen Kosten übersteigt. (1 P)

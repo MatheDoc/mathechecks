@@ -27,6 +27,9 @@ Entschieden 2026-12-30, ersetzt „je Check eine Teilaufgabe“.
 - **Baustein ist die ganze Aufgabe**, nicht die Teilaufgabe. Sie wird als rundes Ganzes geschrieben. Ist ein Check nicht gewählt, entfällt seine Teilaufgabe.
 - **Jeder Lernbereich wird komplett abgedeckt**, meist mit mehreren Aufgaben. Eine neue Aufgabe beginnt, wo die Situation wechselt (Polypol, Monopol). Richtwert: zwei bis vier Checks je Aufgabe.
 - **Häufigster Fall:** ein ganzer Lernbereich ohne ein, zwei schwere Checks, z. B. ganzrationale ökonomische Funktionen ohne Parameter. Schwere Checks stehen deshalb am Ende einer Aufgabe oder in einer eigenen.
+- **Feste Aufgaben** (entschieden 2027-01-01, in Erprobung): Große Aufgaben in Teil B (etwa 12 bis 18 Punkte) folgen einem Gedankengang, ihre Teilaufgaben dürfen aufeinander aufbauen. Der Kern kommt ganz oder gar nicht, nur einzelne Teilaufgaben am Ende sind weglassbar. Bei wenigen oder bunt gemischten Checks besteht die Klausur aus den kleineren Aufgaben. Teil A bleibt bei kurzen, eigenständigen Aufgaben um 5 Punkte, mit oder ohne Firma.
+- **Rund geht vor vollständig** (entschieden 2027-01-01): Gewählte Checks dürfen fehlen und die Zeit darf leicht abweichen. Eine kurze Notiz nennt beides. Pflichtchecks kommen weiterhin immer vor.
+- **Nachträglich ändern** (Wunsch 2027-01-01, umgesetzt): ganze Aufgaben austauschen, entfernen oder je Teil aus einer Vorschlagsliste hinzufügen, keine einzelnen Teilaufgaben. Die Reihenfolge setzt das Programm.
 - **Vorab geschrieben, nie live:** Alle Aufgaben entstehen mit Claude Code, werden geprüft und abgelegt. Zur Laufzeit wird nur ausgewählt und zusammengesetzt.
 - **Bunte Auswahlen** (Tilgung und Hypothesentests) sind erlaubt und ergeben getrennte Aufgaben.
 
@@ -53,7 +56,7 @@ Die Stoffauswahl sagt, was drankommen **kann**. Beim Erstellen der Klausur komme
 
 ## Zwischenergebnisse und abgewählte Grundlagen
 
-Geändert 2026-12-30: Keine Teilaufgabe braucht das Ergebnis einer anderen, und keine verrät eines („Kontrollergebnis“, „Zeigen Sie, dass für die Gewinnfunktion … gilt“).
+Gelockert 2027-01-01: In festen Aufgaben sind Zwischenergebnisse erlaubt („[Zur Kontrolle: …]“), wenn die nächste Teilaufgabe darauf aufbaut. Für alle anderen Aufgaben gilt weiter (2026-12-30): Keine Teilaufgabe braucht das Ergebnis einer anderen, und keine verrät eines („Kontrollergebnis“, „Zeigen Sie, dass für die Gewinnfunktion … gilt“).
 
 - **Was mehrere Teilaufgaben brauchen, steht in der Einleitung**, z. B. die Gewinnfunktion.
 - **Das Aufstellen wird an einer eigenen Situation geprüft**, z. B. mit neuem Marktpreis oder für einen anderen Markt. Ist der Check abgewählt, entfällt nur diese Teilaufgabe.
@@ -96,7 +99,7 @@ Für die Finanzmathematik fehlt damit eine Stilvorlage. Ton und Schwierigkeit ri
 ## Fassungen und Firmen
 
 - **Je Fassung eine Firma** für alle wirtschaftlichen Lernbereiche. So passt jede Kombination zusammen. Die Aufgaben behandeln verschiedene Produkte oder Entscheidungen dieser Firma.
-- **Kein durchgängiges Szenario für die ganze Klausur** (entschieden 2026-12-30). Der Kontext richtet sich nach dem Lernbereich:
+- **Kein durchgängiges Szenario für die ganze Klausur** (entschieden 2026-12-30, bestätigt 2027-01-01: Der Firmenname reicht als Klammer). Der Kontext richtet sich nach dem Lernbereich:
   - rein wirtschaftlich (ökonomische Funktionen, Kostenfunktionen, Produktlebenszyklus, Produktionsprozesse, Marktgleichgewicht): immer die Firma der Fassung
   - Stochastik: gemischt, teils die Firma, meist Alltag, dazu etwas Innermathematisches (Münzwurf)
   - innermathematisch (quadratische Funktionen): ohne Firma, Kontext nur bei Anwendungsaufgaben

@@ -26,6 +26,8 @@ EINHEITEN = ("In allen Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. 
              "Menge in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.")
 PUNKTE_JE_MINUTE = 40 / 90  # wie in den Originalprüfungen, siehe Konzept „Punkte und Zeit“
 ANTEIL_A = 0.25
+FEHLT = 12  # Strafe je gewähltem Check, der nicht vorkommt
+GROSS_B = 12  # Aufgaben in Teil B sollen mindestens so viele Punkte haben, sonst wirkt die Klausur wie eine Sammlung
 
 
 def lade(fassung):
@@ -40,6 +42,8 @@ def lade(fassung):
 def kuerze(aufgabe, gewaehlt):
     """Aufgabe mit den zulässigen Teilaufgaben; None, wenn keine bleibt."""
     teile = [{**t, "drin": set(t["checks"]) <= gewaehlt} for t in aufgabe["teilaufgaben"]]
+    if aufgabe.get("fest") and not all(t["drin"] or t.get("optional") for t in teile):
+        return None  # Teilaufgaben bauen aufeinander auf: Der Kern kommt ganz oder gar nicht
     return {**aufgabe, "teilaufgaben": teile} if any(t["drin"] for t in teile) else None
 
 
@@ -72,11 +76,12 @@ def waehle(aufgaben, gewaehlt, minuten=None, hilfsmittel="beides", pflicht=(), m
             summe = sum(map(punkte, kombi))
             abgedeckt = set().union(*map(checks_in, kombi))
             strafe = 10000 * len((set(pflicht) & moeglich) - abgedeckt)
-            strafe += (1000 if ziel is None else 25) * len(moeglich - abgedeckt)
+            strafe += (1000 if ziel is None else FEHLT) * len(moeglich - abgedeckt)
             strafe += 0.1 * summe if ziel is None else 2 * max(0, abs(summe - ziel) - 1)
             strafe += 0 if ziel is None else 20 * max(0, summe - 1.1 * ziel)  # Zeit geht vor Kann-Checks, Pflicht vor Zeit
             if hilfsmittel == "beides":
                 strafe += 80 * abs(sum(punkte(k) for k in kombi if k["teil"] == "A") / summe - ANTEIL_A)
+            strafe += 1.5 * sum(max(0, GROSS_B - punkte(k)) for k in kombi if k["teil"] == "B")
             strafe += 2 * (sum(len(checks_in(k)) for k in kombi) - len(abgedeckt))
             bewertet.append((round(strafe, 6), kombi))
     if not bewertet:
@@ -385,6 +390,7 @@ PILOT = {
     "75-finanzmathematik-alle-aufgaben": dict(gewaehlt=f("zinseszins") | f("renten") | f("tilgungs")),
     "76-finanzmathematik-alles": dict(gewaehlt=f("zinseszins") | f("renten") | f("tilgungs"), minuten=90),
     "77-zinseszinsrechnung": dict(gewaehlt=f("zinseszins"), minuten=45),
+    "79-wirtschaft-alles": dict(gewaehlt=c(1, 5) | p(3, 5) | m(2, 3, 4, 5), minuten=90),
     "78-renten-und-tilgung": dict(gewaehlt=f("renten", 3, 5, 6) | f("tilgungs", 1, 3, 4, 7), minuten=90),
 }
 

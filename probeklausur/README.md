@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2026-12-31: 264 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 267 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -59,6 +59,8 @@ Damit ist jeder Lernbereich abgedeckt.
 | `firma` | `false` bei Aufgaben ohne die Firma der Fassung (innermathematisch oder eigener Kontext), `kurz` bei Aufgaben mit Firma, aber ohne ME und GE (Stochastik); sonst weglassen |
 | `kurz` | Kurztitel für die Übersicht in der Oberfläche |
 | `einleitung` | nur, was jede Teilaufgabe braucht |
+| `fest` | `true`: Teilaufgaben bauen aufeinander auf. Die Aufgabe erscheint nur, wenn alle Teilaufgaben ohne `optional` möglich sind. Zwischenergebnisse als eigener Absatz „[Zur Kontrolle: …]“ |
+| `teilaufgaben` → `optional` | nur bei `fest`: darf entfallen, nichts Späteres braucht sie |
 | `teilaufgaben` → `checks` | Teilaufgabe erscheint nur, wenn alle gewählt sind |
 | `teilaufgaben` → `ersatz` | tritt an die Stelle der entfallenen Teilaufgabe, wenn ihr Ergebnis später gebraucht wird |
 | `teilaufgaben` → `loesung` | Teilpunkte als `(1 P)` am Schritt, Summe gleich `punkte` |
@@ -95,7 +97,8 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - Der Operator muss zur Bepunktung passen: „Geben Sie an“ verlangt keinen Rechenweg, „Beschreiben Sie“ sagt nicht, was erwartet wird. Dann „Bestimmen Sie“ oder die verlangten Eigenschaften nennen.
 - Bei „Zeigen Sie“ mit gegebener Gleichung ist auch die Probe ein vollständiger Nachweis; als „Auch richtig“ mit Punkten nennen.
 - Ein Gegenbeispiel genügt zum Widerlegen. Soll eine Begründung für einen ganzen Bereich verlangt sein, muss die Bedingung erfüllt sein.
-- **Keine Kontrollergebnisse** (Fachautor): Sie verraten die Lösung. Die nächste Teilaufgabe arbeitet mit einer anderen, dort angegebenen Funktion weiter, oder der Teil wird eine eigene Aufgabe. Auch „Zeigen Sie, dass für die Gewinnfunktion … gilt“ ist nur ein verkapptes Kontrollergebnis. Was mehrere Teilaufgaben brauchen, steht in der Einleitung; das Aufstellen bekommt eine eigene Situation (neuer Preis, anderer Markt, zweiter Sprung). „Zeigen Sie, dass …“ nur, wenn die Aussage selbst interessant ist („Zeigen Sie, dass sich das Kapital bei diesem Zinssatz etwa alle 10 Jahre verdoppelt“, „… dass die Gerade die Parabel nicht schneidet“).
+- **Keine Kontrollergebnisse** (Fachautor, seit 2027-01-01 nur noch außerhalb fester Aufgaben): Sie verraten die Lösung. Die nächste Teilaufgabe arbeitet mit einer anderen, dort angegebenen Funktion weiter, oder der Teil wird eine eigene Aufgabe. Auch „Zeigen Sie, dass für die Gewinnfunktion … gilt“ ist nur ein verkapptes Kontrollergebnis. Was mehrere Teilaufgaben brauchen, steht in der Einleitung; das Aufstellen bekommt eine eigene Situation (neuer Preis, anderer Markt, zweiter Sprung). „Zeigen Sie, dass …“ nur, wenn die Aussage selbst interessant ist („Zeigen Sie, dass sich das Kapital bei diesem Zinssatz etwa alle 10 Jahre verdoppelt“, „… dass die Gerade die Parabel nicht schneidet“).
+- **Kopfrechnen in Teil A** (Fachautor 2027-01-01): Was mühsames Rechnen mit Dezimalzahlen verlangt, ist zu schwer, auch wenn es von Hand geht. Zu viel sind $0{,}6^3$, $3\cdot0{,}4\cdot0{,}36$ oder $127\,050:1{,}05$. In Ordnung sind Quadrate wie $0{,}6^2$, Potenzen von 0,1, 0,5 und 1,1, ein Produkt aus zwei einfachen Zahlen und Divisionen, die man sofort sieht ($231\,000:1{,}1$). Sonst glattere Zahlen nehmen, nur den Term verlangen, Werte in einer Tabelle angeben oder die Aufgabe in Teil B stellen.
 - **Rechenweg offen lassen** (Fachautor): Den passenden Weg zu wählen, gehört zur Leistung. Eine Methode nur vorgeben, wenn sie selbst geprüft wird oder sonst das Verständnis umgangen würde (Tabelle fortsetzen ohne Gleichung).
 - Mehrere Formeln in einer Zeile mit `\qquad` trennen (bricht im Browser um), lange untereinander setzen.
 - Das Gewinnmaximum nicht in jeder Aufgabe gleich berechnen lassen.

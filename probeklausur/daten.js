@@ -2292,7 +2292,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Eine Maschine kann sofort mit 50 000 € oder in 2 Jahren mit 60 500 € bezahlt werden. Zeigen Sie, dass beide Zahlungen bei einem Zinssatz von 10 % gleichwertig sind.\n",
-     "loesung": "50 000 € wachsen in 2 Jahren auf $50\\,000\\cdot1{,}1^2$ € an. (1 P)\n\n$50\\,000\\cdot1{,}21=60\\,500$ (1 P)\n\nAuch richtig: Barwert $\\frac{60\\,500}{1{,}1^2}=50\\,000$ €\n"
+     "loesung": "50 000 € wachsen in 2 Jahren auf $50\\,000\\cdot1{,}1^2$ € an. (1 P)\n\n$50\\,000\\cdot1{,}21=60\\,500$ (1 P)\n\nAuch richtig: Barwert $\\frac{60\\,500}{1{,}1^2}=50\\,000$ €\n"
     },
     {
      "checks": [
@@ -2315,8 +2315,8 @@ window.PROBEKLAUSUR = {
       "finanzmathematik__zinseszinsrechnung__03"
      ],
      "punkte": 2,
-     "text": "Ein Betrag wird 2 Jahre lang zu 10 % und danach ein Jahr lang zu 5 % verzinst. Das Guthaben beträgt am Ende 127 050 €. Berechnen Sie, welcher Betrag angelegt wurde.\n",
-     "loesung": "Guthaben nach 2 Jahren: $\\frac{127\\,050}{1{,}05}=121\\,000$ € (1 P)\n\nAngelegter Betrag: $\\frac{121\\,000}{1{,}21}=100\\,000$ € (1 P)\n"
+     "text": "Ein Betrag wird ein Jahr lang zu 5 % und danach ein Jahr lang zu 10 % verzinst. Das Guthaben beträgt am Ende 231 000 €. Berechnen Sie, welcher Betrag angelegt wurde.\n",
+     "loesung": "Guthaben nach einem Jahr: $\\frac{231\\,000}{1{,}1}=210\\,000$ € (1 P)\n\nAngelegter Betrag: $\\frac{210\\,000}{1{,}05}=200\\,000$ € (1 P)\n"
     }
    ]
   },
@@ -4686,8 +4686,8 @@ window.PROBEKLAUSUR = {
       "stochastik__binomialverteilung__03"
      ],
      "punkte": 4,
-     "text": "Mila probiert drei Streichhölzer aus. Berechnen Sie die Wahrscheinlichkeit, dass genau eines davon zündet, und die Wahrscheinlichkeit, dass mindestens eines davon zündet.\n",
-     "loesung": "Genau eines: $3\\cdot0{,}4\\cdot0{,}6^2$ (1 P)\n\n$=3\\cdot0{,}4\\cdot0{,}36=0{,}432$ (1 P)\n\nMindestens eines: $1-0{,}6^3$ (1 P)\n\n$=1-0{,}216=0{,}784$ (1 P)\n"
+     "text": "Mila probiert zwei Streichhölzer aus. Berechnen Sie die Wahrscheinlichkeit, dass genau eines davon zündet, und die Wahrscheinlichkeit, dass mindestens eines davon zündet.\n",
+     "loesung": "Genau eines: $2\\cdot0{,}4\\cdot0{,}6$ (1 P)\n\n$=2\\cdot0{,}24=0{,}48$ (1 P)\n\nMindestens eines: $1-0{,}6^2$ (1 P)\n\n$=1-0{,}36=0{,}64$ (1 P)\n"
     },
     {
      "checks": [
@@ -8151,6 +8151,57 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-lb6-faltkajak",
+   "kurz": "Faltkajak",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH bringt das Faltkajak „Otter“ auf den Markt. Der monatliche Absatz wird beschrieben durch\n$$f(t)=(6t+4)\\cdot e^{-0{,}2t},\\qquad t\\ge0.$$\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $f(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.\n\n[Zur Kontrolle: $f'(t)=(5{,}2-1{,}2t)\\cdot e^{-0{,}2t}$]\n",
+     "loesung": "$f'(t)=6e^{-0{,}2t}+(6t+4)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(5{,}2-1{,}2t)\\cdot e^{-0{,}2t}$ (1 P)\n\n$5{,}2-1{,}2t=0$ ergibt $t\\approx4{,}33$. Dort wechselt $f'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)\n\n$f(4{,}33)\\approx12{,}61$: Der Absatz ist nach etwa 4,33 Monaten mit etwa 12,61 ME/Monat am höchsten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Eine Werbekampagne soll beginnen, wenn der Absatz am stärksten zurückgeht. Bestimmen Sie diesen Zeitpunkt.\n",
+     "loesung": "$f^{\\prime\\prime}(t)=-1{,}2e^{-0{,}2t}+(5{,}2-1{,}2t)\\cdot(-0{,}2)e^{-0{,}2t}=(0{,}24t-2{,}24)\\cdot e^{-0{,}2t}$ (1 P)\n\n$0{,}24t-2{,}24=0$ ergibt $t\\approx9{,}33$. (1 P)\n\nDort wechselt $f^{\\prime\\prime}$ das Vorzeichen von $-$ nach $+$ und es ist $f'(9{,}33)\\approx-0{,}93<0$. Die Kampagne soll nach etwa 9,33 Monaten beginnen. (1 P)\n\nAuch richtig: Tiefpunkt von $f'$ mit dem Rechner bestimmen\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "text": "Sobald der Absatz nach seinem höchsten Wert auf 5 ME/Monat gesunken ist, wird die Produktion eingestellt. Ermitteln Sie, wie viele Monate nach der Markteinführung das der Fall ist.\n\n[Zur Kontrolle: etwa 14,51 Monate]\n",
+     "loesung": "Ansatz: $f(t)=5$ (1 P)\n\nDer Rechner liefert $t_1\\approx0{,}20$ und $t_2\\approx14{,}51$. Bei $t_1$ steigt der Absatz noch, also wird die Produktion nach etwa 14,51 Monaten eingestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Für die Entwicklung und Werbung wurde mit insgesamt 120 verkauften ME gerechnet. Untersuchen Sie, ob dieses Ziel bis zum Ende der Produktion erreicht wird, und berechnen Sie den durchschnittlichen monatlichen Absatz in dieser Zeit.\n",
+     "loesung": "Gesamtabsatz: $\\int_0^{14{,}51}f(t)\\,dt$ (1 P)\n\n$\\approx136{,}76$ ME. Das Ziel von 120 ME wird erreicht. (1 P)\n\nDurchschnittlicher Absatz: $\\frac{136{,}76}{14{,}51}\\approx9{,}43$ ME/Monat (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Die Vertriebsleiterin möchte die Produktion schon nach 12 Monaten beenden. Nehmen Sie dazu Stellung, indem Sie berechnen, wie viel Prozent des bisher geplanten Gesamtabsatzes dadurch wegfallen würden.\n",
+     "loesung": "Absatz in den ersten 12 Monaten: $\\int_0^{12}f(t)\\,dt\\approx121{,}92$ ME (1 P)\n\nEs entfallen etwa $136{,}76-121{,}92=14{,}84$ ME. Das sind $\\frac{14{,}84}{136{,}76}\\approx10{,}9$ %. (1 P)\n\nZum Beispiel: Das Ziel von 120 ME wird auch nach 12 Monaten knapp erreicht. Wegen des geringen Verlusts ist der Vorschlag vertretbar, wenn die Maschinen für ein neues Produkt gebraucht werden. (1 P)\n\nAuch richtig: eine andere Stellungnahme, die sich auf die Rechnung stützt\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-mb4-gewinn-planen",
    "kurz": "Kochtopf",
    "teil": "B",
@@ -8223,6 +8274,50 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Für die Fertigung sind variable Kosten von genau 2 910 GE eingeplant. Bestimmen Sie die Mengen, die zu diesen Kosten hergestellt werden können.\n",
      "loesung": "$K_v(t)=\\begin{pmatrix} 24 & 30 & 20 & 35 \\end{pmatrix}\\cdot\\vec m(t)$ (1 P)\n\n$=3\\,180-27t$ (1 P)\n\n$3\\,180-27t=2\\,910$, also $t=10$. Das liegt im zulässigen Bereich $0\\le t\\le20$. (1 P)\n\n$\\vec m(10)=\\begin{pmatrix} 40 \\\\ 30 \\\\ 35 \\\\ 10 \\end{pmatrix}$, also 40 ME von $E_1$, 30 ME von $E_2$, 35 ME von $E_3$ und 10 ME von $E_4$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb7-kochset",
+   "kurz": "Kochset",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "einleitung": "Das Kochset gibt es in den Ausführungen Solo ($E_1$), Duo ($E_2$) und Familie ($E_3$). Aus den Rohstoffen $R_1$ und $R_2$ entstehen zuerst die Zwischenprodukte $Z_1$, $Z_2$ und $Z_3$, daraus dann die Kochsets. Die Tabellen geben an, wie viele Mengeneinheiten (ME) in der jeweiligen Stufe für je 1 ME benötigt werden.\n\n$$\\begin{array}{c|ccc} & Z_1 & Z_2 & Z_3 \\\\ \\hline R_1 & 2 & 2 & 1 \\\\ R_2 & 4 & 4 & 3 \\end{array}\\qquad \\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline Z_1 & 0 & 3 & 2 \\\\ Z_2 & 2 & 1 & 3 \\\\ Z_3 & 3 & 1 & 0 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Matrix, die den Rohstoffbedarf für je 1 ME der Kochsets angibt.\n\n[Zur Kontrolle: $RE=\\begin{pmatrix} 7 & 9 & 10 \\\\ 17 & 19 & 20 \\end{pmatrix}$]\n",
+     "loesung": "$RE=RZ\\cdot ZE=\\begin{pmatrix} 2 & 2 & 1 \\\\ 4 & 4 & 3 \\end{pmatrix}\\cdot\\begin{pmatrix} 0 & 3 & 2 \\\\ 2 & 1 & 3 \\\\ 3 & 1 & 0 \\end{pmatrix}$ (1 P)\n\n$=\\begin{pmatrix} 7 & 9 & 10 \\\\ 17 & 19 & 20 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Ein Händler bestellt 50 ME von $E_1$, 40 ME von $E_2$ und 30 ME von $E_3$. Im Lager liegen 1 500 ME von $R_1$ und 2 100 ME von $R_2$. Untersuchen Sie, ob der Vorrat reicht, und geben Sie an, was gegebenenfalls nachbestellt werden muss.\n",
+     "loesung": "$\\begin{pmatrix} 7 & 9 & 10 \\\\ 17 & 19 & 20 \\end{pmatrix}\\cdot\\begin{pmatrix} 50 \\\\ 40 \\\\ 30 \\end{pmatrix}=\\begin{pmatrix} 1\\,010 \\\\ 2\\,210 \\end{pmatrix}$ (1 P)\n\nVon $R_1$ ist genug da, denn $1\\,010<1\\,500$. (1 P)\n\nVon $R_2$ fehlen $2\\,210-2\\,100=110$ ME, sie müssen nachbestellt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 5,
+     "text": "Die Tabelle enthält die Kosten und Preise in Geldeinheiten je ME (GE/ME), jeweils in der angegebenen Reihenfolge. Für die Bestellung fallen Fixkosten von 3 200 GE an.\n\n$$\\begin{array}{c|ccc} \\text{Rohstoffkosten für }R_1,R_2 & 2 & 1 & \\\\ \\text{Fertigungskosten für }Z_1,Z_2,Z_3 & 3 & 2 & 4 \\\\ \\text{Fertigungskosten für }E_1,E_2,E_3 & 13 & 18 & 23 \\\\ \\text{Verkaufspreise von }E_1,E_2,E_3 & 95 & 105 & 120 \\end{array}$$\n\nErmitteln Sie die variablen Stückkosten der drei Ausführungen und den Gewinn, der mit der Bestellung erzielt wird.\n\n[Zur Kontrolle: Die variablen Stückkosten betragen 60, 70 und 75 GE/ME.]\n",
+     "loesung": "Rohstoffkosten: $\\begin{pmatrix} 2 & 1 \\end{pmatrix}\\cdot RE=\\begin{pmatrix} 31 & 37 & 40 \\end{pmatrix}$ (1 P)\n\nFertigungskosten der Zwischenprodukte: $\\begin{pmatrix} 3 & 2 & 4 \\end{pmatrix}\\cdot ZE=\\begin{pmatrix} 16 & 15 & 12 \\end{pmatrix}$ (1 P)\n\nVariable Stückkosten: $\\begin{pmatrix} 31 & 37 & 40 \\end{pmatrix}+\\begin{pmatrix} 16 & 15 & 12 \\end{pmatrix}+\\begin{pmatrix} 13 & 18 & 23 \\end{pmatrix}=\\begin{pmatrix} 60 & 70 & 75 \\end{pmatrix}$ (1 P)\n\nDeckungsbeitrag: $\\begin{pmatrix} 35 & 35 & 45 \\end{pmatrix}\\cdot\\begin{pmatrix} 50 \\\\ 40 \\\\ 30 \\end{pmatrix}=4\\,500$ (1 P)\n\n$4\\,500-3\\,200=1\\,300$: Der Gewinn beträgt 1 300 GE. (1 P)\n\nAuch richtig: Gewinn als Erlös minus Gesamtkosten, $12\\,550-11\\,250=1\\,300$\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "optional": true,
+     "punkte": 5,
+     "text": "Später sind noch 490 ME von $R_1$ und 1 070 ME von $R_2$ übrig. Sie sollen vollständig zu Kochsets verarbeitet werden. Alle Möglichkeiten dafür beschreibt der Produktionsvektor\n\n$$\\vec m(t)=\\begin{pmatrix} 28-t \\\\ 6+3t \\\\ 24-2t \\end{pmatrix}.$$\n\nErmitteln Sie die Mengen, mit denen der Deckungsbeitrag möglichst groß wird.\n",
+     "loesung": "Keine Menge darf negativ sein: $28-t\\ge0$, $6+3t\\ge0$ und $24-2t\\ge0$ (1 P)\n\nDaraus folgt $-2\\le t\\le12$. (1 P)\n\n$DB(t)=\\begin{pmatrix} 35 & 35 & 45 \\end{pmatrix}\\cdot\\vec m(t)=2\\,270-20t$ (1 P)\n\nDer Deckungsbeitrag fällt mit wachsendem $t$, also ist er bei $t=-2$ am größten. (1 P)\n\n$\\vec m(-2)=\\begin{pmatrix} 30 \\\\ 0 \\\\ 28 \\end{pmatrix}$: Hergestellt werden 30 ME von $E_1$, 0 ME von $E_2$ und 28 ME von $E_3$. (1 P)\n"
     }
    ]
   },
@@ -9707,6 +9802,48 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Im nächsten Jahr sinkt der Marktpreis auf 20 GE/ME, und die Fixkosten steigen um 15 GE. Die übrigen Kosten bleiben gleich. Stellen Sie die Gewinnfunktion $G_{neu}$ für das nächste Jahr auf.\n",
      "loesung": "$E_{neu}(x)=20x$ (1 P)\n\n$K_{neu}(x)=0{,}05x^3-1{,}2x^2+15x+75$ (1 P)\n\n$G_{neu}(x)=E_{neu}(x)-K_{neu}(x)=-0{,}05x^3+1{,}2x^2+5x-75$ (1 P)\n\nAuch richtig: Der Gewinn ändert sich um $-2x-15$, also $G_{neu}(x)=G(x)-2x-15$ (Änderung des Erlöses, Änderung der Kosten und Ergebnis je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-b6-isolierkanne",
+   "kurz": "Isolierkanne",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "einleitung": "Die Isolierkanne „Glut“ zeigt außen die Temperatur des Getränks an. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin. Die Marktforschung hat ermittelt, dass bei einem Preis von 120 GE/ME genau 8 ME verkauft werden und bei 95 GE/ME genau 13 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Die Kosten werden beschrieben durch\n$$K(x)=0{,}1x^3-2x^2+25x+200.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__01"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Preis-Absatz-Funktion $p$ und die Gewinnfunktion $G$.\n\n[Zur Kontrolle: $G(x)=-0{,}1x^3-3x^2+135x-200$]\n",
+     "loesung": "Steigung: $m=\\frac{95-120}{13-8}=-5$ (1 P)\n\n$120=-5\\cdot8+b$ ergibt $b=160$, also $p(x)=-5x+160$. (1 P)\n\n$E(x)=p(x)\\cdot x=-5x^2+160x$ (1 P)\n\n$G(x)=E(x)-K(x)=-0{,}1x^3-3x^2+135x-200$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, bei welchen Mengen die Waldkante GmbH Gewinn erzielt.\n",
+     "loesung": "Ansatz: $G(x)=0$ (1 P)\n\nDer Rechner liefert $x_1\\approx1{,}54$ und $x_2\\approx23{,}60$ (sowie eine negative Lösung, die entfällt). (1 P)\n\nDazwischen ist der Gewinn positiv, z. B. $G(10)=750$. Gewinn entsteht bei Mengen von etwa 1,54 ME bis etwa 23,60 ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 5,
+     "text": "Ermitteln Sie den Preis, den die Waldkante GmbH für einen möglichst großen Gewinn verlangen sollte, und den zugehörigen Gewinn.\n\n[Zur Kontrolle: Die gewinnmaximale Menge beträgt etwa 13,45 ME.]\n",
+     "loesung": "$G'(x)=-0{,}3x^2-6x+135$ (1 P)\n\n$G'(x)=0$ ergibt $x\\approx13{,}45$; die negative Lösung entfällt. (1 P)\n\n$G^{\\prime\\prime}(13{,}45)=-0{,}6\\cdot13{,}45-6\\approx-14{,}07<0$, also liegt ein Maximum vor. (1 P)\n\n$p(13{,}45)=92{,}75$: Der Preis sollte etwa 92,75 GE/ME betragen. (1 P)\n\n$G(13{,}45)\\approx829{,}73$: Der Gewinn beträgt dann etwa 829,73 GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Die Waldkante GmbH stellt die gewinnmaximale Menge her und verkauft sie. Eine Hotelkette im Ausland möchte zusätzlich 3 ME kaufen, will aber nur 45 GE/ME bezahlen. Der Verkauf im Inland ändert sich dadurch nicht. Ein Mitarbeiter sagt: „Das ist nicht einmal die Hälfte unseres Preises, das sollten wir ablehnen.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Zusätzlicher Erlös: $3\\cdot45=135$ GE (1 P)\n\nZusätzliche Kosten: $K(16{,}45)-K(13{,}45)\\approx515{,}19-417{,}76=97{,}43$ GE (1 P)\n\nDer Gewinn steigt um etwa 37,57 GE. Die Aussage ist falsch: Entscheidend ist nicht der Preis im Inland, sondern ob der zusätzliche Erlös die zusätzlichen Kosten übersteigt. (1 P)\n"
     }
    ]
   },

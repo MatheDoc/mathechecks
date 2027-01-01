@@ -50,6 +50,13 @@
 .aufgabe li { display: inline; }
 .aufgabe li + li::before { content: ", "; }
 .aufgabe li.pf { color: var(--accent); font-weight: 600; }
+.aufgabe__tun { display: flex; gap: 18px; }
+.pk .dazu { padding-block: 8px; }
+.vorschlaege { list-style: none; display: grid; gap: 6px; margin: 2px 0 6px; }
+.vorschlaege button { width: 100%; text-align: left; border: 1.5px solid var(--border); border-radius: 8px; background: none; padding: 9px 14px; }
+.vorschlaege button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.vorschlaege__checks { font-size: .9rem; color: var(--text-dim); }
+.vorschlaege__checks b { font-weight: 600; color: var(--accent); }
 .nicht { margin-top: 16px; font-size: .95rem; }
 .aktionen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .pk-fuss { display: none; }
