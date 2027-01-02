@@ -1,13 +1,13 @@
-import { initTrainingModule } from "./modules/training.js?v=20270102-kette";
-import { initRecallModule } from "./modules/recall.js?v=20270102-kette";
-import { initFeynmanModule } from "./modules/feynman.js?v=20270102-kette";
-import { initTestModule } from "./modules/test.js?v=20270102-ohne-fehlertext";
-import { initCheckAnker } from "./modules/check-anker.js?v=20270102-kette";
+import { initTrainingModule } from "./modules/training.js?v=20270102-knopf";
+import { initRecallModule } from "./modules/recall.js?v=20270102-knopf";
+import { initFeynmanModule } from "./modules/feynman.js?v=20270102-knopf";
+import { initTestModule } from "./modules/test.js?v=20270102-knopf";
+import { initCheckAnker } from "./modules/check-anker.js?v=20270102-knopf";
 import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261229-formeln";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261229-zeile";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20270102-strich";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
-import { initWarmupModule } from "./modules/warmup.js?v=20270102-kette";
+import { initWarmupModule } from "./modules/warmup.js?v=20270102-knopf";
 import { initVideoModule } from "./modules/video.js?v=20270101-verlauf";
 import "./modules/ui/tool-panel.js?v=20270102-strich"; // Werkzeugleiste aller Modulseiten
 

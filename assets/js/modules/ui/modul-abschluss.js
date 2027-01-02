@@ -6,14 +6,14 @@
 // „Zurück“ blendet die Karte wieder ein (z. B. um Lösungen nachzulesen).
 import { getChecksByLernbereich } from "../../data/checks-repo.js?v=20261221-blatt";
 
-// zu und text: Knopf und Satz, wenn das Modul als nächstes empfohlen wird
+// name und text: Knopf und Satz, wenn das Modul als nächstes empfohlen wird
 const MODULE = {
   video: { name: "Video", quote: null },
-  warmup: { name: "Warm-Up", quote: "Warm-Up-Quote", zu: "zum Warm-Up", text: "Geh das Vorgehen Schritt für Schritt durch." },
-  training: { name: "Training", quote: "Trainings-Quote", zu: "zum Training", text: "Rechne jetzt eine Aufgabe selbst." },
-  test: { name: "Test", quote: "Test-Quote", zu: "zum Test", text: "Prüfe, ob du alles verstanden hast." },
-  recall: { name: "Recall", quote: "Recall-Quote", zu: "zum Recall", text: "Frag dich ab, was du noch auswendig weißt." },
-  feynman: { name: "Feynman", quote: "Feynman-Quote", zu: "zu Feynman", text: "Die beste Probe: Erkläre es selbst." },
+  warmup: { name: "Warm-Up", quote: "Warm-Up-Quote", text: "Geh das Vorgehen Schritt für Schritt durch." },
+  training: { name: "Training", quote: "Trainings-Quote", text: "Rechne jetzt eine Aufgabe selbst." },
+  test: { name: "Test", quote: "Test-Quote", text: "Prüfe, ob du alles verstanden hast." },
+  recall: { name: "Recall", quote: "Recall-Quote", text: "Frag dich ab, was du noch auswendig weißt." },
+  feynman: { name: "Feynman", quote: "Feynman-Quote", text: "Die beste Probe: Erkläre es selbst." },
 };
 
 // Feste Kette, unabhängig vom Ergebnis; nach Feynman folgt das Video des nächsten Checks.
@@ -58,19 +58,19 @@ async function naechsterCheck(check) {
   }
 }
 
-/** Nächstes Glied der Kette: { text, label, href }. */
+/** Nächstes Glied der Kette: { text, label, href }. Knopf nur mit dem Ziel beschriften, damit „Wiederholen“ auch schmal daneben passt. */
 export async function empfehlungFuer(modul, check) {
   const weiter = erstesModul(check, KETTE.slice(KETTE.indexOf(modul) + 1));
   if (weiter) {
-    return { text: MODULE[weiter].text, label: `Weiter ${MODULE[weiter].zu}`, href: modulUrl(check, weiter) };
+    return { text: MODULE[weiter].text, label: MODULE[weiter].name, href: modulUrl(check, weiter) };
   }
   const naechster = await naechsterCheck(check);
   if (!naechster) {
-    return { text: "Das war der letzte Check dieses Lernbereichs.", label: "Zur Übersicht", href: uebersichtUrl(check) };
+    return { text: "Das war der letzte Check dieses Lernbereichs.", label: "Übersicht", href: uebersichtUrl(check) };
   }
   return {
     text: "Dieser Check ist geschafft.",
-    label: `Weiter mit Check ${naechster.Nummer}`,
+    label: `Check ${naechster.Nummer}`,
     href: modulUrl(naechster, erstesModul(naechster, KETTE) || "training"),
   };
 }
