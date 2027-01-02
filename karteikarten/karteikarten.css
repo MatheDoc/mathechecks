@@ -159,7 +159,7 @@
         grid-column: 2 / -1;
     }
 
-    .kk-stand {
+    .kk-zeile .kk-stand {
         grid-column: 2;
         max-width: 126px;
     }
@@ -258,10 +258,24 @@
     white-space: nowrap;
 }
 
-/* Vorderseite mittig, Rückseite oben beginnend: Die Antwort steht immer an derselben Stelle unter der Frage */
+/* Vorderseite mittig. Rückseite über die ganze Höhe: oben die Frage, mittig die Antwort, unten der Check */
 .kk-vorne {
     align-content: center;
     cursor: pointer;
+}
+
+.check-card__body:has(> .kk-hinten) {
+    align-content: stretch;
+}
+
+.kk-hinten {
+    display: flex;
+    flex-direction: column;
+}
+
+.kk-rueckblick {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
 }
 
 .kk-seite {
@@ -275,6 +289,12 @@
 .kk-seite p {
     margin: 0;
     overflow-wrap: anywhere;
+}
+
+/* Abgesetzte Matrizen scrollen auf sehr schmalen Bildschirmen für sich */
+.kk-seite mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 .kk-seite .kk-frage {
@@ -327,51 +347,80 @@
     margin-top: 12px;
 }
 
+/* Die Antwort steht mittig im freien Platz zwischen Frage und Check-Zeile */
 .kk-antwort {
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
+    display: grid;
+    flex: 1 1 auto;
+    align-content: center;
+    justify-items: center;
+    min-width: 0;
+    padding: 24px 0;
+    text-align: center;
+}
+
+.kk-antwort:focus {
+    outline: none;
 }
 
 .kk-seite .kk-antwort__text {
+    max-width: 100%;
     color: var(--text);
     font-size: 1.3rem;
     font-weight: 600;
     line-height: 1.5;
+    text-wrap: balance;
 }
 
+/* Erklärungen über mehrere Sätze lesen sich linksbündig besser */
 .kk-seite .kk-antwort__text--lang {
     font-size: 1.1rem;
     font-weight: 400;
+    text-align: left;
+    text-wrap: pretty;
 }
 
 .kk-seite .kk-check {
-    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
     color: var(--text-dim);
-    font-size: .92rem;
+    font-size: .88rem;
+    line-height: 1.5;
+    text-align: center;
 }
 
-.kk-beispiel-knopf {
-    margin-top: 10px;
+.kk-check a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
 }
 
-.kk-beispiel {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    overflow-x: auto;
+.kk-check a i {
+    margin-left: 6px;
+    font-size: .78em;
 }
 
-.kk-beispiel:focus {
-    outline: none;
+.kk-check a:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-.kk-beispiel p {
-    margin: 0 0 12px;
+:where(html.maus) {
+    .kk-check a:hover {
+        color: var(--accent);
+    }
 }
 
 .kk-buehne .check-card__fuss {
-    justify-content: flex-end;
+    justify-content: center;
+}
+
+/* cards.css rückt den Hauptknopf auf schmalen Karten nach rechts, hier bleibt er mittig */
+.kk-buehne .check-card__fuss > .knopf--haupt {
+    margin-left: 0;
 }
 
 .kk-buehne .check-card__fuss > .knopf {
@@ -395,6 +444,16 @@
 }
 
 /* ── Abschluss ── */
+/* „20 von 20“ bleibt in einer Zeile, auf dem Handy rückt der Text darunter */
+.kk-buehne .modul-abschluss__lauf {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+}
+
+.kk-buehne .modul-abschluss__zahl {
+    white-space: nowrap;
+}
+
 .kk-buehne .modul-abschluss__weiter .knopf {
     max-width: 100%;
     box-sizing: border-box;

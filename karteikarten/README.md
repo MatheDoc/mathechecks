@@ -6,7 +6,7 @@ Lernformat unter `/karteikarten/`, Stand 2026-12-30: Prototyp, zum Ausprobieren 
 |---|---|
 | `index.html` | Seite (Layout `shell`) mit dem Fenster „Stoff ändern“; die Liste darin ist `_includes/stoffliste.html` (gemeinsam mit der Spielhalle) |
 | `logik.js` | Regeln ohne Oberfläche: Karten eines Checks, Stufen und Abstände, Zusammenstellung und Auswertung einer Runde |
-| `karteikarten.js` | Start, Runde, Abschluss; lädt Checks, Testfragen, Behauptungen und Beispiele zur Laufzeit |
+| `karteikarten.js` | Start, Runde, Abschluss; lädt Checks, Testfragen und Behauptungen zur Laufzeit |
 | `karteikarten.css` | nur Ergänzungen zu `cards.css`, `knopf.css`, `modul-abschluss.css` |
 
 **Stoff:** alle Lernbereiche (seit 2027-01-01), wählbar über „Stoff ändern“ oder als Link `?stoff=…` wie in der Spielhalle (`/karteikarten/?stoff=zufallsgroessen:1-5`). Der Link geht vor, sonst gilt der zuletzt gewählte Stoff, beim ersten Besuch die Binomialverteilung. Die Haken auf der Seite nehmen Checks nur vorübergehend aus der Runde. Der Stand gehört zum Check und bleibt bei jedem Wechsel erhalten.
@@ -27,6 +27,7 @@ Wiederholt wird der Check, nicht die Karte.
 - **Nicht gewusst:** Die Karte kommt nach drei anderen wieder, Rechenfragen mit neu gezogenen Zahlen, höchstens zweimal. Gewertet wird der erste Versuch.
 - **Trotzdem üben**, wenn nichts dran ist: ändert den Stand nicht. Eine abgebrochene Runde zählt nicht.
 - **Abschluss:** eine Empfehlung für den Check, bei dem in den letzten drei Runden am meisten fehlte: Wissen → Warm-Up (sonst Recall), Anwenden → Training, Fehler finden → Feynman.
+- **Rückseite:** oben noch einmal die Frage, mittig die Antwort, unten klein Lernbereich und Check mit Link zum Abschnitt im Skript (neuer Tab). Kein Beispiel auf der Karte.
 - **Auswahlfragen** („Welche Aussage …“) erkennt der Prototyp am Wortlaut (`NUR_MIT_AUSWAHL`, 55 von 1 360). Später ein Feld `karte: false` in den Testdaten.
 
 ## Nur im Prototyp

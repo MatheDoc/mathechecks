@@ -1,8 +1,6 @@
 // Karteikarten, Oberfläche des Prototyps: Start, Runde, Abschluss (Aufbau: karteikarten/README.md; Regeln: logik.js).
 // Der Stand liegt nur im Browser (SCHLUESSEL). „Heute“ ist ein gezählter Tag, damit sich Tage vorspulen lassen.
 import { ARTEN, SITZT, baueRunde, kartenart, lage, legeZurueck, neu, rundenChecks, rundenLaenge, schwaechster, vorrat, werteAus } from "./logik.js?v=2";
-import { fetchBeispielHtml } from "../assets/js/modules/beispiel-loader.js?v=20261127-venn";
-import { initSkriptVisuals, refreshSkriptTables } from "../assets/js/modules/skript-visuals.js?v=20261228-achsen";
 
 const SCHLUESSEL = "karteikarten-prototyp";
 const STANDARD = "binomialverteilung:1-9";
@@ -244,12 +242,11 @@ function hintenHtml({ id, vorne, hinten }) {
   let antwort = "";
   if (hinten.erklaerung) antwort = `<p class="kk-antwort__text kk-antwort__text--lang">${esc(hinten.erklaerung)}</p>`;
   else antwort = `${vorne.falsch ? '<p class="kk-jemand">Richtig:</p>' : ""}<p class="kk-antwort__text">${esc(hinten.antwort)}</p>`;
-  return `<div class="kk-seite kk-hinten">${vorne.frage ? `<p class="kk-frage">${esc(vorne.frage)}</p>` : ""}
-    ${vorne.behauptung || vorne.falsch ? zitat(vorne) : ""}
+  return `<div class="kk-seite kk-hinten">
+    <div class="kk-rueckblick">${vorne.frage ? `<p class="kk-frage">${esc(vorne.frage)}</p>` : ""}${vorne.behauptung || vorne.falsch ? zitat(vorne) : ""}</div>
     <div class="kk-antwort" tabindex="-1">${antwort}</div>
-    <p class="kk-check">Check ${esc(c.Nummer)}: ${esc(c.Schlagwort)}</p>
-    <button class="knopf kk-beispiel-knopf" type="button" data-beispiel aria-expanded="false">Beispiel ansehen</button>
-    <div class="kk-beispiel" data-beispiel-ort tabindex="-1" hidden></div></div>`;
+    <p class="kk-check"><span>${esc(c.LernbereichAnzeigename)}, Check ${esc(c.Nummer)}: ${esc(c.Schlagwort)}</span>
+      <a href="${c.basis}skript.html#check-${esc(c.Nummer)}" target="_blank" rel="noopener" aria-label="Im Skript nachlesen (neuer Tab)">Im Skript nachlesen<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p></div>`;
 }
 
 const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -312,21 +309,6 @@ function antworte(gewusst) {
   if (!karte.wieder) runde.erste.push({ id: karte.id, key: karte.key, art: karte.art, gewusst });
   if (gewusst || !legeZurueck(runde.stapel, karte)) runde.fertig++;
   void naechsteKarte();
-}
-
-async function zeigeBeispiel(knopf) {
-  const ort = root.querySelector("[data-beispiel-ort]");
-  const auf = ort.hidden;
-  ort.hidden = !auf;
-  knopf.setAttribute("aria-expanded", String(auf));
-  knopf.textContent = auf ? "Beispiel ausblenden" : "Beispiel ansehen";
-  if (!auf || ort.childElementCount) return;
-  const html = await fetchBeispielHtml(checkVon(runde.karte.id));
-  if (!ort.isConnected) return;
-  ort.innerHTML = html || "<p>Zu diesem Check gibt es noch kein Beispiel.</p>";
-  initSkriptVisuals(ort);
-  await setze(ort);
-  refreshSkriptTables(ort);
 }
 
 /* ───────── Abschluss ───────── */
@@ -399,7 +381,6 @@ root.addEventListener("click", (event) => {
   else if ("stoff" in d) oeffneFenster();
   else if ("um" in d || ziel.classList.contains("kk-vorne")) void umdrehen();
   else if ("gewusst" in d) antworte(d.gewusst === "1");
-  else if ("beispiel" in d) void zeigeBeispiel(ziel);
   else if ("startZurueck" in d) zeigeStart();
   else if ("proto" in d) proto(d.proto);
   else if ("zu" in d && (!runde.erste.length || window.confirm("Runde beenden? Diese Runde zählt dann nicht."))) zeigeStart();
