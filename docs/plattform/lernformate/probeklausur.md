@@ -4,6 +4,8 @@
 
 Konzept, Stand 2027-01-01 (nach dem Gespräch mit dem Fachautor). In `probeklausur/` liegen Aufgaben zu allen 21 Lernbereichen, das Werkzeug und die Seite. Sie ist seit 2026-12-31 als Testversion online und in der Leiste verlinkt. **Zum Weiterarbeiten:** `probeklausur/README.md` (Stand, offene Lernbereiche, Ablauf, Prüfung). Das Gemeinsame aller Formate (Player, Abschluss, Stoffauswahl) steht in `../lernformate.md`. Was unter **Vorschlag** oder **Offene Fragen** steht, ist nicht entschieden.
 
+**Name:** In der Oberfläche heißt das Format „Klausuren“, das Blatt „Klausur Mathematik“ (2027-01-02). Ordner, Adresse und `probeklausur` als Schlüssel bleiben, denn `klausuren/` ist das private Repo.
+
 Nicht zu verwechseln mit den eigenen Klausuren der Lehrkraft: Die liegen im privaten Repo `klausuren/` und entstehen dort einzeln mit dem Skill `/prompt-klausur-erstellen`. Aufgaben und Lösungen der Probeklausur sind öffentlich und taugen deshalb nur zum Üben, nicht als echte Klausur.
 
 ## Zweck
