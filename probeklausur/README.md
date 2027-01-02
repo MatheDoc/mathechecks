@@ -72,7 +72,7 @@ Ablauf:
 Stand 2027-01-01. Nicht ohne Rückfrage umsetzen:
 
 - **Sichtung durch den Fachautor** (2027-01-01): 25 Urteile ausgewertet (8-mal „passt“, 11-mal „eher schwer“, 6-mal „zu schwer“), Regeln unter „Aus der Sichtung“, die 25 Aufgaben sind danach überarbeitet. Der übrige Bestand bleibt (2027-01-02): nichts löschen, schwere Aufgaben nicht umbauen. 34 Teilaufgaben mit zu vielen Fragen sind aufgeteilt oder gekürzt.
-- **Leichte Aufgaben** (2027-01-02): 39 kurze Aufgaben mit leichtem Einstieg ergänzt (höchste Nummern je Lernbereich, z. B. `va20`, `kb12`, `fb30` bis `fb35`), Abnahme offen. Ohne leichte Teilaufgabe bleiben zwölf Fälle, deren Check von sich aus mehr verlangt (Spalte im Bedarf): $n$, $p$ oder $k$ bestimmen, Funktionen aus Bedingungen aufstellen, schwierige Fälle bei Wendestellen, zulässiger Bereich.
+- **Leichte Aufgaben** (2027-01-02): 39 kurze Aufgaben mit leichtem Einstieg ergänzt (höchste Nummern je Lernbereich, z. B. `va20`, `kb12`, `fb30` bis `fb35`), Abnahme offen: Seite `_pilot/sichtung/sichtung-2.html` (nur lokal, erzeugt von `pruefen/sichtung.py`), Urteile kommen als Text in den Chat. Ohne leichte Teilaufgabe bleiben zwölf Fälle, deren Check von sich aus mehr verlangt (Spalte im Bedarf): $n$, $p$ oder $k$ bestimmen, Funktionen aus Bedingungen aufstellen, schwierige Fälle bei Wendestellen, zulässiger Bereich.
 - **Reihenfolge ändern:** Idee, ganze Aufgaben innerhalb eines Teils mit Pfeilen zu verschieben. Noch nicht entschieden.
 - **Breite Auswahl:** Bei sehr vielen gewählten Checks fallen ganze Lernbereiche weg. Idee: jeden gewählten Lernbereich möglichst einmal berücksichtigen.
 - **Neuer Haken verwirft Handänderungen** (ausgetauschte, entfernte, hinzugefügte Aufgaben). Der Fachautor lässt das vorerst so.
@@ -112,7 +112,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 | `index.html`, `probeklausur.css`, `probeklausur.js` | Seite `/probeklausur/` (Layout `shell`) |
 | `pdf.sh` | setzt die PDFs mit `klausuren/export-pdf.ps1` (`_S` Aufgaben, `_L` mit Lösungen) |
 | `pruefauftrag.md`, `pruefauftrag-niveau.md` | Aufträge für die beiden unabhängigen Prüfungen |
-| `pruefen/` | Prüfskripte: Suche (`auswahl.js`), Oberfläche (`browser.py`), Seitenbilder der PDFs (`seiten.py`) |
+| `pruefen/` | Prüfskripte: Suche (`auswahl.js`), Oberfläche (`browser.py`), Seitenbilder der PDFs (`seiten.py`); Seite zum Beurteilen von Aufgaben durch den Fachautor (`sichtung.py`) |
 | `_pilot/` | Ergebnis, wird erzeugt, nicht bearbeiten |
 
 `diagramme.py` und `pdf.sh` brauchen das private Repo `klausuren/`, `abgleich.py` zusätzlich `muster-pruefungen/`.
@@ -126,7 +126,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 | `kurz` | Kurztitel für die Übersicht in der Oberfläche |
 | `einleitung` | nur, was jede Teilaufgabe braucht |
 | `fest` | `true`: Teilaufgaben bauen aufeinander auf. Die Aufgabe erscheint nur, wenn alle Teilaufgaben ohne `optional` möglich sind. Zwischenergebnisse als eigener Absatz „[Zur Kontrolle: …]“ |
-| `aehnlich` | Kennungen von Aufgaben mit fast gleichem Gedankengang. Die Auswahl stellt sie möglichst nicht zusammen, von Hand lassen sie sich weiter kombinieren. Eintrag in einer der beiden Dateien genügt |
+| `aehnlich` | Kennungen von Aufgaben mit fast gleichem Gedankengang. Die Auswahl stellt sie möglichst nicht zusammen, von Hand lassen sie sich weiter kombinieren, die Seite schreibt dann „Ähnlich wie Aufgabe …“ dazu. Eintrag in einer der beiden Dateien genügt |
 | `teilaufgaben` → `optional` | nur bei `fest`: darf entfallen, nichts Späteres braucht sie |
 | `teilaufgaben` → `checks` | Teilaufgabe erscheint nur, wenn alle gewählt sind |
 | `teilaufgaben` → `afb` | Anforderungsbereich `I`, `II` oder `III` (siehe unten). Der mit Punkten gewichtete Mittelwert bestimmt die Reihenfolge innerhalb des Teils |
@@ -163,6 +163,8 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 
 - **Nie übernehmen:** Firma, Produkt, Szenario, Zahlen, Funktionsterme, auch nicht leicht abgewandelt. Auffällige Kombinationen meiden, z. B. gleiche Produktgruppe mit gleicher Besonderheit oder derselbe Anlass für dieselbe Frage.
 - **Unproblematisch:** Standardfragen („Berechnen Sie die gewinnmaximale Menge“), Fachbegriffe, Aufbau und allgemeine Anlässe wie eine Werbekampagne.
+- **Nur die Originale zählen** (Fachautor 2027-01-02): Nähe zu den eigenen Klausuren (`klausuren/`) ist unkritisch. Entscheidend ist, dass eine Aufgabe nicht sehr nah an einer Original-Abiturprüfung ist.
+- **Ähnliche Aufgaben im Bestand sind erwünscht** (Fachautor 2027-01-02), etwa für Nachschreibklausuren oder zum Üben mit drei verwandten Aufgaben. Nicht umschreiben, sondern in `aehnlich` eintragen.
 - **Maßstab** (Fachautor 2027-01-01): Bei so vielen Aufgaben lassen sich einzelne Ähnlichkeiten nicht vermeiden. Konkrete ökonomische Funktionen und Firmennamen dürfen aber nicht 1:1 in einer Abiturprüfung stehen, auch nicht mit anderen Fixkosten. Innermathematisch sind Übereinstimmungen bei glatten Zahlen in Ordnung.
 - **Musterprüfungen dienen als Hintergrund** für Formulierung, Umfang und Niveau.
 - **Prüfen:** `abgleich.py` findet gleiche Wortfolgen, Terme und Namen. Ähnliche Szenarien findet es nicht; dafür die Prüfungsaufgaben des Lernbereichs (`_themen.json`) lesen und vergleichen.

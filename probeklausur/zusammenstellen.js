@@ -179,6 +179,6 @@
     return fasse(liste);
   }
 
-  const Klausur = { erstelle, ausListe, ersatz, weitere, mindestens, minutenFuer, zieleVon, _intern: { kandidaten, strafe, suche } };
+  const Klausur = { erstelle, ausListe, ersatz, weitere, mindestens, minutenFuer, zieleVon, aehnlich, _intern: { kandidaten, strafe, suche } };
   if (typeof module !== 'undefined') module.exports = Klausur; else wurzel.Klausur = Klausur;
 })(typeof window !== 'undefined' ? window : globalThis);

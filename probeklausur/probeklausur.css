@@ -59,6 +59,7 @@
 .aufgabe li { display: inline; }
 .aufgabe li + li::before { content: ", "; }
 .aufgabe li.pf { color: var(--accent); font-weight: 600; }
+.aehnlich { display: block; font-size: .9rem; }
 .aufgabe__tun { display: flex; gap: 18px; }
 .pk .dazu { padding-block: 8px; }
 .vorschlaege { list-style: none; display: grid; gap: 6px; margin: 2px 0 6px; }
@@ -82,6 +83,7 @@
 .pk .blatt h2 { font-size: 1.3rem; margin: 26px 0 8px; }
 .blatt h3 { font-size: 1.08rem; margin: 22px 0 6px; }
 .blatt p { margin: 0 0 9px; }
+.blatt ul { margin: 0 0 9px; padding-left: 1.3em; }
 .blatt img { display: block; width: min(100%, 460px); margin: 8px auto 14px; }
 .blatt mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 .reihe { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; margin: 10px 0; }

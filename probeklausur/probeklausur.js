@@ -82,6 +82,11 @@
     document.querySelectorAll('[data-tut="ansehen"]').forEach(b => { b.disabled = leer; });
     if (leer && !liste) { $('aufbau').innerHTML = `<p>${z.gewaehlt.size ? 'Zu dieser Auswahl gibt es mit diesen Hilfsmitteln keine Aufgabe.' : 'Wähl mindestens einen Check.'}</p>`; return; }
 
+    /* Hinweis bei Aufgaben mit fast gleichem Gedankengang, damit man sie bewusst zusammen stellt */
+    const wieAufgabe = a => {
+      const nummern = [...klausur.aufgaben].flatMap((k, i) => (k.id !== a.id && Klausur.aehnlich(a, k) ? [i + 1] : []));
+      return nummern.length ? `<span class="aehnlich">Ähnlich wie Aufgabe ${nummern.join(' und ')}</span>` : '';
+    };
     let nr = 0;
     const teil = (t, name) => {
       const liste = klausur.aufgaben.filter(a => a.teil === t);
@@ -89,10 +94,10 @@
       if (!liste.length && !mehr.length) return '';
       const offen = dazu === t && mehr.length, zeige = mehr.slice(0, dazuAnzahl);
       const wahl = !mehr.length ? '' : `<button class="text-knopf dazu" type="button" data-dazu="${t}" aria-expanded="${!!offen}">${offen ? 'Liste schließen' : `Aufgabe zu Teil ${t} hinzufügen`}</button>` + (offen ? `<ul class="vorschlaege">${zeige.map(a =>
-        `<li><button type="button" data-nimm="${a.id}"><span class="aufgabe__kopf"><b>${esc(a.kurz)}</b><span>${a.punkte} P, ${Math.round(a.punkte / D.punkteJeMinute)} min</span></span><span class="vorschlaege__checks">${a.checks.map(c => klausur.ziele.has(z.hilfsmittel === 'beides' && z.wo.get(c) === 'AB' ? `${c}@${t}` : c) ? esc(check.get(c).kurz) : `<b>${esc(check.get(c).kurz)} (fehlt noch)</b>`).join(', ')}</span></button></li>`).join('')}</ul>${mehr.length > zeige.length ? `<button class="text-knopf" type="button" data-tut="mehr">Weitere zeigen (${mehr.length - zeige.length})</button>` : ''}` : '');
+        `<li><button type="button" data-nimm="${a.id}"><span class="aufgabe__kopf"><b>${esc(a.kurz)}</b><span>${a.punkte} P, ${Math.round(a.punkte / D.punkteJeMinute)} min</span></span><span class="vorschlaege__checks">${a.checks.map(c => klausur.ziele.has(z.hilfsmittel === 'beides' && z.wo.get(c) === 'AB' ? `${c}@${t}` : c) ? esc(check.get(c).kurz) : `<b>${esc(check.get(c).kurz)} (fehlt noch)</b>`).join(', ')}</span>${wieAufgabe(a)}</button></li>`).join('')}</ul>${mehr.length > zeige.length ? `<button class="text-knopf" type="button" data-tut="mehr">Weitere zeigen (${mehr.length - zeige.length})</button>` : ''}` : '');
       const p = liste.reduce((s, a) => s + a.punkte, 0);
       return `<h3 class="teil">Teil ${t}, ${name} <span>${p} Punkte</span></h3>` + liste.map(a => `<div class="aufgabe"><div class="aufgabe__kopf"><b>${++nr}. ${esc(a.kurz)}</b><span>${a.punkte} P, ${Math.round(a.punkte / D.punkteJeMinute)} min</span></div>
-        <ul>${a.checks.map(c => `<li${pflicht.has(c) ? ' class="pf"' : ''}>${esc(check.get(c).kurz)}</li>`).join('')}</ul>
+        <ul>${a.checks.map(c => `<li${pflicht.has(c) ? ' class="pf"' : ''}>${esc(check.get(c).kurz)}</li>`).join('')}</ul>${wieAufgabe(a)}
         <div class="aufgabe__tun">${Klausur.ersatz(angaben(), klausur.aufgaben, a.id) ? `<button class="text-knopf" type="button" data-tausch="${a.id}" aria-label="${esc(a.kurz)} austauschen">Austauschen</button>` : ''}<button class="text-knopf" type="button" data-weg="${a.id}" aria-label="${esc(a.kurz)} entfernen">Entfernen</button></div></div>`).join('') + wahl;
     };
     const fehlt = [...Klausur.zieleVon(z.gewaehlt, z.hilfsmittel === 'beides' ? z.wo : new Map())].filter(c => !klausur.ziele.has(c));
@@ -122,17 +127,19 @@
   /* Was dann noch übersteht, wird kleiner gesetzt, damit nichts seitlich scrollt */
   function passeEin() {
     document.querySelectorAll('#blatt mjx-container').forEach(m => {
-      const kasten = m.closest('.reihe > span, p'), platz = kasten.closest('p').clientWidth, breit = m.getAttribute('display') === 'true' ? m.scrollWidth : m.getBoundingClientRect().width;
+      const kasten = m.closest('.reihe > span, p, li'), platz = kasten.closest('p, li').clientWidth, breit = m.getAttribute('display') === 'true' ? m.scrollWidth : m.getBoundingClientRect().width;
       if (breit > platz) m.style.fontSize = `${Math.floor(100 * platz / breit) - 1}%`;
     });
   }
 
-  /* Kleines Markdown der Aufgabendateien: Absätze, **fett**, Bilder, Formeln (setzt MathJax) */
+  /* Kleines Markdown der Aufgabendateien: Absätze, Aufzählungen, **fett**, Bilder, Formeln (setzt MathJax) */
   function text(md, punkte) {
     return md.trim().replace(/align\*/g, 'aligned').split(/\n\s*\n/).map(abs => {
       const bild = abs.match(/^\s*!\[(.*?)\]\((.+?)\)/);
       if (bild) return `<img src="${(D.bildDaten || {})[bild[2]] || D.bilder + bild[2]}" alt="${esc(bild[1]).replace(/\$/g, '')}">`;
-      let h = formeln(esc(abs).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'));
+      const satz = s => formeln(esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'));
+      if (/^\s*- /.test(abs)) return `<ul>${abs.trim().slice(2).split(/\n\s*- /).map(x => `<li>${satz(x)}</li>`).join('')}</ul>`;
+      const h = satz(abs);
       if (punkte) { const m = h.match(/^([\s\S]*?)\s*\((\d+)[ \u00a0]P\)\s*$/); if (m) return `<p><span>${m[1]}</span><b>(${m[2]}\u00a0P)</b></p>`; }
       return `<p>${punkte ? `<span>${h}</span>` : h}</p>`;
     }).join('');
@@ -192,7 +199,7 @@
       const knopf = document.querySelector(`[data-dazu="${t}"]`); if (knopf) knopf.focus({ preventScroll: true });
       return;
     }
-    if (tausch) {   // der Reihe nach durch alle ähnlichen Aufgaben, dann von vorn
+    if (tausch) {   // der Reihe nach durch alle passenden Aufgaben, dann von vorn
       const war = [...(gesehen[tausch] || []), tausch];
       const neu = Klausur.ersatz(angaben(), klausur.aufgaben, tausch, war) || Klausur.ersatz(angaben(), klausur.aufgaben, tausch);
       gesehen[neu.id] = war.includes(neu.id) ? [] : war;
