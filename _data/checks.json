@@ -105,7 +105,7 @@
             },
             {
                 "cue": "mindestens $k$ Treffer",
-                "frage": "Wie berechnest du die Wahrscheinlichkeit für mindestens $k$ Treffer?",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit für mindestens $k$ Treffer über die Gegenwahrscheinlichkeit?",
                 "response": "$P(X\\geq k)=1-P(X\\leq k-1)$"
             },
             {
@@ -115,7 +115,7 @@
             },
             {
                 "cue": "von $a$ bis $b$ Treffer",
-                "frage": "Wie berechnest du $P(a\\leq X\\leq b)$ bei einer Binomialverteilung?",
+                "frage": "Wie berechnest du $P(a\\leq X\\leq b)$ mit kumulierten Wahrscheinlichkeiten und wie mit dem Taschenrechner?",
                 "response": "$P(X\\leq b)-P(X\\leq a-1)$, mit dem Taschenrechner $\\operatorname{Bcd}(a;b;n;p)$"
             },
             {
@@ -263,8 +263,8 @@
             },
             {
                 "cue": "Standardabweichung",
-                "frage": "Was ist die Standardabweichung einer Binomialverteilung?",
-                "response": "Maß für die Schwankung der Trefferanzahl: $\\sigma=\\sqrt{n\\cdot p\\cdot (1-p)}$"
+                "frage": "Wie lautet die Formel für die Standardabweichung einer Binomialverteilung?",
+                "response": "$\\sigma=\\sqrt{n\\cdot p\\cdot (1-p)}$"
             },
             {
                 "cue": "$n$ oder $p$ gesucht, $\\mu$ gegeben",
@@ -685,12 +685,12 @@
         "Tipps": [
             {
                 "cue": "äußere Wahrscheinlichkeiten",
-                "frage": "Wie berechnest du in der Vier-Felder-Tafel eine äußere Wahrscheinlichkeit?",
+                "frage": "Wie berechnest du in der Vier-Felder-Tafel eine äußere Wahrscheinlichkeit aus den inneren?",
                 "response": "Summe der entsprechenden inneren Wahrscheinlichkeiten"
             },
             {
                 "cue": "innere Wahrscheinlichkeiten",
-                "frage": "Wie berechnest du in der Vier-Felder-Tafel eine innere Wahrscheinlichkeit?",
+                "frage": "In einer Zeile der Vier-Felder-Tafel fehlt nur eine innere Wahrscheinlichkeit. Wie berechnest du sie?",
                 "response": "äußere Wahrscheinlichkeit minus die andere innere Wahrscheinlichkeit"
             },
             {
@@ -732,12 +732,12 @@
             },
             {
                 "cue": "\\(P(A\\cup B)\\)",
-                "frage": "Wie berechnest du $P(A\\cup B)$ aus der Vier-Felder-Tafel?",
+                "frage": "Welche inneren Wahrscheinlichkeiten der Vier-Felder-Tafel addierst du für $P(A\\cup B)$?",
                 "response": "Summe der drei inneren Wahrscheinlichkeiten mit $A$ oder $B$"
             },
             {
                 "cue": "entweder $A$ oder $B$, aber nicht beides",
-                "frage": "Wie berechnest du in der Vier-Felder-Tafel „entweder $A$ oder $B$“?",
+                "frage": "Welche inneren Wahrscheinlichkeiten der Vier-Felder-Tafel addierst du für „entweder $A$ oder $B$“?",
                 "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$, Summe zweier innerer Wahrscheinlichkeiten"
             },
             {

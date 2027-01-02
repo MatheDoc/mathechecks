@@ -1,6 +1,7 @@
 // Karteikarten, Oberfläche des Prototyps: Start, Runde, Abschluss (Aufbau: karteikarten/README.md; Regeln: logik.js).
 // Der Stand liegt nur im Browser (SCHLUESSEL). „Heute“ ist ein gezählter Tag, damit sich Tage vorspulen lassen.
 import { ARTEN, SITZT, baueRunde, kartenart, lage, legeZurueck, neu, rundenChecks, rundenLaenge, schwaechster, vorrat, werteAus } from "./logik.js?v=2";
+import { HOECHSTDAUER, nimmAuf, pruefe, zugang } from "./sprache.js?v=1";
 
 const SCHLUESSEL = "karteikarten-prototyp";
 const STANDARD = "binomialverteilung:1-9";
@@ -12,6 +13,8 @@ let checks = [];                 // der gewählte Stoff, Einträge aus geladen
 let gewaehlt = new Set();        // check_ids mit Haken: daraus kommt die nächste Runde
 let runde = null;
 let speicher = { tag: 1, staende: {} };
+let sprechen = "aus";            // ok | gast | aus (sprache.js)
+let aufnahme = null;             // läuft gerade: { fertig, abbrechen, uhr }
 
 try { speicher = { ...speicher, ...JSON.parse(localStorage.getItem(SCHLUESSEL) || "{}") }; } catch { /* dann von vorn */ }
 const sichere = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(speicher)); } catch { /* ohne Speicher geht es auch */ } };
@@ -84,6 +87,7 @@ function wannText(stand) {
 /* ───────── Start ───────── */
 
 function zeigeStart() {
+  brichAufnahmeAb();
   runde = null;
   const gruppen = [...new Set(checks.map((c) => c.Lernbereich))].map((lb) => checks.filter((c) => c.Lernbereich === lb));
   zeige(`
@@ -91,6 +95,7 @@ function zeigeStart() {
       <p>Kurze Runden zu deinen Checks. Mit jeder geschafften Runde werden die Karten anspruchsvoller und der Abstand größer.</p>
       <p>Dieses Lernformat ist neu und noch in Arbeit.</p></header>
     <section class="kk-start" aria-live="polite" data-start></section>
+    <p class="kk-sprechhinweis" data-sprechhinweis hidden></p>
     <div class="kk-stoff"><h2>Dein Stoff</h2><button class="knopf" type="button" data-stoff>Stoff ändern</button></div>
     ${gruppen.map((g) => `
       <h3 class="kk-lb">${esc(g[0].LernbereichAnzeigename)}</h3>
@@ -113,6 +118,16 @@ function zeigeStart() {
       </div>
     </section>`);
   zeigeStartkarte();
+  zeigeSprechhinweis();
+}
+
+function zeigeSprechhinweis() {
+  const ort = root.querySelector("[data-sprechhinweis]");
+  if (!ort) return;
+  ort.hidden = sprechen === "aus";
+  ort.innerHTML = sprechen === "gast"
+    ? 'Mit Konto kannst du deine Antworten auch sprechen. <a href="/konto.html">Anmelden</a>'
+    : "Du kannst deine Antworten auch sprechen. Eine KI von Google hört die Aufnahme an und schlägt vor, ob du es wusstest. MatheChecks speichert die Aufnahme nicht.";
 }
 
 function zeigeStartkarte() {
@@ -237,7 +252,7 @@ function vorneHtml({ vorne }) {
     ${falsch ? `${zitat(vorne)}<p class="kk-auftrag">${vorne.behauptung ? "Was ist daran falsch, und was ist richtig?" : "Das ist falsch. Was ist richtig?"}</p>` : ""}</div>`;
 }
 
-function hintenHtml({ id, vorne, hinten }) {
+function hintenHtml({ id, vorne, hinten }, gesprochen) {
   const c = checkVon(id);
   let antwort = "";
   if (hinten.erklaerung) antwort = `<p class="kk-antwort__text kk-antwort__text--lang">${esc(hinten.erklaerung)}</p>`;
@@ -245,6 +260,7 @@ function hintenHtml({ id, vorne, hinten }) {
   return `<div class="kk-seite kk-hinten">
     <div class="kk-rueckblick">${vorne.frage ? `<p class="kk-frage">${esc(vorne.frage)}</p>` : ""}${vorne.behauptung || vorne.falsch ? zitat(vorne) : ""}</div>
     <div class="kk-antwort" tabindex="-1">${antwort}</div>
+    ${gesprochen ? '<div class="kk-urteil mathjax_ignore" role="status" data-urteil><p>Deine Antwort wird geprüft …</p></div>' : ""}
     <p class="kk-check"><span>${esc(c.LernbereichAnzeigename)}, Check ${esc(c.Nummer)}: ${esc(c.Schlagwort)}</span>
       <a href="${c.basis}skript.html#check-${esc(c.Nummer)}" target="_blank" rel="noopener" aria-label="Im Skript nachlesen (neuer Tab)">Im Skript nachlesen<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p></div>`;
 }
@@ -277,15 +293,27 @@ async function naechsteKarte() {
   inhalt.style.visibility = "hidden";
   inhalt.classList.add("kk-vorne");
   inhalt.innerHTML = vorneHtml(karte);
-  root.querySelector("[data-fuss]").innerHTML = '<button class="knopf knopf--haupt" type="button" data-um>Umdrehen</button>';
+  root.querySelector("[data-fuss]").innerHTML = fussVorne();
   await setze(inhalt);
   inhalt.style.visibility = "";
   root.closest(".mitte")?.scrollTo(0, 0);
-  root.querySelector("[data-um]")?.focus({ preventScroll: true });
+  fokusVorne();
 }
 
-async function umdrehen() {
-  if (!runde || runde.hinten || runde.wartet) return;
+// Beide Wege stehen auf jeder Karte. Hauptknopf (und damit Leertaste) ist der zuletzt benutzte.
+function fussVorne(meldung = "") {
+  const haupt = (an) => (an ? " knopf--haupt" : "");
+  const mitTon = sprechen === "ok";
+  return `${meldung ? `<p class="kk-meldung" role="alert">${meldung}</p>` : ""}
+    <button class="knopf${haupt(!mitTon || !speicher.sprechen)}" type="button" data-um>Umdrehen</button>
+    ${mitTon ? `<button class="knopf${haupt(speicher.sprechen)}" type="button" data-sprich><i class="fa-solid fa-microphone" aria-hidden="true"></i>Sprechen</button>` : ""}`;
+}
+
+const fokusVorne = () => root.querySelector("[data-fuss] .knopf--haupt")?.focus({ preventScroll: true });
+
+async function umdrehen(gesprochen = false) {
+  if (!runde || runde.hinten || runde.wartet || aufnahme) return;
+  if (!gesprochen && sprechen === "ok") speicher.sprechen = false;
   const diese = runde;
   diese.wartet = true;
   const karte = root.querySelector("[data-karte]");
@@ -293,7 +321,7 @@ async function umdrehen() {
   await drehe(karte, 0, 90);
   window.MathJax?.typesetClear?.([inhalt]);
   inhalt.classList.remove("kk-vorne");
-  inhalt.innerHTML = hintenHtml(diese.karte);
+  inhalt.innerHTML = hintenHtml(diese.karte, gesprochen);
   root.querySelector("[data-fuss]").innerHTML = '<button class="knopf" type="button" data-gewusst="0">Wusste ich nicht</button><button class="knopf" type="button" data-gewusst="1">Wusste ich</button>';
   await setze(inhalt);
   await drehe(karte, -90, 0);
@@ -309,6 +337,88 @@ function antworte(gewusst) {
   if (!karte.wieder) runde.erste.push({ id: karte.id, key: karte.key, art: karte.art, gewusst });
   if (gewusst || !legeZurueck(runde.stapel, karte)) runde.fertig++;
   void naechsteKarte();
+}
+
+/* ───────── Sprechen ───────── */
+// Aufnehmen, umdrehen, Urteil nachreichen: Die Karte wartet nie auf die KI, und entschieden wird immer selbst.
+
+async function sprich() {
+  if (!runde || runde.hinten || runde.wartet || aufnahme) return;
+  const diese = runde;
+  const fuss = root.querySelector("[data-fuss]");
+  diese.wartet = true;
+  let neue;
+  try {
+    neue = await nimmAuf((pegel) => root.querySelector(".kk-pegel")?.style.setProperty("--pegel", pegel.toFixed(2)));
+  } catch {
+    diese.wartet = false;
+    if (runde !== diese) return;
+    fuss.innerHTML = fussVorne("Kein Zugriff auf das Mikrofon. Erlaube es im Browser oder dreh die Karte um.");
+    root.querySelector("[data-um]").focus({ preventScroll: true });
+    return;
+  }
+  diese.wartet = false;
+  if (runde !== diese) { neue.abbrechen(); return; }
+  aufnahme = { ...neue, uhr: setTimeout(() => void sprichFertig(), HOECHSTDAUER) };
+  fuss.innerHTML = `<p class="kk-hoert" role="status"><span class="kk-pegel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Ich höre zu</p>
+    <button class="knopf" type="button" data-sprich-ab>Abbrechen</button>
+    <button class="knopf knopf--haupt" type="button" data-sprich-fertig>Fertig</button>`;
+  root.querySelector("[data-sprich-fertig]").focus({ preventScroll: true });
+}
+
+function brichAufnahmeAb() {
+  if (!aufnahme) return;
+  clearTimeout(aufnahme.uhr);
+  aufnahme.abbrechen();
+  aufnahme = null;
+}
+
+async function sprichFertig() {
+  if (!aufnahme) return;
+  const diese = runde;
+  const { karte } = diese;
+  clearTimeout(aufnahme.uhr);
+  const ton = aufnahme.fertig();
+  aufnahme = null;
+  speicher.sprechen = true;
+  const pruefung = ton
+    .then((wav) => (wav ? pruefe({ frage: vorneText(karte.vorne), erwartet: karte.hinten.erklaerung || karte.hinten.antwort, ton: wav }) : { fehler: "stille" }))
+    .catch(() => ({ fehler: "ausfall" }));
+  await umdrehen(true);
+  const ergebnis = await pruefung;
+  if (ergebnis.fehler === "limit") sprechen = "aus";
+  if (ergebnis.fehler === "konto") sprechen = "gast";
+  if (runde === diese && diese.karte === karte && diese.hinten) zeigeUrteil(ergebnis);
+}
+
+// Die Vorderseite als ein Text für die KI
+function vorneText({ frage, falsch, behauptung }) {
+  if (behauptung) return `Jemand behauptet: „${behauptung}“ Was ist daran falsch, und was ist richtig?`;
+  return falsch ? `${frage} Jemand antwortet: „${falsch}“ Das ist falsch. Was ist richtig?` : frage;
+}
+
+const FEHLER = {
+  stille: "Es war nichts zu hören.",
+  limit: "Für heute sind deine gesprochenen Antworten aufgebraucht.",
+  konto: "Du bist nicht mehr angemeldet.",
+  ausfall: "Die Prüfung hat gerade nicht geklappt.",
+};
+
+// Das Urteil ist ein Vorschlag: Der passende Knopf wird zum Hauptknopf, gedrückt wird er selbst.
+function zeigeUrteil({ fehler, gehoert, gewusst, grund }) {
+  const ort = root.querySelector("[data-urteil]");
+  const unklar = fehler || !gehoert;
+  if (unklar) {
+    ort.innerHTML = `<p>${FEHLER[fehler] || "Deine Antwort war nicht zu verstehen."} Entscheide selbst.</p>`;
+    return;
+  }
+  ort.dataset.urteil = gewusst ? "gewusst" : "nicht";
+  ort.innerHTML = `<p class="kk-urteil__gehoert">Du: „${esc(gehoert)}“</p>
+    <p><b>${gewusst ? "Gewusst" : "Nicht gewusst"}</b>${grund ? `: ${esc(grund)}` : ""}</p>`;
+  const knopf = root.querySelector(`[data-gewusst="${gewusst ? 1 : 0}"]`);
+  knopf.classList.add("knopf--haupt");
+  knopf.focus({ preventScroll: true });
+  ort.scrollIntoView({ block: "nearest" });
 }
 
 /* ───────── Abschluss ───────── */
@@ -380,6 +490,9 @@ root.addEventListener("click", (event) => {
   if ("los" in d) starteRunde();
   else if ("stoff" in d) oeffneFenster();
   else if ("um" in d || ziel.classList.contains("kk-vorne")) void umdrehen();
+  else if ("sprich" in d) void sprich();
+  else if ("sprichFertig" in d) void sprichFertig();
+  else if ("sprichAb" in d) { brichAufnahmeAb(); root.querySelector("[data-fuss]").innerHTML = fussVorne(); fokusVorne(); }
   else if ("gewusst" in d) antworte(d.gewusst === "1");
   else if ("startZurueck" in d) zeigeStart();
   else if ("proto" in d) proto(d.proto);
@@ -393,7 +506,7 @@ root.addEventListener("change", (event) => {
   zeigeStartkarte();
 });
 
-// Tasten: Leertaste dreht um (der Knopf hat den Fokus), danach 1 = nicht gewusst, 2 = gewusst
+// Tasten: Leertaste drückt den Hauptknopf (er hat den Fokus), danach 1 = nicht gewusst, 2 = gewusst
 document.addEventListener("keydown", (event) => {
   if (!runde || event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.("input, textarea")) return;
   if (event.key === "1" || event.key === "2") antworte(event.key === "2");
@@ -407,6 +520,7 @@ try {
   await lade(new URLSearchParams(location.search).get("stoff") || speicher.stoff || STANDARD);
   if (!checks.length) await lade(STANDARD);
   zeigeStart();
+  void zugang().then((stand) => { sprechen = stand; zeigeSprechhinweis(); });
 } catch (e) {
   console.error(e);
   zeige('<p class="module-status">Die Karten ließen sich nicht laden. Prüf deine Verbindung und lade die Seite neu.</p>');

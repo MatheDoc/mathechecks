@@ -223,6 +223,7 @@ Kurze Abfrage quer durch eine Stoffauswahl, nah an der Logik des heutigen Flashc
 - **Wiederholung mit Abstand auf Ebene des Checks**, nicht je Karte (keine Lernkartei-Fächer): Die Karten kommen bevorzugt aus fälligen oder unsicheren Checks (siehe Meine Checks).
 - **Die Karte wächst mit** (2026-12-30, im Prototyp): Wiederholt wird der Check, und mit jeder geschafften Runde wechselt die Art der Karten: Wissen (Recall, Begriffsfragen aus dem Test), Anwenden (Testfragen mit wechselnden Zahlen), Fehler finden (Behauptungen aus Feynman, falsche Testantworten zum Richtigstellen), danach gemischt. Regeln und Zahlen: `karteikarten/README.md`.
 - **Entschieden 2026-12-30:** nur Selbsteinschätzung, keine Antwortauswahl; Testfragen, die ihre Auswahl brauchen, werden markiert und weggelassen, nicht umformuliert; Überschneidungen von Test und Recall werden hingenommen; Plattformdesign ohne Werkzeugleiste und ohne Check- und Modulwahl; keine Quote.
+- **Sprechen** (2027-01-02, im Prototyp): Die Antwort lässt sich laut geben, eine KI schlägt „gewusst“ oder „nicht gewusst“ vor, entschieden wird weiter selbst. Regeln: `karteikarten/README.md`, „Sprechen“.
 - **Vorschlag, offen:** Der Stand gehört zum Check, nicht zur Auswahl. `/karteikarten/` zeigt alles Fällige und nimmt freie Auswahlen und Links an, Meine Checks nur das Fällige der eigenen Auswahl.
 - **Anbindung an die Module** über den Abschluss: Arbeitsliste mit gezieltem Schritt für Checks mit vielen „wusste ich nicht“.
 

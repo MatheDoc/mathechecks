@@ -32,9 +32,9 @@ Weitere Informationen zur Datenverarbeitung der Anbieter finden Sie unter:
 
 ### 4. KI-gestützte Auswertung von Antworten
 
-Angemeldete Nutzerinnen und Nutzer können in den Modulen Recall und Feynman ihre frei formulierten Antworten und Erklärungen automatisch bewerten lassen. Hierfür wird die Gemini API von Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, verwendet.
+Angemeldete Nutzerinnen und Nutzer können in den Modulen Recall und Feynman ihre frei formulierten Antworten und Erklärungen sowie bei den Karteikarten ihre gesprochenen Antworten automatisch bewerten lassen. Hierfür wird die Gemini API von Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, verwendet.
 
-An Google wird der eingegebene Antworttext übermittelt. Kontodaten wie E-Mail-Adresse, Benutzername oder technische Benutzerkennungen werden nicht übermittelt.
+An Google wird der eingegebene Antworttext übermittelt, bei gesprochenen Antworten auf Karteikarten die Tonaufnahme, die dort in Text umgewandelt und bewertet wird. Die Aufnahme beginnt erst, wenn Sie auf „Sprechen“ tippen und der Mikrofonnutzung zustimmen; MatheChecks speichert sie nicht. Kontodaten wie E-Mail-Adresse, Benutzername oder technische Benutzerkennungen werden nicht übermittelt.
 
 Die Verarbeitung findet auf Servern von Google statt, die sich auch außerhalb der Europäischen Union, insbesondere in den USA, befinden können. Die Übermittlung stützt sich auf die Standardvertragsklauseln der Europäischen Kommission bzw. das EU-US Data Privacy Framework.
 

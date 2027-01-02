@@ -14,7 +14,7 @@ Ist-Stand der persistenten Plattform: welche Tabelle und welche RPC wofür da is
 - Alle Browserzugriffe über Supabase mit Row Level Security: Nutzer lesen nur eigene Zeilen (Session-Tabellen über `learning_sessions.user_id`).
 - Geschrieben wird ausschließlich über RPCs mit Besitzprüfung, nicht per Tabellen-CRUD aus dem Browser.
 - Rollen (`profiles.role`: `user`, `admin`) sind nicht vom Nutzer editierbar; Admin-Rechte nie aus Client-Metadaten ableiten.
-- KI-Endpunkte (`supabase/functions/recall-evaluate`, `feynman-evaluate`) sind an einen angemeldeten Nutzer gebunden und über ein Tageslimit pro Nutzer begrenzt (`user_ai_request_counters`, `consume_ai_rate_limit`).
+- KI-Endpunkte (`supabase/functions/recall-evaluate`, `feynman-evaluate`, `karte-hoeren`) sind an einen angemeldeten Nutzer gebunden und über ein Tageslimit pro Nutzer begrenzt (`user_ai_request_counters`, `consume_ai_rate_limit`).
 - Konto löschen entfernt `auth.users`; alle abhängigen Daten folgen per `on delete cascade`.
 
 ## Tabellen

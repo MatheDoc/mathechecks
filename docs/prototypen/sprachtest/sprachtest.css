@@ -1,0 +1,34 @@
+:root { --text: #1d2733; --leise: #5c6876; --linie: #d8dee5; --flaeche: #fff; --grund: #f4f6f8; --akzent: #1f5fa8; --gut: #1d7a46; --schlecht: #b3382c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grund); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+p { margin: 0 0 12px; }
+.leise { color: var(--leise); font-size: .9rem; }
+.kasten { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 10px; padding: 20px; margin: 16px 0; }
+.frage { font-size: 1.25rem; }
+.auftrag { font-weight: 600; margin: 0; }
+.live { min-height: 3em; color: var(--leise); font-style: italic; margin: 16px 0 0; }
+.warnung { border-color: var(--schlecht); }
+button, select { font: inherit; border-radius: 8px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--text); padding: 9px 16px; cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+.haupt { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+.aufnahme { background: var(--schlecht); border-color: var(--schlecht); color: #fff; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.wege { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.weg { border: 1px solid var(--linie); border-radius: 8px; padding: 14px; min-width: 0; overflow-wrap: anywhere; }
+.weg h3 { font-size: 1rem; margin: 0 0 8px; }
+.weg dl { margin: 0; }
+.weg dt { color: var(--leise); font-size: .85rem; }
+.weg dd { margin: 0 0 8px; }
+.ja { color: var(--gut); font-weight: 600; }
+.nein { color: var(--schlecht); font-weight: 600; }
+.wahl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.wahl button { padding: 4px 12px; }
+.wahl button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+.rahmen { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--flaeche); }
+th, td { border: 1px solid var(--linie); padding: 8px 12px; text-align: left; }
+@media (max-width: 620px) { .wege { grid-template-columns: 1fr; } }

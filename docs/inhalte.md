@@ -103,6 +103,7 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
   - Bedingung: Folgerung → Bedingung
   - Regel oder typischer Fehler: worum es geht → Regel (`Reihenfolge der Faktoren`)
   - Prozess-Tipps: `1. Berührpunkt`, `2. Tangentensteigung` mit `tippOrder: fixed`
+- **Doppelungen:** Innerhalb eines Checks fragt jeder Tipp etwas anderes ab. Zwischen Checks möglichst vermeiden; ein Tipp darf aber wiederkehren, wenn die Aufgaben des Checks ihn brauchen (z. B. die Formel für $\sigma$ dort, wo sie nach $n$ oder $p$ umgestellt wird).
 - Meist 2–6 Tipps. `cue` und `response` stichwortartig, keine vollständigen Sätze, kein Rechenschritt.
 - **Antwort:** beantwortet jeden Teil der Frage, ohne „bzw.“-Kürzel („Preis unter $p_G$: Nachfrageüberschuss, Preis über $p_G$: Angebotsüberschuss“), möglichst in Worten statt nur in Formeln. Mehrere richtige Antworten: die wichtigsten mit „oder“ nennen.
 - `cue` und `response` müssen auch ohne die Frage verständlich sein, denn die Werkzeugleiste zeigt nur sie. Die Antwort greift deshalb nichts auf, was nur in der Frage steht (nicht „ihr Wert ist null“, sondern „Gewinnfunktion hat bei dieser Menge den Wert null“). Probe: Stichwort und Antwort ohne die Frage lesen. Zu Allgemeines („Werte einsetzen und ausrechnen“) ist kein Tipp.

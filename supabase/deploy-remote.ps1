@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [string]$SupabaseExe = (Join-Path $env:USERPROFILE "bin\supabase.exe"),
-  [string[]]$FunctionNames = @("recall-evaluate", "feynman-evaluate"),
+  [string[]]$FunctionNames = @("recall-evaluate", "feynman-evaluate", "karte-hoeren"),
   [Parameter(ValueFromRemainingArguments = $true)]
   [string[]]$DbPushArgs
 )

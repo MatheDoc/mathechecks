@@ -7,6 +7,7 @@ Lernformat unter `/karteikarten/`, Stand 2026-12-30: Prototyp, zum Ausprobieren 
 | `index.html` | Seite (Layout `shell`) mit dem Fenster „Stoff ändern“; die Liste darin ist `_includes/stoffliste.html` (gemeinsam mit der Spielhalle) |
 | `logik.js` | Regeln ohne Oberfläche: Karten eines Checks, Stufen und Abstände, Zusammenstellung und Auswertung einer Runde |
 | `karteikarten.js` | Start, Runde, Abschluss; lädt Checks, Testfragen und Behauptungen zur Laufzeit |
+| `sprache.js` | gesprochene Antworten: Zugang, Aufnahme mit Lautstärke, Aufruf der Auswertung |
 | `karteikarten.css` | nur Ergänzungen zu `cards.css`, `knopf.css`, `modul-abschluss.css` |
 
 **Stoff:** alle Lernbereiche (seit 2027-01-01), wählbar über „Stoff ändern“ oder als Link `?stoff=…` wie in der Spielhalle (`/karteikarten/?stoff=zufallsgroessen:1-5`). Der Link geht vor, sonst gilt der zuletzt gewählte Stoff, beim ersten Besuch die Binomialverteilung. Die Haken auf der Seite nehmen Checks nur vorübergehend aus der Runde. Der Stand gehört zum Check und bleibt bei jedem Wechsel erhalten.
@@ -29,6 +30,16 @@ Wiederholt wird der Check, nicht die Karte.
 - **Abschluss:** eine Empfehlung für den Check, bei dem in den letzten drei Runden am meisten fehlte: Wissen → Warm-Up (sonst Recall), Anwenden → Training, Fehler finden → Feynman.
 - **Rückseite:** oben noch einmal die Frage, mittig die Antwort, unten klein Lernbereich und Check mit Link zum Abschnitt im Skript (neuer Tab). Kein Beispiel auf der Karte.
 - **Auswahlfragen** („Welche Aussage …“) erkennt der Prototyp am Wortlaut (`NUR_MIT_AUSWAHL`, 55 von 1 360). Später ein Feld `karte: false` in den Testdaten.
+
+## Sprechen
+
+- **Nur mit Konto.** Auf jeder Karte stehen „Umdrehen“ und „Sprechen“ nebeneinander; Hauptknopf ist der zuletzt benutzte Weg. Deshalb gibt es keine Einstellung.
+- **Ablauf:** sprechen, „Fertig“, die Karte dreht sich sofort um, das Urteil kommt nach. Es ist ein Vorschlag: Der passende Knopf wird zum Hauptknopf, entschieden wird selbst. Bei Stille, Ausfall oder erreichtem Limit gilt die Selbsteinschätzung.
+- **Anzeige beim Sprechen:** Balken nach Lautstärke, kein Live-Text. Das Mikrofon ist nur während der Antwort offen, höchstens 60 Sekunden.
+- **Auswertung:** `supabase/functions/karte-hoeren`, zwei Aufrufe: Gemini schreibt mit, ohne die Karte zu kennen, dann bewertet es den Text. Nicht zusammenlegen, sonst schreibt das Modell die Lösung auf, obwohl etwas Falsches gesagt wurde. Andere fachlich richtige Wege zählen, außer die Frage schreibt den Weg vor.
+- **Limit:** 200 Antworten am Tag je Nutzer (Bereich `karte_hoeren`, in der Funktion gesetzt, keine Migration nötig).
+- **Zugang und Einwilligung** wie bei Recall und Feynman: Konto ab 16, keine zusätzliche Abfrage (Entscheidung 2027-01-02). Aufnahmen stehen in der Datenschutzerklärung unter „KI-gestützte Auswertung“.
+- **Hochladen:** `supabase functions deploy karte-hoeren` oder `supabase/deploy-remote.ps1`. Auch die lokale Vorschau nutzt die hochgeladene Funktion.
 
 ## Nur im Prototyp
 

@@ -85,7 +85,7 @@ Windows-Hinweis für dieses Repo:
 - Auf diesem Rechner liegt die CLI aktuell unter `C:\Users\fue\bin\supabase.exe` (v3.6.0, Update von Hand aus dem GitHub-Release) und nicht im globalen `PATH`.
 - Für verlässliche Remote-Deploys gibt es deshalb zusätzlich das Repo-Skript `supabase/deploy-remote.ps1`.
 - Typischer Aufruf: `& .\supabase\deploy-remote.ps1`
-- Das Skript spielt zuerst offene Datenbankmigrationen ein und deployt danach die Edge Functions `recall-evaluate` und `feynman-evaluate`.
+- Das Skript spielt zuerst offene Datenbankmigrationen ein und deployt danach die Edge Functions `recall-evaluate`, `feynman-evaluate` und `karte-hoeren`.
 - Liegt die CLI nicht unter dem Standardpfad des angemeldeten Windows-Benutzers, wird sie explizit angegeben: `& .\supabase\deploy-remote.ps1 -SupabaseExe "C:\Pfad\zu\supabase.exe"`.
 
 Wichtig:

@@ -1,0 +1,92 @@
+[
+  {
+    "check_id": "finanzmathematik__rentenrechnung__04",
+    "frage": "Wie lautet die Formel für den nachschüssigen Rentenendwert?",
+    "antwort": "$R_n = \\frac{r \\cdot (q^n - 1)}{q - 1}$",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "stochastik__zufallsgroessen__04",
+    "frage": "Welche Gleichung gilt für den Gewinn bei einem fairen Spiel?",
+    "antwort": "Erwartungswert des Gewinns ist null: $E(X)=0$",
+    "auftrag": "falsch"
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__02",
+    "frage": "Wofür steht $1-p$ in der Bernoulli-Formel?",
+    "antwort": "Nietenwahrscheinlichkeit pro Versuch",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__03",
+    "frage": "Wie berechnest du die Wahrscheinlichkeit für mindestens $k$ Treffer?",
+    "antwort": "$P(X\\geq k)=1-P(X\\leq k-1)$",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "analysis__quadratische-funktionen__03",
+    "frage": "Wie lautet die faktorisierte Form zu den Nullstellen $x_1$ und $x_2$?",
+    "antwort": "$f(x)=a(x-x_1)(x-x_2)$",
+    "auftrag": "falsch"
+  },
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__02",
+    "frage": "Wie lautet die Pfadmultiplikationsregel?",
+    "antwort": "Wahrscheinlichkeiten entlang des Pfades multiplizieren, ergibt die Pfadendwahrscheinlichkeit",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__03",
+    "frage": "Wann ist das Matrizenprodukt $A \\cdot B$ definiert?",
+    "antwort": "Spaltenanzahl von $A$ = Zeilenanzahl von $B$",
+    "auftrag": "falsch"
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__03",
+    "frage": "Was bedeutet $P(X\\leq k)$ bei einer Binomialverteilung?",
+    "antwort": "Wahrscheinlichkeit für höchstens $k$ Treffer",
+    "auftrag": "falsch"
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__07",
+    "frage": "Was ist die Standardabweichung einer Binomialverteilung?",
+    "antwort": "Maß für die Schwankung der Trefferanzahl: $\\sigma=\\sqrt{n\\cdot p\\cdot (1-p)}$",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__10",
+    "frage": "Wie lautet die hinreichende Bedingung für Wendestellen von $f$?",
+    "antwort": "$f''(x)=0$ und $f^{\\prime\\prime\\prime}(x)\\neq 0$",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "finanzmathematik__rentenrechnung__06",
+    "frage": "Wie berechnest du den Barwert einer Einmalzahlung?",
+    "antwort": "$K_0 = \\frac{K_n}{q^n}$",
+    "auftrag": "weissnicht"
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__07",
+    "frage": "Für eine Binomialverteilung gilt \\(n=25\\), \\(\\mu=5\\). Wie groß ist \\(p\\)?",
+    "antwort": "\\(0{,}2\\)",
+    "auftrag": "falsch"
+  },
+  {
+    "check_id": "analysis__quadratische-funktionen__03",
+    "frage": "Wie lautet die Scheitelpunktform zum Scheitelpunkt $S(d\\mid e)$?",
+    "antwort": "$f(x)=a(x-d)^2+e$",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__02",
+    "frage": "Eine Gerade hat die Steigung \\(-3\\) und schneidet die y-Achse bei \\(1\\). Gib ihre Gleichung an.",
+    "antwort": "\\(g(x)=-3x+1\\)",
+    "auftrag": "richtig"
+  },
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__03",
+    "frage": "Wie berechnest du einen Eintrag des Matrizenprodukts $A \\cdot B$?",
+    "antwort": "Zeile von $A$ mal Spalte von $B$",
+    "auftrag": "richtig"
+  }
+]

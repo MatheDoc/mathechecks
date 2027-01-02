@@ -28,6 +28,17 @@
     line-height: 1.45;
 }
 
+.kk-sprechhinweis {
+    margin: 12px 0 0;
+    color: var(--text-dim);
+    font-size: .92rem;
+    line-height: 1.5;
+}
+
+.kk-sprechhinweis a {
+    color: var(--accent);
+}
+
 .kk-stoff {
     display: flex;
     align-items: center;
@@ -440,6 +451,94 @@
 
     .kk-hinten .kk-frage {
         font-size: 1rem;
+    }
+}
+
+/* ── Sprechen ── */
+.kk-buehne .check-card__fuss > .kk-hoert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Fünf Balken wachsen mit der Stimme (--pegel von 0 bis 1, sprache.js) */
+.kk-pegel {
+    --pegel: 0;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 32px;
+}
+
+.kk-pegel i {
+    --hub: 1;
+    width: 5px;
+    height: calc(6px + 26px * var(--pegel) * var(--hub));
+    border-radius: 3px;
+    background: var(--accent);
+    transition: height 70ms linear;
+}
+
+.kk-pegel i:nth-child(odd) {
+    --hub: .7;
+}
+
+.kk-pegel i:nth-child(1),
+.kk-pegel i:nth-child(5) {
+    --hub: .4;
+}
+
+.kk-buehne .check-card__fuss:has(> .kk-meldung, > .kk-hoert) {
+    flex-wrap: wrap;
+}
+
+.kk-meldung {
+    flex: 1 0 100%;
+    margin: 0;
+    color: var(--rose);
+    font-size: .92rem;
+    text-align: center;
+}
+
+/* Was die KI gehört hat und vorschlägt. Die Mindesthöhe hält die Karte ruhig, wenn das Urteil eintrifft */
+.kk-urteil {
+    display: grid;
+    align-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-height: 76px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-dim);
+    line-height: 1.45;
+}
+
+.kk-urteil b {
+    color: var(--text);
+}
+
+.kk-urteil[data-urteil="gewusst"] b {
+    color: var(--green);
+}
+
+.kk-urteil[data-urteil="nicht"] b {
+    color: var(--rose);
+}
+
+.kk-seite .kk-urteil__gehoert {
+    color: var(--text);
+}
+
+@media (max-width: 480px) {
+    .kk-buehne .check-card__fuss > .kk-hoert {
+        flex: 1 0 100%;
+        justify-content: center;
     }
 }
 
