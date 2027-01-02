@@ -1,0 +1,35 @@
+id: waldkante-ha7-kantine
+kurz: Kantine
+teil: A
+aehnlich: [waldkante-ha2-busspur]
+firma: false
+einleitung: |
+  In einer Kantine werden bisher 40 % der Menüs nicht ganz aufgegessen. Seit Kurzem sind die Portionen kleiner. Die Leitung vermutet, dass der Anteil gesunken ist, und untersucht 25 zufällig ausgewählte Menüs. $X$ ist die Anzahl der nicht ganz aufgegessenen Menüs und wird als binomialverteilt angenommen. Die Tabelle zeigt Werte von $P(X\leq k)$ für $n=25$ und $p=0{,}4$.
+
+  $$
+  \begin{array}{c|ccccccc}
+  k&2&3&4&5&6&7&8\\ \hline
+  P(X\leq k)&0{,}000&0{,}002&0{,}009&0{,}029&0{,}074&0{,}154&0{,}274
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 2
+    afb: I
+    text: |
+      Geben Sie die Nullhypothese und die Gegenhypothese für einen Test an, der die Vermutung der Leitung bestätigen kann.
+    loesung: |
+      $H_0\colon p\geq0{,}4$, auch richtig: $p=0{,}4$ (1 P)
+
+      $H_1\colon p<0{,}4$ (1 P)
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 3
+    afb: II
+    text: |
+      Bestimmen Sie für ein Signifikanzniveau von 5 %, bei welchen Werten von $X$ die Leitung von einem gesunkenen Anteil ausgeht.
+    loesung: |
+      Gesucht ist das größte $k$ mit $P(X\leq k)\leq0{,}05$. (1 P)
+
+      $P(X\leq5)\approx0{,}029\leq0{,}05$ und $P(X\leq6)\approx0{,}074>0{,}05$ (1 P)
+
+      Sind höchstens 5 der 25 Menüs nicht ganz aufgegessen, geht die Leitung von einem gesunkenen Anteil aus. (1 P)

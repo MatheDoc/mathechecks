@@ -1,0 +1,37 @@
+id: waldkante-fb32-ersatzteile
+kurz: Rücklage für Ersatzteile
+teil: B
+aehnlich: [waldkante-fb4-zinseszinsformel]
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH legt Geld für Ersatzteile an. Die Zinsen bleiben auf dem Konto.
+teilaufgaben:
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 2
+    afb: I
+    text: |
+      In 6 Jahren sollen 75 000 € bereitstehen. Der Zinssatz beträgt 2,7 %. Berechnen Sie, welcher Betrag dafür heute angelegt werden muss.
+    loesung: |
+      $K_0=\frac{75\,000}{1{,}027^6}$ (1 P)
+
+      $K_0\approx63\,920{,}27$ € (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 2
+    afb: I
+    text: |
+      Aus 60 000 € sollen in 5 Jahren 70 000 € werden. Berechnen Sie den nötigen Zinssatz.
+    loesung: |
+      $60\,000\cdot q^5=70\,000$ (1 P)
+
+      $q=\sqrt[5]{\frac{70\,000}{60\,000}}\approx1{,}0313$, der Zinssatz beträgt etwa 3,13 %. (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 3
+    afb: II
+    text: |
+      64 000 € werden mit 3,1 % verzinst. Bestimmen Sie, nach wie vielen vollen Jahren erstmals mindestens 90 000 € auf dem Konto sind.
+    loesung: |
+      $64\,000\cdot1{,}031^n=90\,000$ (1 P)
+
+      $n=\log_{1{,}031}\left(\frac{90\,000}{64\,000}\right)\approx11{,}17$ (1 P)
+
+      Nach 12 Jahren sind es erstmals mindestens 90 000 €. (1 P)

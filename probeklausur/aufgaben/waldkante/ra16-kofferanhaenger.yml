@@ -1,0 +1,31 @@
+id: waldkante-ra16-kofferanhaenger
+kurz: Kofferanhänger
+teil: A
+firma: kurz
+einleitung: |
+  Auf dem Markt für Kofferanhänger gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-x^2+a\qquad\text{und}\qquad p_A(x)=x^2+2x+10.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Der Parameter $a$ ist größer als 10.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 2
+    afb: I
+    text: |
+      Erklären Sie die Bedeutung von $a$ im Sachzusammenhang.
+    loesung: |
+      Es gilt $p_N(0)=a$. (1 P)
+
+      $a$ ist der Höchstpreis: Zu diesem Preis wird nichts mehr nachgefragt. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    afb: II
+    text: |
+      Im Marktgleichgewicht werden 4 ME verkauft. Bestimmen Sie $a$.
+    loesung: |
+      Gleichgewichtspreis: $p_A(4)=16+8+10=34$ GE/ME (1 P)
+
+      $p_N(4)=34$: $-16+a=34$ (1 P)
+
+      $a=50$ (1 P)

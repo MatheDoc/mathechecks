@@ -9,39 +9,38 @@ einleitung: |
 
   Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
 teilaufgaben:
-  - checks: [analysis__marktgleichgewicht-grundlagen__02, analysis__marktgleichgewicht-grundlagen__03]
-    punkte: 6
-    afb: II
-    text: |
-      Prüfen Sie die folgenden Aussagen.
-
-      (1) „Selbst wenn die Taschen verschenkt würden, würden höchstens 95 ME nachgefragt.“
-
-      (2) „Bei einem Preis von 40 GE/ME fehlen auf dem Markt mehr als 50 ME.“
-
-      (3) „Im Marktgleichgewicht nehmen alle Hersteller zusammen mehr als 5 000 GE ein.“
-    loesung: |
-      (1) Sättigungsmenge: $-0{,}5x+95=0$, also $x=190$ ME (1 P)
-
-      Die Aussage ist falsch, 95 GE/ME ist der Höchstpreis. (1 P)
-
-      (2) Nachgefragt werden 110 ME, angeboten etwa 56,67 ME. (1 P)
-
-      Es fehlen etwa 53,33 ME, die Aussage ist richtig. (1 P)
-
-      (3) $-0{,}5x+95=0{,}3x+23$, also $x_G=90$ ME und $p_G=50$ GE/ME (1 P)
-
-      Der Umsatz beträgt $90\cdot50=4\,500$ GE, die Aussage ist falsch. (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__02]
     punkte: 4
     afb: II
     text: |
-      Der Stoff für die Taschen wird teurer. Deshalb verlangen die Hersteller für jede Menge 8 GE/ME mehr als bisher. Untersuchen Sie, ob auch der Gleichgewichtspreis um 8 GE/ME steigt.
+      Jemand sagt: „Im Marktgleichgewicht nehmen alle Hersteller zusammen mehr als 5 000 GE ein.“ Prüfen Sie diese Aussage.
     loesung: |
-      Bisher: $-0{,}5x+95=0{,}3x+23$ ergibt $x_G=90$ ME und $p_G=50$ GE/ME. (1 P)
+      $-0{,}5x+95=0{,}3x+23$ (1 P)
 
+      $x_G=90$ ME (1 P)
+
+      $p_G=50$ GE/ME (1 P)
+
+      Der Umsatz beträgt $90\cdot50=4\,500$ GE, die Aussage ist falsch. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 3
+    afb: II
+    text: |
+      Jemand sagt: „Bei einem Preis von 40 GE/ME fehlen auf dem Markt mehr als 50 ME.“ Prüfen Sie diese Aussage.
+    loesung: |
+      Nachfrage: $-0{,}5x+95=40$ ergibt $x=110$ ME. (1 P)
+
+      Angebot: $0{,}3x+23=40$ ergibt $x\approx56{,}67$ ME. (1 P)
+
+      Es fehlen etwa 53,33 ME, die Aussage ist richtig. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__02]
+    punkte: 3
+    afb: II
+    text: |
+      Der Stoff für die Taschen wird teurer. Deshalb verlangen die Hersteller für jede Menge 8 GE/ME mehr als bisher. Untersuchen Sie, ob auch der Gleichgewichtspreis um 8 GE/ME steigt.
+    loesung: |
       Neue Angebotsfunktion: $0{,}3x+31$ (1 P)
 
-      $-0{,}5x+95=0{,}3x+31$ ergibt $x_G=80$ ME und $p_G=55$ GE/ME. (1 P)
+      $-0{,}5x+95=0{,}3x+31$ ergibt $x_G=80$ ME und $p_G=55$ GE/ME. (1 P)
 
-      Der Gleichgewichtspreis steigt nur um 5 GE/ME, weil bei höheren Preisen weniger Taschen gekauft werden. (1 P)
+      Bisher beträgt der Gleichgewichtspreis 50 GE/ME. Er steigt also nur um 5 GE/ME, weil bei höheren Preisen weniger Taschen gekauft werden. (1 P)

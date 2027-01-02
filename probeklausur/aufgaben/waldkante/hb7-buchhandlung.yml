@@ -1,0 +1,27 @@
+id: waldkante-hb7-buchhandlung
+kurz: Buchhandlung
+teil: B
+firma: false
+einleitung: |
+  Ein Verlag gibt an, dass höchstens 4 % seiner Bücher beschädigt ankommen. Eine Buchhandlung prüft 120 zufällig ausgewählte Bücher. Sind mindestens 9 davon beschädigt, beschwert sie sich beim Verlag. Die Anzahl der beschädigten Bücher wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    afb: I
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass sich die Buchhandlung beschwert, obwohl genau 4 % der Bücher beschädigt ankommen.
+    loesung: |
+      Gesucht ist $P(X\geq9)$ für $n=120$ und $p=0{,}04$. (1 P)
+
+      $P(X\geq9)=1-P(X\leq8)\approx0{,}0521$, also etwa 5,2 % (1 P)
+  - checks: [stochastik__hypothesentests__03]
+    punkte: 3
+    afb: III
+    text: |
+      Tatsächlich kommen mehr als 4 % der Bücher beschädigt an. Die Wahrscheinlichkeit, dass sich die Buchhandlung trotzdem nicht beschwert, beträgt 10 %. Bestimmen Sie den tatsächlichen Anteil der beschädigten Bücher.
+    loesung: |
+      Sie beschwert sich nicht, wenn höchstens 8 Bücher beschädigt sind. (1 P)
+
+      Ansatz: $P(X\leq8)=0{,}1$ für $n=120$ und unbekanntes $p$ (1 P)
+
+      Der Rechner liefert $p\approx0{,}106$, also etwa 10,6 %. (1 P)

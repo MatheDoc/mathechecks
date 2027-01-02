@@ -1,0 +1,59 @@
+id: waldkante-sb10-rang-und-parameter
+kurz: Rang und Parameter
+teil: B
+aehnlich: [waldkante-sa5-rang-und-loesungen]
+firma: false
+einleitung: |
+  Untersucht werden Gleichungssysteme mit den drei Unbekannten $x_1$, $x_2$ und $x_3$.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 4
+    afb: I
+    text: |
+      Zwei Gleichungssysteme wurden auf Stufenform gebracht:
+
+      $$
+      (1)\ \left(\begin{array}{ccc|c} 1 & 2 & 0 & 3 \\ 0 & 1 & 4 & 2 \\ 0 & 0 & 0 & 0 \end{array}\right)
+      \qquad
+      (2)\ \left(\begin{array}{ccc|c} 1 & -1 & 3 & 2 \\ 0 & 2 & 1 & 4 \\ 0 & 0 & 0 & 5 \end{array}\right)
+      $$
+
+      Bestimmen Sie jeweils mit dem Rangkriterium die Anzahl der Lösungen.
+    loesung: |
+      (1) $\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2$ (1 P)
+
+      Der Rang ist kleiner als die Anzahl 3 der Unbekannten, es gibt unendlich viele Lösungen. (1 P)
+
+      (2) $\operatorname{rg}(A)=2$ und $\operatorname{rg}(A\mid y)=3$ (1 P)
+
+      Die Ränge sind verschieden, es gibt keine Lösung. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 2
+    afb: I
+    text: |
+      Gegeben ist das Gleichungssystem
+
+      $$
+      \begin{array}{rcrcrcr}
+      x_1 & + & x_2 & + & x_3 & = & 4 \\
+      x_1 & + & 2x_2 & + & 3x_3 & = & 7 \\
+      2x_1 & + & 3x_2 & + & rx_3 & = & 12
+      \end{array}
+      $$
+
+      mit einer reellen Zahl $r$. Lösen Sie es für $r=5$.
+    loesung: |
+      Dritte Gleichung: $2x_1+3x_2+5x_3=12$, damit das Gleichungssystem in den Rechner eingeben (1 P)
+
+      $x_1=2$, $x_2=1$ und $x_3=1$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 3
+    afb: II
+    text: |
+      Bestimmen Sie, für welchen Wert von $r$ dieses Gleichungssystem keine Lösung hat.
+    loesung: |
+      Dritte Gleichung minus erste minus zweite: $(r-4)\cdot x_3=1$ (1 P)
+
+      Für $r=4$ ergibt sich $0=1$. (1 P)
+
+      Nur für $r=4$ gibt es also keine Lösung. (1 P)

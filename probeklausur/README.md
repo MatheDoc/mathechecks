@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 505 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-02: 544 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -71,8 +71,8 @@ Ablauf:
 
 Stand 2027-01-01. Nicht ohne Rückfrage umsetzen:
 
-- **Sichtung durch den Fachautor** (2027-01-01): 25 Urteile ausgewertet (8-mal „passt“, 11-mal „eher schwer“, 6-mal „zu schwer“), Regeln unter „Aus der Sichtung“, die 25 Aufgaben sind danach überarbeitet. Der übrige Bestand bleibt (2027-01-02): nichts löschen, schwere Aufgaben nicht umbauen. Nur Teilaufgaben mit zu vielen Fragen aufteilen oder kürzen. **Offen, beim Lesen des ganzen Bestands gefunden:** `b2` d, `b4` c, `da20` a, `db10` c, `eb11` c, `eb7` b, `eb8` a, `eb9` d, `fb15` a, `fb17` a, `fb4` d, `fb6` c, `gb3` a, `gb5` a, `ha2` b, `lb7` e, `lb9` c, `nb5` a, `qa9` b, `qb12` c, `ra11` a, `rb2` a, `sa9` a, `sb7` a, `sb7` b, `sb8` a, `tb1` a, `tb1` d, `tb5` c, `tb8` a, `tb8` d, `vb7` d, `wb10` c, `yb7` a.
-- **Anforderungsbereiche** (2027-01-02): jede Teilaufgabe hat ein Feld `afb`, `anspruch` ist entfallen (siehe „Anforderungsbereiche“). **Offen:** leichte Teilaufgaben ergänzen, wo sie fehlen (Spalte „ohne leichte Teilaufgabe“ im Bedarf; nicht bei Checks, die von sich aus mehr verlangen); danach die Auswahl im Browser auf eine ausgewogene Mischung achten lassen und die Anteile anzeigen.
+- **Sichtung durch den Fachautor** (2027-01-01): 25 Urteile ausgewertet (8-mal „passt“, 11-mal „eher schwer“, 6-mal „zu schwer“), Regeln unter „Aus der Sichtung“, die 25 Aufgaben sind danach überarbeitet. Der übrige Bestand bleibt (2027-01-02): nichts löschen, schwere Aufgaben nicht umbauen. 34 Teilaufgaben mit zu vielen Fragen sind aufgeteilt oder gekürzt.
+- **Leichte Aufgaben** (2027-01-02): 39 kurze Aufgaben mit leichtem Einstieg ergänzt (höchste Nummern je Lernbereich, z. B. `va20`, `kb12`, `fb30` bis `fb35`), Abnahme offen. Ohne leichte Teilaufgabe bleiben zwölf Fälle, deren Check von sich aus mehr verlangt (Spalte im Bedarf): $n$, $p$ oder $k$ bestimmen, Funktionen aus Bedingungen aufstellen, schwierige Fälle bei Wendestellen, zulässiger Bereich.
 - **Reihenfolge ändern:** Idee, ganze Aufgaben innerhalb eines Teils mit Pfeilen zu verschieben. Noch nicht entschieden.
 - **Breite Auswahl:** Bei sehr vielen gewählten Checks fallen ganze Lernbereiche weg. Idee: jeden gewählten Lernbereich möglichst einmal berücksichtigen.
 - **Neuer Haken verwirft Handänderungen** (ausgetauschte, entfernte, hinzugefügte Aufgaben). Der Fachautor lässt das vorerst so.
@@ -94,6 +94,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Matrizenrechnung: neue Aussage in `ta12` b), neue Fragen in `ta15` b), `tb8` c), `tb10` b); neue Punkte in `tb10` a) und b); ergänzte Lösungswege in `ta9` bis `ta14`, `tb8`, `tb9`
 - Tilgungsrechnung: neue Zahlen in `fb21` a), `fb23` a); neue oder gekürzte Fragen in `fb17` b), `fb21` c), `fb23` a); Kontrollergebnis in `fb17` b) entfallen; neue Formulierungen in `fb19` b) und c); neue Punkte in `fb20` b); ergänzte Lösungswege in `fb17`, `fb18`, `fb20` bis `fb23`
 - Rentenrechnung: neue Zahlen in `fb26` b) und c); neue Formulierungen in `fb26` d), `fb27` b), `fb28`, `fb29` b); neue Punkte in `fb26` b) und d), `fb27` b), `fb29` c); ergänzte Lösungswege in `fb24`, `fb26` bis `fb29`
+- Leichte Aufgaben und entzerrte Teilaufgaben vom 2027-01-02 (unabhängig geprüft, danach noch geändert): neue Zahlen oder Inhalte in `va20` b), `wa15`, `hb6`, `ka19`, `ka20`, `kb12`, `rb11`, `db14`, `db15` c), `fb30`, `qb12` d); Kontrollergebnisse in `fb17`, `rb10`, `nb5`, `eb8`, `vb7`; Reihenfolge in `b2`
 - Nach der Sichtung (geänderte Aufgaben unabhängig geprüft, danach noch geändert): Einleitung in `b10`; `lb5` jetzt fest, mit Kontrollergebnis; Formulierungen in `mb8` c), `vb8` d), `hb3` a); Lösungen in `wb7` b), `nb9` b) und c), `lb5` c)
 - Zufallsgrößen: neue Lücke in `xb9` a); neue Punkte in `xb8` b) und c); neue Formulierungen in `xa8` b), `xa9`, `xa10` b), `xb8`; ergänzte Lösungswege in `xa7`, `xa8`, `xb8`, `xb9`
 
@@ -139,6 +140,8 @@ Jede Teilaufgabe hat genau einen Bereich. Lesart des Fachautors: I = leicht, II 
 - **I: bekanntes Verfahren direkt anwenden.** Alle Werte stehen da, der Weg ist sofort klar, auch bei 4 bis 5 Punkten: Nullstellen, Extrempunkte oder stärkste Zunahme einer gegebenen Funktion, gewinnmaximale Menge, kurzfristige Preisuntergrenze, einfache Binomialwahrscheinlichkeiten, Vier-Felder-Tafel aus gegebenen Werten, ein Matrixprodukt.
 - **II: Zusammenhänge herstellen.** Geübte Verfahren auswählen, verbinden oder auf einen Text übertragen: Funktionsgleichung aus Bedingungen, Entscheidungsregel, einfache Umkehraufgaben, Ergebnis berechnen und deuten, zwei berechnete Angebote vergleichen.
 - **III: selbst einen Weg finden, verallgemeinern, beurteilen.** Zwischenziel ohne Hinweis finden, Parameterbereich über eine selbst gefundene Bedingung, $n$ oder $p$ zu einer vorgegebenen Wahrscheinlichkeit, allgemein begründen, Gegenbeispiel, eigene Zielfunktion.
+- **Auswahl:** `zusammenstellen.js` und `bauen.py` streben nach Punkten etwa 30/50/20 an (`LEICHT`, `SCHWER`, `MISCHUNG`). Pflicht, Zeit und fehlende Checks zählen mehr. Die Seite zeigt die erreichten Anteile als leicht, mittel, schwer.
+- **Finanzmathematik:** Orientierung gibt eine Originalprüfung im privaten Repo (`muster-pruefungen/`, Index `_themen.json`). Kennwerte: knapper Ton, eine Frage je Teilaufgabe, 2 bis 6 Punkte, überwiegend II. Zeilen eines Tilgungsplans aufstellen ist I, eine einzelne Renten- oder Barwertaufgabe aus einem Text oft schon II, Gleichwertigkeit herstellen III. Inhalte daraus nie in dieses Repo übernehmen.
 - **Nicht entscheidend:** Operator, Punkte und Rechenlänge. Ein Kontrollergebnis senkt den Bereich. Bei mehreren Bereichen zählt der mit den meisten Punkten, bei Gleichstand der höhere.
 - **Originale zum Vergleich** (1 403 Teilaufgaben, nach Punkten): Grundkurs 30/49/22, Leistungskurs 25/46/29. Gleichartige Aufgaben sind auch amtlich verschieden eingestuft. In zwei Blindtests mit je 90 Originalen traf der Maßstab 51 und 48 genau, je 89 auf höchstens eine Stufe: Der einzelne Wert ist ein Anhalt, verlässlicher ist die Mischung.
 

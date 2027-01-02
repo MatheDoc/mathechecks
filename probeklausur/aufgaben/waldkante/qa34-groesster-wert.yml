@@ -1,0 +1,29 @@
+id: waldkante-qa34-groesster-wert
+kurz: Größter Wert gesucht
+teil: A
+firma: false
+einleitung: |
+  In zwei Situationen wird eine Größe durch eine quadratische Funktion beschrieben.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 3
+    afb: I
+    text: |
+      Eine Schülerfirma verkauft Notizbücher. Beim Preis $x$ (in €) beträgt ihr Gewinn $G(x)=-2x^2+20x-32$ (in €). Bestimmen Sie den Preis mit dem größten Gewinn und diesen Gewinn.
+    loesung: |
+      Scheitelstelle: $x_S=-\frac{20}{2\cdot(-2)}=5$ (1 P)
+
+      Wegen $-2<0$ ist der Graph nach unten geöffnet, der Gewinn ist beim Preis von 5 € am größten. (1 P)
+
+      $G(5)=-50+100-32=18$, der größte Gewinn beträgt 18 €. (1 P)
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 3
+    afb: I
+    text: |
+      Ein Ball wird nach oben geworfen. Nach $t$ Sekunden ist er $h(t)=-5t^2+20t+1$ Meter hoch. Bestimmen Sie, wie hoch er höchstens fliegt.
+    loesung: |
+      Scheitelstelle: $t_S=-\frac{20}{2\cdot(-5)}=2$ (1 P)
+
+      Wegen $-5<0$ ist der Graph nach unten geöffnet, die Höhe ist nach 2 Sekunden am größten. (1 P)
+
+      $h(2)=-20+40+1=21$, der Ball fliegt höchstens 21 m hoch. (1 P)

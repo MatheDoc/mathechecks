@@ -1,25 +1,33 @@
 id: waldkante-fb15-pause-und-sondertilgung
 kurz: Pause und Sondertilgung
 teil: B
+fest: true
 firma: kurz
 einleitung: |
   Die Waldkante GmbH nimmt für die Lagertechnik in ihrem neuen Werk ein Annuitätendarlehen über 480 000 € auf. Der Zinssatz beträgt 4,2 %, die Laufzeit 12 Jahre und die jährliche Annuität 51 740,31 €.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__07]
-    punkte: 5
+    punkte: 3
     afb: II
     text: |
-      Angenommen, im 7. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Die Gesamtlaufzeit von 12 Jahren soll gleich bleiben. Berechnen Sie die Zahlung im 7. Jahr und die Annuität für die Jahre danach.
+      Angenommen, im 7. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Berechnen Sie die Zahlung im 7. Jahr.
+
+      [Zur Kontrolle: Die Restschuld nach 6 Jahren beträgt etwa 269 472,70 €.]
     loesung: |
       Restschuld nach 6 Jahren: $480\,000\cdot1{,}042^6-\frac{51\,740{,}31\cdot(1{,}042^6-1)}{0{,}042}$ (1 P)
 
-      $RK_6\approx269\,472{,}70$ € (1 P)
+      $RK_6\approx269\,472{,}70$ € (1 P)
 
-      Zahlung im 7. Jahr: $0{,}042\cdot269\,472{,}70\approx11\,317{,}85$ € (1 P)
-
+      Zahlung im 7. Jahr: $0{,}042\cdot269\,472{,}70\approx11\,317{,}85$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 2
+    afb: II
+    text: |
+      Trotz der ausgesetzten Tilgung im 7. Jahr soll das Darlehen nach insgesamt 12 Jahren getilgt sein. Berechnen Sie die Annuität für die Jahre danach.
+    loesung: |
       Die Restschuld bleibt im 7. Jahr gleich, danach sind es noch 5 Jahre: $A=\frac{269\,472{,}70\cdot1{,}042^5\cdot0{,}042}{1{,}042^5-1}$ (1 P)
 
-      $A\approx60\,871{,}37$ € (1 P)
+      $A\approx60\,871{,}37$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__07]
     punkte: 4
     afb: II
@@ -28,11 +36,11 @@ teilaufgaben:
     loesung: |
       Restschuld nach 4 Jahren: $480\,000\cdot1{,}042^4-\frac{51\,740{,}31\cdot(1{,}042^4-1)}{0{,}042}$ (1 P)
 
-      $RK_4\approx345\,495{,}35$ € (1 P)
+      $RK_4\approx345\,495{,}35$ € (1 P)
 
-      Nach der Sondertilgung sind es $285\,495{,}35$ € für 8 Jahre: $A=\frac{285\,495{,}35\cdot1{,}042^8\cdot0{,}042}{1{,}042^8-1}$ (1 P)
+      Nach der Sondertilgung sind es $285\,495{,}35$ € für 8 Jahre: $A=\frac{285\,495{,}35\cdot1{,}042^8\cdot0{,}042}{1{,}042^8-1}$ (1 P)
 
-      $A\approx42\,754{,}90$ € (1 P)
+      $A\approx42\,754{,}90$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__07]
     punkte: 2
     afb: III

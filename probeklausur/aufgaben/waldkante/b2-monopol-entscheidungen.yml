@@ -9,60 +9,65 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 4
+    afb: I
+    text: |
+      Berechnen Sie die gewinnmaximale Menge und den maximalen Gewinn.
+    loesung: |
+      $G'(x)=-0{,}24x^2-5x+110$ und $G^{\prime\prime}(x)=-0{,}48x-5$ (1 P)
+
+      $G'(x)=0$ ergibt $x\approx13{,}39$; die negative Lösung entfällt. (1 P)
+
+      Wegen $G^{\prime\prime}(13{,}39)\approx-11{,}43<0$ liegt ein Maximum vor. (1 P)
+
+      $G(13{,}39)\approx682{,}61$: Der maximale Gewinn beträgt etwa 682,61 GE bei etwa 13,39 ME. (1 P)
+
+      Auch richtig: Das Maximum wird am Graphen von $G$ mit dem Rechner bestimmt (Vorgehen und Begründung des Maximums ebenfalls je ein Punkt).
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 4
     afb: II
     text: |
-      Die Vertriebsleitung möchte das Familienzelt für 90 GE/ME anbieten. Untersuchen Sie mithilfe des Grenzgewinns, ob ein etwas niedrigerer Preis zu mehr Gewinn führen würde.
+      Die Vertriebsleitung möchte das Familienzelt für 90 GE/ME anbieten. Untersuchen Sie mithilfe des Grenzgewinns, ob ein etwas niedrigerer Preis zu mehr Gewinn führen würde.
     loesung: |
-      $-4x+130=90$ ergibt $x=10$: Bei 90 GE/ME werden 10 ME verkauft. (1 P)
+      $-4x+130=90$ ergibt $x=10$: Bei 90 GE/ME werden 10 ME verkauft. (1 P)
 
       $G'(x)=-0{,}24x^2-5x+110$ (1 P)
 
-      $G'(10)=36>0$: Bei 10 ME wächst der Gewinn noch, und zwar mit etwa 36 GE je zusätzlicher ME. (1 P)
+      $G'(10)=36>0$: Bei 10 ME wächst der Gewinn noch, und zwar mit etwa 36 GE je zusätzlicher ME. (1 P)
 
       Mehr Mengeneinheiten lassen sich nur zu einem niedrigeren Preis verkaufen. Ein etwas niedrigerer Preis führt also zu mehr Gewinn. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
     afb: II
     text: |
-      Die Geschäftsführung nimmt das Familienzelt nur ins Sortiment auf, wenn es mindestens 500 GE Gewinn einbringt. Bestimmen Sie, bei welchen Mengen das gelingt.
+      Die Geschäftsführung nimmt das Familienzelt nur ins Sortiment auf, wenn es mindestens 500 GE Gewinn einbringt. Bestimmen Sie, bei welchen Mengen das gelingt.
     loesung: |
       Ansatz: $G(x)=500$ (1 P)
 
       Der Rechner liefert $x_1\approx7{,}49$ und $x_2\approx18{,}84$ (sowie eine negative Lösung, die entfällt). (1 P)
 
-      Dazwischen liegt $G$ über 500, z. B. $G(11)=651{,}02$. Bei Mengen von etwa 7,49 ME bis etwa 18,84 ME beträgt der Gewinn mindestens 500 GE. (1 P)
+      Dazwischen liegt $G$ über 500, z. B. $G(11)=651{,}02$. Bei Mengen von etwa 7,49 ME bis etwa 18,84 ME beträgt der Gewinn mindestens 500 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
     afb: III
     text: |
-      Durch eine neue Versicherung steigen die Fixkosten um 40 GE. Erläutern Sie, ohne neu zu rechnen, wie sich das auf den gewinnmaximalen Preis, den maximalen Gewinn und die Gewinnzone auswirkt.
+      Durch eine neue Versicherung steigen die Fixkosten um 40 GE. Erläutern Sie, ohne neu zu rechnen, wie sich das auf den gewinnmaximalen Preis, den maximalen Gewinn und die Gewinnzone auswirkt.
     loesung: |
-      Der Gewinn ist bei jeder Menge um 40 GE kleiner, der Graph von $G$ verschiebt sich also um 40 GE nach unten. Der maximale Gewinn sinkt um 40 GE. (1 P)
+      Der Gewinn ist bei jeder Menge um 40 GE kleiner, der Graph von $G$ verschiebt sich also um 40 GE nach unten. Der maximale Gewinn sinkt um 40 GE. (1 P)
 
       Die gewinnmaximale Menge ändert sich nicht, denn die Fixkosten fallen beim Ableiten weg. Deshalb bleibt auch der gewinnmaximale Preis gleich. (1 P)
 
       Die Gewinnschwelle liegt weiter rechts, die Gewinngrenze weiter links. Die Gewinnzone wird kleiner. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
-    punkte: 7
+    punkte: 3
     afb: II
     text: |
-      In einigen Jahren läuft das Patent aus. Dann rechnet die Waldkante GmbH mit vielen Anbietern und einem Marktpreis von 52 GE/ME; die Kosten bleiben gleich. Der größte Gewinn wird dann mit 19,38 ME erzielt. Vergleichen Sie diese Situation mit dem Gewinnmaximum während des Patentschutzes. Gehen Sie auf Menge, Preis und Gewinn ein.
+      In einigen Jahren läuft das Patent aus. Dann rechnet die Waldkante GmbH mit vielen Anbietern und einem Marktpreis von 52 GE/ME; die Kosten bleiben gleich. Der größte Gewinn wird dann mit 19,38 ME erzielt. Untersuchen Sie, ob die größere Menge den niedrigeren Preis ausgleicht.
     loesung: |
       Ohne Patent: $G_P(x)=52x-K(x)=-0{,}08x^3+1{,}5x^2+32x-150$ (1 P)
 
       $G_P(19{,}38)\approx451{,}23$ (1 P)
 
-      Mit Patent: $G'(x)=-0{,}24x^2-5x+110=0$ ergibt $x\approx13{,}39$; die negative Lösung entfällt. (1 P)
-
-      Wegen $G^{\prime\prime}(13{,}39)=-0{,}48\cdot13{,}39-5\approx-11{,}43<0$ liegt ein Maximum vor. (1 P)
-
-      $p(13{,}39)\approx76{,}44$ (mit ungerundeter Menge 76,43) und $G(13{,}39)\approx682{,}61$ (1 P)
-
-      Ohne Patent werden rund 6 ME mehr verkauft, der Preis ist aber um etwa 24 GE/ME niedriger. (1 P)
-
-      Der maximale Gewinn sinkt um etwa 231 GE, also um rund ein Drittel: Die größere Menge gleicht den niedrigeren Preis nicht aus. (1 P)
-
-      Auch richtig: Das Gewinnmaximum mit Patent wird am Graphen von $G$ mit dem Rechner bestimmt (dafür ebenfalls beide Punkte).
+      Mit Patent beträgt der größte Gewinn $G(13{,}39)\approx682{,}61$ GE. Ohne Patent ist er viel kleiner, die größere Menge gleicht den niedrigeren Preis also nicht aus. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 5
     afb: II

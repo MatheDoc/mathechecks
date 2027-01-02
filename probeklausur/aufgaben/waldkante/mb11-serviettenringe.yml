@@ -1,0 +1,45 @@
+id: waldkante-mb11-serviettenringe
+kurz: Serviettenringe
+teil: B
+firma: kurz
+aehnlich: [waldkante-mb8-fahrradkorb, waldkante-mb5-ausverkauf]
+einleitung: |
+  Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Sorten Serviettenringen, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt
+
+  $$\vec m(t)=\begin{pmatrix} 120-2{,}5t \\ 40+t \\ 2t \end{pmatrix}\qquad\text{mit } 0\le t\le48.$$
+
+  Die Einträge geben die Mengen in Mengeneinheiten (ME) an.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 2
+    afb: I
+    text: |
+      Von $E_2$ sind 60 ME bestellt, genau diese Menge soll hergestellt werden. Bestimmen Sie die Mengen der beiden anderen Sorten.
+    loesung: |
+      $40+t=60$, also $t=20$ (1 P)
+
+      Hergestellt werden 70 ME von $E_1$ und 40 ME von $E_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 4
+    afb: II
+    text: |
+      Die Herstellung kostet 14 GE/ME für $E_1$, 22 GE/ME für $E_2$ und 18 GE/ME für $E_3$ (GE: Geldeinheiten). Insgesamt sollen dafür genau 3 250 GE ausgegeben werden. Bestimmen Sie die Mengen der drei Sorten.
+    loesung: |
+      $14\cdot(120-2{,}5t)+22\cdot(40+t)+18\cdot2t=3\,250$ (1 P)
+
+      $2\,560+23t=3\,250$ (1 P)
+
+      $t=30$, das liegt im zulässigen Bereich. (1 P)
+
+      Hergestellt werden 45 ME von $E_1$, 70 ME von $E_2$ und 60 ME von $E_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 3
+    afb: II
+    text: |
+      Insgesamt sollen möglichst viele Serviettenringe entstehen. Bestimmen Sie die größtmögliche Gesamtmenge.
+    loesung: |
+      Gesamtmenge: $120-2{,}5t+40+t+2t=160+0{,}5t$ (1 P)
+
+      Sie wächst mit $t$, am größten ist sie also für $t=48$. (1 P)
+
+      $160+0{,}5\cdot48=184$ ME (1 P)

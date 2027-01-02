@@ -1,0 +1,28 @@
+id: waldkante-qa31-verschobene-normalparabel
+kurz: Verschobene Normalparabel
+teil: A
+aehnlich: [waldkante-qa2-gleichung-ablesen]
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$. Er ist eine verschobene Normalparabel.
+
+  ![Graph von $f$](qa31-verschobene-normalparabel.png){width=60 %}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__03]
+    punkte: 2
+    afb: I
+    text: |
+      Geben Sie die Gleichung von $f$ in Scheitelpunktform an.
+    loesung: |
+      Scheitelpunkt $S(-1\mid-4)$ (1 P)
+
+      $f(x)=(x+1)^2-4$ (1 P)
+  - checks: [analysis__quadratische-funktionen__03]
+    punkte: 2
+    afb: I
+    text: |
+      Geben Sie die Gleichung von $f$ in faktorisierter Form an.
+    loesung: |
+      Nullstellen $x_1=-3$ und $x_2=1$ (1 P)
+
+      $f(x)=(x+3)(x-1)$ (1 P)

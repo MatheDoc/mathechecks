@@ -9,11 +9,11 @@ teilaufgaben:
     punkte: 2
     afb: II
     text: |
-      Zeigen Sie, dass alle Graphen von $g_a$ durch den Punkt $P(2\mid3)$ verlaufen, und untersuchen Sie, wie $P$ zum Graphen von $f$ liegt.
+      Zeigen Sie, dass alle Graphen von $g_a$ durch den Punkt $P(2\mid3)$ verlaufen.
     loesung: |
-      $g_a(2)=2a-2a+3=3$ für jedes $a$ (1 P)
+      $g_a(2)=2a-2a+3$ (1 P)
 
-      $f(2)=4{,}2>3$, also liegt $P$ unterhalb des Graphen von $f$. (1 P)
+      Der Parameter $a$ fällt weg: $g_a(2)=3$ gilt für jedes $a$. (1 P)
   - checks: [analysis__lineare-funktionen__07]
     punkte: 2
     afb: II

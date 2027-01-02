@@ -3,12 +3,13 @@
 
    Klausur.erstelle({ aufgaben, gewaehlt, pflicht, minuten, hilfsmittel, mischung, wo })  Set, Set, Zahl, 'ohne'|'mit'|'beides', Zahl, Map
      wo: Check → 'A' | 'B' (nur in diesem Teil) | 'AB' (in beiden Teilen); fehlt = egal. Zählt nur bei 'beides'.
-     → { aufgaben: [Aufgabe mit teilaufgaben[].drin], punkte, minuten, dabei: Set }
+     → { aufgaben: [Aufgabe mit teilaufgaben[].drin], punkte, minuten, bereiche: [I, II, III] in Prozent, dabei: Set }
    Klausur.mindestens({ aufgaben, pflicht, hilfsmittel }) → { minuten, fehlt: Set }   kürzeste Klausur mit allen Pflichtchecks
    Entspricht waehle und mindestpunkte in bauen.py, sucht aber schrittweise statt alle Kombinationen zu bewerten. */
 (function (wurzel) {
   'use strict';
   const JE_MINUTE = 40 / 90, ANTEIL_A = 0.25, FEHLT = 12, GROSS_B = 12, AEHNLICH = 15;
+  const LEICHT = 0.3, SCHWER = 0.2, MISCHUNG = 30;   // gewünschte Punktanteile der Anforderungsbereiche I und III (Abiturprüfungen: etwa 30/50/20)
   const TEILE = { ohne: 'A', mit: 'B', beides: 'AB' };
 
   const minutenFuer = punkte => Math.round(punkte / JE_MINUTE / 5) * 5;
@@ -19,6 +20,8 @@
   const zieleVon = (checks, wo) => new Set([...checks].flatMap(c => (wo.get(c) === 'AB' ? [`${c}@A`, `${c}@B`] : [c])));
   const wunsch = (wo, hilfsmittel) => (hilfsmittel === 'beides' && wo ? wo : EGAL);
 
+  const inBereich = (teilaufgaben, afb) => teilaufgaben.reduce((s, t) => s + (t.afb === afb ? t.punkte : 0), 0);
+
   /* Aufgabe mit den zulässigen Teilaufgaben; null, wenn keine bleibt */
   function kuerze(a, gewaehlt, wo) {
     const darf = c => gewaehlt.has(c) && (wo.get(c) || 'AB').includes(a.teil);
@@ -27,7 +30,7 @@
     if (!drin.length) return null;
     if (a.fest && teilaufgaben.some(t => !t.drin && !t.optional)) return null;   // Kern ganz oder gar nicht
     const checks = [...new Set(drin.flatMap(t => t.checks))];
-    return { ...a, teilaufgaben, punkte: drin.reduce((s, t) => s + t.punkte, 0), checks, ziele: checks.map(c => zielIn(c, a.teil, wo)) };
+    return { ...a, teilaufgaben, punkte: drin.reduce((s, t) => s + t.punkte, 0), leicht: inBereich(drin, 'I'), schwer: inBereich(drin, 'III'), checks, ziele: checks.map(c => zielIn(c, a.teil, wo)) };
   }
   const kandidaten = (aufgaben, gewaehlt, hilfsmittel, wo) =>
     aufgaben.filter(a => TEILE[hilfsmittel].includes(a.teil)).map(a => kuerze(a, gewaehlt, wunsch(wo, hilfsmittel))).filter(Boolean);
@@ -68,12 +71,15 @@
   /* Aufgaben mit fast gleichem Gedankengang (`aehnlich` in einer der beiden Dateien) nicht zusammen stellen */
   const aehnlich = (a, b) => !!((a.aehnlich && a.aehnlich.includes(b.id)) || (b.aehnlich && b.aehnlich.includes(a.id)));
 
+  /* Abstand von der gewünschten Mischung der Anforderungsbereiche */
+  const unausgewogen = (leicht, schwer, summe) => MISCHUNG * (Math.abs(leicht / summe - LEICHT) + Math.abs(schwer / summe - SCHWER));
+
   function strafe(ks, wahl, moeglich, pflicht, ziel, anteil, laune) {
-    let summe = 0, inA = 0, nennungen = 0, s = 0;
+    let summe = 0, inA = 0, leicht = 0, schwer = 0, nennungen = 0, s = 0;
     const da = new Set();
     ks.forEach((k, i) => {
       if (!wahl[i]) return;
-      summe += k.punkte; if (k.teil === 'A') inA += k.punkte;
+      summe += k.punkte; leicht += k.leicht; schwer += k.schwer; if (k.teil === 'A') inA += k.punkte;
       nennungen += k.ziele.length; k.ziele.forEach(c => da.add(c)); s += laune[i] + klein(k);
       for (let j = 0; j < i; j++) if (wahl[j] && aehnlich(k, ks[j])) s += AEHNLICH;
     });
@@ -81,7 +87,7 @@
     for (const c of moeglich) if (!da.has(c)) s += pflicht.has(c) ? 10000 : FEHLT;
     s += 2 * Math.max(0, Math.abs(summe - ziel) - 1) + 20 * Math.max(0, summe - 1.1 * ziel);
     if (anteil !== null) s += 80 * Math.abs(inA / summe - anteil);
-    return s + 2 * (nennungen - da.size);
+    return s + unausgewogen(leicht, schwer, summe) + 2 * (nennungen - da.size);
   }
 
   function suche(ks, pflicht, ziel, anteil, mischung) {
@@ -91,10 +97,10 @@
     const nr = new Map([...moeglich].map((c, i) => [c, i])), fehlt = [...moeglich].map(c => (pflicht.has(c) ? 10000 : FEHLT));
     const checks = ks.map(k => k.ziele.map(c => nr.get(c))), anzahl = new Array(nr.size);
     const paare = ks.map(k => ks.flatMap((l, j) => (aehnlich(k, l) ? [j] : [])));
-    let w, summe, inA, doppelt, offen, vorliebe;
+    let w, summe, inA, leicht, schwer, doppelt, offen, vorliebe;
     function drehe(i) {
       const plus = !w[i], v = plus ? 1 : -1;
-      w[i] = plus; summe += v * ks[i].punkte; vorliebe += v * (laune[i] + klein(ks[i]));
+      w[i] = plus; summe += v * ks[i].punkte; leicht += v * ks[i].leicht; schwer += v * ks[i].schwer; vorliebe += v * (laune[i] + klein(ks[i]));
       if (ks[i].teil === 'A') inA += v * ks[i].punkte;
       for (const j of paare[i]) if (w[j]) vorliebe += v * AEHNLICH;
       for (const c of checks[i]) {
@@ -102,12 +108,12 @@
       }
     }
     const wert = () => (summe ? vorliebe + offen + 2 * Math.max(0, Math.abs(summe - ziel) - 1) + 20 * Math.max(0, summe - 1.1 * ziel)
-      + (anteil !== null ? 80 * Math.abs(inA / summe - anteil) : 0) + 2 * doppelt : Infinity);
+      + (anteil !== null ? 80 * Math.abs(inA / summe - anteil) : 0) + unausgewogen(leicht, schwer, summe) + 2 * doppelt : Infinity);
     // Anfang: 40 % der Aufgaben, bei breiter Auswahl höchstens etwa das Dreifache der Zeit, sonst dauert das Abbauen zu lange
     const dichte = Math.min(0.4, 3 * ziel / ks.reduce((s, k) => s + k.punkte, 0));
     let beste = null, bester = Infinity;
     for (let start = 0; start < 60; start++) {
-      w = ks.map(() => false); summe = inA = doppelt = vorliebe = 0; anzahl.fill(0); offen = fehlt.reduce((a, b) => a + b, 0);
+      w = ks.map(() => false); summe = inA = leicht = schwer = doppelt = vorliebe = 0; anzahl.fill(0); offen = fehlt.reduce((a, b) => a + b, 0);
       if (start) ks.forEach((_, i) => { if (wuerfel() < dichte) drehe(i); });
       let aktuell = wert();
       for (;;) {
@@ -126,11 +132,17 @@
     return beste ? ks.filter((_, i) => beste[i]) : [];
   }
 
+  /* Punktanteile der Anforderungsbereiche I, II, III in Prozent, zusammen 100 */
+  function anteile(liste, punkte) {
+    if (!punkte) return [0, 0, 0];
+    const leicht = Math.round(100 * liste.reduce((s, k) => s + k.leicht, 0) / punkte), schwer = Math.round(100 * liste.reduce((s, k) => s + k.schwer, 0) / punkte);
+    return [leicht, 100 - leicht - schwer, schwer];
+  }
   const fasse = liste => {
     const punkte = liste.reduce((s, k) => s + k.punkte, 0);
-    return { aufgaben: liste, punkte, minuten: minutenFuer(punkte), dabei: new Set(liste.flatMap(k => k.checks)), ziele: new Set(liste.flatMap(k => k.ziele)) };
+    return { aufgaben: liste, punkte, minuten: minutenFuer(punkte), bereiche: anteile(liste, punkte), dabei: new Set(liste.flatMap(k => k.checks)), ziele: new Set(liste.flatMap(k => k.ziele)) };
   };
-  /* Klausur aus festen Kennungen, in der Reihenfolge des Bestands (nach Teil und Anspruch) */
+  /* Klausur aus festen Kennungen, in der Reihenfolge des Bestands (nach Teil und Anforderungsbereich) */
   const ausListe = ({ aufgaben, gewaehlt, hilfsmittel = 'beides', wo }, ids) =>
     fasse(kandidaten(aufgaben, gewaehlt, hilfsmittel, wo).filter(k => ids.includes(k.id)));
   const lb = c => c.slice(0, c.lastIndexOf('__'));

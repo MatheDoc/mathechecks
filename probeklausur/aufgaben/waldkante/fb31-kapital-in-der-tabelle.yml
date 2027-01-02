@@ -1,0 +1,45 @@
+id: waldkante-fb31-kapital-in-der-tabelle
+kurz: Kapital in der Tabelle
+teil: B
+firma: false
+aehnlich: [waldkante-fb4-zinseszinsformel, waldkante-fb32-ersatzteile]
+einleitung: |
+  Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto, das Endkapital ist $K_n$.
+teilaufgaben:
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 6
+    afb: I
+    text: |
+      Die Tabelle gehört zu drei verschiedenen Anlagen.
+
+      $$
+      \begin{array}{c|c|c|c|c}
+      \text{Anlage} & K_0 \text{ in €} & p & n & K_n \text{ in €} \\ \hline
+      1 & 8\,500 & 2{,}4 & 6 & \\
+      2 & & 2{,}4 & 5 & 12\,000 \\
+      3 & 15\,000 & & 8 & 20\,000
+      \end{array}
+      $$
+
+      Berechnen Sie die fehlenden Werte.
+    loesung: |
+      Anlage 1: $K_6=8\,500\cdot1{,}024^6$ (1 P)
+
+      $K_6\approx9\,799{,}83$ € (1 P)
+
+      Anlage 2: $K_0=\frac{12\,000}{1{,}024^5}$ (1 P)
+
+      $K_0\approx10\,658{,}14$ € (1 P)
+
+      Anlage 3: $15\,000\cdot q^8=20\,000$ (1 P)
+
+      $q=\sqrt[8]{\frac{20\,000}{15\,000}}\approx1{,}0366$, also $p\approx3{,}66$ (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 2
+    afb: I
+    text: |
+      Berechnen Sie, nach wie vielen Jahren 8 500 € bei einem Zinssatz von 2,4 % auf 10 000 € angewachsen sind.
+    loesung: |
+      $8\,500\cdot1{,}024^n=10\,000$ (1 P)
+
+      $n=\log_{1{,}024}\left(\frac{10\,000}{8\,500}\right)\approx6{,}85$, also etwa 6,85 Jahre (1 P)

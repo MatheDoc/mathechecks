@@ -1,0 +1,46 @@
+id: waldkante-db14-werte-und-steigungen
+kurz: Werte und Steigungen
+teil: B
+firma: false
+aehnlich: [waldkante-db9-wendetangente]
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=0{,}1x^3-1{,}2x^2+2x+6$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 2
+    afb: I
+    text: |
+      Berechnen Sie die Steigung der Tangente an den Graphen von $f$ im Punkt $P(3\mid f(3))$.
+    loesung: |
+      $f'(x)=0{,}3x^2-2{,}4x+2$ (1 P)
+
+      $f'(3)=-2{,}5$ (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 2
+    afb: I
+    text: |
+      Bestimmen Sie alle Stellen, an denen $f$ den Wert $5$ annimmt.
+    loesung: |
+      $0{,}1x^3-1{,}2x^2+2x+6=5$ (1 P)
+
+      Der Rechner liefert $x_1\approx-0{,}40$, $x_2\approx2{,}53$ und $x_3\approx9{,}87$. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 2
+    afb: I
+    text: |
+      Bestimmen Sie alle Stellen, an denen die Tangente an den Graphen von $f$ die Steigung $5$ hat.
+    loesung: |
+      $0{,}3x^2-2{,}4x+2=5$ (1 P)
+
+      $x_1\approx-1{,}10$ und $x_2\approx9{,}10$ (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 3
+    afb: I
+    text: |
+      Bestimmen Sie die Monotonieintervalle von $f$.
+    loesung: |
+      Ansatz: $f'(x)=0{,}3x^2-2{,}4x+2=0$ (1 P)
+
+      $x_1\approx0{,}94$ und $x_2\approx7{,}06$ (1 P)
+
+      Der Graph von $f'$ ist eine nach oben geöffnete Parabel: $f$ steigt bis $x_1$, fällt von $x_1$ bis $x_2$ und steigt ab $x_2$. (1 P)

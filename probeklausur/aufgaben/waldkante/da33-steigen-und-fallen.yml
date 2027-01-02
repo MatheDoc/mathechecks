@@ -1,0 +1,29 @@
+id: waldkante-da33-steigen-und-fallen
+kurz: Steigen und Fallen
+teil: A
+firma: false
+einleitung: |
+  Gegeben sind zwei ganzrationale Funktionen.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 2
+    afb: I
+    text: |
+      Bestimmen Sie für $f(x)=-0{,}5x^2+4x+1$ die Monotonieintervalle.
+    loesung: |
+      $f'(x)=-x+4=0$ ergibt $x=4$. (1 P)
+
+      Zum Beispiel ist $f'(0)=4>0$ und $f'(5)=-1<0$: $f$ steigt für $x\le4$ und fällt für $x\ge4$. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 4
+    afb: I
+    text: |
+      Bestimmen Sie für $g(x)=x^3-3x^2-24x+5$ die Monotonieintervalle.
+    loesung: |
+      $g'(x)=3x^2-6x-24$ (1 P)
+
+      $3x^2-6x-24=0$, also $x^2-2x-8=0$ (1 P)
+
+      $x_1=-2$ und $x_2=4$ (1 P)
+
+      Der Graph von $g'$ ist eine nach oben geöffnete Parabel: $g$ steigt für $x\le-2$, fällt für $-2\le x\le4$ und steigt für $x\ge4$. (1 P)

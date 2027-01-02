@@ -1,0 +1,41 @@
+id: waldkante-hb6-telefonberatung
+kurz: Telefonberatung
+teil: B
+fest: true
+firma: false
+einleitung: |
+  Eine Telefonberatung löst bisher 25 % aller Anliegen schon beim ersten Anruf. Nach einer Schulung soll dieser Anteil höher sein. Das wird mit 300 zufällig ausgewählten Anliegen getestet. Die Anzahl der Anliegen, die beim ersten Anruf gelöst werden, wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 2
+    afb: I
+    text: |
+      Geben Sie die Nullhypothese und die Gegenhypothese für einen Test an, der einen höheren Anteil bestätigen kann.
+    loesung: |
+      $H_0\colon p\leq0{,}25$, auch richtig: $p=0{,}25$ (1 P)
+
+      $H_1\colon p>0{,}25$ (1 P)
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 4
+    afb: II
+    text: |
+      Bestimmen Sie für ein Signifikanzniveau von 5 % eine Entscheidungsregel.
+
+      [Zur Kontrolle: Von einem höheren Anteil wird ab 88 gelösten Anliegen ausgegangen.]
+    loesung: |
+      Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq0{,}05$ für $n=300$ und $p=0{,}25$. (1 P)
+
+      $P(X\geq87)\approx0{,}0643>0{,}05$ (1 P)
+
+      $P(X\geq88)\approx0{,}0496\leq0{,}05$ (1 P)
+
+      Werden mindestens 88 der 300 Anliegen beim ersten Anruf gelöst, wird von einem höheren Anteil ausgegangen, sonst nicht. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    afb: I
+    text: |
+      Tatsächlich werden nach der Schulung 32 % der Anliegen beim ersten Anruf gelöst. Berechnen Sie die Wahrscheinlichkeit für einen Fehler 2. Art.
+    loesung: |
+      Gesucht ist $P(X\leq87)$ für $n=300$ und $p=0{,}32$. (1 P)
+
+      $P(X\leq87)\approx0{,}1462$, also etwa 14,6 % (1 P)

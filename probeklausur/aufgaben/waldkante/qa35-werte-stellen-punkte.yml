@@ -1,0 +1,33 @@
+id: waldkante-qa35-werte-stellen-punkte
+kurz: Werte, Stellen, Punkte
+teil: A
+aehnlich: [waldkante-qb5-werte-und-nullstellen]
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^2-2x-3$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__07]
+    punkte: 1
+    afb: I
+    text: |
+      Berechnen Sie $f(-2)$.
+    loesung: |
+      $f(-2)=4+4-3=5$ (1 P)
+  - checks: [analysis__quadratische-funktionen__07]
+    punkte: 2
+    afb: I
+    text: |
+      Bestimmen Sie alle Stellen, an denen $f$ den Wert $12$ annimmt.
+    loesung: |
+      $x^2-2x-3=12$, also $x^2-2x-15=0$ (1 P)
+
+      $x_1=-3$ und $x_2=5$ (1 P)
+  - checks: [analysis__quadratische-funktionen__07]
+    punkte: 2
+    afb: I
+    text: |
+      Untersuchen Sie, ob der Punkt $P(4\mid6)$ auf, über oder unter dem Graphen von $f$ liegt.
+    loesung: |
+      $f(4)=16-8-3=5$ (1 P)
+
+      $6>5$, also liegt $P$ über dem Graphen. (1 P)

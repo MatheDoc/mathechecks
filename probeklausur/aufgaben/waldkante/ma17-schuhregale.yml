@@ -1,0 +1,32 @@
+id: waldkante-ma17-schuhregale
+kurz: Schuhregale
+teil: A
+firma: kurz
+aehnlich: [waldkante-ma15-insektenhotel, waldkante-ma16-kerzenstaender, waldkante-mb11-serviettenringe]
+einleitung: |
+  Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Schuhregalen, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt
+
+  $$\vec m(t)=\begin{pmatrix} 30-3t \\ 5+t \\ 2t \end{pmatrix}\qquad\text{mit } 0\le t\le10.$$
+
+  Die Einträge geben die Mengen in Mengeneinheiten (ME) an.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 2
+    afb: I
+    text: |
+      Von $E_3$ sollen genau 8 ME hergestellt werden. Bestimmen Sie die Mengen der beiden anderen Regale.
+    loesung: |
+      $2t=8$, also $t=4$ (1 P)
+
+      Hergestellt werden 18 ME von $E_1$ und 9 ME von $E_2$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 3
+    afb: II
+    text: |
+      Von $E_1$ und $E_3$ soll gleich viel hergestellt werden. Bestimmen Sie die Mengen der drei Regale.
+    loesung: |
+      $30-3t=2t$ (1 P)
+
+      $t=6$, das liegt im zulässigen Bereich. (1 P)
+
+      Hergestellt werden 12 ME von $E_1$, 11 ME von $E_2$ und 12 ME von $E_3$. (1 P)

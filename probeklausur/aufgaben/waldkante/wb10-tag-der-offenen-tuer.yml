@@ -11,7 +11,7 @@ teilaufgaben:
     punkte: 4
     afb: II
     text: |
-      Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem vollständigen Baumdiagramm dar, das mit $K$ beginnt.
+      Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem Baumdiagramm dar, das mit $K$ beginnt. Tragen Sie alle Wahrscheinlichkeiten an den Ästen und an den Pfadenden ein.
 
       [Zur Kontrolle: $P(F)=0{,}32$]
     loesung: |
@@ -36,17 +36,20 @@ teilaufgaben:
 
       $\frac{0{,}144}{0{,}626}\approx0{,}2300$, also etwa 23 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
-    punkte: 4
+    punkte: 2
     afb: II
     text: |
-      Am zweiten Tag werden Kataloge vor allem am Ende der Führung verteilt. 50 % der Personen nehmen an einer Führung teil. Von ihnen nehmen 60 % einen Katalog mit, von den übrigen nur 15 %.
-
-      Berechnen Sie, welcher Anteil derjenigen mit Katalog an einer Führung teilgenommen hat. Untersuchen Sie außerdem, ob $K$ und $F$ auch am zweiten Tag stochastisch unabhängig sind.
+      Am zweiten Tag werden Kataloge vor allem am Ende der Führung verteilt. 50 % der Personen nehmen an einer Führung teil. Von ihnen nehmen 60 % einen Katalog mit, von den übrigen nur 15 %. Berechnen Sie, welcher Anteil derjenigen mit Katalog an einer Führung teilgenommen hat.
     loesung: |
       $P(K)=0{,}5\cdot0{,}6+0{,}5\cdot0{,}15=0{,}375$ (1 P)
 
       $P_K(F)=\frac{0{,}5\cdot0{,}6}{0{,}375}=0{,}8$, also 80 % (1 P)
-
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 2
+    afb: I
+    text: |
+      Untersuchen Sie, ob $K$ und $F$ auch am zweiten Tag stochastisch unabhängig sind.
+    loesung: |
       $P_F(K)=0{,}6$ und $P_{\overline{F}}(K)=0{,}15$ sind verschieden. (1 P)
 
       $K$ und $F$ sind am zweiten Tag also stochastisch abhängig. (1 P)

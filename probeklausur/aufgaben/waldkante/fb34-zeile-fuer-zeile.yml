@@ -1,0 +1,63 @@
+id: waldkante-fb34-zeile-fuer-zeile
+kurz: Zeile für Zeile
+teil: B
+firma: kurz
+aehnlich: [waldkante-fb13-auszug-tilgungsplan, waldkante-fb21-luecken-im-tilgungsplan]
+einleitung: |
+  Die Waldkante GmbH hat mehrere Annuitätendarlehen aufgenommen. In den Tilgungsplänen sind alle Beträge in € angegeben.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__01]
+    punkte: 4
+    afb: I
+    text: |
+      Ein Darlehen über 150 000 € wird mit 4 % verzinst. Die Annuität beträgt 20 000 €. Stellen Sie die ersten beiden Zeilen des Tilgungsplans auf.
+    loesung: |
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      1 & 150\,000{,}00 & 6\,000{,}00 & 14\,000{,}00 & 20\,000{,}00 & 136\,000{,}00 \\
+      2 & 136\,000{,}00 & 5\,440{,}00 & 14\,560{,}00 & 20\,000{,}00 & 121\,440{,}00
+      \end{array}
+      $$
+
+      Jahr 1: Zinsen (1 P), Tilgung und Restschuld am Jahresende (1 P)
+
+      Jahr 2: Zinsen (1 P), Tilgung und Restschuld am Jahresende (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__05]
+    punkte: 3
+    afb: I
+    text: |
+      Bei einem anderen Darlehen beträgt der Zinssatz 3 %. Ergänzen Sie die fehlenden Werte.
+
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      5 & 120\,000{,}00 & & & 22\,000{,}00 &
+      \end{array}
+      $$
+    loesung: |
+      Zinsen: $0{,}03\cdot120\,000=3\,600$ (1 P)
+
+      Tilgung: $22\,000-3\,600=18\,400$ (1 P)
+
+      Restschuld am Jahresende: $120\,000-18\,400=101\,600$ (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__05]
+    punkte: 3
+    afb: II
+    text: |
+      Bei einem dritten Darlehen ist auch der Zinssatz nicht bekannt.
+
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      7 & 80\,000{,}00 & 2\,800{,}00 & & & 62\,800{,}00
+      \end{array}
+      $$
+
+      Bestimmen Sie den Zinssatz, die Tilgung und die Annuität.
+    loesung: |
+      Zinssatz: $\frac{2\,800}{80\,000}=0{,}035=3{,}5\,\%$ (1 P)
+
+      Tilgung: $80\,000-62\,800=17\,200$ € (1 P)
+
+      Annuität: $2\,800+17\,200=20\,000$ € (1 P)

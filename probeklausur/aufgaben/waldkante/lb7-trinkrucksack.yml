@@ -65,18 +65,16 @@ teilaufgaben:
       $\approx96{,}05$ ME (1 P)
 
       Durchschnittlicher Absatz: $\frac{96{,}05}{10}\approx9{,}61$ ME/Monat (1 P)
-  - checks: [analysis__produktlebenszyklus__03, analysis__produktlebenszyklus__05]
-    punkte: 4
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
     afb: III
     text: |
-      Solange der Trinkrucksack verkauft wird, kostet die Ausstellungsfläche 30 GE pro Monat. Jede verkaufte ME bringt vor Abzug dieser Kosten 5 GE ein. Der Verkauf könnte auch vor dem Marktaustritt enden. Bestimmen Sie den günstigsten Zeitpunkt dafür und berechnen Sie, wie viele GE dadurch gegenüber dem Verkauf bis zum Marktaustritt gewonnen werden.
+      Solange der Trinkrucksack verkauft wird, kostet die Ausstellungsfläche 30 GE pro Monat. Jede verkaufte ME bringt vor Abzug dieser Kosten 5 GE ein. Der Verkauf könnte auch vor dem Marktaustritt enden. Bestimmen Sie den günstigsten Zeitpunkt dafür.
     loesung: |
       Der Verkauf lohnt sich, solange $5\cdot a(t)>30$ gilt, also $a(t)>6$. (1 P)
 
-      Der Rechner liefert für $0\le t\le10$ für $a(t)=6$ nur $t\approx6{,}97$. Günstig ist es, nach etwa 6,97 Monaten aufzuhören. (1 P)
+      Der Rechner liefert für $0\le t\le10$ für $a(t)=6$ nur $t\approx6{,}97$. (1 P)
 
-      Danach kämen noch $5\cdot\int_{6{,}97}^{10}a(t)\,dt\approx41{,}85$ GE herein, die Fläche würde aber $30\cdot(10-6{,}97)\approx91{,}01$ GE kosten (mit ungerundetem $t$). (1 P)
+      Vorher ist der Absatz höher als 6 ME/Monat, danach niedriger. Günstig ist es also, nach etwa 6,97 Monaten aufzuhören. (1 P)
 
-      $91{,}01-41{,}85=49{,}16$: Es werden etwa 49,16 GE gewonnen. (1 P)
-
-      Auch richtig: das Maximum von $5\cdot\int_0^za(t)\,dt-30z$ mit dem Rechner bestimmen und mit dem Wert für $z=10$ vergleichen
+      Auch richtig: das Maximum von $5\cdot\int_0^za(t)\,dt-30z$ mit dem Rechner bestimmen

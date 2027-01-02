@@ -8,25 +8,32 @@ einleitung: |
   Von einem Annuitätendarlehen der Waldkante GmbH für ihr neues Werk sind nur noch wenige Werte bekannt: Im 4. Jahr werden 12 000 € Zinsen gezahlt und 30 000 € getilgt, im 5. Jahr werden 31 500 € getilgt.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__02]
-    punkte: 3
+    punkte: 1
+    afb: I
+    text: |
+      Berechnen Sie die Annuität.
+    loesung: |
+      $12\,000+30\,000=42\,000$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__02]
+    punkte: 2
     afb: II
     text: |
-      Bestimmen Sie die Annuität, den Zinssatz und die Restschuld am Anfang des 4. Jahres.
+      Bestimmen Sie den Zinssatz.
 
       [Zur Kontrolle: Der Zinssatz beträgt 5 %.]
     loesung: |
-      Annuität: $12\,000+30\,000=42\,000$ € (1 P)
+      Die Tilgung wächst jedes Jahr um den Faktor $q$. (1 P)
 
-      Die Tilgung wächst jedes Jahr um den Faktor $q$: $q=\frac{31\,500}{30\,000}=1{,}05$, der Zinssatz beträgt 5 %. (1 P)
+      $q=\frac{31\,500}{30\,000}=1{,}05$, der Zinssatz beträgt 5 %. (1 P)
 
-      Restschuld am Anfang des 4. Jahres: $\frac{12\,000}{0{,}05}=240\,000$ € (1 P)
-
-      Auch richtig für den Zinssatz: Im 5. Jahr fallen $42\,000-31\,500=10\,500$ € Zinsen an, also 1 500 € weniger, weil 30 000 € getilgt wurden. $\frac{1\,500}{30\,000}=0{,}05$. Der Punkt für den Zinssatz setzt eine Begründung voraus.
+      Auch richtig: Im 5. Jahr fallen $42\,000-31\,500=10\,500$ € Zinsen an, also 1 500 € weniger, weil 30 000 € getilgt wurden. $\frac{1\,500}{30\,000}=0{,}05$.
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 3
     afb: III
     text: |
       Berechnen Sie die Darlehenssumme.
+
+      [Zur Kontrolle: etwa 321 700 €]
     loesung: |
       $T_1=\frac{30\,000}{1{,}05^3}\approx25\,915{,}13$ € (1 P)
 
@@ -34,12 +41,14 @@ teilaufgaben:
 
       $K_0=\frac{16\,084{,}87}{0{,}05}=321\,697{,}40$ € (1 P)
 
-      Auch richtig: $240\,000=K_0\cdot1{,}05^3-\frac{42\,000\cdot(1{,}05^3-1)}{0{,}05}$ nach $K_0$ auflösen. Kleine Abweichungen entstehen durch das Runden.
+      Auch richtig: Die Restschuld am Anfang des 4. Jahres beträgt $\frac{12\,000}{0{,}05}=240\,000$ €. Dann $240\,000=K_0\cdot1{,}05^3-\frac{42\,000\cdot(1{,}05^3-1)}{0{,}05}$ nach $K_0$ auflösen. Kleine Abweichungen entstehen durch das Runden.
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 3
     afb: II
     text: |
       Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.
+
+      [Zur Kontrolle: im 10. Jahr]
     loesung: |
       $A=T_1\cdot q^n$, also $42\,000=25\,915{,}13\cdot1{,}05^n$ (1 P)
 

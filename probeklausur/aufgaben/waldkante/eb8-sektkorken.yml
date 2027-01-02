@@ -15,19 +15,22 @@ einleitung: |
   $$
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
-    punkte: 4
+    punkte: 3
     afb: I
     text: |
-      Berechnen Sie die vier relativen Häufigkeiten und beschreiben Sie, wie sie sich entwickeln. Geben Sie einen Schätzwert für die Wahrscheinlichkeit an, dass der Korken auf der Seite landet.
-
-      [Zur Kontrolle: Der Schätzwert ist 0,724.]
+      Berechnen Sie die vier relativen Häufigkeiten und beschreiben Sie, wie sie sich entwickeln.
     loesung: |
       $\frac{39}{50}=0{,}78$ und $\frac{142}{200}=0{,}71$ (1 P)
 
       $\frac{365}{500}=0{,}73$ und $\frac{724}{1\,000}=0{,}724$ (1 P)
 
       Zuerst schwanken die Werte stärker, dann ändern sie sich immer weniger. (1 P)
-
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 1
+    afb: I
+    text: |
+      Geben Sie einen möglichst verlässlichen Schätzwert für die Wahrscheinlichkeit an, dass der Korken auf der Seite landet.
+    loesung: |
       Am verlässlichsten ist der Wert nach den meisten Würfen: $0{,}724$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 3

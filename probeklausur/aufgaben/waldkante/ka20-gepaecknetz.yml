@@ -1,0 +1,34 @@
+id: waldkante-ka20-gepaecknetz
+kurz: Gepäcknetz
+teil: A
+firma: false
+aehnlich: [waldkante-ka2-parameter-ertragsgesetz]
+einleitung: |
+  Für das Gepäcknetz „Krake“ hängt die Kostenfunktion von einem Parameter $a$ ab:
+
+  $$K_a(x)=x^3-18x^2+ax+50.$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 2
+    afb: I
+    text: |
+      Zeigen Sie, dass die Wendestelle von $K_a$ nicht von $a$ abhängt.
+    loesung: |
+      $K_a'(x)=3x^2-36x+a$ und $K_a^{\prime\prime}(x)=6x-36$ (1 P)
+
+      $6x-36=0$ ergibt für jedes $a$ die Wendestelle $x=6$. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 4
+    afb: II
+    text: |
+      Untersuchen Sie für $a=100$ und für $a=120$, ob $K_a$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      Die Fixkosten (50 GE) und die Wendestelle $x=6$ sind in beiden Fällen positiv. (1 P)
+
+      Der Graph von $K_a'$ ist eine nach oben geöffnete Parabel, der kleinste Wert liegt bei $x=6$: $K_a'(6)=108-216+a=a-108$ (1 P)
+
+      $a=100$: $K_{100}'(6)=-8<0$. Die Kosten würden dort sinken, der Verlauf ist nicht ertragsgesetzlich. (1 P)
+
+      $a=120$: $K_{120}'(6)=12>0$. Die Kosten steigen mit jeder Menge, der Verlauf ist ertragsgesetzlich. (1 P)
+
+      Auch richtig: Die Bedingung $b^2\leq3ac$ lautet hier $324\leq3a$, sie gilt nur für $a\geq108$.

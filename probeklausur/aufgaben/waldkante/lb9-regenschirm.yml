@@ -42,13 +42,20 @@ teilaufgaben:
 
       Beide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
-    punkte: 3
+    punkte: 2
+    afb: II
+    text: |
+      Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt.
+    loesung: |
+      Für $t\to\infty$ gilt $(7t+2)\cdot e^{-0{,}3t}\to0$. (1 P)
+
+      Das Modell sagt langfristig also keinen Absatz voraus statt 2 ME/Monat. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 2
     afb: III
     text: |
-      Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt. Ändern Sie den Funktionsterm so, dass der langfristige Absatz stimmt und der Absatz bei der Markteinführung gleich bleibt.
+      Ändern Sie den Funktionsterm des Modells so, dass sich der Absatz langfristig 2 ME/Monat nähert und bei der Markteinführung gleich bleibt.
     loesung: |
-      Für $t\to\infty$ gilt $(7t+2)\cdot e^{-0{,}3t}\to0$. Das Modell sagt langfristig also keinen Absatz voraus. (1 P)
-
       Damit sich der Absatz 2 ME/Monat nähert, wird 2 addiert. (1 P)
 
       Bei der Markteinführung muss der Absatz $a(0)=2$ bleiben, also zum Beispiel $b(t)=7t\cdot e^{-0{,}3t}+2$. (1 P)

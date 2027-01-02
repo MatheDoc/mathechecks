@@ -1,0 +1,55 @@
+id: waldkante-xb10-lieferzeit
+kurz: Lieferzeit
+teil: B
+aehnlich: [waldkante-xb4-dachzelte]
+firma: false
+einleitung: |
+  Die Waldkante GmbH wertet aus, wie viele Tage ihre Pakete unterwegs sind. Die Lieferzeiten werden als Zufallsgrößen betrachtet.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 1
+    afb: I
+    text: |
+      Für Pakete im Inland ist die Verteilung der Lieferzeit $X$ in Tagen fast vollständig bekannt:
+
+      $$
+      \begin{array}{l|cccc}
+      k & 2 & 3 & 5 & a \\ \hline
+      P(X=k) & 0{,}35 & 0{,}42 & & 0{,}05
+      \end{array}
+      $$
+
+      Bestimmen Sie $P(X=5)$.
+    loesung: |
+      $P(X=5)=1-0{,}35-0{,}42-0{,}05=0{,}18$ (1 P)
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 2
+    afb: II
+    text: |
+      Im Inland sind Pakete im Mittel 3,26 Tage unterwegs. Bestimmen Sie, für welche Lieferzeit $a$ die Wahrscheinlichkeit 0,05 beträgt.
+    loesung: |
+      $2\cdot0{,}35+3\cdot0{,}42+5\cdot0{,}18+a\cdot0{,}05=3{,}26$ (1 P)
+
+      $2{,}86+0{,}05a=3{,}26$, also $a=8$ Tage (1 P)
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 4
+    afb: II
+    text: |
+      Pakete ins Ausland sind im Mittel 6,5 Tage unterwegs. Für ihre Lieferzeit $Y$ in Tagen gilt:
+
+      $$
+      \begin{array}{l|cccc}
+      k & 4 & 6 & 9 & 14 \\ \hline
+      P(Y=k) & x & 0{,}3 & y & 0{,}04
+      \end{array}
+      $$
+
+      Bestimmen Sie $x$ und $y$.
+    loesung: |
+      Summe der Wahrscheinlichkeiten: $x+y=0{,}66$ (1 P)
+
+      Erwartungswert: $4x+6\cdot0{,}3+9y+14\cdot0{,}04=6{,}5$, also $4x+9y=4{,}14$ (1 P)
+
+      Einsetzen von $x=0{,}66-y$ ergibt $2{,}64+5y=4{,}14$, also $y=0{,}3$. (1 P)
+
+      $x=0{,}36$ (1 P)

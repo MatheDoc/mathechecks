@@ -1,0 +1,32 @@
+id: waldkante-wa15-joggen
+kurz: Joggen
+teil: A
+aehnlich: [waldkante-wa2-theaterabend, waldkante-wb13-bus-und-zug]
+firma: false
+einleitung: |
+  Mia geht an einem zufällig ausgewählten Tag joggen. Mit der Wahrscheinlichkeit $0{,}6$ hört sie dabei Musik ($M$), mit der Wahrscheinlichkeit $0{,}2$ regnet es ($R$). Die beiden Ereignisse sind stochastisch unabhängig.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
+    punkte: 3
+    afb: I
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar. Beginnen Sie mit $M$.
+    loesung: |
+      Erste Stufe: $P(M)=0{,}6$ und $P(\overline{M})=0{,}4$ (1 P)
+
+      Wegen der Unabhängigkeit steht auf beiden Seiten $0{,}2$ an den Ästen zu $R$ und $0{,}8$ an den Ästen zu $\overline{R}$. (1 P)
+
+      Pfadenden: $P(M\cap R)=0{,}12$, $P(M\cap\overline{R})=0{,}48$, $P(\overline{M}\cap R)=0{,}08$ und $P(\overline{M}\cap\overline{R})=0{,}32$ (1 P)
+
+      ![Baumdiagramm zur Lösung](wa15-joggen-loesung.png){width=60 %}\ 
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 2
+    afb: II
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass Mia Musik hört oder dass es regnet (oder beides).
+    loesung: |
+      Gegenereignis: Sie hört keine Musik und es regnet nicht, $0{,}4\cdot0{,}8=0{,}32$. (1 P)
+
+      $1-0{,}32=0{,}68$ (1 P)
+
+      Auch richtig: $0{,}12+0{,}48+0{,}08=0{,}68$

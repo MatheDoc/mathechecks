@@ -1,0 +1,33 @@
+id: waldkante-xa12-fahrraeder
+kurz: Fahrräder im Haushalt
+teil: A
+aehnlich: [waldkante-xa5-kinokarten, waldkante-xb10-lieferzeit]
+firma: false
+einleitung: |
+  $X$ ist die Anzahl der Fahrräder in einem zufällig ausgewählten Haushalt einer Straße. Im Mittel sind es 1,1 Fahrräder.
+
+  $$
+  \begin{array}{l|cccc}
+  k & 0 & 1 & 2 & 3 \\ \hline
+  P(X=k) & x & 0{,}4 & y & 0{,}1
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 1
+    afb: I
+    text: |
+      Begründen Sie, dass $x+y=0{,}5$ gilt.
+    loesung: |
+      Alle Wahrscheinlichkeiten ergeben zusammen 1, also $x+y=1-0{,}4-0{,}1=0{,}5$. (1 P)
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 3
+    afb: II
+    text: |
+      Bestimmen Sie $x$ und $y$.
+    loesung: |
+      Erwartungswert: $0\cdot x+1\cdot0{,}4+2y+3\cdot0{,}1=1{,}1$ (1 P)
+
+      $2y=0{,}4$, also $y=0{,}2$ (1 P)
+
+      $x=0{,}5-0{,}2=0{,}3$ (1 P)

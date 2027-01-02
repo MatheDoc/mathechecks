@@ -27,15 +27,20 @@ teilaufgaben:
 
       Sind höchstens 5 der 50 Fahrten verspätet, gehen die Verkehrsbetriebe von einem gesunkenen Anteil aus, sonst nicht. (1 P)
   - checks: [stochastik__hypothesentests__01]
-    punkte: 4
-    afb: II
+    punkte: 2
+    afb: I
     text: |
-      Die Nachbarstadt mit demselben bisherigen Anteil verwendet eine andere Regel: Sind höchstens 7 von 50 Fahrten verspätet, geht sie von einem gesunkenen Anteil aus. Bestimmen Sie die Wahrscheinlichkeit für den Fehler 1. Art. Bestimmen Sie außerdem die Wahrscheinlichkeit für den Fehler 2. Art, falls tatsächlich nur noch 10 % der Fahrten verspätet sind.
+      Die Nachbarstadt mit demselben bisherigen Anteil verwendet eine andere Regel: Sind höchstens 7 von 50 Fahrten verspätet, geht sie von einem gesunkenen Anteil aus. Bestimmen Sie die Wahrscheinlichkeit für den Fehler 1. Art.
     loesung: |
-      Fehler 1. Art: Ergebnis im Ablehnungsbereich $\{0,1,\ldots,7\}$ bei $p=0{,}2$ (1 P)
+      Ergebnis im Ablehnungsbereich $\{0,1,\ldots,7\}$ bei $p=0{,}2$ (1 P)
 
       $P(X\leq7)\approx0{,}190$, also etwa 19 % (1 P)
-
-      Fehler 2. Art: Ergebnis im Annahmebereich $\{8,9,\ldots,50\}$ bei $p=0{,}1$ (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    afb: II
+    text: |
+      In der Nachbarstadt sind tatsächlich nur noch 10 % der Fahrten verspätet. Bestimmen Sie die Wahrscheinlichkeit, dass sie mit ihrer Regel (höchstens 7 von 50 Fahrten) einen Fehler 2. Art begeht.
+    loesung: |
+      Ergebnis im Annahmebereich $\{8,9,\ldots,50\}$ bei $p=0{,}1$ (1 P)
 
       $P(X\geq8)=1-P(X\leq7)\approx1-0{,}878=0{,}122$, also etwa 12,2 % (1 P)

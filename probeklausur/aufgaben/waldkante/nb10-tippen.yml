@@ -1,0 +1,49 @@
+id: waldkante-nb10-tippen
+kurz: Schneller tippen
+teil: B
+fest: true
+firma: false
+aehnlich: [waldkante-nb2-bergwacht, waldkante-nb11-bambus]
+einleitung: |
+  Fünf Jugendliche üben am Computer das Tippen mit zehn Fingern. Die Tabelle zeigt, wie viele Stunden sie in der Woche üben und wie viele Anschläge sie in einer Minute schaffen.
+
+  $$
+  \begin{array}{l|ccccc}
+  \text{Übungszeit } x \text{ in Stunden} & 1 & 2 & 4 & 6 & 7 \\ \hline
+  \text{Anschläge } y & 110 & 135 & 150 & 195 & 210
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__regression__01]
+    punkte: 4
+    afb: I
+    text: |
+      Berechnen Sie die Regressionsgerade mit den Regressionsformeln.
+
+      [Zur Kontrolle: $f(x)\approx16{,}15x+95{,}38$]
+    loesung: |
+      $\bar x=\frac{20}{5}=4$ und $\bar y=\frac{800}{5}=160$ (1 P)
+
+      $\sum(x_i-\bar x)(y_i-\bar y)=150+50+0+70+150=420$ (1 P)
+
+      $\sum(x_i-\bar x)^2=9+4+0+4+9=26$ (1 P)
+
+      $m=\frac{420}{26}\approx16{,}15$ und $b=160-16{,}15\cdot4\approx95{,}38$ (mit ungerundetem $m$), also $f(x)\approx16{,}15x+95{,}38$ (1 P)
+  - checks: [analysis__regression__01, analysis__regression__03]
+    punkte: 2
+    afb: I
+    text: |
+      Berechnen Sie mit der Regressionsgeraden, wie viele Anschläge bei 5 Stunden Übungszeit zu erwarten sind.
+    loesung: |
+      $f(5)\approx16{,}15\cdot5+95{,}38$ (1 P)
+
+      $\approx176$ Anschläge in einer Minute (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 2
+    afb: II
+    text: |
+      Jemand möchte mit der Regressionsgeraden vorhersagen, wie viele Anschläge bei 30 Stunden Übungszeit zu erwarten sind. Beurteilen Sie dieses Vorhaben.
+    loesung: |
+      30 Stunden liegen weit außerhalb der Daten, die nur bis 7 Stunden reichen. (1 P)
+
+      Die Zahl der Anschläge kann nicht immer gleichmäßig weiter steigen. Die Vorhersage ist deshalb nicht sinnvoll. (1 P)

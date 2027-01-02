@@ -1,0 +1,46 @@
+id: waldkante-fb33-lieferwagen
+kurz: Lieferwagen
+teil: B
+fest: true
+firma: kurz
+aehnlich: [waldkante-fb9-leasing-und-ruecklagen]
+einleitung: |
+  Die Waldkante GmbH kauft einen Lieferwagen. Der Händler bietet drei Zahlungsweisen an.
+
+  - Angebot A: 83 000 € sofort
+  - Angebot B: 6 Raten von je 15 500 €, jeweils am Jahresende
+  - Angebot C: 20 000 € sofort und 5 Raten von je 13 500 €, jeweils am Jahresende
+
+  Gerechnet wird mit einem Zinssatz von 3 %.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__06]
+    punkte: 2
+    afb: I
+    text: |
+      Berechnen Sie den Barwert von Angebot B.
+
+      [Zur Kontrolle: Er beträgt etwa 84 000 €.]
+    loesung: |
+      $R_0=\frac{15\,500\cdot(1{,}03^6-1)}{1{,}03^6\cdot0{,}03}$ (1 P)
+
+      $R_0\approx83\,966{,}47$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__06]
+    punkte: 3
+    afb: I
+    text: |
+      Berechnen Sie den Barwert von Angebot C.
+
+      [Zur Kontrolle: Er beträgt etwa 81 800 €.]
+    loesung: |
+      Barwert der Raten: $\frac{13\,500\cdot(1{,}03^5-1)}{1{,}03^5\cdot0{,}03}$ (1 P)
+
+      $\approx61\,826{,}05$ € (1 P)
+
+      Mit der Sofortzahlung: $20\,000+61\,826{,}05=81\,826{,}05$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__06]
+    punkte: 1
+    afb: II
+    text: |
+      Entscheiden Sie, welches Angebot für die Waldkante GmbH am günstigsten ist.
+    loesung: |
+      Als Käuferin wählt sie den niedrigsten Barwert, also Angebot C. (1 P)

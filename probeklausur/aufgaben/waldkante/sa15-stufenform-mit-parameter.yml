@@ -1,0 +1,32 @@
+id: waldkante-sa15-stufenform-mit-parameter
+kurz: Stufenform mit Parameter
+teil: A
+aehnlich: [waldkante-sa6-parameter-kurz]
+firma: false
+einleitung: |
+  Ein Gleichungssystem mit den Unbekannten $x_1$, $x_2$, $x_3$ und einer reellen Zahl $r$ wurde auf diese Stufenform gebracht:
+
+  $$
+  \left(\begin{array}{ccc|c} 1 & 2 & -1 & 4 \\ 0 & 1 & 3 & 5 \\ 0 & 0 & r-2 & 6 \end{array}\right)
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 3
+    afb: I
+    text: |
+      Lösen Sie das Gleichungssystem für $r=5$.
+    loesung: |
+      $3x_3=6$, also $x_3=2$ (1 P)
+
+      $x_2=5-3\cdot2=-1$ (1 P)
+
+      $x_1=4-2\cdot(-1)+2=8$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 2
+    afb: I
+    text: |
+      Bestimmen Sie den Wert von $r$, für den das Gleichungssystem keine Lösung hat.
+    loesung: |
+      Für $r-2=0$ lautet die letzte Zeile $0=6$, das ist nicht möglich. (1 P)
+
+      Für $r=2$ gibt es also keine Lösung. (1 P)

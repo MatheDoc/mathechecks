@@ -31,17 +31,24 @@ teilaufgaben:
 
       Der Abstand beträgt $15{,}5-14=1{,}5$, also 1,5 m. Die Bedingung ist erfüllt. (1 P)
   - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
-    punkte: 4
+    punkte: 2
     afb: II
     text: |
-      Der Eingang des Zirkuszelts hat die Form eines Parabelbogens. Er ist am Boden 6 m breit und in der Mitte 3,6 m hoch. Der Ursprung eines neuen Koordinatensystems liegt auf dem Boden genau in der Mitte des Eingangs. Bestimmen Sie eine Gleichung des Bogens und berechnen Sie, auf welcher Breite der Eingang mindestens 2 m hoch ist.
+      Der Eingang des Zirkuszelts hat die Form eines Parabelbogens. Er ist am Boden 6 m breit und in der Mitte 3,6 m hoch. Der Ursprung eines neuen Koordinatensystems liegt auf dem Boden genau in der Mitte des Eingangs. Bestimmen Sie eine Gleichung des Bogens.
     loesung: |
       Scheitelpunkt $(0\mid3{,}6)$, also $g(x)=ax^2+3{,}6$ (1 P)
 
       $g(3)=0$: $9a+3{,}6=0$ ergibt $a=-0{,}4$, also $g(x)=-0{,}4x^2+3{,}6$. (1 P)
 
-      $-0{,}4x^2+3{,}6=2$, also $x^2=4$ mit $x_1=-2$ und $x_2=2$ (1 P)
-
-      Der Eingang ist auf einer Breite von 4 m mindestens 2 m hoch. (1 P)
-
       Auch richtig: Nullstellen $-3$ und $3$, also $g(x)=a(x+3)(x-3)$ mit $g(0)=3{,}6$.
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 3
+    afb: II
+    text: |
+      Ein Seiteneingang für die Tiere hat ebenfalls die Form eines Parabelbogens. Er wird durch $h(x)=-0{,}5x^2+4{,}5$ beschrieben, $x$ und $h(x)$ in Metern. Die $x$-Achse liegt auf dem Boden. Berechnen Sie, auf welcher Breite der Seiteneingang mindestens 2,5 m hoch ist.
+    loesung: |
+      $-0{,}5x^2+4{,}5=2{,}5$ (1 P)
+
+      $x^2=4$, also $x_1=-2$ und $x_2=2$ (1 P)
+
+      Der Seiteneingang ist auf einer Breite von 4 m mindestens 2,5 m hoch. (1 P)

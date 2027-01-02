@@ -97,7 +97,7 @@ Orientierung geben die Musterprüfungen (`_themen.json`, Teilaufgaben ohne Hilfs
 | Hypothesentests | 3 | 21 |
 | Zinseszins-, Renten-, Tilgungsrechnung | 0 | 0 |
 
-Für die Finanzmathematik fehlt damit eine Stilvorlage. Ton und Schwierigkeit richten sich nach dem Training der Plattform (entschieden 2026-12-31).
+Für die Finanzmathematik liegt seit 2027-01-02 eine Originalprüfung im privaten Repo (ganz mit Hilfsmitteln), in der Tabelle noch nicht gezählt. Sie gibt Orientierung für Ton, Punkte und Anforderungsbereiche, daneben gilt das Training der Plattform.
 
 ## Fassungen und Firmen
 
@@ -138,7 +138,7 @@ Es gilt der Skill `systemprompt-klausur` (Anrede „Sie“, unabhängig lösbare
 
 ## Zusammenstellung
 
-Im Pilot erprobt: `waehle` in `probeklausur/bauen.py` bewertet alle Kombinationen ganzer Aufgaben nach Pflichtchecks, Abdeckung, Umfang, Anteil Teil A und Doppelungen und nimmt eine der besten. Umfang und Anteil werden nur ungefähr getroffen. Dafür braucht jeder Lernbereich neben den großen auch kleine Aufgaben für Teil A (4 bis 6 Punkte); gewählte Checks haben Vorrang vor der Punktzahl. Einzelne Teilaufgaben entfallen bisher nur wegen abgewählter Checks, nicht wegen der Länge. `bauen.py` sucht vollständig, bricht aussichtslose Kombinationen aber früh ab.
+Im Pilot erprobt: `waehle` in `probeklausur/bauen.py` bewertet alle Kombinationen ganzer Aufgaben nach Pflichtchecks, Abdeckung, Umfang, Anteil Teil A, Mischung der Anforderungsbereiche (etwa 30 % leicht, 50 % mittel, 20 % schwer) und Doppelungen und nimmt eine der besten. Umfang und Anteil werden nur ungefähr getroffen. Dafür braucht jeder Lernbereich neben den großen auch kleine Aufgaben für Teil A (4 bis 6 Punkte); gewählte Checks haben Vorrang vor der Punktzahl. Einzelne Teilaufgaben entfallen bisher nur wegen abgewählter Checks, nicht wegen der Länge. `bauen.py` sucht vollständig, bricht aussichtslose Kombinationen aber früh ab.
 
 Ursprünglicher Vorschlag für den Ablauf:
 

@@ -1,0 +1,60 @@
+id: waldkante-kb12-zeltunterlage
+kurz: Zeltunterlage
+teil: B
+aehnlich: [waldkante-kb9-eispickel]
+firma: false
+einleitung: |
+  Für die Zeltunterlage „Trockendock“ rechnet die Waldkante GmbH mit der Kostenfunktion
+
+  $$K_d(x)=0{,}02x^3-1{,}2x^2+25x+d.$$
+
+  Der Parameter $d>0$ steht für die Fixkosten.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 3
+    afb: I
+    text: |
+      Berechnen Sie die Wendestelle von $K_d$ und die Grenzkosten an dieser Stelle.
+    loesung: |
+      $K_d'(x)=0{,}06x^2-2{,}4x+25$ und $K_d^{\prime\prime}(x)=0{,}12x-2{,}4$ (1 P)
+
+      $0{,}12x-2{,}4=0$ ergibt die Wendestelle $x=20$. (1 P)
+
+      $K_d'(20)=1$ GE/ME (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 2
+    afb: II
+    text: |
+      Zeigen Sie, dass $K_d$ für jeden Wert $d>0$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      Der Graph von $K_d'(x)=0{,}06x^2-2{,}4x+25$ ist eine nach oben geöffnete Parabel mit dem kleinsten Wert $K_d'(20)=1>0$. Die Kosten steigen also mit jeder Menge. (1 P)
+
+      Die Wendestelle $x=20$ und die Fixkosten $d$ sind positiv. Der Verlauf ist für jedes $d>0$ ertragsgesetzlich. (1 P)
+
+      Auch richtig für die Monotonie: $b^2\leq3ac$, hier $1{,}44\leq1{,}5$
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    afb: I
+    text: |
+      Zunächst betragen die Fixkosten 150 GE. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.
+    loesung: |
+      $k(x)=0{,}02x^2-1{,}2x+25+\frac{150}{x}$ und $k'(x)=0{,}04x-1{,}2-\frac{150}{x^2}$ (1 P)
+
+      $k'(x)=0$ ergibt laut Rechner $x\approx33{,}37$. (1 P)
+
+      $k^{\prime\prime}(x)=0{,}04+\frac{300}{x^3}>0$, das Betriebsoptimum liegt also bei etwa 33,37 ME. (1 P)
+
+      $k(33{,}37)\approx11{,}72$. Die langfristige Preisuntergrenze beträgt etwa 11,72 GE/ME. (1 P)
+
+      Auch richtig: den Tiefpunkt des Graphen von $k$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    afb: II
+    text: |
+      Nach einem Umzug haben sich die Fixkosten geändert. Das Betriebsoptimum liegt jetzt bei 35 ME. Bestimmen Sie die neuen Fixkosten.
+    loesung: |
+      $k_d(x)=0{,}02x^2-1{,}2x+25+\frac{d}{x}$, also $k_d'(x)=0{,}04x-1{,}2-\frac{d}{x^2}$ (1 P)
+
+      $k_d'(35)=0$: $0{,}2-\frac{d}{1\,225}=0$ (1 P)
+
+      $d=245$: Die Fixkosten betragen jetzt 245 GE. (1 P)

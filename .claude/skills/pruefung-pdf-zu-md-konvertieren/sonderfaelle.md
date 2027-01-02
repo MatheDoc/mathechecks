@@ -125,6 +125,8 @@ Ergänzung zum Skill `pruefung-pdf-zu-md-konvertieren`: bekannte Besonderheiten 
   Pflichtaufgaben und 5.1–5.3 (gA eine, eA zwei wählen), `gesamtpunkte` 100 bzw. 120. Labels `1.1a`, Abschnitte als `### 1.1` (fett hält der Validator für ein Label).
 - **HH Gymnasium 2023:** Nur Aufgaben, Scans ohne Textebene. `-2` im Dateinamen = CAS, `anageo`/`linalg` = Wahlschwerpunkt. Gleiche Seiten der Fassungen per
   Pixelvergleich finden und nur einmal übertragen, Zusammensetzung als Tabelle im Index. `gesamtpunkte` 100 (gA) bzw. 120 (eA).
+- **NW Berufsfachschule, Fachhochschulreife (`nw berufsfachschule fhr wv`):** Kein Abitur. Aufgaben und Erwartungshorizont in einer PDF, genau ein AFB je Teilaufgabe.
+  `schulform: berufsfachschule`, `niveau: fhr` (nicht `grundlegend`, sonst verfälscht es Auswertungen zum Grundkurs), `ordner_slug: bfs-wuv`, `themenbereich: finanzmathematik` möglich.
 - **Vor eigenen Lösungen** immer jede PDF auf eine amtliche Lösung durchsehen, auch am Bild: Dateinamen täuschen (SH Gymnasium).
 - **Geschützte Leerzeichen in Git Bash:** `$'\u00a0'` kann ein einzelnes Byte A0 schreiben (kein UTF-8, der Validator bricht ab). Sicher ist `\xc2\xa0`.
 - **Parallel konvertieren:** Ein Subagent je Prüfung. `_inventar.json`, `themen.yml` und diese Datei nur zentral pflegen, den Validator am Ende

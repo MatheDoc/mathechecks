@@ -1,0 +1,42 @@
+id: waldkante-qa32-tabelle-ausfuellen
+kurz: Tabelle ausfüllen
+teil: A
+firma: false
+aehnlich: [waldkante-qa18-eine-tabelle-zwei-funktionen]
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^2-4x+1$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 3
+    afb: I
+    text: |
+      Berechnen Sie die Funktionswerte für $x=0$, $1$, $2$, $3$ und $4$ und stellen Sie sie in einer Wertetabelle dar.
+    loesung: |
+      $$\begin{array}{c|ccccc}
+      x & 0 & 1 & 2 & 3 & 4\\ \hline
+      f(x) & 1 & -2 & -3 & -2 & 1
+      \end{array}$$
+
+      Werte für $x=0$ und $x=1$ (1 P)
+
+      Wert für $x=2$ (1 P)
+
+      Werte für $x=3$ und $x=4$ (1 P)
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 3
+    afb: I
+    text: |
+      Die Wertetabelle gehört zu einer anderen quadratischen Funktion $g$.
+
+      $$\begin{array}{c|ccccc}
+      x & 1 & 2 & 3 & 4 & 5\\ \hline
+      g(x) & 9 & 6 & 5 & 6 & 9
+      \end{array}$$
+
+      Bestimmen Sie die Gleichung von $g$ in Scheitelpunktform.
+    loesung: |
+      Die Werte sind symmetrisch zu $x=3$, der Scheitelpunkt ist $(3\mid5)$. (1 P)
+
+      Eine Einheit daneben ist der Wert um $1$ größer, der Öffnungsfaktor ist also $1$. (1 P)
+
+      $g(x)=(x-3)^2+5$ (1 P)

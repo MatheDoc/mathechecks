@@ -1,0 +1,56 @@
+id: waldkante-nb11-bambus
+kurz: Bambus
+teil: B
+firma: false
+einleitung: |
+  In einem Gewächshaus wird vier Tage lang gemessen, wie hoch mehrere Bambuspflanzen sind. $x$ ist die Zeit in Tagen seit der ersten Messung, die Höhen sind in cm angegeben.
+teilaufgaben:
+  - checks: [analysis__regression__02]
+    punkte: 2
+    afb: I
+    text: |
+      Für die erste Pflanze ist die Regressionsgerade $f(x)=mx+b$ gesucht. Aus der Summe der quadrierten Abweichungen ergibt sich das Gleichungssystem
+
+      $$
+      \begin{array}{rcrcr}
+      30m & + & 10b & = & 351 \\
+      10m & + & 5b & = & 150
+      \end{array}
+      $$
+
+      Bestimmen Sie die Gleichung der Regressionsgeraden.
+    loesung: |
+      Der Rechner liefert $m=5{,}1$ und $b=19{,}8$. (1 P)
+
+      $f(x)=5{,}1x+19{,}8$ (1 P)
+  - checks: [analysis__regression__01]
+    punkte: 4
+    afb: I
+    text: |
+      Für die zweite Pflanze liegen diese Messwerte vor:
+
+      $$
+      \begin{array}{l|ccccc}
+      x & 0 & 1 & 2 & 3 & 4 \\ \hline
+      \text{Höhe } y & 12 & 15 & 21 & 24 & 28
+      \end{array}
+      $$
+
+      Berechnen Sie die Regressionsgerade mit den Regressionsformeln.
+    loesung: |
+      $\bar x=\frac{10}{5}=2$ und $\bar y=\frac{100}{5}=20$ (1 P)
+
+      $\sum(x_i-\bar x)(y_i-\bar y)=16+5+0+4+16=41$ (1 P)
+
+      $\sum(x_i-\bar x)^2=4+1+0+1+4=10$ (1 P)
+
+      $m=\frac{41}{10}=4{,}1$ und $b=20-4{,}1\cdot2=11{,}8$, also $g(x)=4{,}1x+11{,}8$ (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 2
+    afb: I
+    text: |
+      Für eine andere Pflanze gilt $h(x)=4{,}5x+16$. Berechnen Sie, nach wie vielen Tagen sie nach diesem Modell 40 cm hoch ist.
+    loesung: |
+      $4{,}5x+16=40$ (1 P)
+
+      $x\approx5{,}33$, also nach etwa 5,3 Tagen (1 P)

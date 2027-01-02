@@ -1,0 +1,43 @@
+id: waldkante-rb11-feldflaschen
+kurz: Feldflaschen
+teil: B
+aehnlich: [waldkante-rb9-haengesessel]
+firma: kurz
+einleitung: |
+  Für den Markt für Feldflaschen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=75e^{-0{,}05x}\qquad\text{und}\qquad p_A(x)=0{,}8x+b.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Der Parameter $b$ liegt zwischen 0 und 75 und ist der Mindestangebotspreis.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    afb: I
+    text: |
+      Berechnen Sie für $b=12$ die Gleichgewichtsmenge und den Gleichgewichtspreis.
+    loesung: |
+      $75e^{-0{,}05x}=0{,}8x+12$ (1 P)
+
+      $x_G\approx19{,}81$ ME (1 P)
+
+      $p_G\approx27{,}85$ GE/ME (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    afb: II
+    text: |
+      Im Marktgleichgewicht sollen 15 ME verkauft werden. Bestimmen Sie den passenden Wert von $b$.
+    loesung: |
+      $p_N(15)\approx35{,}43$ GE/ME (1 P)
+
+      $0{,}8\cdot15+b=35{,}43$ (1 P)
+
+      $b\approx23{,}43$ (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 2
+    afb: II
+    text: |
+      Begründen Sie, dass die Gleichgewichtsmenge kleiner wird, wenn $b$ steigt.
+    loesung: |
+      Wächst $b$, verschiebt sich die Gerade zu $p_A$ nach oben, der Graph von $p_N$ bleibt gleich. (1 P)
+
+      Weil $p_N$ fällt und $p_A$ steigt, liegt der Schnittpunkt dann weiter links. Die Gleichgewichtsmenge wird kleiner. (1 P)

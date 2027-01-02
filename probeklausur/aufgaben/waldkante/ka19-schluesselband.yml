@@ -1,0 +1,34 @@
+id: waldkante-ka19-schluesselband
+kurz: Schlüsselband
+teil: A
+firma: false
+aehnlich: [waldkante-ka1-kostenverlauf-pruefen, waldkante-kb12-zeltunterlage]
+einleitung: |
+  Für das Schlüsselband „Festhalter“ rechnet die Waldkante GmbH mit der Kostenfunktion
+
+  $$K(x)=x^3-15x^2+80x+40.$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 3
+    afb: I
+    text: |
+      Berechnen Sie die Wendestelle von $K$ und die Grenzkosten an dieser Stelle.
+    loesung: |
+      $K'(x)=3x^2-30x+80$ und $K^{\prime\prime}(x)=6x-30$ (1 P)
+
+      $6x-30=0$ ergibt $x=5$. Wegen $K^{\prime\prime\prime}(x)=6\neq0$ ist das die Wendestelle. (1 P)
+
+      $K'(5)=75-150+80=5$ GE/ME (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 3
+    afb: II
+    text: |
+      Zeigen Sie, dass $K$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      Die Fixkosten $K(0)=40$ und die Wendestelle $x=5$ sind positiv. (1 P)
+
+      Der Graph von $K'$ ist eine nach oben geöffnete Parabel, ihr kleinster Wert ist $K'(5)=5$. (1 P)
+
+      Also ist $K'(x)>0$ für alle $x$, die Kosten steigen mit jeder Menge. Der Kostenverlauf ist ertragsgesetzlich. (1 P)
+
+      Auch richtig: $3x^2-30x+80=0$ hat keine Lösung, und $K'(0)=80>0$. Oder mit der Bedingung $b^2\leq3ac$: $225\leq240$.

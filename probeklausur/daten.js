@@ -1068,6 +1068,33 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-da33-steigen-und-fallen",
+   "kurz": "Steigen und Fallen",
+   "teil": "A",
+   "firma": false,
+   "einleitung": "Gegeben sind zwei ganzrationale Funktionen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Bestimmen Sie für $f(x)=-0{,}5x^2+4x+1$ die Monotonieintervalle.\n",
+     "loesung": "$f'(x)=-x+4=0$ ergibt $x=4$. (1 P)\n\nZum Beispiel ist $f'(0)=4>0$ und $f'(5)=-1<0$: $f$ steigt für $x\\le4$ und fällt für $x\\ge4$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Bestimmen Sie für $g(x)=x^3-3x^2-24x+5$ die Monotonieintervalle.\n",
+     "loesung": "$g'(x)=3x^2-6x-24$ (1 P)\n\n$3x^2-6x-24=0$, also $x^2-2x-8=0$ (1 P)\n\n$x_1=-2$ und $x_2=4$ (1 P)\n\nDer Graph von $g'$ ist eine nach oben geöffnete Parabel: $g$ steigt für $x\\le-2$, fällt für $-2\\le x\\le4$ und steigt für $x\\ge4$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-da6-extrempunkte",
    "kurz": "Extrempunkte",
    "teil": "A",
@@ -1287,6 +1314,132 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-qa31-verschobene-normalparabel",
+   "kurz": "Verschobene Normalparabel",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-qa2-gleichung-ablesen"
+   ],
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$. Er ist eine verschobene Normalparabel.\n\n![Graph von $f$](qa31-verschobene-normalparabel.png){width=60 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Geben Sie die Gleichung von $f$ in Scheitelpunktform an.\n",
+     "loesung": "Scheitelpunkt $S(-1\\mid-4)$ (1 P)\n\n$f(x)=(x+1)^2-4$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Geben Sie die Gleichung von $f$ in faktorisierter Form an.\n",
+     "loesung": "Nullstellen $x_1=-3$ und $x_2=1$ (1 P)\n\n$f(x)=(x+3)(x-1)$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa32-tabelle-ausfuellen",
+   "kurz": "Tabelle ausfüllen",
+   "teil": "A",
+   "firma": false,
+   "aehnlich": [
+    "waldkante-qa18-eine-tabelle-zwei-funktionen"
+   ],
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^2-4x+1$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie die Funktionswerte für $x=0$, $1$, $2$, $3$ und $4$ und stellen Sie sie in einer Wertetabelle dar.\n",
+     "loesung": "$$\\begin{array}{c|ccccc}\nx & 0 & 1 & 2 & 3 & 4\\\\ \\hline\nf(x) & 1 & -2 & -3 & -2 & 1\n\\end{array}$$\n\nWerte für $x=0$ und $x=1$ (1 P)\n\nWert für $x=2$ (1 P)\n\nWerte für $x=3$ und $x=4$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Die Wertetabelle gehört zu einer anderen quadratischen Funktion $g$.\n\n$$\\begin{array}{c|ccccc}\nx & 1 & 2 & 3 & 4 & 5\\\\ \\hline\ng(x) & 9 & 6 & 5 & 6 & 9\n\\end{array}$$\n\nBestimmen Sie die Gleichung von $g$ in Scheitelpunktform.\n",
+     "loesung": "Die Werte sind symmetrisch zu $x=3$, der Scheitelpunkt ist $(3\\mid5)$. (1 P)\n\nEine Einheit daneben ist der Wert um $1$ größer, der Öffnungsfaktor ist also $1$. (1 P)\n\n$g(x)=(x-3)^2+5$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa34-groesster-wert",
+   "kurz": "Größter Wert gesucht",
+   "teil": "A",
+   "firma": false,
+   "einleitung": "In zwei Situationen wird eine Größe durch eine quadratische Funktion beschrieben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Eine Schülerfirma verkauft Notizbücher. Beim Preis $x$ (in €) beträgt ihr Gewinn $G(x)=-2x^2+20x-32$ (in €). Bestimmen Sie den Preis mit dem größten Gewinn und diesen Gewinn.\n",
+     "loesung": "Scheitelstelle: $x_S=-\\frac{20}{2\\cdot(-2)}=5$ (1 P)\n\nWegen $-2<0$ ist der Graph nach unten geöffnet, der Gewinn ist beim Preis von 5 € am größten. (1 P)\n\n$G(5)=-50+100-32=18$, der größte Gewinn beträgt 18 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Ein Ball wird nach oben geworfen. Nach $t$ Sekunden ist er $h(t)=-5t^2+20t+1$ Meter hoch. Bestimmen Sie, wie hoch er höchstens fliegt.\n",
+     "loesung": "Scheitelstelle: $t_S=-\\frac{20}{2\\cdot(-5)}=2$ (1 P)\n\nWegen $-5<0$ ist der Graph nach unten geöffnet, die Höhe ist nach 2 Sekunden am größten. (1 P)\n\n$h(2)=-20+40+1=21$, der Ball fliegt höchstens 21 m hoch. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa35-werte-stellen-punkte",
+   "kurz": "Werte, Stellen, Punkte",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-qb5-werte-und-nullstellen"
+   ],
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^2-2x-3$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__07"
+     ],
+     "punkte": 1,
+     "afb": "I",
+     "text": "Berechnen Sie $f(-2)$.\n",
+     "loesung": "$f(-2)=4+4-3=5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__07"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Bestimmen Sie alle Stellen, an denen $f$ den Wert $12$ annimmt.\n",
+     "loesung": "$x^2-2x-3=12$, also $x^2-2x-15=0$ (1 P)\n\n$x_1=-3$ und $x_2=5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__07"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Untersuchen Sie, ob der Punkt $P(4\\mid6)$ auf, über oder unter dem Graphen von $f$ liegt.\n",
+     "loesung": "$f(4)=16-8-3=5$ (1 P)\n\n$6>5$, also liegt $P$ über dem Graphen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qa6-formen",
    "kurz": "Formen umwandeln",
    "teil": "A",
@@ -1374,6 +1527,36 @@ window.PROBEKLAUSUR = {
      "afb": "I",
      "text": "Der Preis wird gesetzlich auf genau 45 GE/ME festgelegt. Untersuchen Sie mithilfe des Diagramms, welche Marktsituation dadurch entsteht, und geben Sie den Überschuss an.\n",
      "loesung": "Bei 45 GE/ME werden 5 ME nachgefragt und 15 ME angeboten. (1 P)\n\nEs entsteht ein Angebotsüberschuss von 10 ME. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-sa15-stufenform-mit-parameter",
+   "kurz": "Stufenform mit Parameter",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-sa6-parameter-kurz"
+   ],
+   "firma": false,
+   "einleitung": "Ein Gleichungssystem mit den Unbekannten $x_1$, $x_2$, $x_3$ und einer reellen Zahl $r$ wurde auf diese Stufenform gebracht:\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 2 & -1 & 4 \\\\ 0 & 1 & 3 & 5 \\\\ 0 & 0 & r-2 & 6 \\end{array}\\right)\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Lösen Sie das Gleichungssystem für $r=5$.\n",
+     "loesung": "$3x_3=6$, also $x_3=2$ (1 P)\n\n$x_2=5-3\\cdot2=-1$ (1 P)\n\n$x_1=4-2\\cdot(-1)+2=8$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Bestimmen Sie den Wert von $r$, für den das Gleichungssystem keine Lösung hat.\n",
+     "loesung": "Für $r-2=0$ lautet die letzte Zeile $0=6$, das ist nicht möglich. (1 P)\n\nFür $r=2$ gibt es also keine Lösung. (1 P)\n"
     }
    ]
   },
@@ -2766,6 +2949,37 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wa15-joggen",
+   "kurz": "Joggen",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-wa2-theaterabend",
+    "waldkante-wb13-bus-und-zug"
+   ],
+   "firma": false,
+   "einleitung": "Mia geht an einem zufällig ausgewählten Tag joggen. Mit der Wahrscheinlichkeit $0{,}6$ hört sie dabei Musik ($M$), mit der Wahrscheinlichkeit $0{,}2$ regnet es ($R$). Die beiden Ereignisse sind stochastisch unabhängig.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar. Beginnen Sie mit $M$.\n",
+     "loesung": "Erste Stufe: $P(M)=0{,}6$ und $P(\\overline{M})=0{,}4$ (1 P)\n\nWegen der Unabhängigkeit steht auf beiden Seiten $0{,}2$ an den Ästen zu $R$ und $0{,}8$ an den Ästen zu $\\overline{R}$. (1 P)\n\nPfadenden: $P(M\\cap R)=0{,}12$, $P(M\\cap\\overline{R})=0{,}48$, $P(\\overline{M}\\cap R)=0{,}08$ und $P(\\overline{M}\\cap\\overline{R})=0{,}32$ (1 P)\n\n![Baumdiagramm zur Lösung](wa15-joggen-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass Mia Musik hört oder dass es regnet (oder beides).\n",
+     "loesung": "Gegenereignis: Sie hört keine Musik und es regnet nicht, $0{,}4\\cdot0{,}8=0{,}32$. (1 P)\n\n$1-0{,}32=0{,}68$ (1 P)\n\nAuch richtig: $0{,}12+0{,}48+0{,}08=0{,}68$\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-wa9-mittagsschlaf",
    "kurz": "Mittagsschlaf",
    "teil": "A",
@@ -3415,6 +3629,67 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ka19-schluesselband",
+   "kurz": "Schlüsselband",
+   "teil": "A",
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ka1-kostenverlauf-pruefen",
+    "waldkante-kb12-zeltunterlage"
+   ],
+   "einleitung": "Für das Schlüsselband „Festhalter“ rechnet die Waldkante GmbH mit der Kostenfunktion\n\n$$K(x)=x^3-15x^2+80x+40.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie die Wendestelle von $K$ und die Grenzkosten an dieser Stelle.\n",
+     "loesung": "$K'(x)=3x^2-30x+80$ und $K^{\\prime\\prime}(x)=6x-30$ (1 P)\n\n$6x-30=0$ ergibt $x=5$. Wegen $K^{\\prime\\prime\\prime}(x)=6\\neq0$ ist das die Wendestelle. (1 P)\n\n$K'(5)=75-150+80=5$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Zeigen Sie, dass $K$ einen ertragsgesetzlichen Kostenverlauf beschreibt.\n",
+     "loesung": "Die Fixkosten $K(0)=40$ und die Wendestelle $x=5$ sind positiv. (1 P)\n\nDer Graph von $K'$ ist eine nach oben geöffnete Parabel, ihr kleinster Wert ist $K'(5)=5$. (1 P)\n\nAlso ist $K'(x)>0$ für alle $x$, die Kosten steigen mit jeder Menge. Der Kostenverlauf ist ertragsgesetzlich. (1 P)\n\nAuch richtig: $3x^2-30x+80=0$ hat keine Lösung, und $K'(0)=80>0$. Oder mit der Bedingung $b^2\\leq3ac$: $225\\leq240$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka21-packriemen",
+   "kurz": "Packriemen",
+   "teil": "A",
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ka7-kennzahlen-parameter"
+   ],
+   "einleitung": "Die Kosten des Packriemens „Ruckzuck“ hängen vom Materialpreis ab. Er geht als Parameter $a$ in die ertragsgesetzliche Kostenfunktion ein:\n\n$$K_a(x)=x^3-8x^2+ax+25\\qquad\\text{mit } a\\geq22.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie das Betriebsminimum.\n",
+     "loesung": "Variable Stückkosten: $k_v(x)=x^2-8x+a$ (1 P)\n\n$k_v'(x)=2x-8=0$ ergibt $x=4$. (1 P)\n\nWegen $k_v^{\\prime\\prime}(x)=2>0$ liegt das Betriebsminimum für jedes $a$ bei 4 ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Die kurzfristige Preisuntergrenze beträgt 12 GE/ME. Bestimmen Sie $a$.\n",
+     "loesung": "Die kurzfristige Preisuntergrenze ist der kleinste Wert der variablen Stückkosten $k_v(x)=x^2-8x+a$. Er liegt bei $x=4$. (1 P)\n\n$k_v(4)=16-32+a=a-16$ (1 P)\n\n$a-16=12$ ergibt $a=28$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ma2-matrix-bestimmen",
    "kurz": "Sitzkissen",
    "teil": "A",
@@ -3510,6 +3785,37 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Begründen Sie, dass $S=\\begin{pmatrix} 1 & -2 & 4 \\\\ 3 & 0 & 1 \\\\ 2 & 2 & -3 \\end{pmatrix}$ keine Inverse hat.\n",
      "loesung": "Die dritte Zeile ist die zweite Zeile minus die erste: $3-1=2$, $0-(-2)=2$, $1-4=-3$ (1 P)\n\nBeim Umformen entsteht deshalb links eine Nullzeile, die Einheitsmatrix lässt sich nicht erreichen. (1 P)\n\nAuch richtig: Die Determinante ist $0$ (Rechnung und Folgerung je 1 P).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-va20-kenngroessen-gesucht",
+   "kurz": "Kenngrößen gesucht",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-va18-zwei-zufallsgroessen",
+    "waldkante-vb13-blutspende"
+   ],
+   "firma": false,
+   "einleitung": "Alle Zufallsgrößen in dieser Aufgabe sind binomialverteilt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__08"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Eine Zufallsgröße $X$ hat den Erwartungswert $\\mu=90$ und die Trefferwahrscheinlichkeit $p=0{,}1$. Berechnen Sie $n$ und die Standardabweichung $\\sigma$.\n",
+     "loesung": "$n\\cdot0{,}1=90$, also $n=900$ (1 P)\n\n$\\sigma=\\sqrt{900\\cdot0{,}1\\cdot0{,}9}$ (1 P)\n\n$\\sigma=\\sqrt{81}=9$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__08"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Eine Zufallsgröße $Y$ hat die Standardabweichung $\\sigma=8$ und die Trefferwahrscheinlichkeit $p=0{,}2$. Bestimmen Sie $n$ und den Erwartungswert $\\mu$.\n",
+     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)$, also $64=n\\cdot0{,}16$ (1 P)\n\n$n=400$ (1 P)\n\n$\\mu=400\\cdot0{,}2=80$ (1 P)\n"
     }
    ]
   },
@@ -3822,6 +4128,64 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-da32-mittlere-aenderungsrate",
+   "kurz": "Mittlere Änderungsrate",
+   "teil": "A",
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^3-3x^2+2$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie die mittlere Änderungsrate von $f$ auf dem Intervall $[-1;3]$.\n",
+     "loesung": "$f(-1)=-1-3+2=-2$ und $f(3)=27-27+2=2$ (1 P)\n\n$\\frac{2-(-2)}{3-(-1)}=1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__01"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Bestimmen Sie die Zahl $b>0$, für die die mittlere Änderungsrate von $f$ auf dem Intervall $[0;b]$ gleich $4$ ist.\n",
+     "loesung": "$\\frac{f(b)-f(0)}{b-0}=\\frac{b^3-3b^2}{b}=b^2-3b$ (1 P)\n\n$b^2-3b=4$, also $b^2-3b-4=0$ (1 P)\n\n$b=4$, die Lösung $b=-1$ entfällt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da34-steilste-stellen",
+   "kurz": "Steilste Stellen",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-da10-groesste-und-kleinste-werte",
+    "waldkante-da28-rand-oder-innen"
+   ],
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^3-6x^2+4x$ auf dem Intervall $[0;5]$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__14"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie die Steigung des Graphen von $f$ an den beiden Rändern des Intervalls.\n",
+     "loesung": "$f'(x)=3x^2-12x+4$ (1 P)\n\n$f'(0)=4$ und $f'(5)=75-60+4=19$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__14"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Bestimmen Sie die kleinste und die größte Steigung des Graphen von $f$ auf dem Intervall.\n",
+     "loesung": "$f^{\\prime\\prime}(x)=6x-12=0$ ergibt $x=2$. (1 P)\n\n$f'(2)=12-24+4=-8$, an den Rändern ist $f'(0)=4$ und $f'(5)=19$. (1 P)\n\nDie kleinste Steigung ist $-8$ bei $x=2$, die größte $19$ bei $x=5$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ea2-flohmarkt",
    "kurz": "Flohmarkt",
    "teil": "A",
@@ -3912,6 +4276,36 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ha7-kantine",
+   "kurz": "Kantine",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-ha2-busspur"
+   ],
+   "firma": false,
+   "einleitung": "In einer Kantine werden bisher 40 % der Menüs nicht ganz aufgegessen. Seit Kurzem sind die Portionen kleiner. Die Leitung vermutet, dass der Anteil gesunken ist, und untersucht 25 zufällig ausgewählte Menüs. $X$ ist die Anzahl der nicht ganz aufgegessenen Menüs und wird als binomialverteilt angenommen. Die Tabelle zeigt Werte von $P(X\\leq k)$ für $n=25$ und $p=0{,}4$.\n\n$$\n\\begin{array}{c|ccccccc}\nk&2&3&4&5&6&7&8\\\\ \\hline\nP(X\\leq k)&0{,}000&0{,}002&0{,}009&0{,}029&0{,}074&0{,}154&0{,}274\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Geben Sie die Nullhypothese und die Gegenhypothese für einen Test an, der die Vermutung der Leitung bestätigen kann.\n",
+     "loesung": "$H_0\\colon p\\geq0{,}4$, auch richtig: $p=0{,}4$ (1 P)\n\n$H_1\\colon p<0{,}4$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Bestimmen Sie für ein Signifikanzniveau von 5 %, bei welchen Werten von $X$ die Leitung von einem gesunkenen Anteil ausgeht.\n",
+     "loesung": "Gesucht ist das größte $k$ mit $P(X\\leq k)\\leq0{,}05$. (1 P)\n\n$P(X\\leq5)\\approx0{,}029\\leq0{,}05$ und $P(X\\leq6)\\approx0{,}074>0{,}05$ (1 P)\n\nSind höchstens 5 der 25 Menüs nicht ganz aufgegessen, geht die Leitung von einem gesunkenen Anteil aus. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-la15-picknickkorb",
    "kurz": "Picknickkorb",
    "teil": "A",
@@ -3996,6 +4390,38 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ma17-schuhregale",
+   "kurz": "Schuhregale",
+   "teil": "A",
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-ma15-insektenhotel",
+    "waldkante-ma16-kerzenstaender",
+    "waldkante-mb11-serviettenringe"
+   ],
+   "einleitung": "Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Schuhregalen, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt\n\n$$\\vec m(t)=\\begin{pmatrix} 30-3t \\\\ 5+t \\\\ 2t \\end{pmatrix}\\qquad\\text{mit } 0\\le t\\le10.$$\n\nDie Einträge geben die Mengen in Mengeneinheiten (ME) an.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Von $E_3$ sollen genau 8 ME hergestellt werden. Bestimmen Sie die Mengen der beiden anderen Regale.\n",
+     "loesung": "$2t=8$, also $t=4$ (1 P)\n\nHergestellt werden 18 ME von $E_1$ und 9 ME von $E_2$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Von $E_1$ und $E_3$ soll gleich viel hergestellt werden. Bestimmen Sie die Mengen der drei Regale.\n",
+     "loesung": "$30-3t=2t$ (1 P)\n\n$t=6$, das liegt im zulässigen Bereich. (1 P)\n\nHergestellt werden 12 ME von $E_1$, 11 ME von $E_2$ und 12 ME von $E_3$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ma7-sitzbank",
    "kurz": "Sitzbank",
    "teil": "A",
@@ -4019,6 +4445,63 @@ window.PROBEKLAUSUR = {
      "afb": "I",
      "text": "Geben Sie an, was die 0 in $RZ$ bei $R_2$ und $Z_2$ und was die 4 in $ZE$ im Sachzusammenhang bedeutet.\n",
      "loesung": "0: Für die Herstellung von $Z_2$ wird kein $R_2$ benötigt. (1 P)\n\n4: Für 1 ME von $E_2$ werden 4 ME von $Z_2$ benötigt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa33-parabelgleichungen",
+   "kurz": "Parabelgleichungen",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-qa10-gleichung-aufstellen"
+   ],
+   "firma": false,
+   "einleitung": "Von zwei Parabeln sind einige Eigenschaften bekannt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Eine nach oben geöffnete Normalparabel wird so verschoben, dass ihr Scheitelpunkt $S(3\\mid-4)$ ist. Bestimmen Sie ihre Gleichung in Normalform.\n",
+     "loesung": "$f(x)=(x-3)^2-4$ (1 P)\n\n$f(x)=x^2-6x+5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Eine andere Parabel schneidet die $x$-Achse bei $-1$ und $5$ und die $y$-Achse bei $10$. Bestimmen Sie ihre Gleichung.\n",
+     "loesung": "$g(x)=a(x+1)(x-5)$ (1 P)\n\n$g(0)=10$: $-5a=10$ (1 P)\n\n$a=-2$, also $g(x)=-2(x+1)(x-5)$ (1 P)\n\nAuch richtig: Normalform $g(x)=-2x^2+8x+10$\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ra16-kofferanhaenger",
+   "kurz": "Kofferanhänger",
+   "teil": "A",
+   "firma": "kurz",
+   "einleitung": "Auf dem Markt für Kofferanhänger gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-x^2+a\\qquad\\text{und}\\qquad p_A(x)=x^2+2x+10.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Der Parameter $a$ ist größer als 10.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Erklären Sie die Bedeutung von $a$ im Sachzusammenhang.\n",
+     "loesung": "Es gilt $p_N(0)=a$. (1 P)\n\n$a$ ist der Höchstpreis: Zu diesem Preis wird nichts mehr nachgefragt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Im Marktgleichgewicht werden 4 ME verkauft. Bestimmen Sie $a$.\n",
+     "loesung": "Gleichgewichtspreis: $p_A(4)=16+8+10=34$ GE/ME (1 P)\n\n$p_N(4)=34$: $-16+a=34$ (1 P)\n\n$a=50$ (1 P)\n"
     }
    ]
   },
@@ -4455,6 +4938,36 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ka20-gepaecknetz",
+   "kurz": "Gepäcknetz",
+   "teil": "A",
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ka2-parameter-ertragsgesetz"
+   ],
+   "einleitung": "Für das Gepäcknetz „Krake“ hängt die Kostenfunktion von einem Parameter $a$ ab:\n\n$$K_a(x)=x^3-18x^2+ax+50.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Zeigen Sie, dass die Wendestelle von $K_a$ nicht von $a$ abhängt.\n",
+     "loesung": "$K_a'(x)=3x^2-36x+a$ und $K_a^{\\prime\\prime}(x)=6x-36$ (1 P)\n\n$6x-36=0$ ergibt für jedes $a$ die Wendestelle $x=6$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Untersuchen Sie für $a=100$ und für $a=120$, ob $K_a$ einen ertragsgesetzlichen Kostenverlauf beschreibt.\n",
+     "loesung": "Die Fixkosten (50 GE) und die Wendestelle $x=6$ sind in beiden Fällen positiv. (1 P)\n\nDer Graph von $K_a'$ ist eine nach oben geöffnete Parabel, der kleinste Wert liegt bei $x=6$: $K_a'(6)=108-216+a=a-108$ (1 P)\n\n$a=100$: $K_{100}'(6)=-8<0$. Die Kosten würden dort sinken, der Verlauf ist nicht ertragsgesetzlich. (1 P)\n\n$a=120$: $K_{120}'(6)=12>0$. Die Kosten steigen mit jeder Menge, der Verlauf ist ertragsgesetzlich. (1 P)\n\nAuch richtig: Die Bedingung $b^2\\leq3ac$ lautet hier $324\\leq3a$, sie gilt nur für $a\\geq108$.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ma3-lager-und-auftrag",
    "kurz": "Mützen",
    "teil": "A",
@@ -4809,6 +5322,42 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ha2-busspur",
+   "kurz": "Busspur",
+   "teil": "A",
+   "firma": false,
+   "einleitung": "In einer Stadt sind bisher 20 % der Busfahrten verspätet. Nun gibt es eine eigene Busspur. Die Verkehrsbetriebe vermuten, dass der Anteil verspäteter Fahrten gesunken ist, und untersuchen 50 zufällig ausgewählte Fahrten. $X$ ist die Anzahl der verspäteten Fahrten und wird als binomialverteilt angenommen. Die Tabelle zeigt Werte von $P(X\\leq k)$ für $n=50$.\n\n$$\n\\begin{array}{c|ccccccc}\nk&2&3&4&5&6&7&8\\\\ \\hline\np=0{,}1&0{,}112&0{,}250&0{,}431&0{,}616&0{,}770&0{,}878&0{,}942\\\\\np=0{,}2&0{,}001&0{,}006&0{,}018&0{,}048&0{,}103&0{,}190&0{,}307\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Leiten Sie für ein Signifikanzniveau von 5 % eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.\n",
+     "loesung": "$H_0\\colon p\\geq0{,}2$ und $H_1\\colon p<0{,}2$, der Test ist linksseitig. (1 P)\n\nGesucht ist das größte $k$ mit $P(X\\leq k)\\leq0{,}05$ für $p=0{,}2$. (1 P)\n\n$P(X\\leq5)\\approx0{,}048\\leq0{,}05$ und $P(X\\leq6)\\approx0{,}103>0{,}05$, also $k=5$ (1 P)\n\nSind höchstens 5 der 50 Fahrten verspätet, gehen die Verkehrsbetriebe von einem gesunkenen Anteil aus, sonst nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Die Nachbarstadt mit demselben bisherigen Anteil verwendet eine andere Regel: Sind höchstens 7 von 50 Fahrten verspätet, geht sie von einem gesunkenen Anteil aus. Bestimmen Sie die Wahrscheinlichkeit für den Fehler 1. Art.\n",
+     "loesung": "Ergebnis im Ablehnungsbereich $\\{0,1,\\ldots,7\\}$ bei $p=0{,}2$ (1 P)\n\n$P(X\\leq7)\\approx0{,}190$, also etwa 19 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "In der Nachbarstadt sind tatsächlich nur noch 10 % der Fahrten verspätet. Bestimmen Sie die Wahrscheinlichkeit, dass sie mit ihrer Regel (höchstens 7 von 50 Fahrten) einen Fehler 2. Art begeht.\n",
+     "loesung": "Ergebnis im Annahmebereich $\\{8,9,\\ldots,50\\}$ bei $p=0{,}1$ (1 P)\n\n$P(X\\geq8)=1-P(X\\leq7)\\approx1-0{,}878=0{,}122$, also etwa 12,2 % (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-sa5-rang-und-loesungen",
    "kurz": "Rang und Lösungen",
    "teil": "A",
@@ -4913,6 +5462,68 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Später werden die Ampeln neu geschaltet. Nun gilt $P_A(B)=0{,}4$ und $P_{\\overline{A}}(B)=0{,}05$. Begründen Sie, dass $A$ und $B$ jetzt stochastisch abhängig sind, und deuten Sie die beiden Werte im Sachzusammenhang.\n",
      "loesung": "Bei Unabhängigkeit müssten $P_A(B)$ und $P_{\\overline{A}}(B)$ gleich sein. Wegen $0{,}4\\neq0{,}05$ sind $A$ und $B$ abhängig. (1 P)\n\nZeigt die erste Ampel rot, ist die zweite in 40 % der Fälle ebenfalls rot. Zeigt die erste nicht rot, ist es die zweite nur in 5 % der Fälle. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa11-eisdiele",
+   "kurz": "Eisdiele",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-xa10-flaschenrueckgabe",
+    "waldkante-xb10-lieferzeit"
+   ],
+   "firma": false,
+   "einleitung": "$X$ ist die Anzahl der Kugeln Eis, die jemand in einer Eisdiele bestellt. In der Tabelle fehlen ein Wert $a$ und seine Wahrscheinlichkeit.\n\n$$\n\\begin{array}{l|cccc}\nk & 1 & 2 & 3 & a \\\\ \\hline\nP(X=k) & 0{,}4 & 0{,}3 & 0{,}2 &\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 1,
+     "afb": "I",
+     "text": "Bestimmen Sie die fehlende Wahrscheinlichkeit.\n",
+     "loesung": "$P(X=a)=1-0{,}4-0{,}3-0{,}2=0{,}1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Im Mittel werden 2,1 Kugeln bestellt. Bestimmen Sie den Wert $a$.\n",
+     "loesung": "Die Wahrscheinlichkeit von $a$ beträgt $0{,}1$: $1\\cdot0{,}4+2\\cdot0{,}3+3\\cdot0{,}2+a\\cdot0{,}1=2{,}1$ (1 P)\n\n$1{,}6+0{,}1a=2{,}1$ (1 P)\n\n$a=5$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa12-fahrraeder",
+   "kurz": "Fahrräder im Haushalt",
+   "teil": "A",
+   "aehnlich": [
+    "waldkante-xa5-kinokarten",
+    "waldkante-xb10-lieferzeit"
+   ],
+   "firma": false,
+   "einleitung": "$X$ ist die Anzahl der Fahrräder in einem zufällig ausgewählten Haushalt einer Straße. Im Mittel sind es 1,1 Fahrräder.\n\n$$\n\\begin{array}{l|cccc}\nk & 0 & 1 & 2 & 3 \\\\ \\hline\nP(X=k) & x & 0{,}4 & y & 0{,}1\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 1,
+     "afb": "I",
+     "text": "Begründen Sie, dass $x+y=0{,}5$ gilt.\n",
+     "loesung": "Alle Wahrscheinlichkeiten ergeben zusammen 1, also $x+y=1-0{,}4-0{,}1=0{,}5$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Bestimmen Sie $x$ und $y$.\n",
+     "loesung": "Erwartungswert: $0\\cdot x+1\\cdot0{,}4+2y+3\\cdot0{,}1=1{,}1$ (1 P)\n\n$2y=0{,}4$, also $y=0{,}2$ (1 P)\n\n$x=0{,}5-0{,}2=0{,}3$ (1 P)\n"
     }
    ]
   },
@@ -5314,6 +5925,39 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-da20-anzahl-der-loesungen",
+   "kurz": "Anzahl der Lösungen",
+   "teil": "A",
+   "fest": true,
+   "aehnlich": [
+    "waldkante-da6-extrempunkte"
+   ],
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^3-12x^2+21x+50$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__07"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Bestimmen Sie die Extrempunkte des Graphen von $f$.\n\n[Zur Kontrolle: Der Hochpunkt ist $H(1\\mid60)$, der Tiefpunkt $T(7\\mid-48)$.]\n",
+     "loesung": "$f'(x)=3x^2-24x+21$, $f^{\\prime\\prime}(x)=6x-24$ (1 P)\n\n$3x^2-24x+21=0$, also $x^2-8x+7=0$ mit $x_1=1$ und $x_2=7$ (1 P)\n\n$f^{\\prime\\prime}(1)=-18<0$ und $f(1)=60$: Hochpunkt $H(1\\mid60)$ (1 P)\n\n$f^{\\prime\\prime}(7)=18>0$ und $f(7)=-48$: Tiefpunkt $T(7\\mid-48)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__07",
+      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "optional": true,
+     "text": "Ermitteln Sie, für welche Zahlen $c$ die Gleichung $f(x)=c$ genau drei Lösungen hat.\n",
+     "loesung": "$f$ steigt für $x\\le1$, fällt für $1\\le x\\le7$ und steigt für $x\\ge7$. Außerdem gilt $f(x)\\to-\\infty$ für $x\\to-\\infty$ und $f(x)\\to\\infty$ für $x\\to\\infty$. (1 P)\n\nJeder Wert zwischen $-48$ und 60 wird in jedem dieser drei Abschnitte genau einmal angenommen. (1 P)\n\nGenau drei Lösungen gibt es für $-48<c<60$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-fa5-laufendes-darlehen",
    "kurz": "Laufendes Darlehen",
    "teil": "A",
@@ -5450,28 +6094,6 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Entscheiden Sie für jede der drei Aussagen, ob sie wahr ist, falsch ist oder mit dem Diagramm nicht entschieden werden kann. Begründen Sie jeweils.\n\n(1) Auf dem Intervall $[0;2]$ ist $f(2)$ der kleinste Funktionswert von $f$.\n\n(2) Der Graph von $f$ hat genau zwei Wendepunkte.\n\n(3) Der Graph von $f$ schneidet die $x$-Achse.\n",
      "loesung": "Zu (1): Für $0<x<2$ ist $f'(x)>0$, dort steigt $f$ also. (1 P)\n\nDer kleinste Wert auf dem Intervall ist deshalb $f(0)$, und $f(2)$ ist der größte. Die Aussage ist falsch. (1 P)\n\nZu (2): Wendestellen von $f$ sind die Extremstellen von $f'$. (1 P)\n\nDer Graph von $f'$ hat einen Tiefpunkt und einen Hochpunkt. Mehr sind nicht möglich, weil $f'$ den Grad 3 hat. Die Aussage ist wahr. (1 P)\n\nZu (3): $f'$ gibt nur die Steigung von $f$ an. Verschiebt man den Graphen von $f$ nach oben oder unten, ändert sich $f'$ nicht. (1 P)\n\nDer Graph von $f$ hat zwei Hochpunkte und ist nach unten geöffnet. Je nach Verschiebung liegt er ganz unter der $x$-Achse oder schneidet sie. Die Aussage kann nicht entschieden werden. (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-da20-anzahl-der-loesungen",
-   "kurz": "Anzahl der Lösungen",
-   "teil": "A",
-   "aehnlich": [
-    "waldkante-da6-extrempunkte"
-   ],
-   "firma": false,
-   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^3-12x^2+21x+50$.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "analysis__differentialrechnung-ganzrationaler-funktionen__07",
-      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
-     ],
-     "punkte": 7,
-     "afb": "II",
-     "text": "Bestimmen Sie die Extrempunkte des Graphen von $f$. Ermitteln Sie damit, für welche Zahlen $c$ die Gleichung $f(x)=c$ genau drei Lösungen hat.\n",
-     "loesung": "$f'(x)=3x^2-24x+21$, $f^{\\prime\\prime}(x)=6x-24$ (1 P)\n\n$3x^2-24x+21=0$, also $x^2-8x+7=0$ mit $x_1=1$ und $x_2=7$ (1 P)\n\n$f^{\\prime\\prime}(1)=-18<0$ und $f(1)=60$: Hochpunkt $H(1\\mid60)$ (1 P)\n\n$f^{\\prime\\prime}(7)=18>0$ und $f(7)=-48$: Tiefpunkt $T(7\\mid-48)$ (1 P)\n\n$f$ steigt für $x\\le1$, fällt für $1\\le x\\le7$ und steigt für $x\\ge7$. Außerdem gilt $f(x)\\to-\\infty$ für $x\\to-\\infty$ und $f(x)\\to\\infty$ für $x\\to\\infty$. (1 P)\n\nJeder Wert zwischen $-48$ und 60 wird in jedem dieser drei Abschnitte genau einmal angenommen. (1 P)\n\nGenau drei Lösungen gibt es für $-48<c<60$. (1 P)\n"
     }
    ]
   },
@@ -5697,33 +6319,6 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Bestimmen Sie die Funktionsgleichungen der Nachfrage- und der Angebotsfunktion.\n",
      "loesung": "Nachfrage: $p_N(x)=mx+120$ mit $m=\\frac{0-120}{40-0}=-3$, also $p_N(x)=-3x+120$ (1 P)\n\nGleichgewichtsmenge: $-3x+120=60$, also $x_G=20$ ME (1 P)\n\nSteigung der Angebotsfunktion: $\\frac{60-20}{20-0}=2$ (1 P)\n\n$p_A(x)=2x+20$ (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-ha2-busspur",
-   "kurz": "Busspur",
-   "teil": "A",
-   "firma": false,
-   "einleitung": "In einer Stadt sind bisher 20 % der Busfahrten verspätet. Nun gibt es eine eigene Busspur. Die Verkehrsbetriebe vermuten, dass der Anteil verspäteter Fahrten gesunken ist, und untersuchen 50 zufällig ausgewählte Fahrten. $X$ ist die Anzahl der verspäteten Fahrten und wird als binomialverteilt angenommen. Die Tabelle zeigt Werte von $P(X\\leq k)$ für $n=50$.\n\n$$\n\\begin{array}{c|ccccccc}\nk&2&3&4&5&6&7&8\\\\ \\hline\np=0{,}1&0{,}112&0{,}250&0{,}431&0{,}616&0{,}770&0{,}878&0{,}942\\\\\np=0{,}2&0{,}001&0{,}006&0{,}018&0{,}048&0{,}103&0{,}190&0{,}307\n\\end{array}\n$$\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "stochastik__hypothesentests__02"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Leiten Sie für ein Signifikanzniveau von 5 % eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.\n",
-     "loesung": "$H_0\\colon p\\geq0{,}2$ und $H_1\\colon p<0{,}2$, der Test ist linksseitig. (1 P)\n\nGesucht ist das größte $k$ mit $P(X\\leq k)\\leq0{,}05$ für $p=0{,}2$. (1 P)\n\n$P(X\\leq5)\\approx0{,}048\\leq0{,}05$ und $P(X\\leq6)\\approx0{,}103>0{,}05$, also $k=5$ (1 P)\n\nSind höchstens 5 der 50 Fahrten verspätet, gehen die Verkehrsbetriebe von einem gesunkenen Anteil aus, sonst nicht. (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__hypothesentests__01"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Die Nachbarstadt mit demselben bisherigen Anteil verwendet eine andere Regel: Sind höchstens 7 von 50 Fahrten verspätet, geht sie von einem gesunkenen Anteil aus. Bestimmen Sie die Wahrscheinlichkeit für den Fehler 1. Art. Bestimmen Sie außerdem die Wahrscheinlichkeit für den Fehler 2. Art, falls tatsächlich nur noch 10 % der Fahrten verspätet sind.\n",
-     "loesung": "Fehler 1. Art: Ergebnis im Ablehnungsbereich $\\{0,1,\\ldots,7\\}$ bei $p=0{,}2$ (1 P)\n\n$P(X\\leq7)\\approx0{,}190$, also etwa 19 % (1 P)\n\nFehler 2. Art: Ergebnis im Annahmebereich $\\{8,9,\\ldots,50\\}$ bei $p=0{,}1$ (1 P)\n\n$P(X\\geq8)=1-P(X\\leq7)\\approx1-0{,}878=0{,}122$, also etwa 12,2 % (1 P)\n"
     }
    ]
   },
@@ -6499,7 +7094,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "afb": "II",
-     "text": "Geben Sie an, in welcher Zeile ein Fehler steckt, erklären Sie ihn und bestimmen Sie die richtige Lösung.\n",
+     "text": "Erklären Sie den Fehler in der Rechnung und bestimmen Sie die richtige Lösung.\n",
      "loesung": "Der Fehler steckt in Zeile (2): Beim Abziehen fällt $y$ nicht weg, denn $4y-(-4y)=8y$. (1 P)\n\nRichtig ist Addieren: $11x=33$, also $x=3$ (1 P)\n\n$9+2y=7$, also $y=-1$ (1 P)\n\nAuch richtig: $2\\cdot\\mathrm{I}-\\mathrm{II}$ ergibt $x+8y=-5$, damit weiterrechnen oder ein anderes Verfahren verwenden.\n"
     },
     {
@@ -8179,7 +8774,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "afb": "II",
-     "text": "Geben Sie an, in welcher Zeile der Fehler steckt, erklären Sie ihn und berechnen Sie den richtigen Gleichgewichtspreis.\n",
+     "text": "Erklären Sie den Fehler und berechnen Sie den richtigen Gleichgewichtspreis.\n",
      "loesung": "Der Fehler steckt in Zeile (4). (1 P)\n\nDas Minuszeichen vor $x^2$ wurde mitquadriert. Richtig ist $-4^2=-16$. (1 P)\n\n$p_G=-16-16+80=48$ GE/ME (1 P)\n\nAuch richtig: $p_G=p_A(4)=16+8+24=48$ GE/ME\n"
     },
     {
@@ -8739,8 +9334,8 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "afb": "II",
-     "text": "Eine andere Rinne hat in der Mitte eine Trennwand. Der Flächeninhalt ihres Querschnitts (in cm²) wird durch $B(x)=-3x^2+42x$ beschrieben, dabei ist $x$ die Höhe in cm. Am Haus ist nur Platz für eine höchstens 6 cm hohe Rinne. Bestimmen Sie, bei welcher Höhe der Querschnitt hier am größten ist, und begründen Sie Ihre Antwort. Berechnen Sie auch den zugehörigen Flächeninhalt.\n",
-     "loesung": "Der Scheitelpunkt liegt bei $x_S=-\\frac{42}{2\\cdot(-3)}=7$. Wegen $-3<0$ ist der Graph von $B$ nach unten geöffnet, bis zum Scheitelpunkt steigt er also. (1 P)\n\nFür Höhen bis 6 cm ist der Querschnitt deshalb bei 6 cm am größten. (1 P)\n\n$B(6)=-108+252=144$, der Flächeninhalt beträgt 144 cm². (1 P)\n"
+     "text": "Eine andere Rinne hat in der Mitte eine Trennwand. Der Flächeninhalt ihres Querschnitts (in cm²) wird durch $B(x)=-3x^2+42x$ beschrieben, dabei ist $x$ die Höhe in cm. Am Haus ist nur Platz für eine höchstens 6 cm hohe Rinne. Bestimmen Sie, bei welcher Höhe der Querschnitt hier am größten ist, und begründen Sie Ihre Antwort.\n",
+     "loesung": "Der Scheitelpunkt liegt bei $x_S=-\\frac{42}{2\\cdot(-3)}=7$. (1 P)\n\nWegen $-3<0$ ist der Graph von $B$ nach unten geöffnet, bis zum Scheitelpunkt steigt er also. (1 P)\n\nFür Höhen bis 6 cm ist der Querschnitt deshalb bei 6 cm am größten. (1 P)\n"
     }
    ]
   },
@@ -9912,6 +10507,121 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-db14-werte-und-steigungen",
+   "kurz": "Werte und Steigungen",
+   "teil": "B",
+   "firma": false,
+   "aehnlich": [
+    "waldkante-db9-wendetangente"
+   ],
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=0{,}1x^3-1{,}2x^2+2x+6$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie die Steigung der Tangente an den Graphen von $f$ im Punkt $P(3\\mid f(3))$.\n",
+     "loesung": "$f'(x)=0{,}3x^2-2{,}4x+2$ (1 P)\n\n$f'(3)=-2{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Bestimmen Sie alle Stellen, an denen $f$ den Wert $5$ annimmt.\n",
+     "loesung": "$0{,}1x^3-1{,}2x^2+2x+6=5$ (1 P)\n\nDer Rechner liefert $x_1\\approx-0{,}40$, $x_2\\approx2{,}53$ und $x_3\\approx9{,}87$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Bestimmen Sie alle Stellen, an denen die Tangente an den Graphen von $f$ die Steigung $5$ hat.\n",
+     "loesung": "$0{,}3x^2-2{,}4x+2=5$ (1 P)\n\n$x_1\\approx-1{,}10$ und $x_2\\approx9{,}10$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Bestimmen Sie die Monotonieintervalle von $f$.\n",
+     "loesung": "Ansatz: $f'(x)=0{,}3x^2-2{,}4x+2=0$ (1 P)\n\n$x_1\\approx0{,}94$ und $x_2\\approx7{,}06$ (1 P)\n\nDer Graph von $f'$ ist eine nach oben geöffnete Parabel: $f$ steigt bis $x_1$, fällt von $x_1$ bis $x_2$ und steigt ab $x_2$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb31-kapital-in-der-tabelle",
+   "kurz": "Kapital in der Tabelle",
+   "teil": "B",
+   "firma": false,
+   "aehnlich": [
+    "waldkante-fb4-zinseszinsformel",
+    "waldkante-fb32-ersatzteile"
+   ],
+   "einleitung": "Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto, das Endkapital ist $K_n$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 6,
+     "afb": "I",
+     "text": "Die Tabelle gehört zu drei verschiedenen Anlagen.\n\n$$\n\\begin{array}{c|c|c|c|c}\n\\text{Anlage} & K_0 \\text{ in €} & p & n & K_n \\text{ in €} \\\\ \\hline\n1 & 8\\,500 & 2{,}4 & 6 & \\\\\n2 & & 2{,}4 & 5 & 12\\,000 \\\\\n3 & 15\\,000 & & 8 & 20\\,000\n\\end{array}\n$$\n\nBerechnen Sie die fehlenden Werte.\n",
+     "loesung": "Anlage 1: $K_6=8\\,500\\cdot1{,}024^6$ (1 P)\n\n$K_6\\approx9\\,799{,}83$ € (1 P)\n\nAnlage 2: $K_0=\\frac{12\\,000}{1{,}024^5}$ (1 P)\n\n$K_0\\approx10\\,658{,}14$ € (1 P)\n\nAnlage 3: $15\\,000\\cdot q^8=20\\,000$ (1 P)\n\n$q=\\sqrt[8]{\\frac{20\\,000}{15\\,000}}\\approx1{,}0366$, also $p\\approx3{,}66$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie, nach wie vielen Jahren 8 500 € bei einem Zinssatz von 2,4 % auf 10 000 € angewachsen sind.\n",
+     "loesung": "$8\\,500\\cdot1{,}024^n=10\\,000$ (1 P)\n\n$n=\\log_{1{,}024}\\left(\\frac{10\\,000}{8\\,500}\\right)\\approx6{,}85$, also etwa 6,85 Jahre (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb11-bambus",
+   "kurz": "Bambus",
+   "teil": "B",
+   "firma": false,
+   "einleitung": "In einem Gewächshaus wird vier Tage lang gemessen, wie hoch mehrere Bambuspflanzen sind. $x$ ist die Zeit in Tagen seit der ersten Messung, die Höhen sind in cm angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Für die erste Pflanze ist die Regressionsgerade $f(x)=mx+b$ gesucht. Aus der Summe der quadrierten Abweichungen ergibt sich das Gleichungssystem\n\n$$\n\\begin{array}{rcrcr}\n30m & + & 10b & = & 351 \\\\\n10m & + & 5b & = & 150\n\\end{array}\n$$\n\nBestimmen Sie die Gleichung der Regressionsgeraden.\n",
+     "loesung": "Der Rechner liefert $m=5{,}1$ und $b=19{,}8$. (1 P)\n\n$f(x)=5{,}1x+19{,}8$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Für die zweite Pflanze liegen diese Messwerte vor:\n\n$$\n\\begin{array}{l|ccccc}\nx & 0 & 1 & 2 & 3 & 4 \\\\ \\hline\n\\text{Höhe } y & 12 & 15 & 21 & 24 & 28\n\\end{array}\n$$\n\nBerechnen Sie die Regressionsgerade mit den Regressionsformeln.\n",
+     "loesung": "$\\bar x=\\frac{10}{5}=2$ und $\\bar y=\\frac{100}{5}=20$ (1 P)\n\n$\\sum(x_i-\\bar x)(y_i-\\bar y)=16+5+0+4+16=41$ (1 P)\n\n$\\sum(x_i-\\bar x)^2=4+1+0+1+4=10$ (1 P)\n\n$m=\\frac{41}{10}=4{,}1$ und $b=20-4{,}1\\cdot2=11{,}8$, also $g(x)=4{,}1x+11{,}8$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Für eine andere Pflanze gilt $h(x)=4{,}5x+16$. Berechnen Sie, nach wie vielen Tagen sie nach diesem Modell 40 cm hoch ist.\n",
+     "loesung": "$4{,}5x+16=40$ (1 P)\n\n$x\\approx5{,}33$, also nach etwa 5,3 Tagen (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb2-parabel-und-geraden",
    "kurz": "Scheitelpunkt und Schnittpunkte",
    "teil": "B",
@@ -10023,6 +10733,46 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-fb33-lieferwagen",
+   "kurz": "Lieferwagen",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-fb9-leasing-und-ruecklagen"
+   ],
+   "einleitung": "Die Waldkante GmbH kauft einen Lieferwagen. Der Händler bietet drei Zahlungsweisen an.\n\n- Angebot A: 83 000 € sofort\n- Angebot B: 6 Raten von je 15 500 €, jeweils am Jahresende\n- Angebot C: 20 000 € sofort und 5 Raten von je 13 500 €, jeweils am Jahresende\n\nGerechnet wird mit einem Zinssatz von 3 %.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__06"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie den Barwert von Angebot B.\n\n[Zur Kontrolle: Er beträgt etwa 84 000 €.]\n",
+     "loesung": "$R_0=\\frac{15\\,500\\cdot(1{,}03^6-1)}{1{,}03^6\\cdot0{,}03}$ (1 P)\n\n$R_0\\approx83\\,966{,}47$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__06"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie den Barwert von Angebot C.\n\n[Zur Kontrolle: Er beträgt etwa 81 800 €.]\n",
+     "loesung": "Barwert der Raten: $\\frac{13\\,500\\cdot(1{,}03^5-1)}{1{,}03^5\\cdot0{,}03}$ (1 P)\n\n$\\approx61\\,826{,}05$ € (1 P)\n\nMit der Sofortzahlung: $20\\,000+61\\,826{,}05=81\\,826{,}05$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__06"
+     ],
+     "punkte": 1,
+     "afb": "II",
+     "text": "Entscheiden Sie, welches Angebot für die Waldkante GmbH am günstigsten ist.\n",
+     "loesung": "Als Käuferin wählt sie den niedrigsten Barwert, also Angebot C. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-eb2-reparaturauftraege",
    "kurz": "Reparaturaufträge",
    "teil": "B",
@@ -10070,6 +10820,55 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-rb10-campingkuehlschrank",
+   "kurz": "Campingkühlschrank",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-rb6-thermoskanne"
+   ],
+   "einleitung": "Für den Markt für Campingkühlschränke gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-0{,}05x^2-x+90\\qquad\\text{und}\\qquad p_A(x)=0{,}04x^2+0{,}8x+18.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie das Marktgleichgewicht.\n\n[Zur Kontrolle: 20 ME und 50 GE/ME]\n",
+     "loesung": "$-0{,}05x^2-x+90=0{,}04x^2+0{,}8x+18$ (1 P)\n\n$x_G=20$ ME, die negative Lösung $x=-40$ entfällt. (1 P)\n\n$p_G=p_A(20)=50$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__04"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie die Konsumentenrente.\n",
+     "loesung": "$KR=\\int_0^{20}p_N(x)\\,dx-20\\cdot50$ (1 P)\n\n$\\int_0^{20}p_N(x)\\,dx\\approx1\\,466{,}67$ (1 P)\n\n$KR\\approx466{,}67$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__05"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Die Waldkante GmbH bringt den ersten Kühlschrank dieser Art auf den Markt und verlangt zunächst 70 GE/ME. Berechnen Sie, wie viele ME zu diesem Preis nachgefragt werden.\n\n[Zur Kontrolle: etwa 12,36 ME]\n",
+     "loesung": "$-0{,}05x^2-x+90=70$ (1 P)\n\n$x\\approx12{,}36$ ME, die negative Lösung entfällt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__05"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Erst verkauft die Waldkante GmbH zu 70 GE/ME, danach verkaufen alle Hersteller zum Gleichgewichtspreis. Berechnen Sie den Teil der Konsumentenrente, den die Waldkante GmbH dadurch abschöpft.\n",
+     "loesung": "Zum höheren Preis werden etwa 12,36 ME verkauft, und zwar $70-50=20$ GE/ME über dem Gleichgewichtspreis. (1 P)\n\n$12{,}36\\cdot20\\approx247$ GE (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-wb5-schulweg",
    "kurz": "Schulweg",
    "teil": "B",
@@ -10102,6 +10901,130 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Untersuchen Sie, ob die Ereignisse $M$ und $B$ stochastisch unabhängig sind.\n",
      "loesung": "$P(M\\cap B)=0{,}616-(0{,}36-0{,}288)=0{,}544$ und $P(M)\\cdot P(B)=0{,}64\\cdot0{,}616\\approx0{,}394$ (1 P)\n\nDie Werte sind verschieden, $M$ und $B$ sind stochastisch abhängig. (1 P)\n\nAuch richtig: Vergleich von $P_M(B)=\\frac{0{,}544}{0{,}64}=0{,}85$ mit $P(B)=0{,}616$ (Werte und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb4-zinseszinsformel",
+   "kurz": "Zinseszinsformel",
+   "teil": "B",
+   "firma": false,
+   "einleitung": "Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie das Endkapital für $K_0=36\\,000$ €, $p=3{,}4$ und $n=9$.\n",
+     "loesung": "$K_9=36\\,000\\cdot1{,}034^9$ (1 P)\n\n$K_9\\approx48\\,639{,}30$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie das Startkapital für $K_7=52\\,000$ € und $p=2{,}6$.\n",
+     "loesung": "$K_0=\\frac{52\\,000}{1{,}026^7}$ (1 P)\n\n$K_0\\approx43\\,448{,}20$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie den Zinssatz, bei dem aus 18 000 € in 12 Jahren 25 000 € werden.\n",
+     "loesung": "$18\\,000\\cdot q^{12}=25\\,000$ (1 P)\n\n$q=\\sqrt[12]{\\frac{25\\,000}{18\\,000}}\\approx1{,}0278$, der Zinssatz beträgt etwa 2,78 %. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Bestimmen Sie, nach wie vielen Jahren sich ein Kapital bei einem Zinssatz von 4,5 % verdreifacht hat. Runden Sie auf ganze Jahre.\n",
+     "loesung": "$K_0\\cdot1{,}045^n=3\\cdot K_0$, also $1{,}045^n=3$ (1 P)\n\n$n=\\log_{1{,}045}(3)\\approx24{,}96$, also etwa 25 Jahre (1 P)\n\nAuch richtig: mit einem selbst gewählten Startkapital rechnen, zum Beispiel $1\\,000\\cdot1{,}045^n=3\\,000$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-gb3-klappspaten",
+   "kurz": "Klappspaten",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH untersucht den Markt für Klappspaten. Nach einer Umfrage würden bei einem Preis von 45 GE/ME insgesamt 120 ME gekauft, bei 30 GE/ME wären es 200 ME. Die Nachfragefunktion ist linear. Für das Angebot aller Hersteller gilt $p_A(x)=0{,}15x+12$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Bestimmen Sie die Nachfragefunktion.\n\n[Zur Kontrolle: $p_N(x)=-0{,}1875x+67{,}5$]\n",
+     "loesung": "Steigung: $m=\\frac{30-45}{200-120}=-0{,}1875$ (1 P)\n\n$45=-0{,}1875\\cdot120+b$, also $b=67{,}5$ und $p_N(x)=-0{,}1875x+67{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis.\n",
+     "loesung": "$-0{,}1875x+67{,}5=0{,}15x+12$ (1 P)\n\n$x_G\\approx164{,}44$ ME (1 P)\n\n$p_G\\approx36{,}67$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "In einem sehr trockenen Sommer kaufen weniger Menschen Klappspaten. Dann gilt die Nachfragefunktion $q_N(x)=-0{,}2x+54$, das Angebot bleibt gleich. Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis für diesen Sommer.\n",
+     "loesung": "$-0{,}2x+54=0{,}15x+12$ (1 P)\n\n$x_G=120$ ME (1 P)\n\n$p_G=0{,}15\\cdot120+12=30$ GE/ME (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb10-tippen",
+   "kurz": "Schneller tippen",
+   "teil": "B",
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-nb2-bergwacht",
+    "waldkante-nb11-bambus"
+   ],
+   "einleitung": "Fünf Jugendliche üben am Computer das Tippen mit zehn Fingern. Die Tabelle zeigt, wie viele Stunden sie in der Woche üben und wie viele Anschläge sie in einer Minute schaffen.\n\n$$\n\\begin{array}{l|ccccc}\n\\text{Übungszeit } x \\text{ in Stunden} & 1 & 2 & 4 & 6 & 7 \\\\ \\hline\n\\text{Anschläge } y & 110 & 135 & 150 & 195 & 210\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Berechnen Sie die Regressionsgerade mit den Regressionsformeln.\n\n[Zur Kontrolle: $f(x)\\approx16{,}15x+95{,}38$]\n",
+     "loesung": "$\\bar x=\\frac{20}{5}=4$ und $\\bar y=\\frac{800}{5}=160$ (1 P)\n\n$\\sum(x_i-\\bar x)(y_i-\\bar y)=150+50+0+70+150=420$ (1 P)\n\n$\\sum(x_i-\\bar x)^2=9+4+0+4+9=26$ (1 P)\n\n$m=\\frac{420}{26}\\approx16{,}15$ und $b=160-16{,}15\\cdot4\\approx95{,}38$ (mit ungerundetem $m$), also $f(x)\\approx16{,}15x+95{,}38$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01",
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie mit der Regressionsgeraden, wie viele Anschläge bei 5 Stunden Übungszeit zu erwarten sind.\n",
+     "loesung": "$f(5)\\approx16{,}15\\cdot5+95{,}38$ (1 P)\n\n$\\approx176$ Anschläge in einer Minute (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Jemand möchte mit der Regressionsgeraden vorhersagen, wie viele Anschläge bei 30 Stunden Übungszeit zu erwarten sind. Beurteilen Sie dieses Vorhaben.\n",
+     "loesung": "30 Stunden liegen weit außerhalb der Daten, die nur bis 7 Stunden reichen. (1 P)\n\nDie Zahl der Anschläge kann nicht immer gleichmäßig weiter steigen. Die Vorhersage ist deshalb nicht sinnvoll. (1 P)\n"
     }
    ]
   },
@@ -10222,6 +11145,85 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Ein Nachbarverein hat zwei Arten von Kästen. 35 % seiner Kästen haben ein großes Einflugloch, 65 % ein kleines. 25,2 % aller Kästen haben ein großes Einflugloch und sind bewohnt, 40,3 % aller Kästen haben ein kleines und sind bewohnt. Untersuchen Sie, bei welcher Art der Anteil der bewohnten Kästen höher ist.\n",
      "loesung": "Großes Einflugloch: $\\frac{0{,}252}{0{,}35}=0{,}72$ (1 P)\n\nKleines Einflugloch: $\\frac{0{,}403}{0{,}65}=0{,}62$ (1 P)\n\nVon den Kästen mit großem Einflugloch sind 72 % bewohnt, von denen mit kleinem nur 62 %. Der Anteil ist bei den Kästen mit großem Einflugloch höher. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb15-baeckerei",
+   "kurz": "Bäckerei",
+   "teil": "B",
+   "aehnlich": [
+    "waldkante-zb5-haustiere"
+   ],
+   "firma": false,
+   "einleitung": "In einer Bäckerei haben 38 % der Kundinnen und Kunden ihre Brötchen vorbestellt ($V$). Von ihnen kaufen 24 % auch ein Getränk ($G$). Von den übrigen kaufen 41 % ein Getränk.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Erste Stufe: $P(V)=0{,}38$ und $P(\\overline{V})=0{,}62$ (1 P)\n\nZweite Stufe: $0{,}24$ und $0{,}76$ nach $V$, $0{,}41$ und $0{,}59$ nach $\\overline{V}$ (1 P)\n\nPfadenden: $0{,}0912$, $0{,}2888$, $0{,}2542$ und $0{,}3658$ (1 P)\n\n![Baumdiagramm zur Lösung](zb15-baeckerei-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person ein Getränk kauft.\n",
+     "loesung": "$0{,}38\\cdot0{,}24+0{,}62\\cdot0{,}41$ (1 P)\n\n$=0{,}3454$, also etwa 34,5 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass auf eine Person genau eines von beidem zutrifft: Sie hat Brötchen vorbestellt oder sie kauft ein Getränk.\n",
+     "loesung": "Zwei Pfade gehören dazu: $0{,}38\\cdot0{,}76+0{,}62\\cdot0{,}41$ (1 P)\n\n$=0{,}543$, also 54,3 % (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb34-zeile-fuer-zeile",
+   "kurz": "Zeile für Zeile",
+   "teil": "B",
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-fb13-auszug-tilgungsplan",
+    "waldkante-fb21-luecken-im-tilgungsplan"
+   ],
+   "einleitung": "Die Waldkante GmbH hat mehrere Annuitätendarlehen aufgenommen. In den Tilgungsplänen sind alle Beträge in € angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__01"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Ein Darlehen über 150 000 € wird mit 4 % verzinst. Die Annuität beträgt 20 000 €. Stellen Sie die ersten beiden Zeilen des Tilgungsplans auf.\n",
+     "loesung": "$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n1 & 150\\,000{,}00 & 6\\,000{,}00 & 14\\,000{,}00 & 20\\,000{,}00 & 136\\,000{,}00 \\\\\n2 & 136\\,000{,}00 & 5\\,440{,}00 & 14\\,560{,}00 & 20\\,000{,}00 & 121\\,440{,}00\n\\end{array}\n$$\n\nJahr 1: Zinsen (1 P), Tilgung und Restschuld am Jahresende (1 P)\n\nJahr 2: Zinsen (1 P), Tilgung und Restschuld am Jahresende (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__05"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Bei einem anderen Darlehen beträgt der Zinssatz 3 %. Ergänzen Sie die fehlenden Werte.\n\n$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n5 & 120\\,000{,}00 & & & 22\\,000{,}00 &\n\\end{array}\n$$\n",
+     "loesung": "Zinsen: $0{,}03\\cdot120\\,000=3\\,600$ (1 P)\n\nTilgung: $22\\,000-3\\,600=18\\,400$ (1 P)\n\nRestschuld am Jahresende: $120\\,000-18\\,400=101\\,600$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Bei einem dritten Darlehen ist auch der Zinssatz nicht bekannt.\n\n$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n7 & 80\\,000{,}00 & 2\\,800{,}00 & & & 62\\,800{,}00\n\\end{array}\n$$\n\nBestimmen Sie den Zinssatz, die Tilgung und die Annuität.\n",
+     "loesung": "Zinssatz: $\\frac{2\\,800}{80\\,000}=0{,}035=3{,}5\\,\\%$ (1 P)\n\nTilgung: $80\\,000-62\\,800=17\\,200$ € (1 P)\n\nAnnuität: $2\\,800+17\\,200=20\\,000$ € (1 P)\n"
     }
    ]
   },
@@ -10394,51 +11396,6 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-fb4-zinseszinsformel",
-   "kurz": "Zinseszinsformel",
-   "teil": "B",
-   "firma": false,
-   "einleitung": "Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__01"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "text": "Berechnen Sie das Endkapital für $K_0=36\\,000$ €, $p=3{,}4$ und $n=9$.\n",
-     "loesung": "$K_9=36\\,000\\cdot1{,}034^9$ (1 P)\n\n$K_9\\approx48\\,639{,}30$ € (1 P)\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__01"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "text": "Berechnen Sie das Startkapital für $K_7=52\\,000$ € und $p=2{,}6$.\n",
-     "loesung": "$K_0=\\frac{52\\,000}{1{,}026^7}$ (1 P)\n\n$K_0\\approx43\\,448{,}20$ € (1 P)\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__01"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "text": "Berechnen Sie den Zinssatz, bei dem aus 18 000 € in 12 Jahren 25 000 € werden.\n",
-     "loesung": "$18\\,000\\cdot q^{12}=25\\,000$ (1 P)\n\n$q=\\sqrt[12]{\\frac{25\\,000}{18\\,000}}\\approx1{,}0278$, der Zinssatz beträgt etwa 2,78 %. (1 P)\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__01"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Bestimmen Sie, wie lange es bei einem Zinssatz von 4,5 % dauert, bis sich ein Kapital verdreifacht. Runden Sie auf ganze Jahre. Begründen Sie, dass diese Zeit nicht vom Startkapital abhängt.\n",
-     "loesung": "$K_0\\cdot1{,}045^n=3\\cdot K_0$ (1 P)\n\nBeim Teilen durch $K_0$ fällt das Startkapital weg: $1{,}045^n=3$ (1 P)\n\n$n=\\log_{1{,}045}(3)\\approx24{,}96$, also etwa 25 Jahre (1 P)\n"
-    }
-   ]
-  },
-  {
    "id": "waldkante-nb1-knicklicht",
    "kurz": "Knicklicht",
    "teil": "B",
@@ -10550,6 +11507,45 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-sb10-rang-und-parameter",
+   "kurz": "Rang und Parameter",
+   "teil": "B",
+   "aehnlich": [
+    "waldkante-sa5-rang-und-loesungen"
+   ],
+   "firma": false,
+   "einleitung": "Untersucht werden Gleichungssysteme mit den drei Unbekannten $x_1$, $x_2$ und $x_3$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__04"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Zwei Gleichungssysteme wurden auf Stufenform gebracht:\n\n$$\n(1)\\ \\left(\\begin{array}{ccc|c} 1 & 2 & 0 & 3 \\\\ 0 & 1 & 4 & 2 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)\n\\qquad\n(2)\\ \\left(\\begin{array}{ccc|c} 1 & -1 & 3 & 2 \\\\ 0 & 2 & 1 & 4 \\\\ 0 & 0 & 0 & 5 \\end{array}\\right)\n$$\n\nBestimmen Sie jeweils mit dem Rangkriterium die Anzahl der Lösungen.\n",
+     "loesung": "(1) $\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=2$ (1 P)\n\nDer Rang ist kleiner als die Anzahl 3 der Unbekannten, es gibt unendlich viele Lösungen. (1 P)\n\n(2) $\\operatorname{rg}(A)=2$ und $\\operatorname{rg}(A\\mid y)=3$ (1 P)\n\nDie Ränge sind verschieden, es gibt keine Lösung. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Gegeben ist das Gleichungssystem\n\n$$\n\\begin{array}{rcrcrcr}\nx_1 & + & x_2 & + & x_3 & = & 4 \\\\\nx_1 & + & 2x_2 & + & 3x_3 & = & 7 \\\\\n2x_1 & + & 3x_2 & + & rx_3 & = & 12\n\\end{array}\n$$\n\nmit einer reellen Zahl $r$. Lösen Sie es für $r=5$.\n",
+     "loesung": "Dritte Gleichung: $2x_1+3x_2+5x_3=12$, damit das Gleichungssystem in den Rechner eingeben (1 P)\n\n$x_1=2$, $x_2=1$ und $x_3=1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Bestimmen Sie, für welchen Wert von $r$ dieses Gleichungssystem keine Lösung hat.\n",
+     "loesung": "Dritte Gleichung minus erste minus zweite: $(r-4)\\cdot x_3=1$ (1 P)\n\nFür $r=4$ ergibt sich $0=1$. (1 P)\n\nNur für $r=4$ gibt es also keine Lösung. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-db1-hefeteig",
    "kurz": "Hefeteig",
    "teil": "B",
@@ -10591,6 +11587,104 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Laut Rezept soll der Teig geknetet werden, sobald sich sein Volumen verdoppelt hat. Berechnen Sie diesen Zeitpunkt auf Minuten genau.\n",
      "loesung": "Ansatz: $V(t)=2\\cdot1{,}5=3$ (1 P)\n\nDer Rechner liefert im Bereich $0\\le t\\le4$ nur $t\\approx1{,}611$. (1 P)\n\n$0{,}611\\cdot60\\approx37$: Der Teig muss nach etwa 1 Stunde und 37 Minuten geknetet werden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-db15-extremstelle-oder-sattelstelle",
+   "kurz": "Extremstelle oder Sattelstelle?",
+   "teil": "B",
+   "aehnlich": [
+    "waldkante-da8-besondere-stellen"
+   ],
+   "fest": true,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=0{,}25x^4-2x^3+10$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__09"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie die Stellen, an denen der Graph von $f$ eine waagerechte Tangente hat.\n\n[Zur Kontrolle: Es sind $0$ und $6$.]\n",
+     "loesung": "$f'(x)=x^3-6x^2$ (1 P)\n\nAnsatz: $f'(x)=0$ (1 P)\n\n$x_1=0$ und $x_2=6$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__09"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Untersuchen Sie, ob bei $0$ und $6$ jeweils eine Extremstelle oder eine Sattelstelle vorliegt.\n",
+     "loesung": "Vorzeichen der Ableitung: $f'(-1)=-7<0$, $f'(1)=-5<0$ und $f'(7)=49>0$ (1 P)\n\nBei $0$ wechselt das Vorzeichen nicht, dort liegt eine Sattelstelle vor. (1 P)\n\nBei $6$ wechselt es von $-$ nach $+$, dort liegt eine Minimalstelle vor. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__09"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Geben Sie die Monotonieintervalle von $f$ an.\n",
+     "loesung": "$f$ fällt für $x\\le6$, auch über die Sattelstelle $0$ hinweg. (1 P)\n\n$f$ steigt für $x\\ge6$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb7-trinkrucksack",
+   "kurz": "Trinkrucksack",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-lb6-faltkajak"
+   ],
+   "einleitung": "Die Waldkante GmbH bringt einen Trinkrucksack auf den Markt. Der monatliche Absatz wird bis zum Marktaustritt beschrieben durch\n\n$$a(t)=(10+9t-t^2)\\cdot e^{-0{,}2t}.$$\n\nDabei ist $t\\ge0$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Geldbeträge werden in Geldeinheiten (GE) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Der Trinkrucksack wird vom Markt genommen, sobald der Absatz auf null gesunken ist. Berechnen Sie diesen Zeitpunkt.\n\n[Zur Kontrolle: nach 10 Monaten]\n",
+     "loesung": "Wegen $e^{-0{,}2t}\\neq0$ ergibt $a(t)=0$ nur $10+9t-t^2=0$. (1 P)\n\nDie Lösungen sind $t=-1$ und $t=10$. Nur $t=10$ liegt nach der Markteinführung: Der Trinkrucksack wird nach 10 Monaten vom Markt genommen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.\n\n[Zur Kontrolle: $a'(t)=(0{,}2t^2-3{,}8t+7)\\cdot e^{-0{,}2t}$]\n",
+     "loesung": "$a'(t)=(9-2t)\\cdot e^{-0{,}2t}+(10+9t-t^2)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(0{,}2t^2-3{,}8t+7)\\cdot e^{-0{,}2t}$ (1 P)\n\n$0{,}2t^2-3{,}8t+7=0$ ergibt $t_1\\approx2{,}07$ und $t_2\\approx16{,}93$. $t_2$ liegt nach dem Marktaustritt. Bei $t_1$ wechselt $a'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)\n\n$a(2{,}07)\\approx16{,}09$: Der Absatz ist nach etwa 2,07 Monaten mit etwa 16,09 ME/Monat am höchsten. (1 P)\n\nAuch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Wenn der Absatz am stärksten zurückgeht, soll eine Rabattaktion starten. Bestimmen Sie diesen Zeitpunkt und die Änderungsrate des Absatzes zu diesem Zeitpunkt.\n",
+     "loesung": "$a^{\\prime\\prime}(t)=(0{,}4t-3{,}8)\\cdot e^{-0{,}2t}+(0{,}2t^2-3{,}8t+7)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(-0{,}04t^2+1{,}16t-5{,}2)\\cdot e^{-0{,}2t}$ (1 P)\n\n$a^{\\prime\\prime}(t)=0$ ergibt $t\\approx5{,}54$ (die zweite Lösung $t\\approx23{,}46$ liegt nach dem Marktaustritt). Dort wechselt $a^{\\prime\\prime}$ das Vorzeichen von $-$ nach $+$, die Aktion startet nach etwa 5,54 Monaten. (1 P)\n\n$a'(5{,}54)\\approx-2{,}61$: Der Absatz sinkt dann um etwa 2,61 ME/Monat pro Monat. (1 P)\n\nAuch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Für die Produktionsplanung wird der gesamte Verkaufszeitraum betrachtet. Berechnen Sie den Gesamtabsatz bis zum Marktaustritt und den durchschnittlichen monatlichen Absatz.\n",
+     "loesung": "Gesamtabsatz: $\\int_0^{10}a(t)\\,dt$ (1 P)\n\n$\\approx96{,}05$ ME (1 P)\n\nDurchschnittlicher Absatz: $\\frac{96{,}05}{10}\\approx9{,}61$ ME/Monat (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Solange der Trinkrucksack verkauft wird, kostet die Ausstellungsfläche 30 GE pro Monat. Jede verkaufte ME bringt vor Abzug dieser Kosten 5 GE ein. Der Verkauf könnte auch vor dem Marktaustritt enden. Bestimmen Sie den günstigsten Zeitpunkt dafür.\n",
+     "loesung": "Der Verkauf lohnt sich, solange $5\\cdot a(t)>30$ gilt, also $a(t)>6$. (1 P)\n\nDer Rechner liefert für $0\\le t\\le10$ für $a(t)=6$ nur $t\\approx6{,}97$. (1 P)\n\nVorher ist der Absatz höher als 6 ME/Monat, danach niedriger. Günstig ist es also, nach etwa 6,97 Monaten aufzuhören. (1 P)\n\nAuch richtig: das Maximum von $5\\cdot\\int_0^za(t)\\,dt-30z$ mit dem Rechner bestimmen\n"
     }
    ]
   },
@@ -10832,6 +11926,54 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-kb12-zeltunterlage",
+   "kurz": "Zeltunterlage",
+   "teil": "B",
+   "aehnlich": [
+    "waldkante-kb9-eispickel"
+   ],
+   "firma": false,
+   "einleitung": "Für die Zeltunterlage „Trockendock“ rechnet die Waldkante GmbH mit der Kostenfunktion\n\n$$K_d(x)=0{,}02x^3-1{,}2x^2+25x+d.$$\n\nDer Parameter $d>0$ steht für die Fixkosten.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Berechnen Sie die Wendestelle von $K_d$ und die Grenzkosten an dieser Stelle.\n",
+     "loesung": "$K_d'(x)=0{,}06x^2-2{,}4x+25$ und $K_d^{\\prime\\prime}(x)=0{,}12x-2{,}4$ (1 P)\n\n$0{,}12x-2{,}4=0$ ergibt die Wendestelle $x=20$. (1 P)\n\n$K_d'(20)=1$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Zeigen Sie, dass $K_d$ für jeden Wert $d>0$ einen ertragsgesetzlichen Kostenverlauf beschreibt.\n",
+     "loesung": "Der Graph von $K_d'(x)=0{,}06x^2-2{,}4x+25$ ist eine nach oben geöffnete Parabel mit dem kleinsten Wert $K_d'(20)=1>0$. Die Kosten steigen also mit jeder Menge. (1 P)\n\nDie Wendestelle $x=20$ und die Fixkosten $d$ sind positiv. Der Verlauf ist für jedes $d>0$ ertragsgesetzlich. (1 P)\n\nAuch richtig für die Monotonie: $b^2\\leq3ac$, hier $1{,}44\\leq1{,}5$\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Zunächst betragen die Fixkosten 150 GE. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.\n",
+     "loesung": "$k(x)=0{,}02x^2-1{,}2x+25+\\frac{150}{x}$ und $k'(x)=0{,}04x-1{,}2-\\frac{150}{x^2}$ (1 P)\n\n$k'(x)=0$ ergibt laut Rechner $x\\approx33{,}37$. (1 P)\n\n$k^{\\prime\\prime}(x)=0{,}04+\\frac{300}{x^3}>0$, das Betriebsoptimum liegt also bei etwa 33,37 ME. (1 P)\n\n$k(33{,}37)\\approx11{,}72$. Die langfristige Preisuntergrenze beträgt etwa 11,72 GE/ME. (1 P)\n\nAuch richtig: den Tiefpunkt des Graphen von $k$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Nach einem Umzug haben sich die Fixkosten geändert. Das Betriebsoptimum liegt jetzt bei 35 ME. Bestimmen Sie die neuen Fixkosten.\n",
+     "loesung": "$k_d(x)=0{,}02x^2-1{,}2x+25+\\frac{d}{x}$, also $k_d'(x)=0{,}04x-1{,}2-\\frac{d}{x^2}$ (1 P)\n\n$k_d'(35)=0$: $0{,}2-\\frac{d}{1\\,225}=0$ (1 P)\n\n$d=245$: Die Fixkosten betragen jetzt 245 GE. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-db9-wendetangente",
    "kurz": "Wendetangente",
    "teil": "B",
@@ -10877,6 +12019,45 @@ window.PROBEKLAUSUR = {
      "afb": "III",
      "text": "Jemand behauptet: „Eine Tangente berührt den Graphen nur, sie kann ihn im Berührpunkt nicht durchqueren.“ Untersuchen Sie mithilfe der Tangente im Wendepunkt, ob das stimmt.\n",
      "loesung": "Zu vergleichen sind die Werte von $f$ und der Tangente $t$ links und rechts von $x=2{,}5$. (1 P)\n\nZum Beispiel $f(2)=3{,}2$ und $t(2)=3{,}225$: Der Graph liegt links unter der Tangente. $f(3)=1{,}3$ und $t(3)=1{,}275$: Rechts liegt er darüber. (1 P)\n\nDer Graph wechselt im Wendepunkt die Seite der Tangente, er durchquert sie also. Die Behauptung ist falsch. (1 P)\n\nAuch richtig: $f(x)-t(x)=0{,}2(x-2{,}5)^3$ wechselt bei $x=2{,}5$ das Vorzeichen.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb32-ersatzteile",
+   "kurz": "Rücklage für Ersatzteile",
+   "teil": "B",
+   "aehnlich": [
+    "waldkante-fb4-zinseszinsformel"
+   ],
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH legt Geld für Ersatzteile an. Die Zinsen bleiben auf dem Konto.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "In 6 Jahren sollen 75 000 € bereitstehen. Der Zinssatz beträgt 2,7 %. Berechnen Sie, welcher Betrag dafür heute angelegt werden muss.\n",
+     "loesung": "$K_0=\\frac{75\\,000}{1{,}027^6}$ (1 P)\n\n$K_0\\approx63\\,920{,}27$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Aus 60 000 € sollen in 5 Jahren 70 000 € werden. Berechnen Sie den nötigen Zinssatz.\n",
+     "loesung": "$60\\,000\\cdot q^5=70\\,000$ (1 P)\n\n$q=\\sqrt[5]{\\frac{70\\,000}{60\\,000}}\\approx1{,}0313$, der Zinssatz beträgt etwa 3,13 %. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "64 000 € werden mit 3,1 % verzinst. Bestimmen Sie, nach wie vielen vollen Jahren erstmals mindestens 90 000 € auf dem Konto sind.\n",
+     "loesung": "$64\\,000\\cdot1{,}031^n=90\\,000$ (1 P)\n\n$n=\\log_{1{,}031}\\left(\\frac{90\\,000}{64\\,000}\\right)\\approx11{,}17$ (1 P)\n\nNach 12 Jahren sind es erstmals mindestens 90 000 €. (1 P)\n"
     }
    ]
   },
@@ -11040,61 +12221,84 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-lb7-trinkrucksack",
-   "kurz": "Trinkrucksack",
+   "id": "waldkante-fb6-baukosten",
+   "kurz": "Baukosten",
    "teil": "B",
-   "fest": true,
    "firma": "kurz",
-   "aehnlich": [
-    "waldkante-lb6-faltkajak"
-   ],
-   "einleitung": "Die Waldkante GmbH bringt einen Trinkrucksack auf den Markt. Der monatliche Absatz wird bis zum Marktaustritt beschrieben durch\n\n$$a(t)=(10+9t-t^2)\\cdot e^{-0{,}2t}.$$\n\nDabei ist $t\\ge0$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Geldbeträge werden in Geldeinheiten (GE) angegeben.\n",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks.\n",
    "teilaufgaben": [
     {
      "checks": [
-      "analysis__produktlebenszyklus__03"
+      "finanzmathematik__zinseszinsrechnung__02"
      ],
      "punkte": 2,
      "afb": "I",
-     "text": "Der Trinkrucksack wird vom Markt genommen, sobald der Absatz auf null gesunken ist. Berechnen Sie diesen Zeitpunkt.\n\n[Zur Kontrolle: nach 10 Monaten]\n",
-     "loesung": "Wegen $e^{-0{,}2t}\\neq0$ ergibt $a(t)=0$ nur $10+9t-t^2=0$. (1 P)\n\nDie Lösungen sind $t=-1$ und $t=10$. Nur $t=10$ liegt nach der Markteinführung: Der Trinkrucksack wird nach 10 Monaten vom Markt genommen. (1 P)\n"
+     "text": "Heute würde der Bau 2 400 000 € kosten. Das Unternehmen rechnet damit, dass die Baukosten jedes Jahr um 3,5 % steigen. Berechnen Sie die Kosten in 5 Jahren.\n",
+     "loesung": "$2\\,400\\,000\\cdot1{,}035^5$ (1 P)\n\nDie Baukosten betragen dann etwa $2\\,850\\,447{,}13$ €. (1 P)\n"
     },
     {
      "checks": [
-      "analysis__produktlebenszyklus__03"
+      "finanzmathematik__zinseszinsrechnung__03"
      ],
-     "punkte": 4,
-     "afb": "I",
-     "text": "Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.\n\n[Zur Kontrolle: $a'(t)=(0{,}2t^2-3{,}8t+7)\\cdot e^{-0{,}2t}$]\n",
-     "loesung": "$a'(t)=(9-2t)\\cdot e^{-0{,}2t}+(10+9t-t^2)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(0{,}2t^2-3{,}8t+7)\\cdot e^{-0{,}2t}$ (1 P)\n\n$0{,}2t^2-3{,}8t+7=0$ ergibt $t_1\\approx2{,}07$ und $t_2\\approx16{,}93$. $t_2$ liegt nach dem Marktaustritt. Bei $t_1$ wechselt $a'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)\n\n$a(2{,}07)\\approx16{,}09$: Der Absatz ist nach etwa 2,07 Monaten mit etwa 16,09 ME/Monat am höchsten. (1 P)\n\nAuch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)\n"
+     "punkte": 3,
+     "afb": "II",
+     "text": "Das Unternehmen möchte 150 000 € für 8 Jahre anlegen. Die Zinsen bleiben auf dem Konto. Zwei Banken machen ein Angebot.\n\n- Bank A: 2 Jahre lang 1,9 %, danach 6 Jahre lang 3,7 %\n- Bank B: 8 Jahre lang 3,2 %\n\nEntscheiden Sie, welches Angebot besser ist.\n",
+     "loesung": "Bank A: $150\\,000\\cdot1{,}019^2\\cdot1{,}037^6\\approx193\\,692{,}21$ € (1 P)\n\nBank B: $150\\,000\\cdot1{,}032^8\\approx192\\,987{,}35$ € (1 P)\n\nDas Angebot von Bank A ist besser. (1 P)\n"
     },
     {
      "checks": [
-      "analysis__produktlebenszyklus__03"
-     ],
-     "punkte": 4,
-     "afb": "I",
-     "text": "Wenn der Absatz am stärksten zurückgeht, soll eine Rabattaktion starten. Bestimmen Sie diesen Zeitpunkt und die Änderungsrate des Absatzes zu diesem Zeitpunkt.\n",
-     "loesung": "$a^{\\prime\\prime}(t)=(0{,}4t-3{,}8)\\cdot e^{-0{,}2t}+(0{,}2t^2-3{,}8t+7)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(-0{,}04t^2+1{,}16t-5{,}2)\\cdot e^{-0{,}2t}$ (1 P)\n\n$a^{\\prime\\prime}(t)=0$ ergibt $t\\approx5{,}54$ (die zweite Lösung $t\\approx23{,}46$ liegt nach dem Marktaustritt). Dort wechselt $a^{\\prime\\prime}$ das Vorzeichen von $-$ nach $+$, die Aktion startet nach etwa 5,54 Monaten. (1 P)\n\n$a'(5{,}54)\\approx-2{,}61$: Der Absatz sinkt dann um etwa 2,61 ME/Monat pro Monat. (1 P)\n\nAuch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt)\n"
-    },
-    {
-     "checks": [
-      "analysis__produktlebenszyklus__05"
+      "finanzmathematik__zinseszinsrechnung__03"
      ],
      "punkte": 3,
      "afb": "I",
-     "text": "Für die Produktionsplanung wird der gesamte Verkaufszeitraum betrachtet. Berechnen Sie den Gesamtabsatz bis zum Marktaustritt und den durchschnittlichen monatlichen Absatz.\n",
-     "loesung": "Gesamtabsatz: $\\int_0^{10}a(t)\\,dt$ (1 P)\n\n$\\approx96{,}05$ ME (1 P)\n\nDurchschnittlicher Absatz: $\\frac{96{,}05}{10}\\approx9{,}61$ ME/Monat (1 P)\n"
+     "text": "Auf einem Konto der Waldkante GmbH sind heute 215 000 €. Der Betrag wurde vor 10 Jahren angelegt und zuerst 4 Jahre lang mit 1,8 %, danach 6 Jahre lang mit 3,9 % verzinst. Berechnen Sie, welcher Betrag angelegt wurde.\n",
+     "loesung": "$K_0\\cdot1{,}018^4\\cdot1{,}039^6=215\\,000$ (1 P)\n\n$K_0=\\frac{215\\,000}{1{,}018^4\\cdot1{,}039^6}$ (1 P)\n\n$K_0\\approx159\\,130{,}73$ € (1 P)\n\nAuch richtig: zuerst das Guthaben nach 4 Jahren berechnen, $\\frac{215\\,000}{1{,}039^6}\\approx170\\,901{,}22$ €.\n"
     },
     {
      "checks": [
-      "analysis__produktlebenszyklus__03",
-      "analysis__produktlebenszyklus__05"
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Für die alten Maschinen bietet ein Interessent 40 000 € sofort oder 44 500 € in 4 Jahren. Entscheiden Sie, welche Zahlung für die Waldkante GmbH bei einem Zinssatz von 3 % günstiger ist.\n",
+     "loesung": "40 000 € wachsen in 4 Jahren auf $40\\,000\\cdot1{,}03^4\\approx45\\,020{,}35$ € an. (1 P)\n\nDas ist mehr als 44 500 €. Für die Waldkante GmbH als Verkäuferin ist die sofortige Zahlung günstiger. (1 P)\n\nAuch richtig: Vergleich der Barwerte, $\\frac{44\\,500}{1{,}03^4}\\approx39\\,537{,}67$ €\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-hb6-telefonberatung",
+   "kurz": "Telefonberatung",
+   "teil": "B",
+   "fest": true,
+   "firma": false,
+   "einleitung": "Eine Telefonberatung löst bisher 25 % aller Anliegen schon beim ersten Anruf. Nach einer Schulung soll dieser Anteil höher sein. Das wird mit 300 zufällig ausgewählten Anliegen getestet. Die Anzahl der Anliegen, die beim ersten Anruf gelöst werden, wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Geben Sie die Nullhypothese und die Gegenhypothese für einen Test an, der einen höheren Anteil bestätigen kann.\n",
+     "loesung": "$H_0\\colon p\\leq0{,}25$, auch richtig: $p=0{,}25$ (1 P)\n\n$H_1\\colon p>0{,}25$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
      ],
      "punkte": 4,
-     "afb": "III",
-     "text": "Solange der Trinkrucksack verkauft wird, kostet die Ausstellungsfläche 30 GE pro Monat. Jede verkaufte ME bringt vor Abzug dieser Kosten 5 GE ein. Der Verkauf könnte auch vor dem Marktaustritt enden. Bestimmen Sie den günstigsten Zeitpunkt dafür und berechnen Sie, wie viele GE dadurch gegenüber dem Verkauf bis zum Marktaustritt gewonnen werden.\n",
-     "loesung": "Der Verkauf lohnt sich, solange $5\\cdot a(t)>30$ gilt, also $a(t)>6$. (1 P)\n\nDer Rechner liefert für $0\\le t\\le10$ für $a(t)=6$ nur $t\\approx6{,}97$. Günstig ist es, nach etwa 6,97 Monaten aufzuhören. (1 P)\n\nDanach kämen noch $5\\cdot\\int_{6{,}97}^{10}a(t)\\,dt\\approx41{,}85$ GE herein, die Fläche würde aber $30\\cdot(10-6{,}97)\\approx91{,}01$ GE kosten (mit ungerundetem $t$). (1 P)\n\n$91{,}01-41{,}85=49{,}16$: Es werden etwa 49,16 GE gewonnen. (1 P)\n\nAuch richtig: das Maximum von $5\\cdot\\int_0^za(t)\\,dt-30z$ mit dem Rechner bestimmen und mit dem Wert für $z=10$ vergleichen\n"
+     "afb": "II",
+     "text": "Bestimmen Sie für ein Signifikanzniveau von 5 % eine Entscheidungsregel.\n\n[Zur Kontrolle: Von einem höheren Anteil wird ab 88 gelösten Anliegen ausgegangen.]\n",
+     "loesung": "Gesucht ist das kleinste $k$ mit $P(X\\geq k)\\leq0{,}05$ für $n=300$ und $p=0{,}25$. (1 P)\n\n$P(X\\geq87)\\approx0{,}0643>0{,}05$ (1 P)\n\n$P(X\\geq88)\\approx0{,}0496\\leq0{,}05$ (1 P)\n\nWerden mindestens 88 der 300 Anliegen beim ersten Anruf gelöst, wird von einem höheren Anteil ausgegangen, sonst nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Tatsächlich werden nach der Schulung 32 % der Anliegen beim ersten Anruf gelöst. Berechnen Sie die Wahrscheinlichkeit für einen Fehler 2. Art.\n",
+     "loesung": "Gesucht ist $P(X\\leq87)$ für $n=300$ und $p=0{,}32$. (1 P)\n\n$P(X\\leq87)\\approx0{,}1462$, also etwa 14,6 % (1 P)\n"
     }
    ]
   },
@@ -11181,6 +12385,51 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-nb5-federwaage",
+   "kurz": "Federwaage",
+   "teil": "B",
+   "firma": false,
+   "einleitung": "An eine Schraubenfeder werden verschiedene Massen gehängt. Gemessen wird jeweils die Länge der Feder.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Die Tabelle zeigt die Messwerte für eine Feder.\n\n$$\n\\begin{array}{l|cccccc}\n\\text{Masse } x \\text{ in g} & 50 & 100 & 150 & 200 & 250 & 300 \\\\ \\hline\n\\text{Länge in cm} & 17{,}1 & 19{,}0 & 21{,}2 & 29{,}2 & 25{,}1 & 26{,}9\n\\end{array}\n$$\n\nFühren Sie eine lineare Regression durch und geben Sie das Bestimmtheitsmaß an.\n",
+     "loesung": "$f(x)\\approx0{,}043x+15{,}55$ (1 P)\n\n$R^2\\approx0{,}723$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Bei einem der Messwerte wurden beim Aufschreiben zwei Ziffern vertauscht. Begründen Sie, welcher es ist, und berichtigen Sie ihn.\n",
+     "loesung": "Von Messung zu Messung nimmt die Länge um etwa 2 cm zu. Nur der Wert 29,2 cm bei 200 g passt nicht dazu. (1 P)\n\nRichtig ist 22,9 cm. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Untersuchen Sie, ob die Regressionsgerade mit dem berichtigten Wert besser zu den Daten passt.\n",
+     "loesung": "Mit dem richtigen Wert: $f(x)\\approx0{,}039x+15{,}13$ mit $R^2\\approx0{,}999$ (1 P)\n\n$R^2$ liegt nun fast bei $1$, die Gerade passt also deutlich besser. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Für eine andere Feder gilt $g(x)=0{,}05x+12$ mit der Masse $x$ in g und der Länge $g(x)$ in cm. Geben Sie an, wie lang sie ohne Belastung ist, und berechnen Sie, welche Masse sie auf 21 cm dehnt.\n",
+     "loesung": "$g(0)=12$, ohne Belastung ist sie 12 cm lang. (1 P)\n\n$0{,}05x+12=21$, also $x=180$. Die Masse beträgt 180 g. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-vb1-geschenkverpackung",
    "kurz": "Geschenkverpackung",
    "teil": "B",
@@ -11222,6 +12471,95 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Für die nächsten 200 Bestellungen soll genug Geschenkpapier bereitliegen. Bestimmen Sie, für wie viele Verpackungen es mindestens reichen muss, damit es mit einer Wahrscheinlichkeit von mindestens 99 % genügt.\n",
      "loesung": "Gesucht ist das kleinste $k$ mit $P(X\\leq k)\\geq0{,}99$. (1 P)\n\n$P(X\\leq41)\\approx0{,}9860<0{,}99$ (1 P)\n\n$P(X\\leq42)\\approx0{,}9913\\geq0{,}99$ (1 P)\n\nDas Papier muss für mindestens 42 Verpackungen reichen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-vb13-blutspende",
+   "kurz": "Blutspende",
+   "teil": "B",
+   "aehnlich": [
+    "waldkante-vb3-tempokontrolle",
+    "waldkante-vb9-karabiner"
+   ],
+   "firma": false,
+   "einleitung": "In zwei Städten werden zufällig ausgewählte Erwachsene gefragt, ob sie schon einmal Blut gespendet haben. Die Anzahl derjenigen, die das bejahen, wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__08"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "In der ersten Stadt haben 35 % der Erwachsenen schon einmal Blut gespendet. Unter den Befragten sind 63 solche Personen zu erwarten. Berechnen Sie, wie viele Personen befragt werden, und die Standardabweichung.\n",
+     "loesung": "$n\\cdot0{,}35=63$ (1 P)\n\n$n=180$, es werden 180 Personen befragt. (1 P)\n\n$\\sigma=\\sqrt{180\\cdot0{,}35\\cdot0{,}65}\\approx6{,}40$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__08"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "In der zweiten Stadt beträgt der Erwartungswert 48 und die Standardabweichung 6. Bestimmen Sie den Anteil der Erwachsenen, die dort schon einmal Blut gespendet haben.\n",
+     "loesung": "$\\sigma^2=\\mu\\cdot(1-p)$, also $36=48\\cdot(1-p)$ (1 P)\n\n$1-p=0{,}75$ (1 P)\n\n$p=0{,}25$, also 25 %. Das passt zu $n=\\frac{48}{0{,}25}=192$ Befragten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-vb7-campinglampe",
+   "kurz": "Campinglampe",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH schreibt Personen, die eine Campinglampe gekauft haben, einen Brief und bittet sie um eine Bewertung im Internet. Erfahrungsgemäß geben 16 % der Angeschriebenen eine Bewertung ab. Die Anzahl der Bewertungen wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__07"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "optional": true,
+     "text": "Zunächst sollen 250 Personen angeschrieben werden. Berechnen Sie den Erwartungswert und die Standardabweichung der Anzahl der Bewertungen.\n",
+     "loesung": "$\\mu=250\\cdot0{,}16=40$ (1 P)\n\n$\\sigma=\\sqrt{250\\cdot0{,}16\\cdot0{,}84}\\approx5{,}80$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__03"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Berechnen Sie für 250 Briefe die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$A$: Es gehen mindestens 45 Bewertungen ein.\n\n$B$: Es gehen mindestens 35 und höchstens 45 Bewertungen ein.\n",
+     "loesung": "$X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}16$: $P(A)=P(X\\geq45)=1-P(X\\leq44)$ (1 P)\n\n$P(A)\\approx0{,}2165$ (1 P)\n\n$P(B)=P(35\\leq X\\leq45)=P(X\\leq45)-P(X\\leq34)$ (1 P)\n\n$P(B)\\approx0{,}6575$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__06"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Das Unternehmen möchte mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhalten. Bestimmen Sie, wie viele Personen es dafür mindestens anschreiben muss.\n",
+     "loesung": "$X$ ist die Anzahl der Bewertungen. Gesucht ist das kleinste $n$ mit $P(X\\geq50)\\geq0{,}95$ für $p=0{,}16$. (1 P)\n\nFür $n=381$ ist $P(X\\geq50)\\approx0{,}9484<0{,}95$. (1 P)\n\nFür $n=382$ ist $P(X\\geq50)\\approx0{,}9506\\geq0{,}95$. (1 P)\n\nEs müssen mindestens 382 Personen angeschrieben werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "optional": true,
+     "text": "Alternativ bleibt es bei 250 Briefen, und jede Person, die eine Bewertung abgibt, erhält als Dank einen Aufnäher. Dadurch steigt der Anteil voraussichtlich auf 25 %. Prüfen Sie, ob das Unternehmen auch so mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhält.\n",
+     "loesung": "$X$ ist die Anzahl der Bewertungen. Gesucht ist $P(X\\geq50)$ für $n=250$ und $p=0{,}25$. (1 P)\n\n$P(X\\geq50)\\approx0{,}9735\\geq0{,}95$, das Ziel wird erreicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__07"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "optional": true,
+     "text": "Ein Brief kostet 0,90 €. Untersuchen Sie, welcher Weg im Mittel weniger kostet: 382 Briefe ohne Aufnäher oder 250 Briefe, bei denen 25 % der Angeschriebenen eine Bewertung abgeben und dafür einen Aufnäher für 1,50 € erhalten.\n",
+     "loesung": "Ohne Aufnäher: $382\\cdot0{,}90=343{,}80$ € (1 P)\n\nMit Aufnäher sind $250\\cdot0{,}25=62{,}5$ Bewertungen zu erwarten. (1 P)\n\nDas kostet im Mittel $250\\cdot0{,}90+62{,}5\\cdot1{,}50=318{,}75$ €. (1 P)\n\nDer Weg mit dem Aufnäher kostet im Mittel weniger. (1 P)\n"
     }
    ]
   },
@@ -11343,68 +12681,6 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Der Wert einer Stickmaschine nimmt jedes Jahr um denselben Betrag ab. Neu kostet sie 1 680 €, nach 6 Jahren ist sie noch 420 € wert. Berechnen Sie, nach wie vielen Jahren sie nur noch halb so viel wert ist wie zu Beginn.\n",
      "loesung": "Abnahme je Jahr: $\\frac{1\\,680-420}{6}=210$, also $W(t)=-210t+1\\,680$ (1 P)\n\n$-210t+1\\,680=840$ ergibt $t=4$, also nach 4 Jahren. (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-eb7-kundenkarte-und-app",
-   "kurz": "Kundenkarte und App",
-   "teil": "B",
-   "fest": true,
-   "firma": "kurz",
-   "aehnlich": [
-    "waldkante-eb5-wandern-und-radfahren",
-    "waldkante-eb4-solaranlage-und-waermepumpe"
-   ],
-   "einleitung": "Die Waldkante GmbH hat 1 250 Personen aus ihrer Kundschaft befragt. 575 haben eine Kundenkarte ($K$), 330 von ihnen nutzen die App ($A$) nicht. 760 Personen haben eine Kundenkarte oder nutzen die App (oder beides). Eine der befragten Personen wird zufällig ausgewählt.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06"
-     ],
-     "punkte": 4,
-     "afb": "I",
-     "text": "Stellen Sie die Situation in einem Venn-Diagramm dar und geben Sie zu jeder der vier Teilflächen die Wahrscheinlichkeit an.\n\n[Zur Kontrolle: $P(K\\cap A)=0{,}196$]\n",
-     "loesung": "Nur Kundenkarte: $\\frac{330}{1\\,250}=0{,}264$ (1 P)\n\nBeides: $\\frac{575-330}{1\\,250}=\\frac{245}{1\\,250}=0{,}196$ (1 P)\n\nNur App: $\\frac{760-575}{1\\,250}=0{,}148$; keines von beiden: $\\frac{1\\,250-760}{1\\,250}=0{,}392$ (1 P)\n\nVenn-Diagramm mit beschrifteten Kreisen und den vier Werten an der richtigen Stelle (1 P)\n\n![Venn-Diagramm zur Lösung](eb7-kundenkarte-und-app-loesung.png){width=45 %}\\ \n"
-    },
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02",
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
-     ],
-     "punkte": 3,
-     "afb": "I",
-     "text": "Berechnen Sie $P(A)$. Beschreiben Sie $P(\\overline{K}\\cup\\overline{A})$ im Sachzusammenhang und berechnen Sie den Wert.\n",
-     "loesung": "$P(A)=0{,}196+0{,}148=0{,}344$ (1 P)\n\nWahrscheinlichkeit, dass die Person nicht beides hat, also höchstens eines von beidem. Auch richtig: dass sie keine Kundenkarte hat oder die App nicht nutzt (oder beides). (1 P)\n\n$1-P(K\\cap A)=1-0{,}196=0{,}804$ (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Zur Wahl stehen zwei Aktionen: Entweder erhalten alle Personen, auf die genau eines von beidem zutrifft, einen Gutschein über 5 €, oder alle Personen mit App erhalten einen Gutschein über 4 €. Berechnen Sie, welche Aktion bei 8 000 Personen mit denselben Anteilen teurer ist und um wie viel.\n",
-     "loesung": "Genau eines: $0{,}264+0{,}148=0{,}412$, Kosten $0{,}412\\cdot8\\,000\\cdot5=16\\,480$ € (1 P)\n\nApp: $0{,}344\\cdot8\\,000\\cdot4=11\\,008$ € (1 P)\n\nDie erste Aktion ist um 5 472 € teurer. (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Ein Jahr später steht in einem Bericht: „50 % haben eine Kundenkarte, 45 % nutzen die App, auf 30 % trifft beides zu und auf 30 % keines von beiden.“ Prüfen Sie, ob diese Angaben zusammenpassen.\n",
-     "loesung": "$P(K\\cup A)=0{,}5+0{,}45-0{,}3=0{,}65$ (1 P)\n\nKeines von beiden: $1-0{,}65=0{,}35$ (1 P)\n\nIm Bericht stehen 30 %, die Angaben passen nicht zusammen. (1 P)\n\nAuch richtig: Nur Kundenkarte 20 %, nur App 15 %, beides 30 % und keines 30 % ergeben zusammen 95 % statt 100 %.\n"
-    },
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
-     ],
-     "punkte": 2,
-     "afb": "II",
-     "optional": true,
-     "text": "In einer Filiale nutzen 18 von 40 Befragten die App. Beurteilen Sie, ob man daraus schließen kann, dass die App dort beliebter ist als insgesamt.\n",
-     "loesung": "$\\frac{18}{40}=0{,}45$ ist größer als $0{,}344$. (1 P)\n\nBei nur 40 Personen kann eine solche Abweichung aber Zufall sein, der Schluss ist nicht sicher. (1 P)\n"
     }
    ]
   },
@@ -11609,51 +12885,6 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-fb6-baukosten",
-   "kurz": "Baukosten",
-   "teil": "B",
-   "firma": "kurz",
-   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__02"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "text": "Heute würde der Bau 2 400 000 € kosten. Das Unternehmen rechnet damit, dass die Baukosten jedes Jahr um 3,5 % steigen. Berechnen Sie die Kosten in 5 Jahren.\n",
-     "loesung": "$2\\,400\\,000\\cdot1{,}035^5$ (1 P)\n\nDie Baukosten betragen dann etwa $2\\,850\\,447{,}13$ €. (1 P)\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__03"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Das Unternehmen möchte 150 000 € für 8 Jahre anlegen. Die Zinsen bleiben auf dem Konto. Zwei Banken machen ein Angebot.\n\n- Bank A: 2 Jahre lang 1,9 %, danach 6 Jahre lang 3,7 %\n- Bank B: 8 Jahre lang 3,2 %\n\nEntscheiden Sie, welches Angebot besser ist.\n",
-     "loesung": "Bank A: $150\\,000\\cdot1{,}019^2\\cdot1{,}037^6\\approx193\\,692{,}21$ € (1 P)\n\nBank B: $150\\,000\\cdot1{,}032^8\\approx192\\,987{,}35$ € (1 P)\n\nDas Angebot von Bank A ist besser. (1 P)\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__03"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "text": "Ein Konto wurde 4 Jahre lang mit 1,8 % verzinst. Das Guthaben beträgt jetzt 215 000 €. In den nächsten 6 Jahren gilt ein Zinssatz von 3,9 %. Berechnen Sie, welcher Betrag vor 4 Jahren angelegt wurde und wie hoch das Guthaben in 6 Jahren ist.\n",
-     "loesung": "Vor 4 Jahren: $\\frac{215\\,000}{1{,}018^4}\\approx200\\,192{,}29$ € (1 P)\n\nIn 6 Jahren: $215\\,000\\cdot1{,}039^6\\approx270\\,477{,}87$ € (1 P)\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__zinseszinsrechnung__04"
-     ],
-     "punkte": 2,
-     "afb": "II",
-     "text": "Für die alten Maschinen bietet ein Interessent 40 000 € sofort oder 44 500 € in 4 Jahren. Entscheiden Sie, welche Zahlung für die Waldkante GmbH bei einem Zinssatz von 3 % günstiger ist.\n",
-     "loesung": "40 000 € wachsen in 4 Jahren auf $40\\,000\\cdot1{,}03^4\\approx45\\,020{,}35$ € an. (1 P)\n\nDas ist mehr als 44 500 €. Für die Waldkante GmbH als Verkäuferin ist die sofortige Zahlung günstiger. (1 P)\n\nAuch richtig: Vergleich der Barwerte, $\\frac{44\\,500}{1{,}03^4}\\approx39\\,537{,}67$ €\n"
-    }
-   ]
-  },
-  {
    "id": "waldkante-eb8-sektkorken",
    "kurz": "Sektkorken",
    "teil": "B",
@@ -11669,10 +12900,20 @@ window.PROBEKLAUSUR = {
       "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
       "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
      ],
-     "punkte": 4,
+     "punkte": 3,
      "afb": "I",
-     "text": "Berechnen Sie die vier relativen Häufigkeiten und beschreiben Sie, wie sie sich entwickeln. Geben Sie einen Schätzwert für die Wahrscheinlichkeit an, dass der Korken auf der Seite landet.\n\n[Zur Kontrolle: Der Schätzwert ist 0,724.]\n",
-     "loesung": "$\\frac{39}{50}=0{,}78$ und $\\frac{142}{200}=0{,}71$ (1 P)\n\n$\\frac{365}{500}=0{,}73$ und $\\frac{724}{1\\,000}=0{,}724$ (1 P)\n\nZuerst schwanken die Werte stärker, dann ändern sie sich immer weniger. (1 P)\n\nAm verlässlichsten ist der Wert nach den meisten Würfen: $0{,}724$ (1 P)\n"
+     "text": "Berechnen Sie die vier relativen Häufigkeiten und beschreiben Sie, wie sie sich entwickeln.\n",
+     "loesung": "$\\frac{39}{50}=0{,}78$ und $\\frac{142}{200}=0{,}71$ (1 P)\n\n$\\frac{365}{500}=0{,}73$ und $\\frac{724}{1\\,000}=0{,}724$ (1 P)\n\nZuerst schwanken die Werte stärker, dann ändern sie sich immer weniger. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 1,
+     "afb": "I",
+     "text": "Geben Sie einen möglichst verlässlichen Schätzwert für die Wahrscheinlichkeit an, dass der Korken auf der Seite landet.\n",
+     "loesung": "Am verlässlichsten ist der Wert nach den meisten Würfen: $0{,}724$ (1 P)\n"
     },
     {
      "checks": [
@@ -11771,51 +13012,6 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-tb1-handballturnier",
-   "kurz": "Handballturnier",
-   "teil": "B",
-   "firma": false,
-   "einleitung": "Bei einem Handballturnier spielen vier Teams. In der Hinrunde spielt jedes Team einmal gegen jedes andere. In der Matrix $H$ stehen die Ergebnisse der Hinrunde. Die Zeilen gehören zu den Teams 1 bis 4, die Spalten der Reihe nach zur Anzahl der Siege, der Unentschieden und der Niederlagen.\n\n$$\nH=\\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & 0 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}\n$$\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__01"
-     ],
-     "punkte": 3,
-     "afb": "I",
-     "text": "Geben Sie die Dimension von $H$ und die Bedeutung von $h_{12}$ an. Erklären Sie, warum die Summe der Einträge in jeder Zeile gleich ist.\n",
-     "loesung": "$H$ ist eine $4\\times3$-Matrix. (1 P)\n\n$h_{12}=2$: Team 1 hat zweimal unentschieden gespielt. (1 P)\n\nJedes Team hat drei Spiele gemacht, jedes davon endet mit Sieg, Unentschieden oder Niederlage. (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__02"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "text": "In der Rückrunde spielt wieder jedes Team gegen jedes andere. Die Ergebnisse sind $R=\\begin{pmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 1 \\\\ 2 & 1 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}$. Bestimmen Sie die Matrix für das gesamte Turnier und geben Sie an, welche Teams dieselbe Bilanz haben.\n",
-     "loesung": "$H+R=\\begin{pmatrix} 3 & 2 & 1 \\\\ 3 & 1 & 2 \\\\ 3 & 2 & 1 \\\\ 0 & 1 & 5 \\end{pmatrix}$ (1 P)\n\nTeam 1 und Team 3 haben dieselbe Bilanz: 3 Siege, 2 Unentschieden, 1 Niederlage. (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__03"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Für einen Sieg gibt es 2 Punkte, für ein Unentschieden 1 Punkt und für eine Niederlage 0 Punkte. Zur Diskussion steht eine zweite Regel mit 3 Punkten für einen Sieg, sonst bleibt alles gleich. Berechnen Sie mit einem einzigen Matrizenprodukt die Punkte aller Teams nach der Hinrunde für beide Regeln. Vergleichen Sie, wer jeweils vorn liegt.\n",
-     "loesung": "Punkte je Regel in den Spalten: $P=\\begin{pmatrix} 2 & 3 \\\\ 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ (1 P)\n\n$H\\cdot P=\\begin{pmatrix} 4 & 5 \\\\ 4 & 6 \\\\ 3 & 4 \\\\ 1 & 1 \\end{pmatrix}$ (1 P)\n\nNach der ersten Regel liegen Team 1 und Team 2 mit je 4 Punkten gemeinsam vorn. (1 P)\n\nNach der zweiten Regel liegt Team 2 mit 6 Punkten allein vorn. (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__03"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Berechnen Sie $\\begin{pmatrix} 1 & 1 & 1 & 1 \\end{pmatrix}\\cdot H$ und geben Sie die Bedeutung des Ergebnisses an. Erklären Sie, warum der erste und der dritte Eintrag gleich sein müssen.\n",
-     "loesung": "$\\begin{pmatrix} 1 & 1 & 1 & 1 \\end{pmatrix}\\cdot H=\\begin{pmatrix} 4 & 4 & 4 \\end{pmatrix}$ (1 P)\n\nDas Produkt gibt an, wie viele Siege, Unentschieden und Niederlagen alle Teams zusammen haben. (1 P)\n\nZu jedem Sieg gehört eine Niederlage des Gegners, also gibt es gleich viele Siege und Niederlagen. (1 P)\n"
-    }
-   ]
-  },
-  {
    "id": "waldkante-qb11-planschbecken",
    "kurz": "Planschbecken",
    "teil": "B",
@@ -11868,6 +13064,69 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Berechnen Sie, nach wie vielen Minuten das Wasser im ersten Becken nur noch ein Viertel so hoch steht wie zu Beginn.\n",
      "loesung": "$0{,}016(t-50)^2=10$ (1 P)\n\n$(t-50)^2=625$, also $t_1=25$ und $t_2=75$ (1 P)\n\nNach 50 Minuten ist das Becken schon leer, also passt nur $t=25$: Es dauert 25 Minuten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-eb7-kundenkarte-und-app",
+   "kurz": "Kundenkarte und App",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-eb5-wandern-und-radfahren",
+    "waldkante-eb4-solaranlage-und-waermepumpe"
+   ],
+   "einleitung": "Die Waldkante GmbH hat 1 250 Personen aus ihrer Kundschaft befragt. 575 haben eine Kundenkarte ($K$), 330 von ihnen nutzen die App ($A$) nicht. 760 Personen haben eine Kundenkarte oder nutzen die App (oder beides). Eine der befragten Personen wird zufällig ausgewählt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Stellen Sie die Situation in einem Venn-Diagramm dar und geben Sie zu jeder der vier Teilflächen die Wahrscheinlichkeit an.\n\n[Zur Kontrolle: $P(K\\cap A)=0{,}196$]\n",
+     "loesung": "Nur Kundenkarte: $\\frac{330}{1\\,250}=0{,}264$ (1 P)\n\nBeides: $\\frac{575-330}{1\\,250}=\\frac{245}{1\\,250}=0{,}196$ (1 P)\n\nNur App: $\\frac{760-575}{1\\,250}=0{,}148$; keines von beiden: $\\frac{1\\,250-760}{1\\,250}=0{,}392$ (1 P)\n\nVenn-Diagramm mit beschrifteten Kreisen und den vier Werten an der richtigen Stelle (1 P)\n\n![Venn-Diagramm zur Lösung](eb7-kundenkarte-und-app-loesung.png){width=45 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Beschreiben Sie $P(\\overline{K}\\cup\\overline{A})$ im Sachzusammenhang und berechnen Sie den Wert.\n",
+     "loesung": "Wahrscheinlichkeit, dass die Person nicht beides hat, also höchstens eines von beidem. Auch richtig: dass sie keine Kundenkarte hat oder die App nicht nutzt (oder beides). (1 P)\n\n$1-P(K\\cap A)=1-0{,}196=0{,}804$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Zur Wahl stehen zwei Aktionen: Entweder erhalten alle Personen, auf die genau eines von beidem zutrifft, einen Gutschein über 5 €, oder alle Personen mit App erhalten einen Gutschein über 4 €. Berechnen Sie, welche Aktion bei 8 000 Personen mit denselben Anteilen teurer ist.\n",
+     "loesung": "Genau eines: $0{,}264+0{,}148=0{,}412$ (1 P)\n\nApp: $P(A)=0{,}196+0{,}148=0{,}344$ (1 P)\n\nKosten: $0{,}412\\cdot8\\,000\\cdot5=16\\,480$ € und $0{,}344\\cdot8\\,000\\cdot4=11\\,008$ € (1 P)\n\nDie erste Aktion ist teurer. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Ein Jahr später steht in einem Bericht: „50 % haben eine Kundenkarte, 45 % nutzen die App, auf 30 % trifft beides zu und auf 30 % keines von beiden.“ Prüfen Sie, ob diese Angaben zusammenpassen.\n",
+     "loesung": "$P(K\\cup A)=0{,}5+0{,}45-0{,}3=0{,}65$ (1 P)\n\nKeines von beiden: $1-0{,}65=0{,}35$ (1 P)\n\nIm Bericht stehen 30 %, die Angaben passen nicht zusammen. (1 P)\n\nAuch richtig: Nur Kundenkarte 20 %, nur App 15 %, beides 30 % und keines 30 % ergeben zusammen 95 % statt 100 %.\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "optional": true,
+     "text": "In einer Filiale nutzen 18 von 40 Befragten die App. Beurteilen Sie, ob man daraus schließen kann, dass die App dort beliebter ist als insgesamt.\n",
+     "loesung": "$\\frac{18}{40}=0{,}45$ ist größer als $P(A)=0{,}196+0{,}148=0{,}344$. (1 P)\n\nBei nur 40 Personen kann eine solche Abweichung aber Zufall sein, der Schluss ist nicht sicher. (1 P)\n"
     }
    ]
   },
@@ -11967,6 +13226,46 @@ window.PROBEKLAUSUR = {
      "optional": true,
      "text": "Angenommen, das Unternehmen zahlt nach dem Zinssatzwechsel weiter 69 835,36 € pro Jahr. Berechnen Sie die Restschuld nach insgesamt 10 Jahren.\n",
      "loesung": "Nach dem Wechsel sind es noch 4 Zahlungen: $507\\,618{,}55\\cdot1{,}03^4-\\frac{69\\,835{,}36\\cdot(1{,}03^4-1)}{0{,}03}$ (1 P)\n\nDas sind etwa $279\\,164{,}05$ €. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb30-lizenz",
+   "kurz": "Verkauf einer Lizenz",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-fb5-festgeld"
+   ],
+   "einleitung": "Die Waldkante GmbH vergibt eine Lizenz: Ein anderes Unternehmen darf ihren patentierten Zeltverschluss nachbauen. Es liegen zwei Angebote vor.\n\n- Angebot A: 296 000 € sofort\n- Angebot B: 150 000 € sofort und 165 000 € in 3 Jahren\n\nGerechnet wird mit einem Zinssatz von 3,2 %.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie den Barwert von Angebot B.\n\n[Zur Kontrolle: Er beträgt etwa 300 100 €.]\n",
+     "loesung": "$150\\,000+\\frac{165\\,000}{1{,}032^3}$ (1 P)\n\n$\\approx300\\,122{,}18$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 1,
+     "afb": "II",
+     "text": "Entscheiden Sie, welches der beiden Angebote die Waldkante GmbH annehmen sollte.\n",
+     "loesung": "Sie erhält das Geld und wählt deshalb den höheren Barwert, also Angebot B. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Ein drittes Unternehmen bietet 310 000 €, zahlbar in 2 Jahren. Untersuchen Sie, ob dieses Angebot besser ist als Angebot A.\n",
+     "loesung": "Barwert: $\\frac{310\\,000}{1{,}032^2}\\approx291\\,073{,}25$ € (1 P)\n\nDas ist weniger als 296 000 €, das neue Angebot ist also nicht besser. (1 P)\n"
     }
    ]
   },
@@ -12136,29 +13435,41 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-gb3-klappspaten",
-   "kurz": "Klappspaten",
+   "id": "waldkante-rb11-feldflaschen",
+   "kurz": "Feldflaschen",
    "teil": "B",
+   "aehnlich": [
+    "waldkante-rb9-haengesessel"
+   ],
    "firma": "kurz",
-   "einleitung": "Die Waldkante GmbH untersucht den Markt für Klappspaten. Nach einer Umfrage würden bei einem Preis von 45 GE/ME insgesamt 120 ME gekauft, bei 30 GE/ME wären es 200 ME. Die Nachfragefunktion ist linear. Für das Angebot aller Hersteller gilt $p_A(x)=0{,}15x+12$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "einleitung": "Für den Markt für Feldflaschen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=75e^{-0{,}05x}\\qquad\\text{und}\\qquad p_A(x)=0{,}8x+b.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Der Parameter $b$ liegt zwischen 0 und 75 und ist der Mindestangebotspreis.\n",
    "teilaufgaben": [
     {
      "checks": [
-      "analysis__marktgleichgewicht-grundlagen__02"
-     ],
-     "punkte": 5,
-     "afb": "II",
-     "text": "Bestimmen Sie die Nachfragefunktion und berechnen Sie damit das Marktgleichgewicht.\n",
-     "loesung": "Steigung: $m=\\frac{30-45}{200-120}=-0{,}1875$ (1 P)\n\n$45=-0{,}1875\\cdot120+b$, also $b=67{,}5$ und $p_N(x)=-0{,}1875x+67{,}5$ (1 P)\n\n$-0{,}1875x+67{,}5=0{,}15x+12$ (1 P)\n\n$x_G\\approx164{,}44$ ME (1 P)\n\n$p_G\\approx36{,}67$ GE/ME (1 P)\n"
-    },
-    {
-     "checks": [
-      "analysis__marktgleichgewicht-grundlagen__02"
+      "analysis__marktgleichgewicht-vertiefung__06"
      ],
      "punkte": 3,
      "afb": "I",
-     "text": "In einem sehr trockenen Sommer kaufen weniger Menschen Klappspaten. Dann gilt die Nachfragefunktion $q_N(x)=-0{,}2x+54$, das Angebot bleibt gleich. Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis für diesen Sommer.\n",
-     "loesung": "$-0{,}2x+54=0{,}15x+12$ (1 P)\n\n$x_G=120$ ME (1 P)\n\n$p_G=0{,}15\\cdot120+12=30$ GE/ME (1 P)\n"
+     "text": "Berechnen Sie für $b=12$ die Gleichgewichtsmenge und den Gleichgewichtspreis.\n",
+     "loesung": "$75e^{-0{,}05x}=0{,}8x+12$ (1 P)\n\n$x_G\\approx19{,}81$ ME (1 P)\n\n$p_G\\approx27{,}85$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Im Marktgleichgewicht sollen 15 ME verkauft werden. Bestimmen Sie den passenden Wert von $b$.\n",
+     "loesung": "$p_N(15)\\approx35{,}43$ GE/ME (1 P)\n\n$0{,}8\\cdot15+b=35{,}43$ (1 P)\n\n$b\\approx23{,}43$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Begründen Sie, dass die Gleichgewichtsmenge kleiner wird, wenn $b$ steigt.\n",
+     "loesung": "Wächst $b$, verschiebt sich die Gerade zu $p_A$ nach oben, der Graph von $p_N$ bleibt gleich. (1 P)\n\nWeil $p_N$ fällt und $p_A$ steigt, liegt der Schnittpunkt dann weiter links. Die Gleichgewichtsmenge wird kleiner. (1 P)\n"
     }
    ]
   },
@@ -12275,6 +13586,60 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-tb1-handballturnier",
+   "kurz": "Handballturnier",
+   "teil": "B",
+   "firma": false,
+   "einleitung": "Bei einem Handballturnier spielen vier Teams. In der Hinrunde spielt jedes Team einmal gegen jedes andere. In der Matrix $H$ stehen die Ergebnisse der Hinrunde. Die Zeilen gehören zu den Teams 1 bis 4, die Spalten der Reihe nach zur Anzahl der Siege, der Unentschieden und der Niederlagen.\n\n$$\nH=\\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & 0 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Geben Sie die Dimension von $H$ und die Bedeutung von $h_{12}$ an.\n",
+     "loesung": "$H$ ist eine $4\\times3$-Matrix. (1 P)\n\n$h_{12}=2$: Team 1 hat zweimal unentschieden gespielt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 1,
+     "afb": "II",
+     "text": "Erklären Sie, warum die Summe der Einträge in jeder Zeile von $H$ gleich ist.\n",
+     "loesung": "Jedes Team hat drei Spiele gemacht, jedes davon endet mit Sieg, Unentschieden oder Niederlage. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "In der Rückrunde spielt wieder jedes Team gegen jedes andere. Die Ergebnisse sind $R=\\begin{pmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 1 \\\\ 2 & 1 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}$. Bestimmen Sie die Matrix für das gesamte Turnier und geben Sie an, welche Teams dieselbe Bilanz haben.\n",
+     "loesung": "$H+R=\\begin{pmatrix} 3 & 2 & 1 \\\\ 3 & 1 & 2 \\\\ 3 & 2 & 1 \\\\ 0 & 1 & 5 \\end{pmatrix}$ (1 P)\n\nTeam 1 und Team 3 haben dieselbe Bilanz: 3 Siege, 2 Unentschieden, 1 Niederlage. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Für einen Sieg gibt es 2 Punkte, für ein Unentschieden 1 Punkt und für eine Niederlage 0 Punkte. Zur Diskussion steht eine zweite Regel mit 3 Punkten für einen Sieg, sonst bleibt alles gleich. Berechnen Sie mit einem einzigen Matrizenprodukt die Punkte aller Teams nach der Hinrunde für beide Regeln. Vergleichen Sie, wer jeweils vorn liegt.\n",
+     "loesung": "Punkte je Regel in den Spalten: $P=\\begin{pmatrix} 2 & 3 \\\\ 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ (1 P)\n\n$H\\cdot P=\\begin{pmatrix} 4 & 5 \\\\ 4 & 6 \\\\ 3 & 4 \\\\ 1 & 1 \\end{pmatrix}$ (1 P)\n\nNach der ersten Regel liegen Team 1 und Team 2 mit je 4 Punkten gemeinsam vorn. (1 P)\n\nNach der zweiten Regel liegt Team 2 mit 6 Punkten allein vorn. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Berechnen Sie $\\begin{pmatrix} 1 & 1 & 1 & 1 \\end{pmatrix}\\cdot H$ und geben Sie die Bedeutung des Ergebnisses an.\n",
+     "loesung": "$\\begin{pmatrix} 1 & 1 & 1 & 1 \\end{pmatrix}\\cdot H=\\begin{pmatrix} 4 & 4 & 4 \\end{pmatrix}$ (1 P)\n\nDas Produkt gibt an, wie viele Siege, Unentschieden und Niederlagen alle Teams zusammen haben. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-mb7-kochset",
    "kurz": "Kochset",
    "teil": "B",
@@ -12359,6 +13724,43 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "In einem heißen Sommer legt der Staat den Preis auf 28 GE/ME fest. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.\n",
      "loesung": "Nachgefragte Menge: $p_N(x)=28$, also $x\\approx27{,}51$ ME (1 P)\n\nAngebotene Menge: $p_A(x)=28$, also $x\\approx14{,}72$ ME (1 P)\n\nNachfrageüberschuss von etwa $27{,}51-14{,}72=12{,}79$ ME (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-rb2-handwaermer",
+   "kurz": "Handwärmer",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH lässt den Markt für wiederaufladbare Handwärmer untersuchen. Eine Umfrage liefert drei Angaben zur Nachfrage: Ab einem Preis von 48 GE/ME kauft niemand mehr Handwärmer. Bei 40 GE/ME werden 20 ME nachgefragt. Würden die Handwärmer verschenkt, würden 60 ME nachgefragt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Die Nachfragefunktion ist quadratisch. Bestimmen Sie ihre Gleichung.\n\n[Zur Kontrolle: $p_N(x)=-0{,}01x^2-0{,}2x+48$]\n",
+     "loesung": "$p_N(x)=ax^2+bx+c$ mit $p_N(0)=48$, also $c=48$ (1 P)\n\n$p_N(20)=40$ und $p_N(60)=0$: $400a+20b+48=40$ und $3\\,600a+60b+48=0$ (1 P)\n\n$a=-0{,}01$ und $b=-0{,}2$, also $p_N(x)=-0{,}01x^2-0{,}2x+48$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Für das Angebot aller Hersteller gilt $p_A(x)=6e^{0{,}04x}$. Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis.\n",
+     "loesung": "$-0{,}01x^2-0{,}2x+48=6e^{0{,}04x}$ (1 P)\n\n$x_G\\approx37{,}28$ ME (1 P)\n\n$p_G\\approx26{,}65$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Eine Mitarbeiterin schlägt für die Nachfrage die Funktion $q_N$ mit $q_N(x)=48e^{-0{,}02x}$ vor. Untersuchen Sie, welche der drei Angaben aus der Umfrage zu dieser Funktion passen.\n",
+     "loesung": "$q_N(0)=48$: Der Höchstpreis passt. (1 P)\n\n$q_N(20)\\approx32{,}18$ statt 40: Die zweite Angabe passt nicht. (1 P)\n\n$q_N$ hat keine Nullstelle, es gibt also keine Sättigungsmenge. Die dritte Angabe passt nicht (auch mit $q_N(60)\\approx14{,}46\\neq0$). (1 P)\n"
     }
    ]
   },
@@ -12801,33 +14203,6 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-nb5-federwaage",
-   "kurz": "Federwaage",
-   "teil": "B",
-   "firma": false,
-   "einleitung": "An eine Schraubenfeder werden verschiedene Massen gehängt. Gemessen wird jeweils die Länge der Feder.\n\n$$\n\\begin{array}{l|cccccc}\n\\text{Masse } x \\text{ in g} & 50 & 100 & 150 & 200 & 250 & 300 \\\\ \\hline\n\\text{Länge in cm} & 17{,}1 & 19{,}0 & 21{,}2 & 29{,}2 & 25{,}1 & 26{,}9\n\\end{array}\n$$\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "analysis__regression__04"
-     ],
-     "punkte": 5,
-     "afb": "II",
-     "text": "Führen Sie eine lineare Regression durch und geben Sie das Bestimmtheitsmaß an. Bei einem der Messwerte wurden beim Aufschreiben zwei Ziffern vertauscht. Begründen Sie, welcher es ist, und berichtigen Sie ihn. Beurteilen Sie, wie sich die Berichtigung auf die Regressionsgerade und das Bestimmtheitsmaß auswirkt.\n",
-     "loesung": "$f(x)\\approx0{,}043x+15{,}55$ mit $R^2\\approx0{,}723$ (1 P)\n\nVon Messung zu Messung nimmt die Länge um etwa 2 cm zu. Nur der Wert 29,2 cm bei 200 g passt nicht dazu. (1 P)\n\nRichtig ist 22,9 cm. (1 P)\n\nMit dem richtigen Wert: $f(x)\\approx0{,}039x+15{,}13$ mit $R^2\\approx0{,}999$ (1 P)\n\nDie Gerade ändert sich nur wenig und verläuft etwas flacher. Sie passt nun aber sehr gut, denn $R^2$ liegt fast bei $1$. (1 P)\n"
-    },
-    {
-     "checks": [
-      "analysis__regression__03"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "text": "Für eine andere Feder gilt $g(x)=0{,}05x+12$ mit der Masse $x$ in g und der Länge $g(x)$ in cm. Geben Sie an, wie lang sie ohne Belastung ist, und berechnen Sie, welche Masse sie auf 21 cm dehnt.\n",
-     "loesung": "$g(0)=12$, ohne Belastung ist sie 12 cm lang. (1 P)\n\n$0{,}05x+12=21$, also $x=180$. Die Masse beträgt 180 g. (1 P)\n"
-    }
-   ]
-  },
-  {
    "id": "waldkante-vb9-karabiner",
    "kurz": "Karabiner",
    "teil": "B",
@@ -13089,8 +14464,8 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "afb": "II",
-     "text": "Zeigen Sie, dass alle Graphen von $g_a$ durch den Punkt $P(2\\mid3)$ verlaufen, und untersuchen Sie, wie $P$ zum Graphen von $f$ liegt.\n",
-     "loesung": "$g_a(2)=2a-2a+3=3$ für jedes $a$ (1 P)\n\n$f(2)=4{,}2>3$, also liegt $P$ unterhalb des Graphen von $f$. (1 P)\n"
+     "text": "Zeigen Sie, dass alle Graphen von $g_a$ durch den Punkt $P(2\\mid3)$ verlaufen.\n",
+     "loesung": "$g_a(2)=2a-2a+3$ (1 P)\n\nDer Parameter $a$ fällt weg: $g_a(2)=3$ gilt für jedes $a$. (1 P)\n"
     },
     {
      "checks": [
@@ -13207,6 +14582,46 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Auf einem Konto für Mieten liegen am Ende des 6. Jahres 200 000 €. Ab dem 7. Jahr werden jeweils am Jahresanfang 24 000 € entnommen. Ermitteln Sie, wie viele volle Entnahmen möglich sind.\n",
      "loesung": "Ansatz für ein leeres Konto: $200\\,000\\cdot1{,}025^n=\\frac{24\\,000\\cdot1{,}025\\cdot(1{,}025^n-1)}{0{,}025}$ (1 P)\n\n$1{,}025^n=\\frac{984\\,000}{984\\,000-200\\,000}$ (1 P)\n\n$n\\approx9{,}20$ (1 P)\n\nEs sind 9 volle Entnahmen möglich. (1 P)\n\nAuch richtig: Guthaben Jahr für Jahr berechnen. Nach der 9. Entnahme sind noch etwa $4\\,772{,}13$ € übrig.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb11-serviettenringe",
+   "kurz": "Serviettenringe",
+   "teil": "B",
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-mb8-fahrradkorb",
+    "waldkante-mb5-ausverkauf"
+   ],
+   "einleitung": "Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Sorten Serviettenringen, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt\n\n$$\\vec m(t)=\\begin{pmatrix} 120-2{,}5t \\\\ 40+t \\\\ 2t \\end{pmatrix}\\qquad\\text{mit } 0\\le t\\le48.$$\n\nDie Einträge geben die Mengen in Mengeneinheiten (ME) an.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Von $E_2$ sind 60 ME bestellt, genau diese Menge soll hergestellt werden. Bestimmen Sie die Mengen der beiden anderen Sorten.\n",
+     "loesung": "$40+t=60$, also $t=20$ (1 P)\n\nHergestellt werden 70 ME von $E_1$ und 40 ME von $E_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Die Herstellung kostet 14 GE/ME für $E_1$, 22 GE/ME für $E_2$ und 18 GE/ME für $E_3$ (GE: Geldeinheiten). Insgesamt sollen dafür genau 3 250 GE ausgegeben werden. Bestimmen Sie die Mengen der drei Sorten.\n",
+     "loesung": "$14\\cdot(120-2{,}5t)+22\\cdot(40+t)+18\\cdot2t=3\\,250$ (1 P)\n\n$2\\,560+23t=3\\,250$ (1 P)\n\n$t=30$, das liegt im zulässigen Bereich. (1 P)\n\nHergestellt werden 45 ME von $E_1$, 70 ME von $E_2$ und 60 ME von $E_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Insgesamt sollen möglichst viele Serviettenringe entstehen. Bestimmen Sie die größtmögliche Gesamtmenge.\n",
+     "loesung": "Gesamtmenge: $120-2{,}5t+40+t+2t=160+0{,}5t$ (1 P)\n\nSie wächst mit $t$, am größten ist sie also für $t=48$. (1 P)\n\n$160+0{,}5\\cdot48=184$ ME (1 P)\n"
     }
    ]
   },
@@ -13620,6 +15035,45 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-fb35-ein-jahr-pause",
+   "kurz": "Ein Jahr Pause",
+   "teil": "B",
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-fb15-pause-und-sondertilgung"
+   ],
+   "einleitung": "Die Waldkante GmbH hat ein Annuitätendarlehen über 320 000 € mit einem Zinssatz von 3,5 % und einer Laufzeit von 10 Jahren. Die Annuität beträgt 38 477,24 €. Nach 4 Jahren beträgt die Restschuld noch 205 027,99 €.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 1,
+     "afb": "I",
+     "text": "Angenommen, im 5. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Berechnen Sie die Zahlung im 5. Jahr.\n",
+     "loesung": "$0{,}035\\cdot205\\,027{,}99\\approx7\\,175{,}98$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Angenommen, im 5. Jahr wird die Tilgung ausgesetzt. Die Laufzeit von insgesamt 10 Jahren soll trotzdem gleich bleiben. Berechnen Sie die Annuität für die Jahre danach.\n",
+     "loesung": "Die Restschuld bleibt im 5. Jahr gleich, danach sind es noch 5 Jahre: $A=\\frac{205\\,027{,}99\\cdot1{,}035^5\\cdot0{,}035}{1{,}035^5-1}$ (1 P)\n\n$A\\approx45\\,409{,}88$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Angenommen, es gibt keine Pause, aber das Unternehmen zahlt am Ende des 4. Jahres zusätzlich 30 000 € zurück. Die Laufzeit bleibt gleich. Berechnen Sie die neue Annuität.\n",
+     "loesung": "Restschuld nach der Sondertilgung: $205\\,027{,}99-30\\,000=175\\,027{,}99$ € (1 P)\n\nEs sind noch 6 Jahre: $A=\\frac{175\\,027{,}99\\cdot1{,}035^6\\cdot0{,}035}{1{,}035^6-1}$ (1 P)\n\n$A\\approx32\\,847{,}19$ € (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-fb8-aufbau-und-abbau",
    "kurz": "Kapitalaufbau und -abbau",
    "teil": "B",
@@ -13762,6 +15216,45 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-xb10-lieferzeit",
+   "kurz": "Lieferzeit",
+   "teil": "B",
+   "aehnlich": [
+    "waldkante-xb4-dachzelte"
+   ],
+   "firma": false,
+   "einleitung": "Die Waldkante GmbH wertet aus, wie viele Tage ihre Pakete unterwegs sind. Die Lieferzeiten werden als Zufallsgrößen betrachtet.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 1,
+     "afb": "I",
+     "text": "Für Pakete im Inland ist die Verteilung der Lieferzeit $X$ in Tagen fast vollständig bekannt:\n\n$$\n\\begin{array}{l|cccc}\nk & 2 & 3 & 5 & a \\\\ \\hline\nP(X=k) & 0{,}35 & 0{,}42 & & 0{,}05\n\\end{array}\n$$\n\nBestimmen Sie $P(X=5)$.\n",
+     "loesung": "$P(X=5)=1-0{,}35-0{,}42-0{,}05=0{,}18$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Im Inland sind Pakete im Mittel 3,26 Tage unterwegs. Bestimmen Sie, für welche Lieferzeit $a$ die Wahrscheinlichkeit 0,05 beträgt.\n",
+     "loesung": "$2\\cdot0{,}35+3\\cdot0{,}42+5\\cdot0{,}18+a\\cdot0{,}05=3{,}26$ (1 P)\n\n$2{,}86+0{,}05a=3{,}26$, also $a=8$ Tage (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Pakete ins Ausland sind im Mittel 6,5 Tage unterwegs. Für ihre Lieferzeit $Y$ in Tagen gilt:\n\n$$\n\\begin{array}{l|cccc}\nk & 4 & 6 & 9 & 14 \\\\ \\hline\nP(Y=k) & x & 0{,}3 & y & 0{,}04\n\\end{array}\n$$\n\nBestimmen Sie $x$ und $y$.\n",
+     "loesung": "Summe der Wahrscheinlichkeiten: $x+y=0{,}66$ (1 P)\n\nErwartungswert: $4x+6\\cdot0{,}3+9y+14\\cdot0{,}04=6{,}5$, also $4x+9y=4{,}14$ (1 P)\n\nEinsetzen von $x=0{,}66-y$ ergibt $2{,}64+5y=4{,}14$, also $y=0{,}3$. (1 P)\n\n$x=0{,}36$ (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-eb10-paketdienste",
    "kurz": "Paketdienste",
    "teil": "B",
@@ -13836,10 +15329,19 @@ window.PROBEKLAUSUR = {
      "checks": [
       "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
      ],
-     "punkte": 4,
+     "punkte": 2,
      "afb": "III",
-     "text": "In einem anderen Verein trainieren 71 % der Mitglieder jede Woche und 38 % haben ein Ehrenamt. Begründen Sie, dass dort auf mindestens 9 % der Mitglieder beides zutrifft. Bestimmen Sie außerdem, wie groß der Anteil der Mitglieder höchstens sein kann, auf die keines von beidem zutrifft.\n",
-     "loesung": "$0{,}71+0{,}38=1{,}09$, und $P(T\\cup E)$ ist höchstens 1. (1 P)\n\n$P(T\\cap E)=1{,}09-P(T\\cup E)\\ge0{,}09$ (1 P)\n\nAm meisten Mitglieder ohne beides gibt es, wenn alle mit Ehrenamt auch jede Woche trainieren. (1 P)\n\nDann ist $P(T\\cup E)=0{,}71$, der Anteil beträgt höchstens 29 %. (1 P)\n"
+     "text": "In einem anderen Verein trainieren 71 % der Mitglieder jede Woche und 38 % haben ein Ehrenamt. Begründen Sie, dass dort auf mindestens 9 % der Mitglieder beides zutrifft.\n",
+     "loesung": "$0{,}71+0{,}38=1{,}09$, und $P(T\\cup E)$ ist höchstens 1. (1 P)\n\n$P(T\\cap E)=1{,}09-P(T\\cup E)\\ge0{,}09$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "afb": "III",
+     "text": "Ein Verein weiß nur, dass 71 % seiner Mitglieder jede Woche trainieren und 38 % ein Ehrenamt haben. Bestimmen Sie, wie groß der Anteil der Mitglieder höchstens sein kann, auf die keines von beidem zutrifft.\n",
+     "loesung": "Am meisten Mitglieder ohne beides gibt es, wenn alle mit Ehrenamt auch jede Woche trainieren. (1 P)\n\nDann ist $P(T\\cup E)=0{,}71$, der Anteil beträgt höchstens 29 %. (1 P)\n"
     }
    ]
   },
@@ -14315,55 +15817,6 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-vb7-campinglampe",
-   "kurz": "Campinglampe",
-   "teil": "B",
-   "fest": true,
-   "firma": "kurz",
-   "einleitung": "Die Waldkante GmbH schreibt Personen, die eine Campinglampe gekauft haben, einen Brief und bittet sie um eine Bewertung im Internet. Erfahrungsgemäß geben 16 % der Angeschriebenen eine Bewertung ab. Die Anzahl der Bewertungen wird als binomialverteilt angenommen.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "stochastik__binomialverteilung__07"
-     ],
-     "punkte": 2,
-     "afb": "I",
-     "optional": true,
-     "text": "Zunächst sollen 250 Personen angeschrieben werden. Berechnen Sie den Erwartungswert und die Standardabweichung der Anzahl der Bewertungen.\n",
-     "loesung": "$\\mu=250\\cdot0{,}16=40$ (1 P)\n\n$\\sigma=\\sqrt{250\\cdot0{,}16\\cdot0{,}84}\\approx5{,}80$ (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__binomialverteilung__03"
-     ],
-     "punkte": 4,
-     "afb": "I",
-     "text": "Berechnen Sie für 250 Briefe die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$A$: Es gehen mindestens 45 Bewertungen ein.\n\n$B$: Es gehen mindestens 35 und höchstens 45 Bewertungen ein.\n",
-     "loesung": "$X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}16$: $P(A)=P(X\\geq45)=1-P(X\\leq44)$ (1 P)\n\n$P(A)\\approx0{,}2165$ (1 P)\n\n$P(B)=P(35\\leq X\\leq45)=P(X\\leq45)-P(X\\leq34)$ (1 P)\n\n$P(B)\\approx0{,}6575$ (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__binomialverteilung__06"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Das Unternehmen möchte mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhalten. Bestimmen Sie, wie viele Personen es dafür mindestens anschreiben muss.\n\n[Zur Kontrolle: 382 Personen]\n",
-     "loesung": "$X$ ist die Anzahl der Bewertungen. Gesucht ist das kleinste $n$ mit $P(X\\geq50)\\geq0{,}95$ für $p=0{,}16$. (1 P)\n\nFür $n=381$ ist $P(X\\geq50)\\approx0{,}9484<0{,}95$. (1 P)\n\nFür $n=382$ ist $P(X\\geq50)\\approx0{,}9506\\geq0{,}95$. (1 P)\n\nEs müssen mindestens 382 Personen angeschrieben werden. (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__binomialverteilung__03",
-      "stochastik__binomialverteilung__07"
-     ],
-     "punkte": 5,
-     "afb": "III",
-     "optional": true,
-     "text": "Alternativ bleibt es bei 250 Briefen, und jede Person, die eine Bewertung abgibt, erhält als Dank einen Aufnäher. Dadurch steigt der Anteil voraussichtlich auf 25 %. Ein Brief kostet 0,90 €, ein Aufnäher 1,50 €.\n\nUntersuchen Sie, ob das Unternehmen auch so mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhält und welcher der beiden Wege im Mittel weniger kostet.\n",
-     "loesung": "$X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}25$ ist $P(X\\geq50)\\approx0{,}9735\\geq0{,}95$, das Ziel wird erreicht. (1 P)\n\nMehr Briefe: $382\\cdot0{,}90=343{,}80$ € (1 P)\n\nMit Aufnäher sind $250\\cdot0{,}25=62{,}5$ Bewertungen zu erwarten. (1 P)\n\nDas kostet im Mittel $250\\cdot0{,}90+62{,}5\\cdot1{,}50=318{,}75$ €. (1 P)\n\nDer Weg mit dem Aufnäher kostet im Mittel weniger. (1 P)\n"
-    }
-   ]
-  },
-  {
    "id": "waldkante-yb9-tauchboot",
    "kurz": "Tauchboot",
    "teil": "B",
@@ -14453,17 +15906,26 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 5,
      "afb": "III",
-     "text": "Untersuchen Sie, wie viele Stellen mit waagerechter Tangente der Graph von $f_k$ in Abhängigkeit von $k$ hat. Geben Sie an, für welchen Wert von $k$ ein Sattelpunkt vorliegt.\n",
+     "text": "Untersuchen Sie, wie viele Stellen mit waagerechter Tangente der Graph von $f_k$ in Abhängigkeit von $k$ hat. Begründen Sie, für welchen Wert von $k$ ein Sattelpunkt vorliegt.\n",
      "loesung": "Ansatz: $f_k'(x)=1{,}5x^2-6x+k=0$ (1 P)\n\n$x_{1,2}=\\frac{6\\pm\\sqrt{36-6k}}{3}$ (1 P)\n\nFür $k<6$ gibt es zwei Stellen, für $k=6$ genau eine und für $k>6$ keine. (1 P)\n\nFür $k=6$ ist $f_6'(x)=1{,}5x^2-6x+6=1{,}5(x-2)^2$. (1 P)\n\n$f_6'$ wechselt bei $x=2$ das Vorzeichen nicht, für $k=6$ liegt dort also ein Sattelpunkt vor. (1 P)\n"
     },
     {
      "checks": [
       "analysis__differentialrechnung-ganzrationaler-funktionen__10"
      ],
-     "punkte": 4,
+     "punkte": 2,
      "afb": "II",
-     "text": "Zeigen Sie, dass der Graph von $f_k$ für jeden Wert von $k$ genau einen Wendepunkt hat, und bestimmen Sie $k$ so, dass dieser auf der $x$-Achse liegt.\n",
-     "loesung": "$f_k^{\\prime\\prime}(x)=3x-6=0$ ergibt für jedes $k$ nur $x=2$. (1 P)\n\n$f_k^{\\prime\\prime\\prime}(x)=3\\neq0$, also liegt dort für jedes $k$ eine Wendestelle. (1 P)\n\n$f_k(2)=4-12+2k=2k-8$ (1 P)\n\n$2k-8=0$ ergibt $k=4$. (1 P)\n"
+     "text": "Zeigen Sie, dass der Graph von $f_k$ für jeden Wert von $k$ genau einen Wendepunkt hat.\n",
+     "loesung": "$f_k^{\\prime\\prime}(x)=3x-6=0$ ergibt für jedes $k$ nur $x=2$. (1 P)\n\n$f_k^{\\prime\\prime\\prime}(x)=3\\neq0$, also liegt dort für jedes $k$ eine Wendestelle. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__10"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Bestimmen Sie $k$ so, dass der Wendepunkt des Graphen von $f_k$ auf der $x$-Achse liegt.\n",
+     "loesung": "Die Wendestelle ist $x=2$, und es gilt $f_k(2)=4-12+2k=2k-8$. (1 P)\n\n$2k-8=0$ ergibt $k=4$. (1 P)\n"
     }
    ]
   },
@@ -14597,6 +16059,60 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-eb9-zwanzigflaechiger-wuerfel",
+   "kurz": "Zwanzigflächiger Würfel",
+   "teil": "B",
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-eb6-zwei-wuerfel",
+    "waldkante-eb1-fensterplaetze"
+   ],
+   "einleitung": "Ein Spielwürfel hat 20 gleich große Flächen mit den Zahlen 1 bis 20, alle sind gleich wahrscheinlich. Er wird einmal geworfen. Betrachtet werden die Ereignisse\n\n$A$: Die Zahl ist durch 4 teilbar.\n\n$B$: Die Zahl ist kleiner als 9.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Geben Sie $A$ und $A\\cap B$ in aufzählender Mengenschreibweise an und beschreiben Sie das Ereignis $\\overline{A}\\cap B$ in Worten.\n",
+     "loesung": "$A=\\lbrace4,8,12,16,20\\rbrace$ (1 P)\n\n$A\\cap B=\\lbrace4,8\\rbrace$ (1 P)\n\nDie Zahl ist kleiner als 9 und nicht durch 4 teilbar. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Zeigen Sie auf zwei Wegen, dass $P(A\\cup B)=0{,}55$ gilt: durch Zählen und mit dem Satz von Sylvester.\n",
+     "loesung": "Zählen: $A\\cup B=\\lbrace1,2,3,4,5,6,7,8,12,16,20\\rbrace$ hat 11 Ergebnisse, $\\frac{11}{20}=0{,}55$. (1 P)\n\n$P(A)=\\frac{5}{20}=0{,}25$, $P(B)=\\frac{8}{20}=0{,}4$ und $P(A\\cap B)=\\frac{2}{20}=0{,}1$ (1 P)\n\n$0{,}25+0{,}4-0{,}1=0{,}55$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 4,
+     "afb": "III",
+     "text": "Bei einem Spiel gewinnt Jana, wenn die Zahl durch 4 teilbar oder kleiner als 9 ist, sonst gewinnt Timo. Timo möchte in der Spielregel „kleiner als 9“ die 9 durch eine andere natürliche Zahl ersetzen, sodass beide mit derselben Wahrscheinlichkeit gewinnen. Der Würfel bleibt unverändert. Bestimmen Sie diese Zahl.\n",
+     "loesung": "Jana gewinnt bisher bei 11 Zahlen. Damit das Spiel fair ist, müssen es genau 10 sein. (1 P)\n\nDie Grenze muss also kleiner werden. Mit „kleiner als 8“ ändert sich nichts, denn die 8 ist durch 4 teilbar. (1 P)\n\nMit „kleiner als 7“ gewinnt Jana bei 1 bis 6 und bei 8, 12, 16 und 20. (1 P)\n\nDas sind 10 Zahlen. Die 9 muss durch 7 ersetzt werden. (1 P)\n\nAuch richtig: gleich die 7 angeben und mit den 10 Zahlen begründen (volle Punktzahl)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "afb": "III",
+     "optional": true,
+     "text": "$C$ ist das Ereignis, dass die Zahl durch $t$ teilbar ist. Es gilt $P(C)=0{,}15$. Bestimmen Sie die natürliche Zahl $t$.\n",
+     "loesung": "$0{,}15\\cdot20=3$: Genau drei der Zahlen 1 bis 20 sind durch $t$ teilbar. (1 P)\n\nDas gilt nur für $t=6$ mit 6, 12 und 18, denn für $t\\le5$ sind es mindestens vier Zahlen und für $t\\ge7$ höchstens zwei. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-fb16-gesamtfinanzierung",
    "kurz": "Gesamtfinanzierung",
    "teil": "B",
@@ -14685,22 +16201,30 @@ window.PROBEKLAUSUR = {
    "teilaufgaben": [
     {
      "checks": [
-      "analysis__marktgleichgewicht-grundlagen__02",
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Jemand sagt: „Im Marktgleichgewicht nehmen alle Hersteller zusammen mehr als 5 000 GE ein.“ Prüfen Sie diese Aussage.\n",
+     "loesung": "$-0{,}5x+95=0{,}3x+23$ (1 P)\n\n$x_G=90$ ME (1 P)\n\n$p_G=50$ GE/ME (1 P)\n\nDer Umsatz beträgt $90\\cdot50=4\\,500$ GE, die Aussage ist falsch. (1 P)\n"
+    },
+    {
+     "checks": [
       "analysis__marktgleichgewicht-grundlagen__03"
      ],
-     "punkte": 6,
+     "punkte": 3,
      "afb": "II",
-     "text": "Prüfen Sie die folgenden Aussagen.\n\n(1) „Selbst wenn die Taschen verschenkt würden, würden höchstens 95 ME nachgefragt.“\n\n(2) „Bei einem Preis von 40 GE/ME fehlen auf dem Markt mehr als 50 ME.“\n\n(3) „Im Marktgleichgewicht nehmen alle Hersteller zusammen mehr als 5 000 GE ein.“\n",
-     "loesung": "(1) Sättigungsmenge: $-0{,}5x+95=0$, also $x=190$ ME (1 P)\n\nDie Aussage ist falsch, 95 GE/ME ist der Höchstpreis. (1 P)\n\n(2) Nachgefragt werden 110 ME, angeboten etwa 56,67 ME. (1 P)\n\nEs fehlen etwa 53,33 ME, die Aussage ist richtig. (1 P)\n\n(3) $-0{,}5x+95=0{,}3x+23$, also $x_G=90$ ME und $p_G=50$ GE/ME (1 P)\n\nDer Umsatz beträgt $90\\cdot50=4\\,500$ GE, die Aussage ist falsch. (1 P)\n"
+     "text": "Jemand sagt: „Bei einem Preis von 40 GE/ME fehlen auf dem Markt mehr als 50 ME.“ Prüfen Sie diese Aussage.\n",
+     "loesung": "Nachfrage: $-0{,}5x+95=40$ ergibt $x=110$ ME. (1 P)\n\nAngebot: $0{,}3x+23=40$ ergibt $x\\approx56{,}67$ ME. (1 P)\n\nEs fehlen etwa 53,33 ME, die Aussage ist richtig. (1 P)\n"
     },
     {
      "checks": [
       "analysis__marktgleichgewicht-grundlagen__02"
      ],
-     "punkte": 4,
+     "punkte": 3,
      "afb": "II",
-     "text": "Der Stoff für die Taschen wird teurer. Deshalb verlangen die Hersteller für jede Menge 8 GE/ME mehr als bisher. Untersuchen Sie, ob auch der Gleichgewichtspreis um 8 GE/ME steigt.\n",
-     "loesung": "Bisher: $-0{,}5x+95=0{,}3x+23$ ergibt $x_G=90$ ME und $p_G=50$ GE/ME. (1 P)\n\nNeue Angebotsfunktion: $0{,}3x+31$ (1 P)\n\n$-0{,}5x+95=0{,}3x+31$ ergibt $x_G=80$ ME und $p_G=55$ GE/ME. (1 P)\n\nDer Gleichgewichtspreis steigt nur um 5 GE/ME, weil bei höheren Preisen weniger Taschen gekauft werden. (1 P)\n"
+     "text": "Der Stoff für die Taschen wird teurer. Deshalb verlangen die Hersteller für jede Menge 8 GE/ME mehr als bisher. Untersuchen Sie, ob auch der Gleichgewichtspreis um 8 GE/ME steigt.\n",
+     "loesung": "Neue Angebotsfunktion: $0{,}3x+31$ (1 P)\n\n$-0{,}5x+95=0{,}3x+31$ ergibt $x_G=80$ ME und $p_G=55$ GE/ME. (1 P)\n\nBisher beträgt der Gleichgewichtspreis 50 GE/ME. Er steigt also nur um 5 GE/ME, weil bei höheren Preisen weniger Taschen gekauft werden. (1 P)\n"
     }
    ]
   },
@@ -14900,10 +16424,19 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__10",
       "analysis__quadratische-funktionen__11"
      ],
-     "punkte": 4,
+     "punkte": 2,
      "afb": "II",
-     "text": "Der Eingang des Zirkuszelts hat die Form eines Parabelbogens. Er ist am Boden 6 m breit und in der Mitte 3,6 m hoch. Der Ursprung eines neuen Koordinatensystems liegt auf dem Boden genau in der Mitte des Eingangs. Bestimmen Sie eine Gleichung des Bogens und berechnen Sie, auf welcher Breite der Eingang mindestens 2 m hoch ist.\n",
-     "loesung": "Scheitelpunkt $(0\\mid3{,}6)$, also $g(x)=ax^2+3{,}6$ (1 P)\n\n$g(3)=0$: $9a+3{,}6=0$ ergibt $a=-0{,}4$, also $g(x)=-0{,}4x^2+3{,}6$. (1 P)\n\n$-0{,}4x^2+3{,}6=2$, also $x^2=4$ mit $x_1=-2$ und $x_2=2$ (1 P)\n\nDer Eingang ist auf einer Breite von 4 m mindestens 2 m hoch. (1 P)\n\nAuch richtig: Nullstellen $-3$ und $3$, also $g(x)=a(x+3)(x-3)$ mit $g(0)=3{,}6$.\n"
+     "text": "Der Eingang des Zirkuszelts hat die Form eines Parabelbogens. Er ist am Boden 6 m breit und in der Mitte 3,6 m hoch. Der Ursprung eines neuen Koordinatensystems liegt auf dem Boden genau in der Mitte des Eingangs. Bestimmen Sie eine Gleichung des Bogens.\n",
+     "loesung": "Scheitelpunkt $(0\\mid3{,}6)$, also $g(x)=ax^2+3{,}6$ (1 P)\n\n$g(3)=0$: $9a+3{,}6=0$ ergibt $a=-0{,}4$, also $g(x)=-0{,}4x^2+3{,}6$. (1 P)\n\nAuch richtig: Nullstellen $-3$ und $3$, also $g(x)=a(x+3)(x-3)$ mit $g(0)=3{,}6$.\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Ein Seiteneingang für die Tiere hat ebenfalls die Form eines Parabelbogens. Er wird durch $h(x)=-0{,}5x^2+4{,}5$ beschrieben, $x$ und $h(x)$ in Metern. Die $x$-Achse liegt auf dem Boden. Berechnen Sie, auf welcher Breite der Seiteneingang mindestens 2,5 m hoch ist.\n",
+     "loesung": "$-0{,}5x^2+4{,}5=2{,}5$ (1 P)\n\n$x^2=4$, also $x_1=-2$ und $x_2=2$ (1 P)\n\nDer Seiteneingang ist auf einer Breite von 4 m mindestens 2,5 m hoch. (1 P)\n"
     }
    ]
   },
@@ -15005,33 +16538,6 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Der Graph von $g$ schneidet die $x$-Achse bei $-1{,}5$ und $4$ und verläuft durch $D(2\\mid-10{,}5)$. Bestimmen Sie die Gleichung von $g$. Die Form dürfen Sie selbst wählen.\n",
      "loesung": "$g(x)=a(x+1{,}5)(x-4)$ (1 P)\n\n$D$ einsetzen: $a\\cdot3{,}5\\cdot(-2)=-10{,}5$ (1 P)\n\n$a=1{,}5$, also $g(x)=1{,}5(x+1{,}5)(x-4)$ (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-rb2-handwaermer",
-   "kurz": "Handwärmer",
-   "teil": "B",
-   "firma": "kurz",
-   "einleitung": "Die Waldkante GmbH lässt den Markt für wiederaufladbare Handwärmer untersuchen. Eine Umfrage liefert drei Angaben zur Nachfrage: Ab einem Preis von 48 GE/ME kauft niemand mehr Handwärmer. Bei 40 GE/ME werden 20 ME nachgefragt. Würden die Handwärmer verschenkt, würden 60 ME nachgefragt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Es gilt 1 ME = 1 000 Paar und 1 GE = 1 000 €.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "analysis__marktgleichgewicht-vertiefung__02"
-     ],
-     "punkte": 6,
-     "afb": "II",
-     "text": "Die Nachfragefunktion ist quadratisch. Für das Angebot aller Hersteller gilt $p_A(x)=6e^{0{,}04x}$. Bestimmen Sie die Nachfragefunktion und geben Sie an, wie viele Paar Handwärmer im Marktgleichgewicht zu welchem Preis pro Paar verkauft werden.\n",
-     "loesung": "$p_N(x)=ax^2+bx+c$ mit $p_N(0)=48$, also $c=48$ (1 P)\n\n$p_N(20)=40$ und $p_N(60)=0$: $400a+20b+48=40$ und $3\\,600a+60b+48=0$ (1 P)\n\n$a=-0{,}01$ und $b=-0{,}2$, also $p_N(x)=-0{,}01x^2-0{,}2x+48$ (1 P)\n\n$-0{,}01x^2-0{,}2x+48=6e^{0{,}04x}$, also $x_G\\approx37{,}276$ ME (1 P)\n\n$p_G\\approx26{,}65$ GE/ME (1 P)\n\nVerkauft werden etwa 37 300 Paar zu je 26,65 €. (1 P)\n"
-    },
-    {
-     "checks": [
-      "analysis__marktgleichgewicht-vertiefung__02"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Eine Mitarbeiterin schlägt für die Nachfrage die Funktion $q_N$ mit $q_N(x)=48e^{-0{,}02x}$ vor. Untersuchen Sie, welche der drei Angaben aus der Umfrage zu dieser Funktion passen.\n",
-     "loesung": "$q_N(0)=48$: Der Höchstpreis passt. (1 P)\n\n$q_N(20)\\approx32{,}18$ statt 40: Die zweite Angabe passt nicht. (1 P)\n\n$q_N$ hat keine Nullstelle, es gibt also keine Sättigungsmenge. Die dritte Angabe passt nicht (auch mit $q_N(60)\\approx14{,}46\\neq0$). (1 P)\n"
     }
    ]
   },
@@ -15662,6 +17168,65 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wb10-tag-der-offenen-tuer",
+   "kurz": "Tag der offenen Tür",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-wb6-werbewege"
+   ],
+   "einleitung": "Die Waldkante GmbH veranstaltet drei Tage der offenen Tür. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem Baumdiagramm dar, das mit $K$ beginnt. Tragen Sie alle Wahrscheinlichkeiten an den Ästen und an den Pfadenden ein.\n\n[Zur Kontrolle: $P(F)=0{,}32$]\n",
+     "loesung": "Erste Stufe: $P(K)=0{,}45$ und $P(\\overline{K})=0{,}55$ (1 P)\n\n$P_{\\overline{K}}(F)=\\frac{0{,}176}{0{,}55}=0{,}32$ und $P_{\\overline{K}}(\\overline{F})=0{,}68$ (1 P)\n\nWegen der Unabhängigkeit auch $P_K(F)=0{,}32$ und $P_K(\\overline{F})=0{,}68$ (1 P)\n\nPfadenden: $P(K\\cap F)=0{,}144$, $P(K\\cap\\overline{F})=0{,}306$, $P(\\overline{K}\\cap F)=0{,}176$ und $P(\\overline{K}\\cap\\overline{F})=0{,}374$ (1 P)\n\n![Baumdiagramm zur Lösung](wb10-tag-der-offenen-tuer-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Eine Person hat am ersten Tag mindestens eines der beiden Angebote genutzt, also einen Katalog mitgenommen oder an einer Führung teilgenommen. Berechnen Sie die Wahrscheinlichkeit, dass sie beide genutzt hat.\n",
+     "loesung": "Mindestens eines: $P(K\\cup F)=1-0{,}55\\cdot0{,}68=0{,}626$ (1 P)\n\nBeide: $P(K\\cap F)=0{,}45\\cdot0{,}32=0{,}144$ (1 P)\n\n$\\frac{0{,}144}{0{,}626}\\approx0{,}2300$, also etwa 23 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Am zweiten Tag werden Kataloge vor allem am Ende der Führung verteilt. 50 % der Personen nehmen an einer Führung teil. Von ihnen nehmen 60 % einen Katalog mit, von den übrigen nur 15 %. Berechnen Sie, welcher Anteil derjenigen mit Katalog an einer Führung teilgenommen hat.\n",
+     "loesung": "$P(K)=0{,}5\\cdot0{,}6+0{,}5\\cdot0{,}15=0{,}375$ (1 P)\n\n$P_K(F)=\\frac{0{,}5\\cdot0{,}6}{0{,}375}=0{,}8$, also 80 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Untersuchen Sie, ob $K$ und $F$ auch am zweiten Tag stochastisch unabhängig sind.\n",
+     "loesung": "$P_F(K)=0{,}6$ und $P_{\\overline{F}}(K)=0{,}15$ sind verschieden. (1 P)\n\n$K$ und $F$ sind am zweiten Tag also stochastisch abhängig. (1 P)\n\nAuch richtig: Vergleich von $P_K(F)=0{,}8$ mit $P(F)=0{,}5$ oder von $P(K\\cap F)=0{,}3$ mit $P(K)\\cdot P(F)=0{,}1875$.\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "optional": true,
+     "text": "Am dritten Tag sind $K$ und $F$ wieder stochastisch unabhängig. 50 % der Personen nehmen einen Katalog mit, und 70 % nutzen mindestens eines der beiden Angebote. Bestimmen Sie $P(F)$ für diesen Tag.\n",
+     "loesung": "Keines der beiden Angebote nutzen $1-0{,}7=0{,}3$. (1 P)\n\nWegen der Unabhängigkeit ist $0{,}5\\cdot P(\\overline{F})=0{,}3$, also $P(\\overline{F})=0{,}6$. (1 P)\n\n$P(F)=0{,}4$ (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-zb9-mahnungen",
    "kurz": "Mahnungen",
    "teil": "B",
@@ -15718,60 +17283,6 @@ window.PROBEKLAUSUR = {
      "afb": "III",
      "text": "In der Buchhaltung heißt es: „Die erste Mahnung wirkt besser als die zweite, denn nach ihr wurden fünfmal so viele Rechnungen bezahlt.“ Beurteilen Sie die Aussage und die Begründung.\n",
      "loesung": "Nach der ersten Mahnung wurden 330 Rechnungen bezahlt, nach der zweiten 66. Der Faktor 5 stimmt. (1 P)\n\nDie Begründung überzeugt aber nicht, denn die erste Mahnung wurde für 440 Rechnungen verschickt, die zweite nur für 110. Zu vergleichen sind die Anteile. (1 P)\n\nNach der ersten Mahnung wurden 75 % der angemahnten Rechnungen bezahlt, nach der zweiten 60 %. Die Aussage selbst ist also richtig. (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-eb9-zwanzigflaechiger-wuerfel",
-   "kurz": "Zwanzigflächiger Würfel",
-   "teil": "B",
-   "fest": true,
-   "firma": false,
-   "aehnlich": [
-    "waldkante-eb6-zwei-wuerfel",
-    "waldkante-eb1-fensterplaetze"
-   ],
-   "einleitung": "Ein Spielwürfel hat 20 gleich große Flächen mit den Zahlen 1 bis 20, alle sind gleich wahrscheinlich. Er wird einmal geworfen. Betrachtet werden die Ereignisse\n\n$A$: Die Zahl ist durch 4 teilbar.\n\n$B$: Die Zahl ist kleiner als 9.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01"
-     ],
-     "punkte": 3,
-     "afb": "I",
-     "text": "Geben Sie $A$ und $A\\cap B$ in aufzählender Mengenschreibweise an und beschreiben Sie das Ereignis $\\overline{A}\\cap B$ in Worten.\n",
-     "loesung": "$A=\\lbrace4,8,12,16,20\\rbrace$ (1 P)\n\n$A\\cap B=\\lbrace4,8\\rbrace$ (1 P)\n\nDie Zahl ist kleiner als 9 und nicht durch 4 teilbar. (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
-     ],
-     "punkte": 3,
-     "afb": "I",
-     "text": "Zeigen Sie auf zwei Wegen, dass $P(A\\cup B)=0{,}55$ gilt: durch Zählen und mit dem Satz von Sylvester.\n",
-     "loesung": "Zählen: $A\\cup B=\\lbrace1,2,3,4,5,6,7,8,12,16,20\\rbrace$ hat 11 Ergebnisse, $\\frac{11}{20}=0{,}55$. (1 P)\n\n$P(A)=\\frac{5}{20}=0{,}25$, $P(B)=\\frac{8}{20}=0{,}4$ und $P(A\\cap B)=\\frac{2}{20}=0{,}1$ (1 P)\n\n$0{,}25+0{,}4-0{,}1=0{,}55$ (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
-     ],
-     "punkte": 4,
-     "afb": "III",
-     "text": "Bei einem Spiel gewinnt Jana, wenn die Zahl durch 4 teilbar oder kleiner als 9 ist, sonst gewinnt Timo. Timo möchte in der Spielregel „kleiner als 9“ die 9 durch eine andere natürliche Zahl ersetzen, sodass beide mit derselben Wahrscheinlichkeit gewinnen. Der Würfel bleibt unverändert. Bestimmen Sie diese Zahl.\n",
-     "loesung": "Jana gewinnt bisher bei 11 Zahlen. Damit das Spiel fair ist, müssen es genau 10 sein. (1 P)\n\nDie Grenze muss also kleiner werden. Mit „kleiner als 8“ ändert sich nichts, denn die 8 ist durch 4 teilbar. (1 P)\n\nMit „kleiner als 7“ gewinnt Jana bei 1 bis 6 und bei 8, 12, 16 und 20. (1 P)\n\nDas sind 10 Zahlen. Die 9 muss durch 7 ersetzt werden. (1 P)\n\nAuch richtig: gleich die 7 angeben und mit den 10 Zahlen begründen (volle Punktzahl)\n"
-    },
-    {
-     "checks": [
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
-      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "optional": true,
-     "text": "$C$ ist das Ereignis, dass die Zahl durch $t$ teilbar ist. Es gilt $P(C)=0{,}15$. Bestimmen Sie die natürliche Zahl $t$ und berechnen Sie die Wahrscheinlichkeit, dass die Zahl weder durch 4 noch durch $t$ teilbar ist.\n",
-     "loesung": "$0{,}15\\cdot20=3$: Genau drei der Zahlen 1 bis 20 sind durch $t$ teilbar. (1 P)\n\nDas gilt nur für $t=6$ mit 6, 12 und 18, denn für $t\\le5$ sind es mindestens vier Zahlen und für $t\\ge7$ höchstens zwei. (1 P)\n\nDurch 4 oder 6 teilbar sind 4, 6, 8, 12, 16, 18 und 20, also 7 Zahlen: $1-\\frac{7}{20}=0{,}65$ (1 P)\n"
     }
    ]
   },
@@ -16254,6 +17765,136 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-tb8-farben-umrechnen",
+   "kurz": "Farben umrechnen",
+   "teil": "B",
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-tb6-graustufenbild"
+   ],
+   "einleitung": "Die Farbe eines Bildpunktes wird durch drei Zahlen von 0 bis 255 für Rot, Grün und Blau angegeben. Sie bilden in dieser Reihenfolge den Farbvektor $\\vec f$. Zum Speichern wird er umgerechnet: $\\vec s=M\\cdot\\vec f$ mit\n\n$$\nM=\\begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \\\\ 1 & -1 & 0 \\\\ 0 & -1 & 1 \\end{pmatrix}.\n$$\n\nDer erste Eintrag von $\\vec s$ ist die Helligkeit.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie $\\vec s$ für Rot 240, Grün 160 und Blau 40 und geben Sie die Helligkeit an.\n",
+     "loesung": "$\\vec s=M\\cdot\\begin{pmatrix} 240 \\\\ 160 \\\\ 40 \\end{pmatrix}=\\begin{pmatrix} 150 \\\\ 80 \\\\ -120 \\end{pmatrix}$ (1 P)\n\nDie Helligkeit ist 150. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Untersuchen Sie, für welche Farben der zweite und der dritte Eintrag von $\\vec s$ beide null sind.\n",
+     "loesung": "Zweiter Eintrag: Rot minus Grün. Dritter Eintrag: Blau minus Grün. (1 P)\n\nBeide sind genau dann null, wenn Rot, Grün und Blau gleich groß sind. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05",
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "afb": "I",
+     "text": "Bestimmen Sie $M^{-1}$ und berechnen Sie damit die Farbe, zu der $\\vec s=\\begin{pmatrix} 100 \\\\ 40 \\\\ -20 \\end{pmatrix}$ gehört.\n\n[Zur Kontrolle: Der Eintrag von $M^{-1}$ in Zeile 1 und Spalte 2 ist 0,75.]\n",
+     "loesung": "$M^{-1}=\\begin{pmatrix} 1 & 0{,}75 & -0{,}25 \\\\ 1 & -0{,}25 & -0{,}25 \\\\ 1 & -0{,}25 & 0{,}75 \\end{pmatrix}$ (1 P)\n\n$\\vec f=M^{-1}\\cdot\\vec s$ (1 P)\n\n$\\vec f=\\begin{pmatrix} 135 \\\\ 95 \\\\ 75 \\end{pmatrix}$, also Rot 135, Grün 95 und Blau 75 (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Bei einer beliebigen Farbe wird in $\\vec s$ nur die Helligkeit um 20 erhöht. Bestimmen Sie, wie sich Rot, Grün und Blau dadurch ändern. Gehen Sie davon aus, dass die neuen Werte höchstens 255 sind.\n",
+     "loesung": "Zum neuen Vektor gehört die Farbe $M^{-1}\\cdot\\left(\\vec s+\\begin{pmatrix} 20 \\\\ 0 \\\\ 0 \\end{pmatrix}\\right)=\\vec f+M^{-1}\\cdot\\begin{pmatrix} 20 \\\\ 0 \\\\ 0 \\end{pmatrix}$. (1 P)\n\n$M^{-1}\\cdot\\begin{pmatrix} 20 \\\\ 0 \\\\ 0 \\end{pmatrix}=\\begin{pmatrix} 20 \\\\ 20 \\\\ 20 \\end{pmatrix}$ (1 P)\n\nRot, Grün und Blau steigen alle um 20. (1 P)\n\nAuch richtig: Der zweite und der dritte Eintrag bleiben gleich, also ändern sich alle drei Werte um dieselbe Zahl $x$ (1 Punkt). Aus $0{,}25x+0{,}5x+0{,}25x=20$ (1 Punkt) folgt $x=20$ (1 Punkt).\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03",
+      "lineare-algebra__matrizenrechnung__05"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Für ein Graubild werden in $\\vec s$ der zweite und der dritte Eintrag auf null gesetzt, danach wird mit $M^{-1}$ zurückgerechnet. Bestimmen Sie eine Matrix $G$, die $\\vec f$ direkt in die neue Farbe umrechnet.\n",
+     "loesung": "Das Nullsetzen übernimmt $N=\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$. (1 P)\n\n$G=M^{-1}\\cdot N\\cdot M$ (1 P)\n\n$G=\\begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \\\\ 0{,}25 & 0{,}5 & 0{,}25 \\\\ 0{,}25 & 0{,}5 & 0{,}25 \\end{pmatrix}$ (1 P)\n\nAuch richtig: Rot, Grün und Blau sind im Graubild gleich der Helligkeit (1 Punkt), also $0{,}25r+0{,}5g+0{,}25b$ (1 Punkt), daraus $G$ ablesen (1 Punkt).\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03",
+      "lineare-algebra__matrizenrechnung__05"
+     ],
+     "punkte": 1,
+     "afb": "III",
+     "text": "Begründen Sie, dass sich die ursprüngliche Farbe aus dem Graubild nicht mehr bestimmen lässt.\n",
+     "loesung": "Verschiedene Farben mit derselben Helligkeit ergeben dasselbe Grau, zum Beispiel 100, 100, 100 und 120, 90, 100. Auch richtig: $G$ hat gleiche Zeilen und deshalb keine Inverse. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb17-zwei-zeilen-tilgungsplan",
+   "kurz": "Zwei Zeilen Tilgungsplan",
+   "teil": "B",
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-fb13-auszug-tilgungsplan"
+   ],
+   "einleitung": "Von einem Annuitätendarlehen der Waldkante GmbH für ihr neues Werk sind nur noch wenige Werte bekannt: Im 4. Jahr werden 12 000 € Zinsen gezahlt und 30 000 € getilgt, im 5. Jahr werden 31 500 € getilgt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__05",
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 1,
+     "afb": "I",
+     "text": "Berechnen Sie die Annuität.\n",
+     "loesung": "$12\\,000+30\\,000=42\\,000$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__05",
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Bestimmen Sie den Zinssatz.\n\n[Zur Kontrolle: Der Zinssatz beträgt 5 %.]\n",
+     "loesung": "Die Tilgung wächst jedes Jahr um den Faktor $q$. (1 P)\n\n$q=\\frac{31\\,500}{30\\,000}=1{,}05$, der Zinssatz beträgt 5 %. (1 P)\n\nAuch richtig: Im 5. Jahr fallen $42\\,000-31\\,500=10\\,500$ € Zinsen an, also 1 500 € weniger, weil 30 000 € getilgt wurden. $\\frac{1\\,500}{30\\,000}=0{,}05$.\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Berechnen Sie die Darlehenssumme.\n\n[Zur Kontrolle: etwa 321 700 €]\n",
+     "loesung": "$T_1=\\frac{30\\,000}{1{,}05^3}\\approx25\\,915{,}13$ € (1 P)\n\nZinsen im 1. Jahr: $42\\,000-25\\,915{,}13=16\\,084{,}87$ € (1 P)\n\n$K_0=\\frac{16\\,084{,}87}{0{,}05}=321\\,697{,}40$ € (1 P)\n\nAuch richtig: Die Restschuld am Anfang des 4. Jahres beträgt $\\frac{12\\,000}{0{,}05}=240\\,000$ €. Dann $240\\,000=K_0\\cdot1{,}05^3-\\frac{42\\,000\\cdot(1{,}05^3-1)}{0{,}05}$ nach $K_0$ auflösen. Kleine Abweichungen entstehen durch das Runden.\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.\n\n[Zur Kontrolle: im 10. Jahr]\n",
+     "loesung": "$A=T_1\\cdot q^n$, also $42\\,000=25\\,915{,}13\\cdot1{,}05^n$ (1 P)\n\n$n=\\log_{1{,}05}\\left(\\frac{42\\,000}{25\\,915{,}13}\\right)\\approx9{,}90$ (1 P)\n\nDas Darlehen ist im 10. Jahr vollständig getilgt. (1 P)\n\nAuch richtig: $42\\,000=30\\,000\\cdot1{,}05^m$ ergibt $m\\approx6{,}90$. Ab dem 4. Jahr sind also 7 Zahlungen nötig, das führt ebenfalls zum 10. Jahr.\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__03"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Im letzten Jahr wird nur noch der Rest gezahlt. Berechnen Sie diese Zahlung.\n",
+     "loesung": "$RK_9=321\\,697{,}40\\cdot1{,}05^9-\\frac{42\\,000\\cdot(1{,}05^9-1)}{0{,}05}$ (1 P)\n\n$RK_9\\approx35\\,942{,}55$ € (1 P)\n\nMit den Zinsen auf die Restschuld: $35\\,942{,}55\\cdot1{,}05\\approx37\\,739{,}68$ € (1 P)\n\nAuch richtig: $RK_9=240\\,000\\cdot1{,}05^6-\\frac{42\\,000\\cdot(1{,}05^6-1)}{0{,}05}\\approx35\\,942{,}62$ €, letzte Zahlung etwa $37\\,739{,}75$ €. Kleine Abweichungen entstehen durch das Runden.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-fb24-sparen-und-entnehmen",
    "kurz": "Sparen und entnehmen",
    "teil": "B",
@@ -16435,6 +18076,7 @@ window.PROBEKLAUSUR = {
    "id": "waldkante-fb15-pause-und-sondertilgung",
    "kurz": "Pause und Sondertilgung",
    "teil": "B",
+   "fest": true,
    "firma": "kurz",
    "einleitung": "Die Waldkante GmbH nimmt für die Lagertechnik in ihrem neuen Werk ein Annuitätendarlehen über 480 000 € auf. Der Zinssatz beträgt 4,2 %, die Laufzeit 12 Jahre und die jährliche Annuität 51 740,31 €.\n",
    "teilaufgaben": [
@@ -16442,10 +18084,19 @@ window.PROBEKLAUSUR = {
      "checks": [
       "finanzmathematik__tilgungsrechnung__07"
      ],
-     "punkte": 5,
+     "punkte": 3,
      "afb": "II",
-     "text": "Angenommen, im 7. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Die Gesamtlaufzeit von 12 Jahren soll gleich bleiben. Berechnen Sie die Zahlung im 7. Jahr und die Annuität für die Jahre danach.\n",
-     "loesung": "Restschuld nach 6 Jahren: $480\\,000\\cdot1{,}042^6-\\frac{51\\,740{,}31\\cdot(1{,}042^6-1)}{0{,}042}$ (1 P)\n\n$RK_6\\approx269\\,472{,}70$ € (1 P)\n\nZahlung im 7. Jahr: $0{,}042\\cdot269\\,472{,}70\\approx11\\,317{,}85$ € (1 P)\n\nDie Restschuld bleibt im 7. Jahr gleich, danach sind es noch 5 Jahre: $A=\\frac{269\\,472{,}70\\cdot1{,}042^5\\cdot0{,}042}{1{,}042^5-1}$ (1 P)\n\n$A\\approx60\\,871{,}37$ € (1 P)\n"
+     "text": "Angenommen, im 7. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Berechnen Sie die Zahlung im 7. Jahr.\n\n[Zur Kontrolle: Die Restschuld nach 6 Jahren beträgt etwa 269 472,70 €.]\n",
+     "loesung": "Restschuld nach 6 Jahren: $480\\,000\\cdot1{,}042^6-\\frac{51\\,740{,}31\\cdot(1{,}042^6-1)}{0{,}042}$ (1 P)\n\n$RK_6\\approx269\\,472{,}70$ € (1 P)\n\nZahlung im 7. Jahr: $0{,}042\\cdot269\\,472{,}70\\approx11\\,317{,}85$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Trotz der ausgesetzten Tilgung im 7. Jahr soll das Darlehen nach insgesamt 12 Jahren getilgt sein. Berechnen Sie die Annuität für die Jahre danach.\n",
+     "loesung": "Die Restschuld bleibt im 7. Jahr gleich, danach sind es noch 5 Jahre: $A=\\frac{269\\,472{,}70\\cdot1{,}042^5\\cdot0{,}042}{1{,}042^5-1}$ (1 P)\n\n$A\\approx60\\,871{,}37$ € (1 P)\n"
     },
     {
      "checks": [
@@ -16454,7 +18105,7 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "afb": "II",
      "text": "Angenommen, das Unternehmen zahlt zusammen mit der 4. Annuität 60 000 € zusätzlich zurück. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie die neue Annuität.\n",
-     "loesung": "Restschuld nach 4 Jahren: $480\\,000\\cdot1{,}042^4-\\frac{51\\,740{,}31\\cdot(1{,}042^4-1)}{0{,}042}$ (1 P)\n\n$RK_4\\approx345\\,495{,}35$ € (1 P)\n\nNach der Sondertilgung sind es $285\\,495{,}35$ € für 8 Jahre: $A=\\frac{285\\,495{,}35\\cdot1{,}042^8\\cdot0{,}042}{1{,}042^8-1}$ (1 P)\n\n$A\\approx42\\,754{,}90$ € (1 P)\n"
+     "loesung": "Restschuld nach 4 Jahren: $480\\,000\\cdot1{,}042^4-\\frac{51\\,740{,}31\\cdot(1{,}042^4-1)}{0{,}042}$ (1 P)\n\n$RK_4\\approx345\\,495{,}35$ € (1 P)\n\nNach der Sondertilgung sind es $285\\,495{,}35$ € für 8 Jahre: $A=\\frac{285\\,495{,}35\\cdot1{,}042^8\\cdot0{,}042}{1{,}042^8-1}$ (1 P)\n\n$A\\approx42\\,754{,}90$ € (1 P)\n"
     },
     {
      "checks": [
@@ -16546,6 +18197,81 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-hb7-buchhandlung",
+   "kurz": "Buchhandlung",
+   "teil": "B",
+   "firma": false,
+   "einleitung": "Ein Verlag gibt an, dass höchstens 4 % seiner Bücher beschädigt ankommen. Eine Buchhandlung prüft 120 zufällig ausgewählte Bücher. Sind mindestens 9 davon beschädigt, beschwert sie sich beim Verlag. Die Anzahl der beschädigten Bücher wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass sich die Buchhandlung beschwert, obwohl genau 4 % der Bücher beschädigt ankommen.\n",
+     "loesung": "Gesucht ist $P(X\\geq9)$ für $n=120$ und $p=0{,}04$. (1 P)\n\n$P(X\\geq9)=1-P(X\\leq8)\\approx0{,}0521$, also etwa 5,2 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__03"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Tatsächlich kommen mehr als 4 % der Bücher beschädigt an. Die Wahrscheinlichkeit, dass sich die Buchhandlung trotzdem nicht beschwert, beträgt 10 %. Bestimmen Sie den tatsächlichen Anteil der beschädigten Bücher.\n",
+     "loesung": "Sie beschwert sich nicht, wenn höchstens 8 Bücher beschädigt sind. (1 P)\n\nAnsatz: $P(X\\leq8)=0{,}1$ für $n=120$ und unbekanntes $p$ (1 P)\n\nDer Rechner liefert $p\\approx0{,}106$, also etwa 10,6 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb9-regenschirm",
+   "kurz": "Regenschirm",
+   "teil": "B",
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-lb1-trekkingschirm"
+   ],
+   "einleitung": "Vor dem Verkaufsstart eines Regenschirms hat die Waldkante GmbH für den monatlichen Absatz dieses Modell aufgestellt:\n\n$$a(t)=(7t+2)\\cdot e^{-0{,}3t},\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Inzwischen liegen echte Verkaufszahlen vor.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Die Tabelle zeigt den tatsächlichen monatlichen Absatz zu drei Zeitpunkten.\n\n$$\n\\begin{array}{l|ccc}\nt\\text{ in Monaten} & 2 & 4 & 8 \\\\ \\hline\n\\text{Absatz in ME/Monat} & 8{,}5 & 9{,}6 & 6{,}0\n\\end{array}\n$$\n\nBestimmen Sie, zu welchem dieser Zeitpunkte das Modell prozentual am stärksten vom tatsächlichen Absatz abweicht.\n",
+     "loesung": "Modell: $a(2)\\approx8{,}78$, $a(4)\\approx9{,}04$ und $a(8)\\approx5{,}26$ (1 P)\n\nAbweichungen vom tatsächlichen Absatz: etwa $+3{,}3\\,\\%$, $-5{,}9\\,\\%$ und $-12{,}3\\,\\%$ (1 P)\n\nNach 8 Monaten weicht das Modell am stärksten ab. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "In den ersten drei Monaten wurden insgesamt 20 ME verkauft, vom Ende des 3. bis zum Ende des 6. Monats 27 ME. Jemand sagt: „Das Modell weicht in beiden Zeiträumen um weniger als 10 % vom tatsächlichen Gesamtabsatz ab.“ Prüfen Sie diese Aussage.\n",
+     "loesung": "$\\int_0^3a(t)\\,dt\\approx21{,}65$ ME und $\\int_3^6a(t)\\,dt\\approx25{,}69$ ME (1 P)\n\nAbweichungen: $\\frac{21{,}65-20}{20}\\approx8{,}3\\,\\%$ und $\\frac{25{,}69-27}{27}\\approx-4{,}8\\,\\%$ (mit ungerundeten Werten) (1 P)\n\nBeide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt.\n",
+     "loesung": "Für $t\\to\\infty$ gilt $(7t+2)\\cdot e^{-0{,}3t}\\to0$. (1 P)\n\nDas Modell sagt langfristig also keinen Absatz voraus statt 2 ME/Monat. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "afb": "III",
+     "text": "Ändern Sie den Funktionsterm des Modells so, dass sich der Absatz langfristig 2 ME/Monat nähert und bei der Markteinführung gleich bleibt.\n",
+     "loesung": "Damit sich der Absatz 2 ME/Monat nähert, wird 2 addiert. (1 P)\n\nBei der Markteinführung muss der Absatz $a(0)=2$ bleiben, also zum Beispiel $b(t)=7t\\cdot e^{-0{,}3t}+2$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-db2-rodelhang",
    "kurz": "Rodelhang",
    "teil": "B",
@@ -16587,107 +18313,6 @@ window.PROBEKLAUSUR = {
      "afb": "II",
      "text": "Bei einem Umbau soll der Hang nur bis $x=40$ so bleiben. Ab dort soll er ohne Knick geradlinig weitergehen, bis die Höhe 0 m erreicht ist. Berechnen Sie, an welcher Stelle der umgebaute Hang endet.\n",
      "loesung": "Die Gerade ist die Tangente an der Stelle $x=40$: $h(40)=1{,}248$ (1 P)\n\n$h'(40)=-0{,}2304$ (1 P)\n\nEinsetzen in $y=mx+b$: $b=1{,}248+0{,}2304\\cdot40=10{,}464$, also $t(x)=-0{,}2304x+10{,}464$ (1 P)\n\n$t(x)=0$ ergibt $x\\approx45{,}4$. Der Hang endet etwa 45,4 m vom Startpunkt entfernt. (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-tb8-farben-umrechnen",
-   "kurz": "Farben umrechnen",
-   "teil": "B",
-   "fest": true,
-   "firma": false,
-   "aehnlich": [
-    "waldkante-tb6-graustufenbild"
-   ],
-   "einleitung": "Die Farbe eines Bildpunktes wird durch drei Zahlen von 0 bis 255 für Rot, Grün und Blau angegeben. Sie bilden in dieser Reihenfolge den Farbvektor $\\vec f$. Zum Speichern wird er umgerechnet: $\\vec s=M\\cdot\\vec f$ mit\n\n$$\nM=\\begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \\\\ 1 & -1 & 0 \\\\ 0 & -1 & 1 \\end{pmatrix}.\n$$\n\nDer erste Eintrag von $\\vec s$ ist die Helligkeit.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__03"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Berechnen Sie $\\vec s$ für Rot 240, Grün 160 und Blau 40. Untersuchen Sie, für welche Farben der zweite und der dritte Eintrag von $\\vec s$ beide null sind.\n",
-     "loesung": "$\\vec s=M\\cdot\\begin{pmatrix} 240 \\\\ 160 \\\\ 40 \\end{pmatrix}=\\begin{pmatrix} 150 \\\\ 80 \\\\ -120 \\end{pmatrix}$ (1 P)\n\nZweiter Eintrag: Rot minus Grün. Dritter Eintrag: Blau minus Grün. (1 P)\n\nBeide sind genau dann null, wenn Rot, Grün und Blau gleich groß sind. (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__05",
-      "lineare-algebra__matrizenrechnung__03"
-     ],
-     "punkte": 4,
-     "afb": "I",
-     "text": "Bestimmen Sie $M^{-1}$ und berechnen Sie damit die Farbe, zu der $\\vec s=\\begin{pmatrix} 100 \\\\ 40 \\\\ -20 \\end{pmatrix}$ gehört.\n\n[Zur Kontrolle: Der Eintrag von $M^{-1}$ in Zeile 1 und Spalte 2 ist 0,75.]\n",
-     "loesung": "$M^{-1}=\\begin{pmatrix} 1 & 0{,}75 & -0{,}25 \\\\ 1 & -0{,}25 & -0{,}25 \\\\ 1 & -0{,}25 & 0{,}75 \\end{pmatrix}$ (1 P)\n\n$\\vec f=M^{-1}\\cdot\\vec s$ (1 P)\n\n$\\vec f=\\begin{pmatrix} 135 \\\\ 95 \\\\ 75 \\end{pmatrix}$ (1 P)\n\nDie Farbe hat Rot 135, Grün 95 und Blau 75. (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__03"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "text": "Bei einer beliebigen Farbe wird in $\\vec s$ nur die Helligkeit um 20 erhöht. Bestimmen Sie, wie sich Rot, Grün und Blau dadurch ändern. Gehen Sie davon aus, dass die neuen Werte höchstens 255 sind.\n",
-     "loesung": "Zum neuen Vektor gehört die Farbe $M^{-1}\\cdot\\left(\\vec s+\\begin{pmatrix} 20 \\\\ 0 \\\\ 0 \\end{pmatrix}\\right)=\\vec f+M^{-1}\\cdot\\begin{pmatrix} 20 \\\\ 0 \\\\ 0 \\end{pmatrix}$. (1 P)\n\n$M^{-1}\\cdot\\begin{pmatrix} 20 \\\\ 0 \\\\ 0 \\end{pmatrix}=\\begin{pmatrix} 20 \\\\ 20 \\\\ 20 \\end{pmatrix}$ (1 P)\n\nRot, Grün und Blau steigen alle um 20. (1 P)\n\nAuch richtig: Der zweite und der dritte Eintrag bleiben gleich, also ändern sich alle drei Werte um dieselbe Zahl $x$ (1 Punkt). Aus $0{,}25x+0{,}5x+0{,}25x=20$ (1 Punkt) folgt $x=20$ (1 Punkt).\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__03",
-      "lineare-algebra__matrizenrechnung__05"
-     ],
-     "punkte": 4,
-     "afb": "III",
-     "text": "Für ein Graubild werden in $\\vec s$ der zweite und der dritte Eintrag auf null gesetzt, danach wird mit $M^{-1}$ zurückgerechnet. Bestimmen Sie eine Matrix $G$, die $\\vec f$ direkt in die neue Farbe umrechnet. Begründen Sie, dass sich die ursprüngliche Farbe daraus nicht mehr bestimmen lässt.\n",
-     "loesung": "Das Nullsetzen übernimmt $N=\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$. (1 P)\n\n$G=M^{-1}\\cdot N\\cdot M$ (1 P)\n\n$G=\\begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \\\\ 0{,}25 & 0{,}5 & 0{,}25 \\\\ 0{,}25 & 0{,}5 & 0{,}25 \\end{pmatrix}$ (1 P)\n\n$G$ hat gleiche Zeilen und deshalb keine Inverse. Auch richtig: Verschiedene Farben mit derselben Helligkeit ergeben dasselbe Grau, zum Beispiel 100, 100, 100 und 120, 90, 100. Eine der beiden Begründungen genügt. (1 P)\n\nAuch richtig: Rot, Grün und Blau sind im Graubild gleich der Helligkeit (1 Punkt), also $0{,}25r+0{,}5g+0{,}25b$ (1 Punkt), daraus $G$ ablesen (1 Punkt).\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-wb10-tag-der-offenen-tuer",
-   "kurz": "Tag der offenen Tür",
-   "teil": "B",
-   "fest": true,
-   "firma": "kurz",
-   "aehnlich": [
-    "waldkante-wb6-werbewege"
-   ],
-   "einleitung": "Die Waldkante GmbH veranstaltet drei Tage der offenen Tür. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "stochastik__bedingte-wahrscheinlichkeiten__02"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem vollständigen Baumdiagramm dar, das mit $K$ beginnt.\n\n[Zur Kontrolle: $P(F)=0{,}32$]\n",
-     "loesung": "Erste Stufe: $P(K)=0{,}45$ und $P(\\overline{K})=0{,}55$ (1 P)\n\n$P_{\\overline{K}}(F)=\\frac{0{,}176}{0{,}55}=0{,}32$ und $P_{\\overline{K}}(\\overline{F})=0{,}68$ (1 P)\n\nWegen der Unabhängigkeit auch $P_K(F)=0{,}32$ und $P_K(\\overline{F})=0{,}68$ (1 P)\n\nPfadenden: $P(K\\cap F)=0{,}144$, $P(K\\cap\\overline{F})=0{,}306$, $P(\\overline{K}\\cap F)=0{,}176$ und $P(\\overline{K}\\cap\\overline{F})=0{,}374$ (1 P)\n\n![Baumdiagramm zur Lösung](wb10-tag-der-offenen-tuer-loesung.png){width=60 %}\\ \n"
-    },
-    {
-     "checks": [
-      "stochastik__bedingte-wahrscheinlichkeiten__03"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Eine Person hat am ersten Tag mindestens eines der beiden Angebote genutzt, also einen Katalog mitgenommen oder an einer Führung teilgenommen. Berechnen Sie die Wahrscheinlichkeit, dass sie beide genutzt hat.\n",
-     "loesung": "Mindestens eines: $P(K\\cup F)=1-0{,}55\\cdot0{,}68=0{,}626$ (1 P)\n\nBeide: $P(K\\cap F)=0{,}45\\cdot0{,}32=0{,}144$ (1 P)\n\n$\\frac{0{,}144}{0{,}626}\\approx0{,}2300$, also etwa 23 % (1 P)\n"
-    },
-    {
-     "checks": [
-      "stochastik__bedingte-wahrscheinlichkeiten__03"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Am zweiten Tag werden Kataloge vor allem am Ende der Führung verteilt. 50 % der Personen nehmen an einer Führung teil. Von ihnen nehmen 60 % einen Katalog mit, von den übrigen nur 15 %.\n\nBerechnen Sie, welcher Anteil derjenigen mit Katalog an einer Führung teilgenommen hat. Untersuchen Sie außerdem, ob $K$ und $F$ auch am zweiten Tag stochastisch unabhängig sind.\n",
-     "loesung": "$P(K)=0{,}5\\cdot0{,}6+0{,}5\\cdot0{,}15=0{,}375$ (1 P)\n\n$P_K(F)=\\frac{0{,}5\\cdot0{,}6}{0{,}375}=0{,}8$, also 80 % (1 P)\n\n$P_F(K)=0{,}6$ und $P_{\\overline{F}}(K)=0{,}15$ sind verschieden. (1 P)\n\n$K$ und $F$ sind am zweiten Tag also stochastisch abhängig. (1 P)\n\nAuch richtig: Vergleich von $P_K(F)=0{,}8$ mit $P(F)=0{,}5$ oder von $P(K\\cap F)=0{,}3$ mit $P(K)\\cdot P(F)=0{,}1875$.\n"
-    },
-    {
-     "checks": [
-      "stochastik__bedingte-wahrscheinlichkeiten__02"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "optional": true,
-     "text": "Am dritten Tag sind $K$ und $F$ wieder stochastisch unabhängig. 50 % der Personen nehmen einen Katalog mit, und 70 % nutzen mindestens eines der beiden Angebote. Bestimmen Sie $P(F)$ für diesen Tag.\n",
-     "loesung": "Keines der beiden Angebote nutzen $1-0{,}7=0{,}3$. (1 P)\n\nWegen der Unabhängigkeit ist $0{,}5\\cdot P(\\overline{F})=0{,}3$, also $P(\\overline{F})=0{,}6$. (1 P)\n\n$P(F)=0{,}4$ (1 P)\n"
     }
    ]
   },
@@ -16799,10 +18424,19 @@ window.PROBEKLAUSUR = {
      "checks": [
       "lineare-algebra__lineare-gleichungssysteme__05"
      ],
-     "punkte": 4,
+     "punkte": 2,
      "afb": "II",
-     "text": "Stellen Sie das zugehörige Gleichungssystem auf. Zeigen Sie, dass daraus $(n-3)\\cdot x_3=-50$ folgt, und untersuchen Sie, für welche Werte von $n$ es lösbar ist.\n",
-     "loesung": "$2x_1+x_2+2x_3=190$, $x_1+2x_2+x_3=155$ und $3x_1+3x_2+n\\cdot x_3=295$ (1 P)\n\n$\\mathrm{III}-\\mathrm{I}-\\mathrm{II}$: $(n-3)\\cdot x_3=-50$ (1 P)\n\n$n=3$: $0=-50$, es gibt keine Lösung. (1 P)\n\n$n\\neq3$: Es gibt genau eine Lösung. (1 P)\n\nOb die Preise sinnvoll sind, ist hier nicht gefragt. Für $n>3$ wäre der Kinderpreis negativ.\n"
+     "text": "Stellen Sie das zugehörige Gleichungssystem auf und zeigen Sie, dass daraus $(n-3)\\cdot x_3=-50$ folgt.\n",
+     "loesung": "$2x_1+x_2+2x_3=190$, $x_1+2x_2+x_3=155$ und $3x_1+3x_2+n\\cdot x_3=295$ (1 P)\n\n$\\mathrm{III}-\\mathrm{I}-\\mathrm{II}$: $(n-3)\\cdot x_3=-50$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Untersuchen Sie, für welche Werte von $n$ das Gleichungssystem lösbar ist.\n",
+     "loesung": "$n=3$: $0=-50$, es gibt keine Lösung. (1 P)\n\n$n\\neq3$: Es gibt genau eine Lösung. (1 P)\n\nOb die Preise sinnvoll sind, ist hier nicht gefragt. Für $n>3$ wäre der Kinderpreis negativ.\n"
     },
     {
      "checks": [
@@ -16832,56 +18466,6 @@ window.PROBEKLAUSUR = {
      "optional": true,
      "text": "Familie 4 zahlt 345 € für 3 Erwachsene, 3 Jugendliche und 3 Kinder. Untersuchen Sie mit dem Rangkriterium, ob sich die drei Preise allein aus den Angaben der Familien 1, 2 und 4 eindeutig bestimmen lassen.\n",
      "loesung": "Die Zeile von Familie 4 ist die Summe der Zeilen von Familie 1 und 2, und diese beiden sind keine Vielfachen voneinander. Also ist $\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=2$. (1 P)\n\nDas ist kleiner als die Anzahl 3 der Unbekannten, es gibt unendlich viele Lösungen. Die Preise lassen sich nicht eindeutig bestimmen. (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-fb17-zwei-zeilen-tilgungsplan",
-   "kurz": "Zwei Zeilen Tilgungsplan",
-   "teil": "B",
-   "fest": true,
-   "firma": "kurz",
-   "aehnlich": [
-    "waldkante-fb13-auszug-tilgungsplan"
-   ],
-   "einleitung": "Von einem Annuitätendarlehen der Waldkante GmbH für ihr neues Werk sind nur noch wenige Werte bekannt: Im 4. Jahr werden 12 000 € Zinsen gezahlt und 30 000 € getilgt, im 5. Jahr werden 31 500 € getilgt.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "finanzmathematik__tilgungsrechnung__05",
-      "finanzmathematik__tilgungsrechnung__02"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Bestimmen Sie die Annuität, den Zinssatz und die Restschuld am Anfang des 4. Jahres.\n\n[Zur Kontrolle: Der Zinssatz beträgt 5 %.]\n",
-     "loesung": "Annuität: $12\\,000+30\\,000=42\\,000$ € (1 P)\n\nDie Tilgung wächst jedes Jahr um den Faktor $q$: $q=\\frac{31\\,500}{30\\,000}=1{,}05$, der Zinssatz beträgt 5 %. (1 P)\n\nRestschuld am Anfang des 4. Jahres: $\\frac{12\\,000}{0{,}05}=240\\,000$ € (1 P)\n\nAuch richtig für den Zinssatz: Im 5. Jahr fallen $42\\,000-31\\,500=10\\,500$ € Zinsen an, also 1 500 € weniger, weil 30 000 € getilgt wurden. $\\frac{1\\,500}{30\\,000}=0{,}05$. Der Punkt für den Zinssatz setzt eine Begründung voraus.\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__tilgungsrechnung__02"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "text": "Berechnen Sie die Darlehenssumme.\n",
-     "loesung": "$T_1=\\frac{30\\,000}{1{,}05^3}\\approx25\\,915{,}13$ € (1 P)\n\nZinsen im 1. Jahr: $42\\,000-25\\,915{,}13=16\\,084{,}87$ € (1 P)\n\n$K_0=\\frac{16\\,084{,}87}{0{,}05}=321\\,697{,}40$ € (1 P)\n\nAuch richtig: $240\\,000=K_0\\cdot1{,}05^3-\\frac{42\\,000\\cdot(1{,}05^3-1)}{0{,}05}$ nach $K_0$ auflösen. Kleine Abweichungen entstehen durch das Runden.\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__tilgungsrechnung__02"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.\n",
-     "loesung": "$A=T_1\\cdot q^n$, also $42\\,000=25\\,915{,}13\\cdot1{,}05^n$ (1 P)\n\n$n=\\log_{1{,}05}\\left(\\frac{42\\,000}{25\\,915{,}13}\\right)\\approx9{,}90$ (1 P)\n\nDas Darlehen ist im 10. Jahr vollständig getilgt. (1 P)\n\nAuch richtig: $42\\,000=30\\,000\\cdot1{,}05^m$ ergibt $m\\approx6{,}90$. Ab dem 4. Jahr sind also 7 Zahlungen nötig, das führt ebenfalls zum 10. Jahr.\n"
-    },
-    {
-     "checks": [
-      "finanzmathematik__tilgungsrechnung__03"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Im letzten Jahr wird nur noch der Rest gezahlt. Berechnen Sie diese Zahlung.\n",
-     "loesung": "$RK_9=321\\,697{,}40\\cdot1{,}05^9-\\frac{42\\,000\\cdot(1{,}05^9-1)}{0{,}05}$ (1 P)\n\n$RK_9\\approx35\\,942{,}55$ € (1 P)\n\nMit den Zinsen auf die Restschuld: $35\\,942{,}55\\cdot1{,}05\\approx37\\,739{,}68$ € (1 P)\n\nAuch richtig: $RK_9=240\\,000\\cdot1{,}05^6-\\frac{42\\,000\\cdot(1{,}05^6-1)}{0{,}05}\\approx35\\,942{,}62$ €, letzte Zahlung etwa $37\\,739{,}75$ €. Kleine Abweichungen entstehen durch das Runden.\n"
     }
    ]
   },
@@ -17024,41 +18608,47 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-lb9-regenschirm",
-   "kurz": "Regenschirm",
+   "id": "waldkante-tb5-gleichungen-untersuchen",
+   "kurz": "Gleichungen untersuchen",
    "teil": "B",
-   "firma": "kurz",
-   "aehnlich": [
-    "waldkante-lb1-trekkingschirm"
-   ],
-   "einleitung": "Vor dem Verkaufsstart eines Regenschirms hat die Waldkante GmbH für den monatlichen Absatz dieses Modell aufgestellt:\n\n$$a(t)=(7t+2)\\cdot e^{-0{,}3t},\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Inzwischen liegen echte Verkaufszahlen vor.\n",
+   "firma": false,
+   "einleitung": "In allen Gleichungen steht $X$ für eine $2\\times2$-Matrix. $E$ ist die $2\\times2$-Einheitsmatrix.\n",
    "teilaufgaben": [
     {
      "checks": [
-      "analysis__produktlebenszyklus__03"
+      "lineare-algebra__matrizenrechnung__06"
      ],
-     "punkte": 3,
+     "punkte": 4,
      "afb": "II",
-     "text": "Die Tabelle zeigt den tatsächlichen monatlichen Absatz zu drei Zeitpunkten.\n\n$$\n\\begin{array}{l|ccc}\nt\\text{ in Monaten} & 2 & 4 & 8 \\\\ \\hline\n\\text{Absatz in ME/Monat} & 8{,}5 & 9{,}6 & 6{,}0\n\\end{array}\n$$\n\nBestimmen Sie, zu welchem dieser Zeitpunkte das Modell prozentual am stärksten vom tatsächlichen Absatz abweicht.\n",
-     "loesung": "Modell: $a(2)\\approx8{,}78$, $a(4)\\approx9{,}04$ und $a(8)\\approx5{,}26$ (1 P)\n\nAbweichungen vom tatsächlichen Absatz: etwa $+3{,}3\\,\\%$, $-5{,}9\\,\\%$ und $-12{,}3\\,\\%$ (1 P)\n\nNach 8 Monaten weicht das Modell am stärksten ab. (1 P)\n"
+     "text": "Gegeben sind $A=\\begin{pmatrix} 7 & 2 \\\\ 7 & 5 \\end{pmatrix}$ und $B=\\begin{pmatrix} 2 & 1 \\\\ -1 & 0 \\end{pmatrix}$. Bestimmen Sie $X$ so, dass $X\\cdot A-2\\cdot X=B$ gilt.\n",
+     "loesung": "$X\\cdot(A-2\\cdot E)=B$ (1 P)\n\n$X=B\\cdot(A-2\\cdot E)^{-1}$, falls $A-2\\cdot E$ invertierbar ist (1 P)\n\n$A-2\\cdot E=\\begin{pmatrix} 5 & 2 \\\\ 7 & 3 \\end{pmatrix}$ und $(A-2\\cdot E)^{-1}=\\begin{pmatrix} 3 & -2 \\\\ -7 & 5 \\end{pmatrix}$ (1 P)\n\nDie Inverse gibt es, weil $5\\cdot3-2\\cdot7=1\\neq0$ ist.\n\n$X=\\begin{pmatrix} -1 & 1 \\\\ -3 & 2 \\end{pmatrix}$ (1 P)\n"
     },
     {
      "checks": [
-      "analysis__produktlebenszyklus__05"
+      "lineare-algebra__matrizenrechnung__06"
      ],
-     "punkte": 3,
+     "punkte": 2,
      "afb": "II",
-     "text": "In den ersten drei Monaten wurden insgesamt 20 ME verkauft, vom Ende des 3. bis zum Ende des 6. Monats 27 ME. Jemand sagt: „Das Modell weicht in beiden Zeiträumen um weniger als 10 % vom tatsächlichen Gesamtabsatz ab.“ Prüfen Sie diese Aussage.\n",
-     "loesung": "$\\int_0^3a(t)\\,dt\\approx21{,}65$ ME und $\\int_3^6a(t)\\,dt\\approx25{,}69$ ME (1 P)\n\nAbweichungen: $\\frac{21{,}65-20}{20}\\approx8{,}3\\,\\%$ und $\\frac{25{,}69-27}{27}\\approx-4{,}8\\,\\%$ (mit ungerundeten Werten) (1 P)\n\nBeide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)\n"
+     "text": "$F$ ist eine invertierbare $2\\times2$-Matrix und $H$ eine beliebige $2\\times2$-Matrix. Lösen Sie die Gleichung $F^{-1}\\cdot(F\\cdot X+F)=H$ nach $X$ auf und vereinfachen Sie so weit wie möglich.\n",
+     "loesung": "$F^{-1}\\cdot F\\cdot X+F^{-1}\\cdot F=X+E$ (1 P)\n\n$X+E=H$, also $X=H-E$ (1 P)\n"
     },
     {
      "checks": [
-      "analysis__produktlebenszyklus__03"
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 1,
+     "afb": "II",
+     "text": "Gegeben ist die Gleichung $S\\cdot X=T$ mit $S=\\begin{pmatrix} 1 & 3 \\\\ 2 & 6 \\end{pmatrix}$ und $T=\\begin{pmatrix} 4 & 1 \\\\ 8 & 2 \\end{pmatrix}$. Zeigen Sie, dass man sie nicht mit $S^{-1}$ lösen kann.\n",
+     "loesung": "Die zweite Zeile von $S$ ist das Doppelte der ersten, also gibt es $S^{-1}$ nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
      ],
      "punkte": 3,
      "afb": "III",
-     "text": "Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt. Ändern Sie den Funktionsterm so, dass der langfristige Absatz stimmt und der Absatz bei der Markteinführung gleich bleibt.\n",
-     "loesung": "Für $t\\to\\infty$ gilt $(7t+2)\\cdot e^{-0{,}3t}\\to0$. Das Modell sagt langfristig also keinen Absatz voraus. (1 P)\n\nDamit sich der Absatz 2 ME/Monat nähert, wird 2 addiert. (1 P)\n\nBei der Markteinführung muss der Absatz $a(0)=2$ bleiben, also zum Beispiel $b(t)=7t\\cdot e^{-0{,}3t}+2$. (1 P)\n"
+     "text": "Bestimmen Sie zwei verschiedene Lösungen der Gleichung $S\\cdot X=T$.\n",
+     "loesung": "Mit $X=\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ muss $a+3c=4$ und $b+3d=1$ gelten. Die zweite Zeile liefert dieselben Bedingungen. (1 P)\n\nErste Lösung, zum Beispiel $X=\\begin{pmatrix} 4 & 1 \\\\ 0 & 0 \\end{pmatrix}$ (1 P)\n\nZweite Lösung, zum Beispiel $X=\\begin{pmatrix} 1 & -2 \\\\ 1 & 1 \\end{pmatrix}$ (1 P)\n\nAndere Matrizen, die beide Bedingungen erfüllen, sind ebenso richtig.\n"
     }
    ]
   },
@@ -17134,42 +18724,6 @@ window.PROBEKLAUSUR = {
      "afb": "III",
      "text": "Nun ist $a=4$. Jemand sagt: „Wird $b$ um 2 größer, wird $x_3$ um 1 größer.“ Prüfen Sie diese Aussage.\n",
      "loesung": "Für $a=4$ ergibt das Umformen $2x_3=b-3$, also $x_3=\\frac{b-3}{2}$. (1 P)\n\nErsetzt man $b$ durch $b+2$, erhält man $\\frac{b-1}{2}=\\frac{b-3}{2}+1$. Die Aussage ist richtig. (1 P)\n\nAuch richtig: $x_3=0{,}5b-1{,}5$ wächst mit der Steigung 0,5. Ein Zahlenbeispiel allein belegt die Aussage nicht und ergibt höchstens 1 Punkt.\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-tb5-gleichungen-untersuchen",
-   "kurz": "Gleichungen untersuchen",
-   "teil": "B",
-   "firma": false,
-   "einleitung": "In allen Gleichungen steht $X$ für eine $2\\times2$-Matrix. $E$ ist die $2\\times2$-Einheitsmatrix.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__06"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Gegeben sind $A=\\begin{pmatrix} 7 & 2 \\\\ 7 & 5 \\end{pmatrix}$ und $B=\\begin{pmatrix} 2 & 1 \\\\ -1 & 0 \\end{pmatrix}$. Bestimmen Sie $X$ so, dass $X\\cdot A-2\\cdot X=B$ gilt.\n",
-     "loesung": "$X\\cdot(A-2\\cdot E)=B$ (1 P)\n\n$X=B\\cdot(A-2\\cdot E)^{-1}$, falls $A-2\\cdot E$ invertierbar ist (1 P)\n\n$A-2\\cdot E=\\begin{pmatrix} 5 & 2 \\\\ 7 & 3 \\end{pmatrix}$ und $(A-2\\cdot E)^{-1}=\\begin{pmatrix} 3 & -2 \\\\ -7 & 5 \\end{pmatrix}$ (1 P)\n\nDie Inverse gibt es, weil $5\\cdot3-2\\cdot7=1\\neq0$ ist.\n\n$X=\\begin{pmatrix} -1 & 1 \\\\ -3 & 2 \\end{pmatrix}$ (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__06"
-     ],
-     "punkte": 2,
-     "afb": "II",
-     "text": "$F$ ist eine invertierbare $2\\times2$-Matrix und $H$ eine beliebige $2\\times2$-Matrix. Lösen Sie die Gleichung $F^{-1}\\cdot(F\\cdot X+F)=H$ nach $X$ auf und vereinfachen Sie so weit wie möglich.\n",
-     "loesung": "$F^{-1}\\cdot F\\cdot X+F^{-1}\\cdot F=X+E$ (1 P)\n\n$X+E=H$, also $X=H-E$ (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__matrizenrechnung__06"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "text": "Gegeben ist die Gleichung $S\\cdot X=T$ mit $S=\\begin{pmatrix} 1 & 3 \\\\ 2 & 6 \\end{pmatrix}$ und $T=\\begin{pmatrix} 4 & 1 \\\\ 8 & 2 \\end{pmatrix}$. Zeigen Sie, dass man sie nicht mit $S^{-1}$ lösen kann, und geben Sie trotzdem zwei verschiedene Lösungen an.\n",
-     "loesung": "Die zweite Zeile von $S$ ist das Doppelte der ersten, also gibt es $S^{-1}$ nicht. (1 P)\n\nMit $X=\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ muss $a+3c=4$ und $b+3d=1$ gelten. Die zweite Zeile liefert dieselben Bedingungen.\n\nErste Lösung, zum Beispiel $X=\\begin{pmatrix} 4 & 1 \\\\ 0 & 0 \\end{pmatrix}$ (1 P)\n\nZweite Lösung, zum Beispiel $X=\\begin{pmatrix} 1 & -2 \\\\ 1 & 1 \\end{pmatrix}$ (1 P)\n\nAndere Matrizen, die beide Bedingungen erfüllen, sind ebenso richtig.\n"
     }
    ]
   },
@@ -17500,6 +19054,73 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-sb7-saftmischung",
+   "kurz": "Saftmischung",
+   "teil": "B",
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-sb1-proviant"
+   ],
+   "einleitung": "Aus Apfelsaft, Traubensaft und einem dritten Saft sollen 30 Liter gemischt werden. 100 ml Apfelsaft enthalten 10 g Zucker, 100 ml Traubensaft 16 g und 100 ml des dritten Saftes $r$ g. Die Mischung soll doppelt so viel Apfelsaft wie Traubensaft und 13 g Zucker je 100 ml enthalten. Es müssen nicht alle drei Säfte vorkommen. $x_1$, $x_2$ und $x_3$ sind die Mengen von Apfelsaft, Traubensaft und dem dritten Saft in Litern.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__02"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Stellen Sie ein Gleichungssystem für die drei Mengen auf.\n\n[Zur Kontrolle: Für den Zucker gilt $10x_1+16x_2+r\\cdot x_3=390$.]\n",
+     "loesung": "$x_1+x_2+x_3=30$ (1 P)\n\n$x_1=2x_2$ (1 P)\n\nEin Liter enthält zehnmal so viel Zucker wie 100 ml. Für den Zucker in g gilt also $100x_1+160x_2+10r\\cdot x_3=130\\cdot30=3\\,900$, geteilt durch 10 ergibt sich $10x_1+16x_2+r\\cdot x_3=390$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__02"
+     ],
+     "punkte": 2,
+     "afb": "I",
+     "text": "Berechnen Sie für $r=17$, wie viel Liter von jedem Saft gebraucht werden.\n",
+     "loesung": "Der Rechner liefert $x_1=16$, $x_2=8$, $x_3=6$. (1 P)\n\nGebraucht werden 16 Liter Apfelsaft, 8 Liter Traubensaft und 6 Liter des dritten Saftes. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 2,
+     "afb": "II",
+     "text": "Zeigen Sie, dass aus dem Gleichungssystem $(r-12)\\cdot x_3=30$ folgt.\n",
+     "loesung": "$x_1=2x_2$ einsetzen: $3x_2+x_3=30$ und $36x_2+r\\cdot x_3=390$ (1 P)\n\nZweite minus das Zwölffache der ersten Gleichung: $(r-12)\\cdot x_3=30$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 2,
+     "afb": "III",
+     "text": "Untersuchen Sie, für welche Werte von $r$ das Gleichungssystem lösbar ist, und erklären Sie das Ergebnis im Sachzusammenhang.\n",
+     "loesung": "Für $r\\neq12$ gibt es genau eine Lösung, für $r=12$ keine. (1 P)\n\nApfel- und Traubensaft enthalten im Verhältnis 2 : 1 zusammen 12 g Zucker je 100 ml. Enthält auch der dritte Saft 12 g, bleibt es in jeder Mischung bei 12 g statt 13 g. (1 P)\n\nOb die Mengen sinnvoll sind, ist hier nicht gefragt. Für $r<12$ ist $x_3$ negativ.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Ermitteln Sie, wie viel Gramm Zucker 100 ml des dritten Saftes mindestens enthalten müssen, damit keine der drei Mengen negativ ist.\n",
+     "loesung": "$x_3\\ge0$ gilt nur für $r>12$, dann ist $x_3=\\frac{30}{r-12}$. (1 P)\n\nDamit auch $x_1$ und $x_2$ nicht negativ sind, muss $x_3\\le30$ sein: $\\frac{30}{r-12}\\le30$ (1 P)\n\n$r\\ge13$: 100 ml müssen mindestens 13 g Zucker enthalten. (1 P)\n\nAuch richtig: Apfel- und Traubensaft enthalten im Verhältnis 2 : 1 zusammen 12 g je 100 ml. Für 13 g in der Mischung muss der dritte Saft mindestens 13 g enthalten. Bei genau 13 g besteht die Mischung nur aus ihm.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__03"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Jetzt soll die Mischung nur 12 g Zucker je 100 ml enthalten, und 100 ml des dritten Saftes enthalten ebenfalls 12 g. Alle anderen Vorgaben bleiben gleich. Bestimmen Sie alle möglichen Mischungen.\n",
+     "loesung": "$10x_1+16x_2+12x_3=360$ liefert mit den beiden anderen Gleichungen keine neue Bedingung, denn aus $x_1=2x_2$ folgt $36x_2+12x_3=360$, also wieder $3x_2+x_3=30$. (1 P)\n\nMit $x_3=t$: $x_2=10-\\frac13t$ und $x_1=20-\\frac23t$ (1 P)\n\nKeine Menge darf negativ sein, also $0\\le t\\le30$. (1 P)\n\nAuch richtig: $10x_1+16x_2+12x_3=360$ aufstellen (1 Punkt) und die Lösungen aus der Diagonalform des Rechners ablesen.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-fb14-neuer-zinssatz",
    "kurz": "Neuer Zinssatz",
    "teil": "B",
@@ -17791,55 +19412,6 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-sb7-saftmischung",
-   "kurz": "Saftmischung",
-   "teil": "B",
-   "fest": true,
-   "firma": false,
-   "aehnlich": [
-    "waldkante-sb1-proviant"
-   ],
-   "einleitung": "Aus Apfelsaft, Traubensaft und einem dritten Saft sollen 30 Liter gemischt werden. 100 ml Apfelsaft enthalten 10 g Zucker, 100 ml Traubensaft 16 g und 100 ml des dritten Saftes $r$ g. Die Mischung soll doppelt so viel Apfelsaft wie Traubensaft und 13 g Zucker je 100 ml enthalten. Es müssen nicht alle drei Säfte vorkommen. $x_1$, $x_2$ und $x_3$ sind die Mengen von Apfelsaft, Traubensaft und dem dritten Saft in Litern.\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "lineare-algebra__lineare-gleichungssysteme__02"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Begründen Sie die Gleichung $10x_1+16x_2+r\\cdot x_3=390$ und ergänzen Sie sie zu einem Gleichungssystem für die drei Mengen. Berechnen Sie für $r=17$, wie viel Liter von jedem Saft gebraucht werden.\n",
-     "loesung": "$x_1+x_2+x_3=30$ und $x_1=2x_2$ (1 P)\n\nEin Liter enthält zehnmal so viel Zucker wie 100 ml. Für den Zucker in g gilt also $100x_1+160x_2+10r\\cdot x_3=130\\cdot30=3\\,900$, geteilt durch 10 ergibt sich die Gleichung. (1 P)\n\nFür $r=17$ liefert der Rechner $x_1=16$, $x_2=8$, $x_3=6$. (1 P)\n\nGebraucht werden 16 Liter Apfelsaft, 8 Liter Traubensaft und 6 Liter des dritten Saftes. (1 P)\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__lineare-gleichungssysteme__05"
-     ],
-     "punkte": 4,
-     "afb": "III",
-     "text": "Zeigen Sie, dass aus dem Gleichungssystem $(r-12)\\cdot x_3=30$ folgt, und untersuchen Sie, für welche Werte von $r$ es lösbar ist. Erklären Sie das Ergebnis für $r=12$ im Sachzusammenhang.\n",
-     "loesung": "$x_1=2x_2$ einsetzen: $3x_2+x_3=30$ und $36x_2+r\\cdot x_3=390$ (1 P)\n\nZweite minus das Zwölffache der ersten Gleichung: $(r-12)\\cdot x_3=30$ (1 P)\n\nFür $r\\neq12$ gibt es genau eine Lösung, für $r=12$ keine. (1 P)\n\nApfel- und Traubensaft enthalten im Verhältnis 2 : 1 zusammen 12 g Zucker je 100 ml. Enthält auch der dritte Saft 12 g, bleibt es in jeder Mischung bei 12 g statt 13 g. (1 P)\n\nOb die Mengen sinnvoll sind, ist hier nicht gefragt. Für $r<12$ ist $x_3$ negativ.\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__lineare-gleichungssysteme__05"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "text": "Ermitteln Sie, wie viel Gramm Zucker 100 ml des dritten Saftes mindestens enthalten müssen, damit keine der drei Mengen negativ ist.\n",
-     "loesung": "$x_3\\ge0$ gilt nur für $r>12$, dann ist $x_3=\\frac{30}{r-12}$. (1 P)\n\nDamit auch $x_1$ und $x_2$ nicht negativ sind, muss $x_3\\le30$ sein: $\\frac{30}{r-12}\\le30$ (1 P)\n\n$r\\ge13$: 100 ml müssen mindestens 13 g Zucker enthalten. (1 P)\n\nAuch richtig: Apfel- und Traubensaft enthalten im Verhältnis 2 : 1 zusammen 12 g je 100 ml. Für 13 g in der Mischung muss der dritte Saft mindestens 13 g enthalten. Bei genau 13 g besteht die Mischung nur aus ihm.\n"
-    },
-    {
-     "checks": [
-      "lineare-algebra__lineare-gleichungssysteme__03"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "text": "Jetzt soll die Mischung nur 12 g Zucker je 100 ml enthalten, und 100 ml des dritten Saftes enthalten ebenfalls 12 g. Alle anderen Vorgaben bleiben gleich. Bestimmen Sie alle möglichen Mischungen.\n",
-     "loesung": "$10x_1+16x_2+12x_3=360$ liefert mit den beiden anderen Gleichungen keine neue Bedingung, denn aus $x_1=2x_2$ folgt $36x_2+12x_3=360$, also wieder $3x_2+x_3=30$. (1 P)\n\nMit $x_3=t$: $x_2=10-\\frac13t$ und $x_1=20-\\frac23t$ (1 P)\n\nKeine Menge darf negativ sein, also $0\\le t\\le30$. (1 P)\n\nAuch richtig: $10x_1+16x_2+12x_3=360$ aufstellen (1 Punkt) und die Lösungen aus der Diagonalform des Rechners ablesen.\n"
-    }
-   ]
-  },
-  {
    "id": "waldkante-hb3-online-tickets",
    "kurz": "Online-Tickets",
    "teil": "B",
@@ -17906,7 +19478,7 @@ window.PROBEKLAUSUR = {
    "id": "waldkante-b4-verfahren-vergleichen",
    "kurz": "Packsack",
    "teil": "B",
-   "einleitung": "Für den wasserdichten Packsack „Otter“ gibt es einen festen Marktpreis (Angebotspolypol). Die Waldkante GmbH kann ihn auf zwei Arten herstellen: genäht (Kostenfunktion $K_1$) oder mit einer neuen Schweißanlage (Kostenfunktion $K_2$). Mit beiden Verfahren sind höchstens 14 ME möglich. Das Diagramm zeigt die beiden Kostenfunktionen und die Erlösfunktion $E$.\n\n![Erlösfunktion und Kostenfunktionen beider Verfahren](b4-verfahren-vergleichen.png){width=74%}\n",
+   "einleitung": "Für den wasserdichten Packsack „Otter“ gibt es einen festen Marktpreis (Angebotspolypol). Die Waldkante GmbH kann ihn auf zwei Arten herstellen: genäht (Kostenfunktion $K_1$) oder mit einer neuen Schweißanlage (Kostenfunktion $K_2$). Mit beiden Verfahren sind höchstens 14 ME möglich. Das Diagramm zeigt die beiden Kostenfunktionen und die Erlösfunktion $E$.\n\n![Erlösfunktion und Kostenfunktionen beider Verfahren](b4-verfahren-vergleichen.png){width=74 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -17915,7 +19487,7 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "afb": "I",
      "text": "Bestimmen Sie, um wie viel GE die Fixkosten mit der Schweißanlage höher sind als beim Nähen.\n",
-     "loesung": "Fixkosten sind die $y$-Achsenabschnitte: $K_1(0)=40$ GE und $K_2(0)=120$ GE. (1 P)\n\nMit der Schweißanlage sind sie um 80 GE höher. (1 P)\n"
+     "loesung": "Fixkosten sind die $y$-Achsenabschnitte: $K_1(0)=40$ GE und $K_2(0)=120$ GE. (1 P)\n\nMit der Schweißanlage sind sie um 80 GE höher. (1 P)\n"
     },
     {
      "checks": [
@@ -17924,16 +19496,16 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "afb": "I",
      "text": "Bestimmen Sie für beide Verfahren die Gewinnschwelle und erläutern Sie Ihr Vorgehen.\n",
-     "loesung": "An der Gewinnschwelle sind Erlös und Kosten gleich. Abzulesen ist die erste Schnittstelle von $E$ mit der jeweiligen Kostenfunktion. (1 P)\n\nNähen: 5 ME (1 P), Schweißanlage: 6 ME (1 P)\n"
+     "loesung": "An der Gewinnschwelle sind Erlös und Kosten gleich. Abzulesen ist die erste Schnittstelle von $E$ mit der jeweiligen Kostenfunktion. (1 P)\n\nNähen: 5 ME (1 P), Schweißanlage: 6 ME (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__02"
      ],
-     "punkte": 3,
+     "punkte": 2,
      "afb": "I",
-     "text": "Die Vertriebsabteilung ist unsicher, ob sich 7 ME oder 12 ME verkaufen lassen. Entscheiden Sie für beide Fälle begründet, welches Verfahren günstiger ist. Geben Sie außerdem an, ab welcher Menge die Schweißanlage günstiger ist als das Nähen.\n",
-     "loesung": "7 ME: Das Nähen ist günstiger, denn $K_1$ verläuft unter $K_2$ (rund 240 GE gegenüber 250 GE). (1 P)\n\n12 ME: Die Schweißanlage ist günstiger, denn $K_2$ verläuft unter $K_1$ (rund 315 GE gegenüber 355 GE). (1 P)\n\nDie Kostenfunktionen schneiden sich bei 8 ME. Ab dieser Menge ist die Schweißanlage günstiger. (1 P)\n"
+     "text": "Es lassen sich voraussichtlich mindestens 10 ME verkaufen. Entscheiden Sie begründet, welches Verfahren dann günstiger ist.\n",
+     "loesung": "Die Graphen von $K_1$ und $K_2$ schneiden sich bei 8 ME, danach verläuft $K_2$ unter $K_1$. (1 P)\n\nAb 10 ME ist also die Schweißanlage günstiger. (1 P)\n"
     }
    ]
   },
@@ -18359,6 +19931,68 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-b2-monopol-entscheidungen",
+   "kurz": "Familienzelt",
+   "teil": "B",
+   "einleitung": "Das Familienzelt „Dämmerung“ hat ein Dach, das sich auf Knopfdruck verdunkelt. Die Waldkante GmbH hält das Patent darauf und hat deshalb keine Konkurrenz (Angebotsmonopol). Die Kosten werden beschrieben durch\n$$K(x)=0{,}08x^3-1{,}5x^2+20x+150.$$\nFür die Preis-Absatz-Funktion gilt $p(x)=-4x+130$ und für die Gewinnfunktion\n$$G(x)=-0{,}08x^3-2{,}5x^2+110x-150.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 4,
+     "afb": "I",
+     "text": "Berechnen Sie die gewinnmaximale Menge und den maximalen Gewinn.\n",
+     "loesung": "$G'(x)=-0{,}24x^2-5x+110$ und $G^{\\prime\\prime}(x)=-0{,}48x-5$ (1 P)\n\n$G'(x)=0$ ergibt $x\\approx13{,}39$; die negative Lösung entfällt. (1 P)\n\nWegen $G^{\\prime\\prime}(13{,}39)\\approx-11{,}43<0$ liegt ein Maximum vor. (1 P)\n\n$G(13{,}39)\\approx682{,}61$: Der maximale Gewinn beträgt etwa 682,61 GE bei etwa 13,39 ME. (1 P)\n\nAuch richtig: Das Maximum wird am Graphen von $G$ mit dem Rechner bestimmt (Vorgehen und Begründung des Maximums ebenfalls je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 4,
+     "afb": "II",
+     "text": "Die Vertriebsleitung möchte das Familienzelt für 90 GE/ME anbieten. Untersuchen Sie mithilfe des Grenzgewinns, ob ein etwas niedrigerer Preis zu mehr Gewinn führen würde.\n",
+     "loesung": "$-4x+130=90$ ergibt $x=10$: Bei 90 GE/ME werden 10 ME verkauft. (1 P)\n\n$G'(x)=-0{,}24x^2-5x+110$ (1 P)\n\n$G'(10)=36>0$: Bei 10 ME wächst der Gewinn noch, und zwar mit etwa 36 GE je zusätzlicher ME. (1 P)\n\nMehr Mengeneinheiten lassen sich nur zu einem niedrigeren Preis verkaufen. Ein etwas niedrigerer Preis führt also zu mehr Gewinn. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "Die Geschäftsführung nimmt das Familienzelt nur ins Sortiment auf, wenn es mindestens 500 GE Gewinn einbringt. Bestimmen Sie, bei welchen Mengen das gelingt.\n",
+     "loesung": "Ansatz: $G(x)=500$ (1 P)\n\nDer Rechner liefert $x_1\\approx7{,}49$ und $x_2\\approx18{,}84$ (sowie eine negative Lösung, die entfällt). (1 P)\n\nDazwischen liegt $G$ über 500, z. B. $G(11)=651{,}02$. Bei Mengen von etwa 7,49 ME bis etwa 18,84 ME beträgt der Gewinn mindestens 500 GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 3,
+     "afb": "III",
+     "text": "Durch eine neue Versicherung steigen die Fixkosten um 40 GE. Erläutern Sie, ohne neu zu rechnen, wie sich das auf den gewinnmaximalen Preis, den maximalen Gewinn und die Gewinnzone auswirkt.\n",
+     "loesung": "Der Gewinn ist bei jeder Menge um 40 GE kleiner, der Graph von $G$ verschiebt sich also um 40 GE nach unten. Der maximale Gewinn sinkt um 40 GE. (1 P)\n\nDie gewinnmaximale Menge ändert sich nicht, denn die Fixkosten fallen beim Ableiten weg. Deshalb bleibt auch der gewinnmaximale Preis gleich. (1 P)\n\nDie Gewinnschwelle liegt weiter rechts, die Gewinngrenze weiter links. Die Gewinnzone wird kleiner. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 3,
+     "afb": "II",
+     "text": "In einigen Jahren läuft das Patent aus. Dann rechnet die Waldkante GmbH mit vielen Anbietern und einem Marktpreis von 52 GE/ME; die Kosten bleiben gleich. Der größte Gewinn wird dann mit 19,38 ME erzielt. Untersuchen Sie, ob die größere Menge den niedrigeren Preis ausgleicht.\n",
+     "loesung": "Ohne Patent: $G_P(x)=52x-K(x)=-0{,}08x^3+1{,}5x^2+32x-150$ (1 P)\n\n$G_P(19{,}38)\\approx451{,}23$ (1 P)\n\nMit Patent beträgt der größte Gewinn $G(13{,}39)\\approx682{,}61$ GE. Ohne Patent ist er viel kleiner, die größere Menge gleicht den niedrigeren Preis also nicht aus. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__01"
+     ],
+     "punkte": 5,
+     "afb": "II",
+     "text": "Die Waldkante GmbH überlegt, das Familienzelt stattdessen nur im Ausland zu verkaufen. Dort würden bei einem Preis von 95 GE/ME genau 10 ME verkauft, bei 80 GE/ME wären es 15 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Für den Transport kommen Kosten von 5 GE je ME hinzu. Stellen Sie die Preis-Absatz-Funktion $p_A$ und die Gewinnfunktion $G_A$ für den Verkauf im Ausland auf.\n",
+     "loesung": "Steigung: $m=\\frac{80-95}{15-10}=-3$ (1 P)\n\n$95=-3\\cdot10+b$ ergibt $b=125$, also $p_A(x)=-3x+125$. (1 P)\n\n$E_A(x)=p_A(x)\\cdot x=-3x^2+125x$ (1 P)\n\n$K_A(x)=K(x)+5x=0{,}08x^3-1{,}5x^2+25x+150$ (1 P)\n\n$G_A(x)=E_A(x)-K_A(x)=-0{,}08x^3-1{,}5x^2+100x-150$ (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-b10-wanderhose",
    "kurz": "Wanderhose",
    "teil": "B",
@@ -18585,59 +20219,6 @@ window.PROBEKLAUSUR = {
      "optional": true,
      "text": "Auf Dauer sollen 15 ME hergestellt werden. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den passenden Wert von $a$ und die zugehörige langfristige Preisuntergrenze.\n",
      "loesung": "$k_a(x)=0{,}04x^2-ax+12+\\frac{45}{x}$ und $k_a'(x)=0{,}08x-a-\\frac{45}{x^2}$ (1 P)\n\n$k_a'(15)=1{,}2-a-0{,}2=0$ ergibt $a=1$. (1 P)\n\nWegen $k_a^{\\prime\\prime}(x)=0{,}08+\\frac{90}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_1(15)=9-15+12+3=9$. Die langfristige Preisuntergrenze beträgt 9 GE/ME. (1 P)\n"
-    }
-   ]
-  },
-  {
-   "id": "waldkante-b2-monopol-entscheidungen",
-   "kurz": "Familienzelt",
-   "teil": "B",
-   "einleitung": "Das Familienzelt „Dämmerung“ hat ein Dach, das sich auf Knopfdruck verdunkelt. Die Waldkante GmbH hält das Patent darauf und hat deshalb keine Konkurrenz (Angebotsmonopol). Die Kosten werden beschrieben durch\n$$K(x)=0{,}08x^3-1{,}5x^2+20x+150.$$\nFür die Preis-Absatz-Funktion gilt $p(x)=-4x+130$ und für die Gewinnfunktion\n$$G(x)=-0{,}08x^3-2{,}5x^2+110x-150.$$\n",
-   "teilaufgaben": [
-    {
-     "checks": [
-      "analysis__ganzrationale-oekonomische-funktionen__05"
-     ],
-     "punkte": 4,
-     "afb": "II",
-     "text": "Die Vertriebsleitung möchte das Familienzelt für 90 GE/ME anbieten. Untersuchen Sie mithilfe des Grenzgewinns, ob ein etwas niedrigerer Preis zu mehr Gewinn führen würde.\n",
-     "loesung": "$-4x+130=90$ ergibt $x=10$: Bei 90 GE/ME werden 10 ME verkauft. (1 P)\n\n$G'(x)=-0{,}24x^2-5x+110$ (1 P)\n\n$G'(10)=36>0$: Bei 10 ME wächst der Gewinn noch, und zwar mit etwa 36 GE je zusätzlicher ME. (1 P)\n\nMehr Mengeneinheiten lassen sich nur zu einem niedrigeren Preis verkaufen. Ein etwas niedrigerer Preis führt also zu mehr Gewinn. (1 P)\n"
-    },
-    {
-     "checks": [
-      "analysis__ganzrationale-oekonomische-funktionen__05"
-     ],
-     "punkte": 3,
-     "afb": "II",
-     "text": "Die Geschäftsführung nimmt das Familienzelt nur ins Sortiment auf, wenn es mindestens 500 GE Gewinn einbringt. Bestimmen Sie, bei welchen Mengen das gelingt.\n",
-     "loesung": "Ansatz: $G(x)=500$ (1 P)\n\nDer Rechner liefert $x_1\\approx7{,}49$ und $x_2\\approx18{,}84$ (sowie eine negative Lösung, die entfällt). (1 P)\n\nDazwischen liegt $G$ über 500, z. B. $G(11)=651{,}02$. Bei Mengen von etwa 7,49 ME bis etwa 18,84 ME beträgt der Gewinn mindestens 500 GE. (1 P)\n"
-    },
-    {
-     "checks": [
-      "analysis__ganzrationale-oekonomische-funktionen__05"
-     ],
-     "punkte": 3,
-     "afb": "III",
-     "text": "Durch eine neue Versicherung steigen die Fixkosten um 40 GE. Erläutern Sie, ohne neu zu rechnen, wie sich das auf den gewinnmaximalen Preis, den maximalen Gewinn und die Gewinnzone auswirkt.\n",
-     "loesung": "Der Gewinn ist bei jeder Menge um 40 GE kleiner, der Graph von $G$ verschiebt sich also um 40 GE nach unten. Der maximale Gewinn sinkt um 40 GE. (1 P)\n\nDie gewinnmaximale Menge ändert sich nicht, denn die Fixkosten fallen beim Ableiten weg. Deshalb bleibt auch der gewinnmaximale Preis gleich. (1 P)\n\nDie Gewinnschwelle liegt weiter rechts, die Gewinngrenze weiter links. Die Gewinnzone wird kleiner. (1 P)\n"
-    },
-    {
-     "checks": [
-      "analysis__ganzrationale-oekonomische-funktionen__05"
-     ],
-     "punkte": 7,
-     "afb": "II",
-     "text": "In einigen Jahren läuft das Patent aus. Dann rechnet die Waldkante GmbH mit vielen Anbietern und einem Marktpreis von 52 GE/ME; die Kosten bleiben gleich. Der größte Gewinn wird dann mit 19,38 ME erzielt. Vergleichen Sie diese Situation mit dem Gewinnmaximum während des Patentschutzes. Gehen Sie auf Menge, Preis und Gewinn ein.\n",
-     "loesung": "Ohne Patent: $G_P(x)=52x-K(x)=-0{,}08x^3+1{,}5x^2+32x-150$ (1 P)\n\n$G_P(19{,}38)\\approx451{,}23$ (1 P)\n\nMit Patent: $G'(x)=-0{,}24x^2-5x+110=0$ ergibt $x\\approx13{,}39$; die negative Lösung entfällt. (1 P)\n\nWegen $G^{\\prime\\prime}(13{,}39)=-0{,}48\\cdot13{,}39-5\\approx-11{,}43<0$ liegt ein Maximum vor. (1 P)\n\n$p(13{,}39)\\approx76{,}44$ (mit ungerundeter Menge 76,43) und $G(13{,}39)\\approx682{,}61$ (1 P)\n\nOhne Patent werden rund 6 ME mehr verkauft, der Preis ist aber um etwa 24 GE/ME niedriger. (1 P)\n\nDer maximale Gewinn sinkt um etwa 231 GE, also um rund ein Drittel: Die größere Menge gleicht den niedrigeren Preis nicht aus. (1 P)\n\nAuch richtig: Das Gewinnmaximum mit Patent wird am Graphen von $G$ mit dem Rechner bestimmt (dafür ebenfalls beide Punkte).\n"
-    },
-    {
-     "checks": [
-      "analysis__ganzrationale-oekonomische-funktionen__01"
-     ],
-     "punkte": 5,
-     "afb": "II",
-     "text": "Die Waldkante GmbH überlegt, das Familienzelt stattdessen nur im Ausland zu verkaufen. Dort würden bei einem Preis von 95 GE/ME genau 10 ME verkauft, bei 80 GE/ME wären es 15 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Für den Transport kommen Kosten von 5 GE je ME hinzu. Stellen Sie die Preis-Absatz-Funktion $p_A$ und die Gewinnfunktion $G_A$ für den Verkauf im Ausland auf.\n",
-     "loesung": "Steigung: $m=\\frac{80-95}{15-10}=-3$ (1 P)\n\n$95=-3\\cdot10+b$ ergibt $b=125$, also $p_A(x)=-3x+125$. (1 P)\n\n$E_A(x)=p_A(x)\\cdot x=-3x^2+125x$ (1 P)\n\n$K_A(x)=K(x)+5x=0{,}08x^3-1{,}5x^2+25x+150$ (1 P)\n\n$G_A(x)=E_A(x)-K_A(x)=-0{,}08x^3-1{,}5x^2+100x-150$ (1 P)\n"
     }
    ]
   },

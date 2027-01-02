@@ -14,18 +14,25 @@ einleitung: |
   Der erste Eintrag von $\vec s$ ist die Helligkeit.
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__03]
-    punkte: 3
-    afb: II
+    punkte: 2
+    afb: I
     text: |
-      Berechnen Sie $\vec s$ für Rot 240, Grün 160 und Blau 40. Untersuchen Sie, für welche Farben der zweite und der dritte Eintrag von $\vec s$ beide null sind.
+      Berechnen Sie $\vec s$ für Rot 240, Grün 160 und Blau 40 und geben Sie die Helligkeit an.
     loesung: |
       $\vec s=M\cdot\begin{pmatrix} 240 \\ 160 \\ 40 \end{pmatrix}=\begin{pmatrix} 150 \\ 80 \\ -120 \end{pmatrix}$ (1 P)
 
+      Die Helligkeit ist 150. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    afb: II
+    text: |
+      Untersuchen Sie, für welche Farben der zweite und der dritte Eintrag von $\vec s$ beide null sind.
+    loesung: |
       Zweiter Eintrag: Rot minus Grün. Dritter Eintrag: Blau minus Grün. (1 P)
 
       Beide sind genau dann null, wenn Rot, Grün und Blau gleich groß sind. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__03]
-    punkte: 4
+    punkte: 3
     afb: I
     text: |
       Bestimmen Sie $M^{-1}$ und berechnen Sie damit die Farbe, zu der $\vec s=\begin{pmatrix} 100 \\ 40 \\ -20 \end{pmatrix}$ gehört.
@@ -36,9 +43,7 @@ teilaufgaben:
 
       $\vec f=M^{-1}\cdot\vec s$ (1 P)
 
-      $\vec f=\begin{pmatrix} 135 \\ 95 \\ 75 \end{pmatrix}$ (1 P)
-
-      Die Farbe hat Rot 135, Grün 95 und Blau 75. (1 P)
+      $\vec f=\begin{pmatrix} 135 \\ 95 \\ 75 \end{pmatrix}$, also Rot 135, Grün 95 und Blau 75 (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
     afb: III
@@ -53,10 +58,10 @@ teilaufgaben:
 
       Auch richtig: Der zweite und der dritte Eintrag bleiben gleich, also ändern sich alle drei Werte um dieselbe Zahl $x$ (1 Punkt). Aus $0{,}25x+0{,}5x+0{,}25x=20$ (1 Punkt) folgt $x=20$ (1 Punkt).
   - checks: [lineare-algebra__matrizenrechnung__03, lineare-algebra__matrizenrechnung__05]
-    punkte: 4
+    punkte: 3
     afb: III
     text: |
-      Für ein Graubild werden in $\vec s$ der zweite und der dritte Eintrag auf null gesetzt, danach wird mit $M^{-1}$ zurückgerechnet. Bestimmen Sie eine Matrix $G$, die $\vec f$ direkt in die neue Farbe umrechnet. Begründen Sie, dass sich die ursprüngliche Farbe daraus nicht mehr bestimmen lässt.
+      Für ein Graubild werden in $\vec s$ der zweite und der dritte Eintrag auf null gesetzt, danach wird mit $M^{-1}$ zurückgerechnet. Bestimmen Sie eine Matrix $G$, die $\vec f$ direkt in die neue Farbe umrechnet.
     loesung: |
       Das Nullsetzen übernimmt $N=\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$. (1 P)
 
@@ -64,6 +69,11 @@ teilaufgaben:
 
       $G=\begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \\ 0{,}25 & 0{,}5 & 0{,}25 \\ 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$ (1 P)
 
-      $G$ hat gleiche Zeilen und deshalb keine Inverse. Auch richtig: Verschiedene Farben mit derselben Helligkeit ergeben dasselbe Grau, zum Beispiel 100, 100, 100 und 120, 90, 100. Eine der beiden Begründungen genügt. (1 P)
-
       Auch richtig: Rot, Grün und Blau sind im Graubild gleich der Helligkeit (1 Punkt), also $0{,}25r+0{,}5g+0{,}25b$ (1 Punkt), daraus $G$ ablesen (1 Punkt).
+  - checks: [lineare-algebra__matrizenrechnung__03, lineare-algebra__matrizenrechnung__05]
+    punkte: 1
+    afb: III
+    text: |
+      Begründen Sie, dass sich die ursprüngliche Farbe aus dem Graubild nicht mehr bestimmen lässt.
+    loesung: |
+      Verschiedene Farben mit derselben Helligkeit ergeben dasselbe Grau, zum Beispiel 100, 100, 100 und 120, 90, 100. Auch richtig: $G$ hat gleiche Zeilen und deshalb keine Inverse. (1 P)

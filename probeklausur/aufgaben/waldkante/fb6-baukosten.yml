@@ -13,7 +13,7 @@ teilaufgaben:
     loesung: |
       $2\,400\,000\cdot1{,}035^5$ (1 P)
 
-      Die Baukosten betragen dann etwa $2\,850\,447{,}13$ €. (1 P)
+      Die Baukosten betragen dann etwa $2\,850\,447{,}13$ €. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 3
     afb: II
@@ -25,28 +25,32 @@ teilaufgaben:
 
       Entscheiden Sie, welches Angebot besser ist.
     loesung: |
-      Bank A: $150\,000\cdot1{,}019^2\cdot1{,}037^6\approx193\,692{,}21$ € (1 P)
+      Bank A: $150\,000\cdot1{,}019^2\cdot1{,}037^6\approx193\,692{,}21$ € (1 P)
 
-      Bank B: $150\,000\cdot1{,}032^8\approx192\,987{,}35$ € (1 P)
+      Bank B: $150\,000\cdot1{,}032^8\approx192\,987{,}35$ € (1 P)
 
       Das Angebot von Bank A ist besser. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__03]
-    punkte: 2
+    punkte: 3
     afb: I
     text: |
-      Ein Konto wurde 4 Jahre lang mit 1,8 % verzinst. Das Guthaben beträgt jetzt 215 000 €. In den nächsten 6 Jahren gilt ein Zinssatz von 3,9 %. Berechnen Sie, welcher Betrag vor 4 Jahren angelegt wurde und wie hoch das Guthaben in 6 Jahren ist.
+      Auf einem Konto der Waldkante GmbH sind heute 215 000 €. Der Betrag wurde vor 10 Jahren angelegt und zuerst 4 Jahre lang mit 1,8 %, danach 6 Jahre lang mit 3,9 % verzinst. Berechnen Sie, welcher Betrag angelegt wurde.
     loesung: |
-      Vor 4 Jahren: $\frac{215\,000}{1{,}018^4}\approx200\,192{,}29$ € (1 P)
+      $K_0\cdot1{,}018^4\cdot1{,}039^6=215\,000$ (1 P)
 
-      In 6 Jahren: $215\,000\cdot1{,}039^6\approx270\,477{,}87$ € (1 P)
+      $K_0=\frac{215\,000}{1{,}018^4\cdot1{,}039^6}$ (1 P)
+
+      $K_0\approx159\,130{,}73$ € (1 P)
+
+      Auch richtig: zuerst das Guthaben nach 4 Jahren berechnen, $\frac{215\,000}{1{,}039^6}\approx170\,901{,}22$ €.
   - checks: [finanzmathematik__zinseszinsrechnung__04]
     punkte: 2
     afb: II
     text: |
       Für die alten Maschinen bietet ein Interessent 40 000 € sofort oder 44 500 € in 4 Jahren. Entscheiden Sie, welche Zahlung für die Waldkante GmbH bei einem Zinssatz von 3 % günstiger ist.
     loesung: |
-      40 000 € wachsen in 4 Jahren auf $40\,000\cdot1{,}03^4\approx45\,020{,}35$ € an. (1 P)
+      40 000 € wachsen in 4 Jahren auf $40\,000\cdot1{,}03^4\approx45\,020{,}35$ € an. (1 P)
 
       Das ist mehr als 44 500 €. Für die Waldkante GmbH als Verkäuferin ist die sofortige Zahlung günstiger. (1 P)
 
-      Auch richtig: Vergleich der Barwerte, $\frac{44\,500}{1{,}03^4}\approx39\,537{,}67$ €
+      Auch richtig: Vergleich der Barwerte, $\frac{44\,500}{1{,}03^4}\approx39\,537{,}67$ €

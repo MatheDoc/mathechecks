@@ -10,15 +10,20 @@ einleitung: |
   $$\begin{array}{l|ccc|c} & \text{Erwachsene} & \text{Jugendliche} & \text{Kinder} & \text{Preis in €} \\ \hline \text{Familie 1} & 2 & 1 & 2 & 190 \\ \text{Familie 2} & 1 & 2 & 1 & 155 \\ \text{Familie 3} & 3 & 3 & n & 295 \end{array}$$
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
-    punkte: 4
+    punkte: 2
     afb: II
     text: |
-      Stellen Sie das zugehörige Gleichungssystem auf. Zeigen Sie, dass daraus $(n-3)\cdot x_3=-50$ folgt, und untersuchen Sie, für welche Werte von $n$ es lösbar ist.
+      Stellen Sie das zugehörige Gleichungssystem auf und zeigen Sie, dass daraus $(n-3)\cdot x_3=-50$ folgt.
     loesung: |
       $2x_1+x_2+2x_3=190$, $x_1+2x_2+x_3=155$ und $3x_1+3x_2+n\cdot x_3=295$ (1 P)
 
       $\mathrm{III}-\mathrm{I}-\mathrm{II}$: $(n-3)\cdot x_3=-50$ (1 P)
-
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 2
+    afb: II
+    text: |
+      Untersuchen Sie, für welche Werte von $n$ das Gleichungssystem lösbar ist.
+    loesung: |
       $n=3$: $0=-50$, es gibt keine Lösung. (1 P)
 
       $n\neq3$: Es gibt genau eine Lösung. (1 P)

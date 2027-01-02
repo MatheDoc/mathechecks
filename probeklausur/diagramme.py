@@ -67,6 +67,8 @@ funktionsgraph(OUT / "qa15-gleiche-nullstellen.png",
                xlim=(-1, 12), ylim=(-5, 5), groesse=(10.4, 8), **XY)
 funktionsgraph(OUT / "qa16-parabel-ohne-nullstellen.png", [Kurve(lambda x: 0.5 * (x + 2) ** 2 + 1, "$f$")],
                xlim=(-7, 3), ylim=(-1, 7), groesse=(8.75, 7), **XY)
+funktionsgraph(OUT / "qa31-verschobene-normalparabel.png", [Kurve(lambda x: (x + 1) ** 2 - 4, "$f$")],
+               xlim=(-5, 3), ylim=(-5, 5), groesse=(6.4, 8), **XY)
 funktionsgraph(OUT / "qa17-ausschnitt.png", [Kurve(lambda x: -2 * (x + 5) * (x + 1), "$f$", bei_x=-5.6)],
                xlim=(-7, 2), ylim=(-11, 4), groesse=(7, 8), **{**XY, "yhaupt": 2})
 
@@ -210,8 +212,9 @@ baumdiagramm(OUT / "wa11-kaffee-und-schlaf.png", baum_zweistufig(0.3, 0.5, 0.2, 
 baumdiagramm(OUT / "wb11-online-kurs.png", baum_zweistufig(0.35, 0.88, 0.56, "V", "B"))
 # Baumdiagramme in den Lösungen
 for name, *werte in (("wa10-fruehstueck", 0.6, 0.9, 0.9, "T", "O"), ("wb8-kindertragen", 0.55, 0.72, 0.4, "E", "S"),
-                     ("wb7-spuerhund", 0.008, 0.92, 0.04, "L", "H"), ("wb10-tag-der-offenen-tuer", 0.45, 0.32, 0.32, "K", "F"), ("wb13-bus-und-zug", 0.12, 0.25, 0.25, "B", "Z")):
-    baumdiagramm(OUT / f"{name}-loesung.png", baum_zweistufig(*werte))
+                     ("wb7-spuerhund", 0.008, 0.92, 0.04, "L", "H"), ("wb10-tag-der-offenen-tuer", 0.45, 0.32, 0.32, "K", "F"), ("wb13-bus-und-zug", 0.12, 0.25, 0.25, "B", "Z"),
+                     ("wa15-joggen", 0.6, 0.2, 0.2, "M", "R")):
+    baumdiagramm(OUT / f"{name}-loesung.png", baum_zweistufig(*werte), pfadwahrscheinlichkeiten=name.startswith(("wa15", "wb10")))
 
 # Mehrstufige Zufallsexperimente (Werte als Text: dann bleiben die Pfadenden leer)
 for name, a, b, p_a, p_b_a, p_b_na in (("za1-museum", "A", "C", "0,4", "0,3", "0,35"), ("za2-parkhaus", "K", "Z", 0.8, None, None)):
@@ -230,7 +233,7 @@ for name, *werte in (("za7-repair-cafe", 0.6, 0.7, 0.85, "E", "R"), ("za10-vier-
                      ("za12-gluecksrad-und-beutel", 0.25, 0.2, 0.8, "L", "C"), ("za14-tanzschule", 0.25, 0.6, 0.2, "K", "S"),
                      ("zb8-bergbahn", 0.64, 0.65, 0.45, "H", "R"),
                      ("zb10-nistkaesten", 0.68, 0.675, 0.8, "W", "B"), ("zb11-open-air-kino", 0.3, 0.62, 0.05, "R", "X"),
-                     ("zb12-chatbot", 0.55, 0.84, 0.4, "T", "L")):
+                     ("zb12-chatbot", 0.55, 0.84, 0.4, "T", "L"), ("zb15-baeckerei", 0.38, 0.24, 0.41, "V", "G")):
     baumdiagramm(OUT / f"{name}-loesung.png", baum_zweistufig(*werte), pfadwahrscheinlichkeiten=True)
 baumdiagramm(OUT / "zb9-mahnungen-loesung.png",
              [("$B_1$", 0.78), ("$O_1$", 0.22, [("$B_2$", 0.75), ("$O_2$", 0.25, [("$B_3$", 0.6), ("$O_3$", 0.4)])])], pfadwahrscheinlichkeiten=True)

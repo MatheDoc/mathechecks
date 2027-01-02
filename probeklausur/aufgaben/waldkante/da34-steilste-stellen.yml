@@ -1,0 +1,28 @@
+id: waldkante-da34-steilste-stellen
+kurz: Steilste Stellen
+teil: A
+aehnlich: [waldkante-da10-groesste-und-kleinste-werte, waldkante-da28-rand-oder-innen]
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-6x^2+4x$ auf dem Intervall $[0;5]$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
+    punkte: 2
+    afb: I
+    text: |
+      Berechnen Sie die Steigung des Graphen von $f$ an den beiden Rändern des Intervalls.
+    loesung: |
+      $f'(x)=3x^2-12x+4$ (1 P)
+
+      $f'(0)=4$ und $f'(5)=75-60+4=19$ (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
+    punkte: 3
+    afb: II
+    text: |
+      Bestimmen Sie die kleinste und die größte Steigung des Graphen von $f$ auf dem Intervall.
+    loesung: |
+      $f^{\prime\prime}(x)=6x-12=0$ ergibt $x=2$. (1 P)
+
+      $f'(2)=12-24+4=-8$, an den Rändern ist $f'(0)=4$ und $f'(5)=19$. (1 P)
+
+      Die kleinste Steigung ist $-8$ bei $x=2$, die größte $19$ bei $x=5$. (1 P)

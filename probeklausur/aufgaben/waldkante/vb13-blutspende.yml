@@ -1,0 +1,30 @@
+id: waldkante-vb13-blutspende
+kurz: Blutspende
+teil: B
+aehnlich: [waldkante-vb3-tempokontrolle, waldkante-vb9-karabiner]
+firma: false
+einleitung: |
+  In zwei Städten werden zufällig ausgewählte Erwachsene gefragt, ob sie schon einmal Blut gespendet haben. Die Anzahl derjenigen, die das bejahen, wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    afb: I
+    text: |
+      In der ersten Stadt haben 35 % der Erwachsenen schon einmal Blut gespendet. Unter den Befragten sind 63 solche Personen zu erwarten. Berechnen Sie, wie viele Personen befragt werden, und die Standardabweichung.
+    loesung: |
+      $n\cdot0{,}35=63$ (1 P)
+
+      $n=180$, es werden 180 Personen befragt. (1 P)
+
+      $\sigma=\sqrt{180\cdot0{,}35\cdot0{,}65}\approx6{,}40$ (1 P)
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    afb: II
+    text: |
+      In der zweiten Stadt beträgt der Erwartungswert 48 und die Standardabweichung 6. Bestimmen Sie den Anteil der Erwachsenen, die dort schon einmal Blut gespendet haben.
+    loesung: |
+      $\sigma^2=\mu\cdot(1-p)$, also $36=48\cdot(1-p)$ (1 P)
+
+      $1-p=0{,}75$ (1 P)
+
+      $p=0{,}25$, also 25 %. Das passt zu $n=\frac{48}{0{,}25}=192$ Befragten. (1 P)

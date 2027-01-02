@@ -1,0 +1,41 @@
+id: waldkante-fb30-lizenz
+kurz: Verkauf einer Lizenz
+teil: B
+fest: true
+firma: kurz
+aehnlich: [waldkante-fb5-festgeld]
+einleitung: |
+  Die Waldkante GmbH vergibt eine Lizenz: Ein anderes Unternehmen darf ihren patentierten Zeltverschluss nachbauen. Es liegen zwei Angebote vor.
+
+  - Angebot A: 296 000 € sofort
+  - Angebot B: 150 000 € sofort und 165 000 € in 3 Jahren
+
+  Gerechnet wird mit einem Zinssatz von 3,2 %.
+teilaufgaben:
+  - checks: [finanzmathematik__zinseszinsrechnung__04]
+    punkte: 2
+    afb: I
+    text: |
+      Berechnen Sie den Barwert von Angebot B.
+
+      [Zur Kontrolle: Er beträgt etwa 300 100 €.]
+    loesung: |
+      $150\,000+\frac{165\,000}{1{,}032^3}$ (1 P)
+
+      $\approx300\,122{,}18$ € (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__04]
+    punkte: 1
+    afb: II
+    text: |
+      Entscheiden Sie, welches der beiden Angebote die Waldkante GmbH annehmen sollte.
+    loesung: |
+      Sie erhält das Geld und wählt deshalb den höheren Barwert, also Angebot B. (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__04]
+    punkte: 2
+    afb: II
+    text: |
+      Ein drittes Unternehmen bietet 310 000 €, zahlbar in 2 Jahren. Untersuchen Sie, ob dieses Angebot besser ist als Angebot A.
+    loesung: |
+      Barwert: $\frac{310\,000}{1{,}032^2}\approx291\,073{,}25$ € (1 P)
+
+      Das ist weniger als 296 000 €, das neue Angebot ist also nicht besser. (1 P)

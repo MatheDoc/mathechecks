@@ -1,0 +1,30 @@
+id: waldkante-va20-kenngroessen-gesucht
+kurz: Kenngrößen gesucht
+teil: A
+aehnlich: [waldkante-va18-zwei-zufallsgroessen, waldkante-vb13-blutspende]
+firma: false
+einleitung: |
+  Alle Zufallsgrößen in dieser Aufgabe sind binomialverteilt.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    afb: I
+    text: |
+      Eine Zufallsgröße $X$ hat den Erwartungswert $\mu=90$ und die Trefferwahrscheinlichkeit $p=0{,}1$. Berechnen Sie $n$ und die Standardabweichung $\sigma$.
+    loesung: |
+      $n\cdot0{,}1=90$, also $n=900$ (1 P)
+
+      $\sigma=\sqrt{900\cdot0{,}1\cdot0{,}9}$ (1 P)
+
+      $\sigma=\sqrt{81}=9$ (1 P)
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    afb: II
+    text: |
+      Eine Zufallsgröße $Y$ hat die Standardabweichung $\sigma=8$ und die Trefferwahrscheinlichkeit $p=0{,}2$. Bestimmen Sie $n$ und den Erwartungswert $\mu$.
+    loesung: |
+      $\sigma^2=n\cdot p\cdot(1-p)$, also $64=n\cdot0{,}16$ (1 P)
+
+      $n=400$ (1 P)
+
+      $\mu=400\cdot0{,}2=80$ (1 P)

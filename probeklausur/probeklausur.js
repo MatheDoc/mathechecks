@@ -61,6 +61,10 @@
   const SEITE = 6;
   const angaben = () => ({ aufgaben: D.aufgaben, gewaehlt: z.gewaehlt, hilfsmittel: z.hilfsmittel, nurB, wo: z.wo });
 
+  /* Wie schwer die Klausur ist: Punktanteile der Anforderungsbereiche */
+  const mischung = ([leicht, mittel, schwer]) => `<div class="mischung"><div class="mischung__balken" aria-hidden="true"><span style="width:${leicht}%"></span><span style="width:${mittel}%"></span><span style="width:${schwer}%"></span></div>
+      <p><span>leicht ${leicht}\u00a0%</span><span>mittel ${mittel}\u00a0%</span><span>schwer ${schwer}\u00a0%</span></p></div>`;
+
   function zeichneKlausur() {
     const pflicht = new Set([...z.pflicht].filter(gibtEs));
     const min = Klausur.mindestens({ aufgaben: D.aufgaben, pflicht, hilfsmittel: z.hilfsmittel, wo: z.wo });
@@ -95,6 +99,7 @@
     const abstand = klausur.minuten - z.minuten, kurz = !liste && klausur.minuten < 0.85 * z.minuten;
     $('aufbau').innerHTML = `<p class="summe">${klausur.minuten} Minuten, ${klausur.punkte} Punkte</p>
       <p>${kurz ? 'Mehr Aufgaben gibt es zu dieser Auswahl nicht.' : `${klausur.aufgaben.length} ${klausur.aufgaben.length === 1 ? 'Aufgabe' : 'Aufgaben'}${abstand ? `, ${Math.abs(abstand)} Minuten ${abstand > 0 ? 'länger' : 'kürzer'} als gewünscht` : ''}`}</p>
+      ${leer ? '' : mischung(klausur.bereiche)}
       ${teil('A', 'ohne Hilfsmittel')}${teil('B', 'mit Hilfsmitteln')}
       ${fehlt.length ? `<p class="nicht"><b>Nicht dabei:</b> ${fehlt.map(zielName).join(', ')}</p>` : '<p class="nicht">Alle gewählten Checks kommen vor.</p>'}
       <div class="aktionen"><button class="knopf knopf--haupt" type="button" data-tut="ansehen"${leer ? ' disabled' : ''}>Klausur ansehen</button><button class="knopf" type="button" data-tut="mischen">Andere Aufgaben</button></div>`;

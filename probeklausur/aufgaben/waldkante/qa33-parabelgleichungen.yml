@@ -1,0 +1,30 @@
+id: waldkante-qa33-parabelgleichungen
+kurz: Parabelgleichungen
+teil: A
+aehnlich: [waldkante-qa10-gleichung-aufstellen]
+firma: false
+einleitung: |
+  Von zwei Parabeln sind einige Eigenschaften bekannt.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 2
+    afb: I
+    text: |
+      Eine nach oben geöffnete Normalparabel wird so verschoben, dass ihr Scheitelpunkt $S(3\mid-4)$ ist. Bestimmen Sie ihre Gleichung in Normalform.
+    loesung: |
+      $f(x)=(x-3)^2-4$ (1 P)
+
+      $f(x)=x^2-6x+5$ (1 P)
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 3
+    afb: II
+    text: |
+      Eine andere Parabel schneidet die $x$-Achse bei $-1$ und $5$ und die $y$-Achse bei $10$. Bestimmen Sie ihre Gleichung.
+    loesung: |
+      $g(x)=a(x+1)(x-5)$ (1 P)
+
+      $g(0)=10$: $-5a=10$ (1 P)
+
+      $a=-2$, also $g(x)=-2(x+1)(x-5)$ (1 P)
+
+      Auch richtig: Normalform $g(x)=-2x^2+8x+10$

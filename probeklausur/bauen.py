@@ -32,6 +32,7 @@ AEHNLICH = 15  # Strafe für zwei Aufgaben mit fast gleichem Gedankengang (`aehn
 GROSS_B = 12  # Aufgaben in Teil B sollen mindestens so viele Punkte haben, sonst wirkt die Klausur wie eine Sammlung
 
 
+LEICHT, SCHWER, MISCHUNG = 0.3, 0.2, 30  # gewünschte Punktanteile der Anforderungsbereiche I und III, Gewicht der Abweichung
 AFB = {"I": 1, "II": 2, "III": 3}
 
 
@@ -62,6 +63,10 @@ def punkte(aufgabe):
     return sum(t["punkte"] for t in aufgabe["teilaufgaben"] if t["drin"])
 
 
+def im_bereich(aufgabe, afb):
+    return sum(t["punkte"] for t in aufgabe["teilaufgaben"] if t["drin"] and t["afb"] == afb)
+
+
 def checks_in(aufgabe):
     return {c for t in aufgabe["teilaufgaben"] if t["drin"] for c in t["checks"]}
 
@@ -87,6 +92,7 @@ def waehle(aufgaben, gewaehlt, minuten=None, hilfsmittel="beides", pflicht=(), m
     ziel = minuten * PUNKTE_JE_MINUTE if minuten else None
     pflicht, anteil = set(pflicht) & moeglich, anteil_a(gewaehlt)
     daten = [(punkte(k), frozenset(checks_in(k)), k["teil"]) for k in kandidaten]
+    leicht, schwer = ([im_bereich(k, b) for k in kandidaten] for b in ("I", "III"))
     paare = [{j for j, l in enumerate(kandidaten) if l["id"] in k.get("aehnlich", ()) or k["id"] in l.get("aehnlich", ())} for k in kandidaten]
     bewertet, beste = [], float("inf")
 
@@ -106,6 +112,7 @@ def waehle(aufgaben, gewaehlt, minuten=None, hilfsmittel="beides", pflicht=(), m
                 strafe += 2 * max(0, ziel - s - 1)
             if hilfsmittel == "beides":
                 strafe += 80 * abs(a / s - anteil)
+            strafe += MISCHUNG * sum(abs(sum(l[j] for j in (*kombi, i)) / s - soll) for l, soll in ((leicht, LEICHT), (schwer, SCHWER)))
             strafe = round(strafe, 6)
             if strafe <= beste + 1:
                 bewertet.append((strafe, (*kombi, i)))

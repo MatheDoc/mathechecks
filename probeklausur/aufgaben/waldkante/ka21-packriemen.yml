@@ -1,0 +1,32 @@
+id: waldkante-ka21-packriemen
+kurz: Packriemen
+teil: A
+firma: false
+aehnlich: [waldkante-ka7-kennzahlen-parameter]
+einleitung: |
+  Die Kosten des Packriemens „Ruckzuck“ hängen vom Materialpreis ab. Er geht als Parameter $a$ in die ertragsgesetzliche Kostenfunktion ein:
+
+  $$K_a(x)=x^3-8x^2+ax+25\qquad\text{mit } a\geq22.$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    afb: I
+    text: |
+      Berechnen Sie das Betriebsminimum.
+    loesung: |
+      Variable Stückkosten: $k_v(x)=x^2-8x+a$ (1 P)
+
+      $k_v'(x)=2x-8=0$ ergibt $x=4$. (1 P)
+
+      Wegen $k_v^{\prime\prime}(x)=2>0$ liegt das Betriebsminimum für jedes $a$ bei 4 ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    afb: II
+    text: |
+      Die kurzfristige Preisuntergrenze beträgt 12 GE/ME. Bestimmen Sie $a$.
+    loesung: |
+      Die kurzfristige Preisuntergrenze ist der kleinste Wert der variablen Stückkosten $k_v(x)=x^2-8x+a$. Er liegt bei $x=4$. (1 P)
+
+      $k_v(4)=16-32+a=a-16$ (1 P)
+
+      $a-16=12$ ergibt $a=28$. (1 P)

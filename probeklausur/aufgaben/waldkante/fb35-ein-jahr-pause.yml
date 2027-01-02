@@ -1,0 +1,35 @@
+id: waldkante-fb35-ein-jahr-pause
+kurz: Ein Jahr Pause
+teil: B
+firma: kurz
+aehnlich: [waldkante-fb15-pause-und-sondertilgung]
+einleitung: |
+  Die Waldkante GmbH hat ein Annuitätendarlehen über 320 000 € mit einem Zinssatz von 3,5 % und einer Laufzeit von 10 Jahren. Die Annuität beträgt 38 477,24 €. Nach 4 Jahren beträgt die Restschuld noch 205 027,99 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 1
+    afb: I
+    text: |
+      Angenommen, im 5. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Berechnen Sie die Zahlung im 5. Jahr.
+    loesung: |
+      $0{,}035\cdot205\,027{,}99\approx7\,175{,}98$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 2
+    afb: II
+    text: |
+      Angenommen, im 5. Jahr wird die Tilgung ausgesetzt. Die Laufzeit von insgesamt 10 Jahren soll trotzdem gleich bleiben. Berechnen Sie die Annuität für die Jahre danach.
+    loesung: |
+      Die Restschuld bleibt im 5. Jahr gleich, danach sind es noch 5 Jahre: $A=\frac{205\,027{,}99\cdot1{,}035^5\cdot0{,}035}{1{,}035^5-1}$ (1 P)
+
+      $A\approx45\,409{,}88$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 3
+    afb: II
+    text: |
+      Angenommen, es gibt keine Pause, aber das Unternehmen zahlt am Ende des 4. Jahres zusätzlich 30 000 € zurück. Die Laufzeit bleibt gleich. Berechnen Sie die neue Annuität.
+    loesung: |
+      Restschuld nach der Sondertilgung: $205\,027{,}99-30\,000=175\,027{,}99$ € (1 P)
+
+      Es sind noch 6 Jahre: $A=\frac{175\,027{,}99\cdot1{,}035^6\cdot0{,}035}{1{,}035^6-1}$ (1 P)
+
+      $A\approx32\,847{,}19$ € (1 P)

@@ -38,8 +38,6 @@ teilaufgaben:
     afb: II
     text: |
       Das Unternehmen möchte mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhalten. Bestimmen Sie, wie viele Personen es dafür mindestens anschreiben muss.
-
-      [Zur Kontrolle: 382 Personen]
     loesung: |
       $X$ ist die Anzahl der Bewertungen. Gesucht ist das kleinste $n$ mit $P(X\geq50)\geq0{,}95$ für $p=0{,}16$. (1 P)
 
@@ -48,18 +46,24 @@ teilaufgaben:
       Für $n=382$ ist $P(X\geq50)\approx0{,}9506\geq0{,}95$. (1 P)
 
       Es müssen mindestens 382 Personen angeschrieben werden. (1 P)
-  - checks: [stochastik__binomialverteilung__03, stochastik__binomialverteilung__07]
-    punkte: 5
-    afb: III
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 2
+    afb: I
     optional: true
     text: |
-      Alternativ bleibt es bei 250 Briefen, und jede Person, die eine Bewertung abgibt, erhält als Dank einen Aufnäher. Dadurch steigt der Anteil voraussichtlich auf 25 %. Ein Brief kostet 0,90 €, ein Aufnäher 1,50 €.
-
-      Untersuchen Sie, ob das Unternehmen auch so mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhält und welcher der beiden Wege im Mittel weniger kostet.
+      Alternativ bleibt es bei 250 Briefen, und jede Person, die eine Bewertung abgibt, erhält als Dank einen Aufnäher. Dadurch steigt der Anteil voraussichtlich auf 25 %. Prüfen Sie, ob das Unternehmen auch so mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhält.
     loesung: |
-      $X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}25$ ist $P(X\geq50)\approx0{,}9735\geq0{,}95$, das Ziel wird erreicht. (1 P)
+      $X$ ist die Anzahl der Bewertungen. Gesucht ist $P(X\geq50)$ für $n=250$ und $p=0{,}25$. (1 P)
 
-      Mehr Briefe: $382\cdot0{,}90=343{,}80$ € (1 P)
+      $P(X\geq50)\approx0{,}9735\geq0{,}95$, das Ziel wird erreicht. (1 P)
+  - checks: [stochastik__binomialverteilung__07]
+    punkte: 4
+    afb: II
+    optional: true
+    text: |
+      Ein Brief kostet 0,90 €. Untersuchen Sie, welcher Weg im Mittel weniger kostet: 382 Briefe ohne Aufnäher oder 250 Briefe, bei denen 25 % der Angeschriebenen eine Bewertung abgeben und dafür einen Aufnäher für 1,50 € erhalten.
+    loesung: |
+      Ohne Aufnäher: $382\cdot0{,}90=343{,}80$ € (1 P)
 
       Mit Aufnäher sind $250\cdot0{,}25=62{,}5$ Bewertungen zu erwarten. (1 P)
 

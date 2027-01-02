@@ -49,14 +49,12 @@ teilaufgaben:
 
       Auch richtig: gleich die 7 angeben und mit den 10 Zahlen begründen (volle Punktzahl)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
-    punkte: 3
+    punkte: 2
     afb: III
     optional: true
     text: |
-      $C$ ist das Ereignis, dass die Zahl durch $t$ teilbar ist. Es gilt $P(C)=0{,}15$. Bestimmen Sie die natürliche Zahl $t$ und berechnen Sie die Wahrscheinlichkeit, dass die Zahl weder durch 4 noch durch $t$ teilbar ist.
+      $C$ ist das Ereignis, dass die Zahl durch $t$ teilbar ist. Es gilt $P(C)=0{,}15$. Bestimmen Sie die natürliche Zahl $t$.
     loesung: |
       $0{,}15\cdot20=3$: Genau drei der Zahlen 1 bis 20 sind durch $t$ teilbar. (1 P)
 
       Das gilt nur für $t=6$ mit 6, 12 und 18, denn für $t\le5$ sind es mindestens vier Zahlen und für $t\ge7$ höchstens zwei. (1 P)
-
-      Durch 4 oder 6 teilbar sind 4, 6, 8, 12, 16, 18 und 20, also 7 Zahlen: $1-\frac{7}{20}=0{,}65$ (1 P)

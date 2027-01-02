@@ -10,15 +10,20 @@ einleitung: |
   $$
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__01]
-    punkte: 3
+    punkte: 2
     afb: I
     text: |
-      Geben Sie die Dimension von $H$ und die Bedeutung von $h_{12}$ an. Erklären Sie, warum die Summe der Einträge in jeder Zeile gleich ist.
+      Geben Sie die Dimension von $H$ und die Bedeutung von $h_{12}$ an.
     loesung: |
       $H$ ist eine $4\times3$-Matrix. (1 P)
 
       $h_{12}=2$: Team 1 hat zweimal unentschieden gespielt. (1 P)
-
+  - checks: [lineare-algebra__matrizenrechnung__01]
+    punkte: 1
+    afb: II
+    text: |
+      Erklären Sie, warum die Summe der Einträge in jeder Zeile von $H$ gleich ist.
+    loesung: |
       Jedes Team hat drei Spiele gemacht, jedes davon endet mit Sieg, Unentschieden oder Niederlage. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 2
@@ -43,13 +48,11 @@ teilaufgaben:
 
       Nach der zweiten Regel liegt Team 2 mit 6 Punkten allein vorn. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
-    punkte: 3
+    punkte: 2
     afb: II
     text: |
-      Berechnen Sie $\begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}\cdot H$ und geben Sie die Bedeutung des Ergebnisses an. Erklären Sie, warum der erste und der dritte Eintrag gleich sein müssen.
+      Berechnen Sie $\begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}\cdot H$ und geben Sie die Bedeutung des Ergebnisses an.
     loesung: |
       $\begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}\cdot H=\begin{pmatrix} 4 & 4 & 4 \end{pmatrix}$ (1 P)
 
       Das Produkt gibt an, wie viele Siege, Unentschieden und Niederlagen alle Teams zusammen haben. (1 P)
-
-      Zu jedem Sieg gehört eine Niederlage des Gegners, also gibt es gleich viele Siege und Niederlagen. (1 P)

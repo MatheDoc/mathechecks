@@ -29,15 +29,20 @@ teilaufgaben:
 
       $1-(0{,}642-0{,}485)=1-0{,}157=0{,}843$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
-    punkte: 4
+    punkte: 2
     afb: III
     text: |
-      In einem anderen Verein trainieren 71 % der Mitglieder jede Woche und 38 % haben ein Ehrenamt. Begründen Sie, dass dort auf mindestens 9 % der Mitglieder beides zutrifft. Bestimmen Sie außerdem, wie groß der Anteil der Mitglieder höchstens sein kann, auf die keines von beidem zutrifft.
+      In einem anderen Verein trainieren 71 % der Mitglieder jede Woche und 38 % haben ein Ehrenamt. Begründen Sie, dass dort auf mindestens 9 % der Mitglieder beides zutrifft.
     loesung: |
       $0{,}71+0{,}38=1{,}09$, und $P(T\cup E)$ ist höchstens 1. (1 P)
 
       $P(T\cap E)=1{,}09-P(T\cup E)\ge0{,}09$ (1 P)
-
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    afb: III
+    text: |
+      Ein Verein weiß nur, dass 71 % seiner Mitglieder jede Woche trainieren und 38 % ein Ehrenamt haben. Bestimmen Sie, wie groß der Anteil der Mitglieder höchstens sein kann, auf die keines von beidem zutrifft.
+    loesung: |
       Am meisten Mitglieder ohne beides gibt es, wenn alle mit Ehrenamt auch jede Woche trainieren. (1 P)
 
       Dann ist $P(T\cup E)=0{,}71$, der Anteil beträgt höchstens 29 %. (1 P)

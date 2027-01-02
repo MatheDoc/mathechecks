@@ -4,35 +4,49 @@ teil: B
 firma: false
 einleitung: |
   An eine Schraubenfeder werden verschiedene Massen gehängt. Gemessen wird jeweils die Länge der Feder.
-
-  $$
-  \begin{array}{l|cccccc}
-  \text{Masse } x \text{ in g} & 50 & 100 & 150 & 200 & 250 & 300 \\ \hline
-  \text{Länge in cm} & 17{,}1 & 19{,}0 & 21{,}2 & 29{,}2 & 25{,}1 & 26{,}9
-  \end{array}
-  $$
 teilaufgaben:
   - checks: [analysis__regression__04]
-    punkte: 5
+    punkte: 2
+    afb: I
+    text: |
+      Die Tabelle zeigt die Messwerte für eine Feder.
+
+      $$
+      \begin{array}{l|cccccc}
+      \text{Masse } x \text{ in g} & 50 & 100 & 150 & 200 & 250 & 300 \\ \hline
+      \text{Länge in cm} & 17{,}1 & 19{,}0 & 21{,}2 & 29{,}2 & 25{,}1 & 26{,}9
+      \end{array}
+      $$
+
+      Führen Sie eine lineare Regression durch und geben Sie das Bestimmtheitsmaß an.
+    loesung: |
+      $f(x)\approx0{,}043x+15{,}55$ (1 P)
+
+      $R^2\approx0{,}723$ (1 P)
+  - checks: [analysis__regression__04]
+    punkte: 2
     afb: II
     text: |
-      Führen Sie eine lineare Regression durch und geben Sie das Bestimmtheitsmaß an. Bei einem der Messwerte wurden beim Aufschreiben zwei Ziffern vertauscht. Begründen Sie, welcher es ist, und berichtigen Sie ihn. Beurteilen Sie, wie sich die Berichtigung auf die Regressionsgerade und das Bestimmtheitsmaß auswirkt.
+      Bei einem der Messwerte wurden beim Aufschreiben zwei Ziffern vertauscht. Begründen Sie, welcher es ist, und berichtigen Sie ihn.
     loesung: |
-      $f(x)\approx0{,}043x+15{,}55$ mit $R^2\approx0{,}723$ (1 P)
+      Von Messung zu Messung nimmt die Länge um etwa 2 cm zu. Nur der Wert 29,2 cm bei 200 g passt nicht dazu. (1 P)
 
-      Von Messung zu Messung nimmt die Länge um etwa 2 cm zu. Nur der Wert 29,2 cm bei 200 g passt nicht dazu. (1 P)
-
-      Richtig ist 22,9 cm. (1 P)
-
+      Richtig ist 22,9 cm. (1 P)
+  - checks: [analysis__regression__04]
+    punkte: 2
+    afb: II
+    text: |
+      Untersuchen Sie, ob die Regressionsgerade mit dem berichtigten Wert besser zu den Daten passt.
+    loesung: |
       Mit dem richtigen Wert: $f(x)\approx0{,}039x+15{,}13$ mit $R^2\approx0{,}999$ (1 P)
 
-      Die Gerade ändert sich nur wenig und verläuft etwas flacher. Sie passt nun aber sehr gut, denn $R^2$ liegt fast bei $1$. (1 P)
+      $R^2$ liegt nun fast bei $1$, die Gerade passt also deutlich besser. (1 P)
   - checks: [analysis__regression__03]
     punkte: 2
     afb: I
     text: |
-      Für eine andere Feder gilt $g(x)=0{,}05x+12$ mit der Masse $x$ in g und der Länge $g(x)$ in cm. Geben Sie an, wie lang sie ohne Belastung ist, und berechnen Sie, welche Masse sie auf 21 cm dehnt.
+      Für eine andere Feder gilt $g(x)=0{,}05x+12$ mit der Masse $x$ in g und der Länge $g(x)$ in cm. Geben Sie an, wie lang sie ohne Belastung ist, und berechnen Sie, welche Masse sie auf 21 cm dehnt.
     loesung: |
-      $g(0)=12$, ohne Belastung ist sie 12 cm lang. (1 P)
+      $g(0)=12$, ohne Belastung ist sie 12 cm lang. (1 P)
 
-      $0{,}05x+12=21$, also $x=180$. Die Masse beträgt 180 g. (1 P)
+      $0{,}05x+12=21$, also $x=180$. Die Masse beträgt 180 g. (1 P)

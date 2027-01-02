@@ -1,0 +1,33 @@
+id: waldkante-xa11-eisdiele
+kurz: Eisdiele
+teil: A
+aehnlich: [waldkante-xa10-flaschenrueckgabe, waldkante-xb10-lieferzeit]
+firma: false
+einleitung: |
+  $X$ ist die Anzahl der Kugeln Eis, die jemand in einer Eisdiele bestellt. In der Tabelle fehlen ein Wert $a$ und seine Wahrscheinlichkeit.
+
+  $$
+  \begin{array}{l|cccc}
+  k & 1 & 2 & 3 & a \\ \hline
+  P(X=k) & 0{,}4 & 0{,}3 & 0{,}2 &
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 1
+    afb: I
+    text: |
+      Bestimmen Sie die fehlende Wahrscheinlichkeit.
+    loesung: |
+      $P(X=a)=1-0{,}4-0{,}3-0{,}2=0{,}1$ (1 P)
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 3
+    afb: II
+    text: |
+      Im Mittel werden 2,1 Kugeln bestellt. Bestimmen Sie den Wert $a$.
+    loesung: |
+      Die Wahrscheinlichkeit von $a$ beträgt $0{,}1$: $1\cdot0{,}4+2\cdot0{,}3+3\cdot0{,}2+a\cdot0{,}1=2{,}1$ (1 P)
+
+      $1{,}6+0{,}1a=2{,}1$ (1 P)
+
+      $a=5$ (1 P)
