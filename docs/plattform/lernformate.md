@@ -338,7 +338,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 
 ## Umsetzungsstand
 
-Fertig ist noch kein Format. Drei gibt es als Prototyp, seit 2026-12-31 online und in der Leiste verlinkt (`_includes/leiste.html`). Zum Weiterarbeiten zuerst die README des Ordners lesen:
+Fertig ist noch kein Format. Drei gibt es als Prototyp, seit 2026-12-31 online; Karteikarten und Probeklausur sind in der Leiste verlinkt (`_includes/leiste.html`), die Nachhilfe ist seit 2027-01-02 zurückgestellt und nur über ihre Adresse erreichbar. Zum Weiterarbeiten zuerst die README des Ordners lesen:
 
 | Prototyp | Stand | Offen (Auswahl) | Einstieg |
 |---|---|---|---|

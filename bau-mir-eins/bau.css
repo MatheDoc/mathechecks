@@ -1,0 +1,397 @@
+/* Bau mir eins (bau-mir-eins/README.md). Karte und Knöpfe kommen aus cards.css und knopf.css. */
+
+.bm-karte {
+    container-type: inline-size;
+}
+
+.bm-titel {
+    color: var(--text);
+}
+
+.bm-spalten {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px 28px;
+    padding: 18px var(--karte-rand) 22px;
+    line-height: 1.5;
+}
+
+.bm-spalten p,
+.bm-spalten ul {
+    margin: 0;
+}
+
+.bm-spalten > * {
+    min-width: 0;
+}
+
+/* Platz unter der festen Kopfzeile, wenn die Seite dorthin scrollt */
+.bm-bedingungen,
+.bm-meldung {
+    scroll-margin-top: 70px;
+}
+
+/* ── Bedingungen ── */
+.bm-bedingungen h2 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.bm-bedingungen ul {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.bm-bedingungen li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 10px;
+    color: var(--text);
+}
+
+.bm-bedingungen li > i {
+    margin-top: .3em;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.bm-bedingungen .bm-punkt-ok > i {
+    color: var(--green);
+}
+
+.bm-bedingungen .bm-punkt-falsch > i {
+    color: var(--rose);
+}
+
+.bm-bedingungen small {
+    display: block;
+    color: var(--text-dim);
+    font-size: .92rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.bm-bedingungen .bm-punkt-falsch small {
+    color: var(--rose);
+}
+
+.bm-bedingungen .bm-weg {
+    color: var(--text-dim);
+}
+
+.bm-neu {
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--wahl);
+    color: var(--accent);
+    font-size: .84rem;
+    font-weight: 600;
+}
+
+/* ── Eingabe ── */
+.bm-term {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 1.15rem;
+    white-space: nowrap;
+}
+
+.bm-term input,
+.bm-tafel input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 6px 12px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    color: var(--text);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+}
+
+.bm-term input:focus-visible,
+.bm-tafel input:focus-visible {
+    outline: 3px solid var(--accent);
+}
+
+.bm-term input:disabled,
+.bm-tafel input:disabled {
+    border-color: var(--border);
+    opacity: 1;
+}
+
+.bm-tasten {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.bm-taste {
+    min-height: 42px;
+    padding: 0;
+    border: 1px solid var(--field-border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.bm-taste:disabled {
+    border-color: var(--border);
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.bm-tafel {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    table-layout: fixed;
+}
+
+.bm-tafel th,
+.bm-tafel td {
+    height: 46px;
+    padding: 4px;
+    border: 0;
+    background: none;
+    text-align: center;
+}
+
+.bm-tafel th {
+    color: var(--text-dim);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.bm-tafel th[scope="row"] {
+    text-align: left;
+}
+
+.bm-tafel input {
+    text-align: center;
+}
+
+.bm-legende {
+    color: var(--text-dim);
+    font-size: .9rem;
+}
+
+/* ── Aktionen ── */
+.bm-aktion {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    color: var(--text);
+}
+
+.bm-knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bm-knoepfe .knopf {
+    white-space: normal;
+}
+
+.bm-frage {
+    font-weight: 600;
+}
+
+.bm-zwischen {
+    padding: 9px 14px;
+    border-radius: var(--knopf-radius);
+    background: var(--accent-soft);
+}
+
+.bm-gruende {
+    display: grid;
+    gap: 8px;
+}
+
+.bm-option {
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+}
+
+.bm-option:disabled {
+    border-color: var(--border);
+    color: var(--text-dim);
+    text-decoration: line-through;
+    cursor: default;
+}
+
+.bm-option:focus-visible,
+.bm-taste:focus-visible {
+    outline: 3px solid var(--accent);
+}
+
+:where(html.maus) .bm-option:not(:disabled):hover,
+:where(html.maus) .bm-taste:not(:disabled):hover {
+    background: var(--menu-hover);
+}
+
+/* ── Graph ── */
+.bm-graph,
+.bm-punkte {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+}
+
+.bm-graph text {
+    fill: var(--text-dim);
+    font-size: 12px;
+}
+
+.bm-netz {
+    stroke: var(--border);
+}
+
+.bm-achse {
+    stroke: var(--text-dim);
+    stroke-width: 1.5;
+}
+
+.bm-zone {
+    fill: var(--accent-soft);
+}
+
+.bm-kurve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+}
+
+.bm-kurve--vorher {
+    stroke: var(--text-muted);
+    stroke-dasharray: 5 5;
+    stroke-width: 1.5;
+}
+
+.bm-lot {
+    stroke: var(--text-dim);
+    stroke-dasharray: 4 4;
+}
+
+.bm-punkt {
+    fill: var(--accent);
+    stroke: var(--card-surface-1);
+    stroke-width: 2;
+}
+
+.bm-bild .bm-leer {
+    display: grid;
+    place-items: center;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px dashed var(--border);
+    border-radius: var(--knopf-radius);
+    color: var(--text-dim);
+    text-align: center;
+}
+
+/* ── 1000 Personen ── */
+.bm-kp {
+    fill: var(--accent);
+}
+
+.bm-kn {
+    fill: color-mix(in srgb, var(--accent) 45%, var(--card-surface-1));
+}
+
+.bm-gp {
+    fill: var(--rose);
+}
+
+.bm-gn {
+    fill: var(--border);
+}
+
+.bm-bild .bm-gruppen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 4px 16px;
+    max-width: 520px;
+    margin: 12px auto 0;
+    padding: 0;
+    color: var(--text);
+    font-size: .95rem;
+    font-variant-numeric: tabular-nums;
+    list-style: none;
+}
+
+.bm-gruppen li {
+    display: grid;
+    grid-template-columns: 11px minmax(0, 1fr);
+    gap: 8px;
+}
+
+.bm-gruppen svg {
+    width: 11px;
+    height: 11px;
+    margin-top: .45em;
+}
+
+/* ── Startseite ── */
+.bm-auswahl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bm-auswahl .bm-option {
+    display: grid;
+    gap: 2px;
+    text-decoration: none;
+}
+
+.bm-auswahl small {
+    color: var(--text-dim);
+    font-size: .92rem;
+}
+
+@container (min-width: 760px) {
+    .bm-spalten {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .bm-auftrag {
+        grid-column: 1 / -1;
+    }
+
+    .bm-bild {
+        grid-row: 2 / 4;
+        grid-column: 2;
+    }
+
+    .bm-bild .bm-leer {
+        min-height: 300px;
+    }
+}

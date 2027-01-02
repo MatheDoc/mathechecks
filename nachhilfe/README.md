@@ -1,6 +1,6 @@
 # Nachhilfe (Prototyp)
 
-Lernformat unter `/nachhilfe/`, Stand 2026-12-30: Prototyp zu vier Checks, zum Ausprobieren in der Leiste links verlinkt (`_includes/leiste.html`, seit 2026-12-31), `noindex`. Nichts wird gespeichert.
+Lernformat unter `/nachhilfe/`, Stand 2026-12-30: Prototyp zu vier Checks, seit 2027-01-02 zurückgestellt und nicht mehr in der Leiste links verlinkt (nur über die Adresse erreichbar), `noindex`. Nichts wird gespeichert.
 
 **Idee:** Lernende geben Nachhilfe. Mika rechnet immer mit demselben Denkfehler. Man findet ihn, erklärt, wie es richtig geht, und sieht, ob die Erklärung wirkt. Geübt werden das Aufspüren von Fehlern und das Erklären, im Gespräch auch das Wählen aussagekräftiger Beispiele.
 
