@@ -456,18 +456,30 @@ async function test(host) {
     const wahl = host.dataset.abTest === "auto" ? [0, 2, 4, 6, 8] : indexListe(host.dataset.abTest);
     const ol = el("ol", "ab-sc");
     const lsg = el("ol", "ab-sc-loesung");
-    wahl.forEach((i) => {
+    // Enden alle Fragen auf eine Vier-Felder-Tafel, steht sie rechts neben Frage und Antworten, die Fragen zweispaltig.
+    const geteilt = wahl.map((i) => /^([\s\S]+?)(\\\[\\begin\{array\}\{c\|cc\|c\}[\s\S]+\\\])$/.exec(daten.fragen[i]?.frage || ""));
+    const neben = geteilt.every(Boolean);
+    ol.classList.toggle("ab-sc--neben", neben);
+    wahl.forEach((i, nr) => {
         const f = daten.fragen[i];
         if (!f) return;
         const reihenfolge = mische(f.antworten.length, i + 1);
-        const li = el("li", null, `<p>${f.frage}</p>`);
+        const li = el("li", null, neben ? "" : `<p>${f.frage}</p>`);
         const opts = el("div", "ab-optionen ab-optionen--sc");
         reihenfolge.forEach((k, pos) => {
             const option = el("span", "ab-kreuz", `${"ABCD"[pos]})&nbsp;${f.antworten[k]}`);
             if (k === 0) option.dataset.richtig = "";
             opts.appendChild(option);
         });
-        li.appendChild(opts);
+        if (neben) {
+            const reihe = el("div", "ab-sc-reihe");
+            const text = el("div", "ab-sc-text", `<p>${geteilt[nr][1]}</p>`);
+            text.appendChild(opts);
+            reihe.append(text, el("div", "ab-sc-formel", geteilt[nr][2]));
+            li.appendChild(reihe);
+        } else {
+            li.appendChild(opts);
+        }
         ol.appendChild(li);
         const pos = reihenfolge.indexOf(0);
         lsg.appendChild(el("li", null, `${"ABCD"[pos]})&nbsp;${f.antworten[0]}`));
@@ -676,7 +688,7 @@ async function aufbauen() {
 // (z. B. „34 %“, „52 %“, „80 %“), stehen sie in einer Zeile statt in zwei Spalten (2026-12-18).
 // Nach dem Formelsatz messen; verborgene Listen (Breite 0) bleiben unverändert.
 function kurzeOptionenInEinerZeile(wurzel) {
-    wurzel.querySelectorAll(".ab-optionen--sc").forEach((liste) => {
+    wurzel.querySelectorAll(".ab-sc:not(.ab-sc--neben) .ab-optionen--sc, .ab-optionen--sc:not(.ab-sc *)").forEach((liste) => {
         if (!liste.clientWidth) return;
         liste.classList.add("ab-optionen--zeile");
         if (liste.scrollWidth > liste.clientWidth + 1) liste.classList.remove("ab-optionen--zeile");

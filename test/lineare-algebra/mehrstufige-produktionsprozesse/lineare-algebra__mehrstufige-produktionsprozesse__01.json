@@ -26,22 +26,22 @@
             "fehler": ["Zeile und Spalte vertauscht","Nummer des Rohstoffs auch für die Spalte verwendet","Nummer des Zwischenprodukts auch für die Zeile verwendet"]
         },
         {
-            "frage": "In der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) gilt \\((RZ)_{2,3}=4\\). Was bedeutet dieser Eintrag?",
+            "frage": "Was bedeutet der Eintrag \\(4\\) in der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\)?\\[RZ=\\begin{pmatrix}1&0&2\\\\3&1&4\\end{pmatrix}\\]",
             "antworten": ["Für 1 ME Z3 werden 4 ME R2 benötigt.", "Für 1 ME Z2 werden 4 ME R3 benötigt.", "Aus 1 ME R2 entstehen 4 ME Z3.", "Für 4 ME Z3 wird 1 ME R2 benötigt."],
             "fehler": ["Zeile und Spalte vertauscht", "Bedarfsrichtung umgekehrt", "Mengenverhältnis umgekehrt"]
         },
         {
-            "frage": "In der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\) gilt \\((ZE)_{1,2}=3\\). Was bedeutet dieser Eintrag?",
+            "frage": "Was bedeutet der Eintrag \\(3\\) in der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\)?\\[ZE=\\begin{pmatrix}1&3\\\\2&0\\end{pmatrix}\\]",
             "antworten": ["Für 1 ME E2 werden 3 ME Z1 benötigt.", "Für 1 ME E1 werden 3 ME Z2 benötigt.", "Für 1 ME Z1 werden 3 ME E2 benötigt.", "Für 3 ME E2 wird 1 ME Z1 benötigt."],
             "fehler": ["Zeile und Spalte vertauscht", "Input und Output vertauscht", "Mengenverhältnis umgekehrt"]
         },
         {
-            "frage": "Welche Information enthält die 2. Zeile der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\)?",
+            "frage": "Was gibt die zweite Zeile der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) an?\\[RZ=\\begin{pmatrix}2&1\\\\3&5\\\\0&4\\end{pmatrix}\\]",
             "antworten": ["Den Bedarf an R2 je ME der verschiedenen Zwischenprodukte", "Den Bedarf aller Rohstoffe für Z2", "Den Bedarf an Z2 je ME der verschiedenen Rohstoffe", "Die Mengen aller Endprodukte aus R2"],
             "fehler": ["Spalte statt Zeile interpretiert", "Input und Output vertauscht", "Endproduktstufe statt Zwischenproduktstufe gewählt"]
         },
         {
-            "frage": "Welche Information enthält die 3. Spalte der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\)?",
+            "frage": "Was gibt die dritte Spalte der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\) an?\\[ZE=\\begin{pmatrix}0&2&1\\\\3&1&5\\end{pmatrix}\\]",
             "antworten": ["Den Bedarf aller Zwischenprodukte für 1 ME E3", "Den Bedarf an Z3 für alle Endprodukte", "Den Bedarf aller Rohstoffe für 1 ME E3", "Die erzeugten Endproduktmengen aus 1 ME Z3"],
             "fehler": ["Zeile statt Spalte interpretiert", "Rohstoffe statt Zwischenprodukte als Input verwendet", "Bedarfsrichtung umgekehrt"]
         },

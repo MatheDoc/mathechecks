@@ -85,9 +85,9 @@
             "fehler": ["Jeden Eintrag einzeln quadriert", "\\(2A\\) statt \\(A\\cdot A\\) berechnet", "Potenzen nur für Zahlen angenommen"]
         },
         {
-            "frage": "\\(\\vec{z}\\) ist ein Zeilenvektor mit 3 Einträgen, \\(A\\) eine \\(3\\times2\\)-Matrix und \\(\\vec{s}\\) ein Spaltenvektor mit 2 Einträgen. Was ist \\(\\vec{z}\\cdot A\\cdot\\vec{s}\\)?",
-            "antworten": ["Eine Zahl (\\(1\\times1\\))", "Eine \\(3\\times2\\)-Matrix", "Ein Zeilenvektor mit 2 Einträgen", "Nicht definiert"],
-            "fehler": ["Dimension von \\(A\\) übernommen", "Nach dem ersten Produkt aufgehört", "Dimensionen der Faktoren falsch verglichen"]
+            "frage": "Welche Dimension hat dieses Produkt?\\[\\begin{pmatrix}2&0&1\\end{pmatrix}\\cdot\\begin{pmatrix}1&3\\\\0&2\\\\4&1\\end{pmatrix}\\cdot\\begin{pmatrix}1\\\\2\\end{pmatrix}\\]",
+            "antworten": ["\\(1\\times1\\), also eine Zahl", "\\(3\\times2\\)", "\\(1\\times2\\)", "keine, das Produkt ist nicht definiert"],
+            "fehler": ["Dimension der mittleren Matrix übernommen", "Letzten Faktor nicht berücksichtigt", "Dimensionsprüfung bei verketteten Produkten falsch durchgeführt"]
         }
     ]
 }

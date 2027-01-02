@@ -372,6 +372,14 @@
 
 .ab-sc > li { margin-bottom: 3mm; break-inside: avoid; }
 .ab-sc p { margin: 0; }
+/* Fragen mit Vier-Felder-Tafel: zweispaltig, Tafel rechts; eine übrige letzte Frage nutzt die volle Breite */
+.ab-sc--neben { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+.ab-sc--neben .ab-optionen--sc { grid-template-columns: repeat(2, max-content); gap: 1mm 4mm; }
+.ab-sc--neben > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ab-sc-reihe { display: flex; align-items: flex-start; gap: 4mm; }
+.ab-sc-text { flex: 1 1 0; min-width: 0; }
+.ab-sc-formel { flex: 0 0 auto; }
+.ab-sc--neben .ab-sc-formel mjx-container[display="true"] { margin: 0; }
 .ab-teilaufgaben { list-style: lower-alpha; }
 /* Teilaufgaben wie in den eigenen Aufgaben des Blatts: „a)“, nicht fett */
 .ab-teilaufgaben > li::marker { content: counter(list-item, lower-alpha) ") "; }

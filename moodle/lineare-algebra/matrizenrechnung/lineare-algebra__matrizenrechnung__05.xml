@@ -126,7 +126,7 @@
       <text>lineare-algebra__matrizenrechnung__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) steht links \(\begin{pmatrix}1&0&2\\0&1&3\\0&0&1\end{pmatrix}\). Welche Umformung macht die \(2\) oben rechts zu null?</p>]]></text>
+      <text><![CDATA[<p>Welche Zeilenumformung macht aus\[\left(\begin{array}{ccc|ccc}1&0&2&1&0&0\\0&1&3&0&1&0\\0&0&1&-1&0&1\end{array}\right)\]die Matrix\[\left(\begin{array}{ccc|ccc}1&0&0&3&0&-2\\0&1&3&0&1&0\\0&0&1&-1&0&1\end{array}\right)?\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__matrizenrechnung__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) lauten die ersten Einträge der Zeilen \(\mathrm{I},\mathrm{II},\mathrm{III}\) links \(1,1,3\). Welche Umformung macht den ersten Eintrag in \(\mathrm{III}\) zu null?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Algorithmus hast du diesen Stand erreicht:\[\left(\begin{array}{ccc|ccc}1&2&0&1&0&0\\0&1&1&-1&1&0\\3&1&0&0&0&1\end{array}\right)\]Mit welcher Zeilenumformung erzeugst du aus der \(3\) eine Null?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__matrizenrechnung__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine 3×3-Matrix wird durch Vorwärtselimination in obere Dreiecksform gebracht. Welches Nullmuster ist das Ziel?</p>]]></text>
+      <text><![CDATA[<p>Wie sieht eine \(3\times3\)-Matrix in oberer Dreiecksform aus? Schreibe \(*\) für beliebige Einträge.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__matrizenrechnung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) ist der dritte Diagonaleintrag links \(-1\). Welche Umformung macht ihn zu \(1\)?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Algorithmus hast du diesen Stand erreicht:\[\left(\begin{array}{ccc|ccc}1&0&0&3&-1&0\\0&1&0&-2&1&0\\0&0&-1&-1&1&-1\end{array}\right)\]Welcher Schritt fehlt noch, damit rechts \(A^{-1}\) steht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

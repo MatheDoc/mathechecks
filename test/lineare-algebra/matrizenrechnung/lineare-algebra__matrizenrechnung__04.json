@@ -11,17 +11,17 @@
             "fehler": ["Nur die Diagonale von \\(A\\cdot B\\) mit \\(E_2\\) verglichen", "Eintrag oben rechts mit \\(1\\) statt mit \\(0\\) gleichgesetzt", "Übersehen, dass für \\(t=0\\) die Einheitsmatrix entsteht"]
         },
         {
-            "frage": "Gauß-Jordan-Ansatz \\((A\\mid E_2)\\) mit \\(A=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}\\): Welcher linke Teil der zweiten Zeile entsteht aus \\(\\mathrm{II}-2\\cdot\\mathrm{I}\\)?",
-            "antworten": ["\\(\\begin{pmatrix}0&-1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}0&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}1&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}2&-1\\end{pmatrix}\\)"],
-            "fehler": ["Beim zweiten Eintrag \\(4-3\\) statt \\(3-4\\) gerechnet", "\\(\\mathrm{I}\\) nur einfach statt doppelt abgezogen: \\(\\mathrm{II}-\\mathrm{I}\\)", "Ersten Eintrag nicht umgeformt, nur den zweiten"]
+            "frage": "Beim Gauß-Jordan-Algorithmus rechnest du im ersten Schritt \\(\\mathrm{II}-2\\cdot\\mathrm{I}\\):\\[(A\\mid E_2)=\\left(\\begin{array}{cc|cc}1&3&1&0\\\\2&5&0&1\\end{array}\\right)\\]Wie lautet danach die zweite Zeile?",
+            "antworten": ["\\(\\left(\\begin{array}{cc|cc}0&-1&-2&1\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{cc|cc}0&-1&0&1\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{cc|cc}0&1&2&-1\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{cc|cc}0&-1&2&1\\end{array}\\right)\\)"],
+            "fehler": ["Nur links vom Strich umgeformt", "Vorzeichen der ganzen Zeile vertauscht", "Rechts addiert statt subtrahiert"]
         },
         {
-            "frage": "Beim Gauß-Jordan-Verfahren mit \\((A\\mid E_2)\\) beginnt die zweite Zeile links mit \\(\\begin{pmatrix}0&-1\\end{pmatrix}\\). Welche Umformung macht daraus \\(\\begin{pmatrix}0&1\\end{pmatrix}\\)?",
+            "frage": "Welche Zeilenumformung macht aus\\[\\left(\\begin{array}{cc|cc}1&4&1&0\\\\0&-1&-3&1\\end{array}\\right)\\]die Matrix\\[\\left(\\begin{array}{cc|cc}1&4&1&0\\\\0&1&3&-1\\end{array}\\right)?\\]",
             "antworten": ["\\((-1)\\cdot\\mathrm{II}\\)", "\\(\\mathrm{II}+\\mathrm{I}\\)", "\\(\\mathrm{I}\\leftrightarrow\\mathrm{II}\\)", "\\(2\\cdot\\mathrm{II}\\)"],
             "fehler": ["Addieren von \\(\\mathrm{I}\\) zerstört die Null vorne", "Zeilentausch ändert kein Vorzeichen", "Mit \\(2\\) statt mit \\(-1\\) multipliziert, ergibt \\(\\begin{pmatrix}0&-2\\end{pmatrix}\\)"]
         },
         {
-            "frage": "Beim Gauß-Jordan-Verfahren mit \\((A\\mid E_2)\\) steht links \\(\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}\\). Welche Umformung macht den Eintrag über dem zweiten Diagonaleintrag zu null?",
+            "frage": "Welche Zeilenumformung macht aus\\[\\left(\\begin{array}{cc|cc}1&2&1&0\\\\0&1&-3&1\\end{array}\\right)\\]die Matrix\\[\\left(\\begin{array}{cc|cc}1&0&7&-2\\\\0&1&-3&1\\end{array}\\right)?\\]",
             "antworten": ["\\(\\mathrm{I}-2\\cdot\\mathrm{II}\\)", "\\(\\mathrm{I}+2\\cdot\\mathrm{II}\\)", "\\(\\mathrm{II}-2\\cdot\\mathrm{I}\\)", "\\(2\\cdot\\mathrm{I}-\\mathrm{II}\\)"],
             "fehler": ["Addiert statt abgezogen: oben rechts entsteht \\(4\\) statt \\(0\\)", "Falsche Zeile verändert: die Null unten links geht verloren", "Faktor an die falsche Zeile gesetzt: oben rechts entsteht \\(3\\)"]
         },
@@ -54,7 +54,7 @@
             ]
         },
         {
-            "frage": "Beim Umformen von \\((A\\mid E_2)\\) entsteht links eine Nullzeile. Ist \\(A\\) invertierbar? Begründe.",
+            "frage": "Aus \\((A\\mid E_2)\\) entsteht durch Zeilenumformungen\\[\\left(\\begin{array}{cc|cc}1&2&1&0\\\\0&0&-3&1\\end{array}\\right).\\]Ist \\(A\\) invertierbar? Begründe.",
             "antworten": ["Nein, links kann \\(E_2\\) nicht mehr entstehen.","Ja, rechts steht dann schon die Inverse.","Ja, man muss nur die Zeilen vertauschen.","Ja, die Inverse ist dann die Nullmatrix."],
             "fehler": ["Rechte Hälfte ohne Einheitsmatrix links als Inverse abgelesen","Zeilentausch beseitigt die Nullzeile nicht","Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt"]
         },

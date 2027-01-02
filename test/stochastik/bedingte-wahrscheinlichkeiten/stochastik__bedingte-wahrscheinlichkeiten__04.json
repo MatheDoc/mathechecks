@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "In einer Vier-Felder-Tafel stehen in der \\(A\\)-Spalte innen \\(0{,}12\\) und \\(0{,}28\\). Welche Spaltensumme fehlt?",
+            "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&0{,}12&&\\\\\\overline{B}&0{,}28&&\\\\\\hline \\Sigma&?&&1\\end{array}\\]",
             "antworten": [
                 "\\(0{,}4\\)",
                 "\\(0{,}16\\)",
@@ -14,7 +14,7 @@
                 "Spaltensumme stets mit 1 gleichgesetzt"
             ],
             "vorlage": {
-                "frage": "In einer Vier-Felder-Tafel stehen in der \\(A\\)-Spalte innen \\([[a]]\\) und \\([[b]]\\). Welche Spaltensumme fehlt?",
+                "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&[[a]]&&\\\\\\overline{B}&[[b]]&&\\\\\\hline \\Sigma&?&&1\\end{array}\\]",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\(1\\)"]
             },
             "rechnung": {"r": "a+b", "f1": "b-a", "f2": "a*b"},
@@ -23,17 +23,17 @@
                 {"a": "0{,}15", "b": "0{,}35", "r": "0{,}5", "f1": "0{,}2", "f2": "0{,}0525"},
                 {"a": "0{,}24", "b": "0{,}36", "r": "0{,}6", "f1": "0{,}12", "f2": "0{,}0864"},
                 {"a": "0{,}05", "b": "0{,}25", "r": "0{,}3", "f1": "0{,}2", "f2": "0{,}0125"},
-                {"a": "0{,}30", "b": "0{,}45", "r": "0{,}75", "f1": "0{,}15", "f2": "0{,}135"},
+                {"a": "0{,}3", "b": "0{,}45", "r": "0{,}75", "f1": "0{,}15", "f2": "0{,}135"},
                 {"a": "0{,}08", "b": "0{,}52", "r": "0{,}6", "f1": "0{,}44", "f2": "0{,}0416"}
             ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel ist \\(P(B)=0{,}4\\) der Randwert der \\(B\\)-Zeile, im Feld \\(A\\cap B\\) steht \\(0{,}15\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap B\\)?",
+            "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&0{,}15&?&0{,}4\\\\\\overline{B}&&&\\\\\\hline \\Sigma&&&1\\end{array}\\]",
             "antworten": [
-                "\\(P(\\overline{A}\\cap B)=0{,}25\\)",
-                "\\(P(\\overline{A}\\cap B)=0{,}55\\)",
-                "\\(P(\\overline{A}\\cap B)=0{,}06\\)",
-                "\\(P(\\overline{A}\\cap B)=0{,}15\\)"
+                "\\(0{,}25\\)",
+                "\\(0{,}55\\)",
+                "\\(0{,}06\\)",
+                "\\(0{,}15\\)"
             ],
             "fehler": [
                 "Inneres Feld zur Zeilensumme addiert",
@@ -41,8 +41,8 @@
                 "Bekanntes inneres Feld übernommen"
             ],
             "vorlage": {
-                "frage": "In einer Vier-Felder-Tafel ist \\(P(B)=[[s]]\\) der Randwert der \\(B\\)-Zeile, im Feld \\(A\\cap B\\) steht \\([[e]]\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap B\\)?",
-                "antworten": ["\\(P(\\overline{A}\\cap B)=[[r]]\\)","\\(P(\\overline{A}\\cap B)=[[f1]]\\)","\\(P(\\overline{A}\\cap B)=[[f2]]\\)","\\(P(\\overline{A}\\cap B)=[[f3]]\\)"]
+                "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&[[e]]&?&[[s]]\\\\\\overline{B}&&&\\\\\\hline \\Sigma&&&1\\end{array}\\]",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
             "varianten": [
@@ -55,12 +55,12 @@
             ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel ist \\(P(A)=0{,}7\\) der Randwert der \\(A\\)-Spalte, im Feld \\(A\\cap B\\) steht \\(0{,}3\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+            "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&0{,}3&&\\\\\\overline{B}&?&&\\\\\\hline \\Sigma&0{,}7&&1\\end{array}\\]",
             "antworten": [
-                "\\(P(A\\cap\\overline{B})=0{,}4\\)",
-                "\\(P(A\\cap\\overline{B})=1\\)",
-                "\\(P(A\\cap\\overline{B})=0{,}21\\)",
-                "\\(P(A\\cap\\overline{B})=0{,}3\\)"
+                "\\(0{,}4\\)",
+                "\\(1\\)",
+                "\\(0{,}21\\)",
+                "\\(0{,}3\\)"
             ],
             "fehler": [
                 "Inneres Feld zur Spaltensumme addiert",
@@ -68,8 +68,8 @@
                 "Bekanntes Feld unverändert übernommen"
             ],
             "vorlage": {
-                "frage": "In einer Vier-Felder-Tafel ist \\(P(A)=[[s]]\\) der Randwert der \\(A\\)-Spalte, im Feld \\(A\\cap B\\) steht \\([[e]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
-                "antworten": ["\\(P(A\\cap\\overline{B})=[[r]]\\)","\\(P(A\\cap\\overline{B})=[[f1]]\\)","\\(P(A\\cap\\overline{B})=[[f2]]\\)","\\(P(A\\cap\\overline{B})=[[f3]]\\)"]
+                "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&[[e]]&&\\\\\\overline{B}&?&&\\\\\\hline \\Sigma&[[s]]&&1\\end{array}\\]",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
             "varianten": [
@@ -82,7 +82,7 @@
             ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel stehen in der \\(\\overline{A}\\)-Spalte innen \\(0{,}15\\) und \\(0{,}25\\). Welche Spaltensumme fehlt?",
+            "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&&0{,}15&\\\\\\overline{B}&&0{,}25&\\\\\\hline \\Sigma&&?&1\\end{array}\\]",
             "antworten": [
                 "\\(0{,}4\\)",
                 "\\(0{,}1\\)",
@@ -95,7 +95,7 @@
                 "Gegenwahrscheinlichkeit der korrekten Spaltensumme angegeben"
             ],
             "vorlage": {
-                "frage": "In einer Vier-Felder-Tafel stehen in der \\(\\overline{A}\\)-Spalte innen \\([[a]]\\) und \\([[b]]\\). Welche Spaltensumme fehlt?",
+                "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&&[[a]]&\\\\\\overline{B}&&[[b]]&\\\\\\hline \\Sigma&&?&1\\end{array}\\]",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a+b", "f1": "b-a", "f2": "a*b", "f3": "1-a-b"},
@@ -109,7 +109,7 @@
             ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}45\\), \\(P(B)=0{,}35\\) und \\(P(A\\cap B)=0{,}2\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+            "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&0{,}2&&0{,}35\\\\\\overline{B}&?&&\\\\\\hline \\Sigma&0{,}45&&1\\end{array}\\]",
             "antworten": [
                 "\\(0{,}25\\)",
                 "\\(0{,}15\\)",
@@ -122,7 +122,7 @@
                 "Randwerte multipliziert, obwohl die Unabhängigkeit nicht gegeben ist"
             ],
             "vorlage": {
-                "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=[[a]]\\), \\(P(B)=[[b]]\\) und \\(P(A\\cap B)=[[e]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+                "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&[[e]]&&[[b]]\\\\\\overline{B}&?&&\\\\\\hline \\Sigma&[[a]]&&1\\end{array}\\]",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a-e", "f1": "b-e", "f2": "a+b+e", "f3": "a*(1-b)"},
@@ -136,12 +136,12 @@
             ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel ist \\(P(\\overline{A})=0{,}55\\) der Randwert der \\(\\overline{A}\\)-Spalte, im Feld \\(\\overline{A}\\cap B\\) steht \\(0{,}15\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap\\overline{B}\\)?",
+            "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&&0{,}15&\\\\\\overline{B}&&?&\\\\\\hline \\Sigma&&0{,}55&1\\end{array}\\]",
             "antworten": [
-                "\\(P(\\overline{A}\\cap\\overline{B})=0{,}4\\)",
-                "\\(P(\\overline{A}\\cap\\overline{B})=0{,}7\\)",
-                "\\(P(\\overline{A}\\cap\\overline{B})=0{,}0825\\)",
-                "\\(P(\\overline{A}\\cap\\overline{B})=0{,}15\\)"
+                "\\(0{,}4\\)",
+                "\\(0{,}7\\)",
+                "\\(0{,}0825\\)",
+                "\\(0{,}15\\)"
             ],
             "fehler": [
                 "Inneres Feld zur Spaltensumme addiert",
@@ -149,8 +149,8 @@
                 "Bekanntes inneres Feld übernommen"
             ],
             "vorlage": {
-                "frage": "In einer Vier-Felder-Tafel ist \\(P(\\overline{A})=[[s]]\\) der Randwert der \\(\\overline{A}\\)-Spalte, im Feld \\(\\overline{A}\\cap B\\) steht \\([[e]]\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap\\overline{B}\\)?",
-                "antworten": ["\\(P(\\overline{A}\\cap\\overline{B})=[[r]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f1]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f2]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f3]]\\)"]
+                "frage": "Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&&[[e]]&\\\\\\overline{B}&&?&\\\\\\hline \\Sigma&&[[s]]&1\\end{array}\\]",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
             "varianten": [
@@ -163,7 +163,7 @@
             ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \\(P(A)=0{,}5\\) und \\(P(B)=0{,}4\\). Welcher Wert gehört in das Feld \\(A\\cap B\\)?",
+            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&?&&0{,}4\\\\\\overline{B}&&&\\\\\\hline \\Sigma&0{,}5&&1\\end{array}\\]",
             "antworten": [
                 "\\(0{,}2\\)",
                 "\\(0{,}9\\)",
@@ -176,7 +176,7 @@
                 "Nur den kleineren Randwert übernommen"
             ],
             "vorlage": {
-                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \\(P(A)=[[a]]\\) und \\(P(B)=[[b]]\\). Welcher Wert gehört in das Feld \\(A\\cap B\\)?",
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&?&&[[b]]\\\\\\overline{B}&&&\\\\\\hline \\Sigma&[[a]]&&1\\end{array}\\]",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a-b", "f3": "b"},
@@ -190,7 +190,7 @@
             ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Es gilt \\(P(A)=0{,}4\\) und \\(P(\\overline{B})=0{,}3\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&&&\\\\\\overline{B}&?&&0{,}3\\\\\\hline \\Sigma&0{,}4&&1\\end{array}\\]",
             "antworten": [
                 "\\(0{,}12\\)",
                 "\\(0{,}7\\)",
@@ -203,7 +203,7 @@
                 "Nur den Randwert \\(P(\\overline{B})\\) übernommen"
             ],
             "vorlage": {
-                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Es gilt \\(P(A)=[[a]]\\) und \\(P(\\overline{B})=[[b]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&&&\\\\\\overline{B}&?&&[[b]]\\\\\\hline \\Sigma&[[a]]&&1\\end{array}\\]",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a-b", "f3": "b"},
@@ -217,12 +217,12 @@
             ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. In der Tafel gilt \\(P(A)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\). Welcher Randwert \\(P(B)\\) fehlt?",
+            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&0{,}2&&?\\\\\\overline{B}&&&\\\\\\hline \\Sigma&0{,}5&&1\\end{array}\\]",
             "antworten": [
-                "\\(P(B)=0{,}4\\)",
-                "\\(P(B)=0{,}1\\)",
-                "\\(P(B)=0{,}7\\)",
-                "\\(P(B)=0{,}2\\)"
+                "\\(0{,}4\\)",
+                "\\(0{,}1\\)",
+                "\\(0{,}7\\)",
+                "\\(0{,}2\\)"
             ],
             "fehler": [
                 "Randwert und Schnittwahrscheinlichkeit multipliziert",
@@ -230,8 +230,8 @@
                 "Schnittwahrscheinlichkeit unverändert als Randwert übernommen"
             ],
             "vorlage": {
-                "frage": "\\(A\\) und \\(B\\) sind unabhängig. In der Tafel gilt \\(P(A)=[[a]]\\) und \\(P(A\\cap B)=[[e]]\\). Welcher Randwert \\(P(B)\\) fehlt?",
-                "antworten": ["\\(P(B)=[[r]]\\)","\\(P(B)=[[f1]]\\)","\\(P(B)=[[f2]]\\)","\\(P(B)=[[f3]]\\)"]
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&[[e]]&&?\\\\\\overline{B}&&&\\\\\\hline \\Sigma&[[a]]&&1\\end{array}\\]",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "e/a", "f1": "a*e", "f2": "a+e", "f3": "e"},
             "varianten": [
@@ -244,7 +244,7 @@
             ]
         },
         {
-            "frage": "Welche Gleichung liefert bei unabhängigen Ereignissen direkt das erste innere Feld einer Vier-Felder-Tafel?",
+            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Mit welcher Gleichung berechnest du das Feld mit dem Fragezeichen direkt?\\[\\begin{array}{c|cc|c}&A&\\overline{A}&\\Sigma\\\\\\hline B&?&&P(B)\\\\\\overline{B}&&&\\\\\\hline \\Sigma&P(A)&&1\\end{array}\\]",
             "antworten": [
                 "\\(P(A\\cap B)=P(A)\\cdot P(B)\\)",
                 "\\(P(A\\cap B)=P(A)+P(B)\\)",

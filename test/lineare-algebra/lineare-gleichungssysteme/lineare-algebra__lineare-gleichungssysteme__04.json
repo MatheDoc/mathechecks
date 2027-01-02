@@ -1,14 +1,14 @@
 {
     "fragen": [
         {
-            "frage": "Eine Koeffizientenmatrix \\(A\\) in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist ihr Rang \\(\\operatorname{rg}(A)\\)?",
+            "frage": "Wie groß ist der Rang der Matrix \\(A\\)?\\[A=\\begin{pmatrix}1&2&3\\\\0&4&1\\\\0&0&0\\end{pmatrix}\\]",
             "antworten": ["\\(2\\)", "\\(1\\)", "\\(3\\)", "\\(0\\)"],
             "fehler": ["Nullzeilen statt Nicht-Nullzeilen gezählt", "Alle Zeilen gezählt", "Nicht-Nullzeilen übersehen"]
         },
         {
-            "frage": "In der Stufenform der erweiterten Matrix \\((A\\mid y)\\) tritt die Zeile \\((0\\;0\\mid1)\\) auf. Wie wirkt sie auf die Ränge?",
-            "antworten": ["Sie erhöht \\(\\operatorname{rg}(A\\mid y)\\), aber nicht \\(\\operatorname{rg}(A)\\).", "Sie erhöht beide Ränge.", "Sie erhöht nur \\(\\operatorname{rg}(A)\\).", "Sie verändert keinen Rang."],
-            "fehler": ["Rechte Seite der Widerspruchszeile in \\(A\\) mitgezählt", "Spalte hinter dem Strich nicht berücksichtigt", "Nicht-Nullzeile der erweiterten Matrix übersehen"]
+            "frage": "Bestimme \\(\\operatorname{rg}(A)\\) und \\(\\operatorname{rg}(A\\mid y)\\).\\[(A\\mid y)=\\left(\\begin{array}{ccc|c}1&2&1&3\\\\0&1&4&2\\\\0&0&0&1\\end{array}\\right)\\]",
+            "antworten": ["\\(\\operatorname{rg}(A)=2\\) und \\(\\operatorname{rg}(A\\mid y)=3\\)", "\\(\\operatorname{rg}(A)=3\\) und \\(\\operatorname{rg}(A\\mid y)=3\\)", "\\(\\operatorname{rg}(A)=2\\) und \\(\\operatorname{rg}(A\\mid y)=2\\)", "\\(\\operatorname{rg}(A)=3\\) und \\(\\operatorname{rg}(A\\mid y)=2\\)"],
+            "fehler": ["Widerspruchszeile auch bei der Koeffizientenmatrix mitgezählt", "Widerspruchszeile bei der erweiterten Matrix übersehen", "Ränge vertauscht"]
         },
         {
             "frage": "Die Koeffizientenmatrix \\(A\\) eines LGS hat vier Spalten. Wie groß ist die Anzahl der Unbekannten \\(n\\)?",

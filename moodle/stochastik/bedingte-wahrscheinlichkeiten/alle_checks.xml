@@ -1625,7 +1625,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel stehen in der \(A\)-Spalte innen \(0{,}12\) und \(0{,}28\). Welche Spaltensumme fehlt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}12&&\\\overline{B}&0{,}28&&\\\hline \Sigma&?&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1678,7 +1678,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel ist \(P(B)=0{,}4\) der Randwert der \(B\)-Zeile, im Feld \(A\cap B\) steht \(0{,}15\). Welcher Wert steht im Feld \(\overline{A}\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}15&?&0{,}4\\\overline{B}&&&\\\hline \Sigma&&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1702,25 +1702,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}55\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}55\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}06\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}06\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}15\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1731,7 +1731,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel ist \(P(A)=0{,}7\) der Randwert der \(A\)-Spalte, im Feld \(A\cap B\) steht \(0{,}3\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}3&&\\\overline{B}&?&&\\\hline \Sigma&0{,}7&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1755,25 +1755,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap\overline{B})=1\)</p>]]></text>
+      <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}21\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}21\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1784,7 +1784,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel stehen in der \(\overline{A}\)-Spalte innen \(0{,}15\) und \(0{,}25\). Welche Spaltensumme fehlt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&&0{,}15&\\\overline{B}&&0{,}25&\\\hline \Sigma&&?&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}45\), \(P(B)=0{,}35\) und \(P(A\cap B)=0{,}2\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}2&&0{,}35\\\overline{B}&?&&\\\hline \Sigma&0{,}45&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel ist \(P(\overline{A})=0{,}55\) der Randwert der \(\overline{A}\)-Spalte, im Feld \(\overline{A}\cap B\) steht \(0{,}15\). Welcher Wert steht im Feld \(\overline{A}\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&&0{,}15&\\\overline{B}&&?&\\\hline \Sigma&&0{,}55&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1914,25 +1914,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}0825\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}0825\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}15\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1943,7 +1943,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \(P(A)=0{,}5\) und \(P(B)=0{,}4\). Welcher Wert gehört in das Feld \(A\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&?&&0{,}4\\\overline{B}&&&\\\hline \Sigma&0{,}5&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Es gilt \(P(A)=0{,}4\) und \(P(\overline{B})=0{,}3\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&&&\\\overline{B}&?&&0{,}3\\\hline \Sigma&0{,}4&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. In der Tafel gilt \(P(A)=0{,}5\) und \(P(A\cap B)=0{,}2\). Welcher Randwert \(P(B)\) fehlt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Welcher Wert gehört in das Feld mit dem Fragezeichen?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}2&&?\\\overline{B}&&&\\\hline \Sigma&0{,}5&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2073,25 +2073,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -2102,7 +2102,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung liefert bei unabhängigen Ereignissen direkt das erste innere Feld einer Vier-Felder-Tafel?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Mit welcher Gleichung berechnest du das Feld mit dem Fragezeichen direkt?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&?&&P(B)\\\overline{B}&&&\\\hline \Sigma&P(A)&&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2160,7 +2160,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht im inneren Feld der \(A\)-Spalte und \(B\)-Zeile der Wert \(0{,}08\). Welche Wahrscheinlichkeit beschreibt er?</p>]]></text>
+      <text><![CDATA[<p>Welche Wahrscheinlichkeit gibt der Wert \(0{,}08\) in dieser Vier-Felder-Tafel an?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}08&0{,}12&0{,}2\\\overline{B}&0{,}52&0{,}28&0{,}8\\\hline \Sigma&0{,}6&0{,}4&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2213,7 +2213,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht am Rand der \(A\)-Spalte der Wert \(0{,}6\). Was bedeutet er?</p>]]></text>
+      <text><![CDATA[<p>Welche Wahrscheinlichkeit gibt der Wert \(0{,}6\) in dieser Vier-Felder-Tafel an?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}25&0{,}05&0{,}3\\\overline{B}&0{,}35&0{,}35&0{,}7\\\hline \Sigma&0{,}6&0{,}4&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2266,7 +2266,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel enthalten die inneren Felder für \(A\cap B\), \(A\cap\overline{B}\) und \(\overline{A}\cap B\) die Werte \(0{,}08\), \(0{,}52\) und \(0{,}12\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist \(P(A\cup B)\)?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}08&0{,}12&0{,}2\\\overline{B}&0{,}52&0{,}28&0{,}8\\\hline \Sigma&0{,}6&0{,}4&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel enthalten die Felder \(A\cap\overline{B}\) und \(\overline{A}\cap B\) die Werte \(0{,}3\) und \(0{,}2\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \(A\) und \(B\) eintritt?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist die Wahrscheinlichkeit, dass genau eines der Ereignisse \(A\) und \(B\) eintritt?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}1&0{,}2&0{,}3\\\overline{B}&0{,}3&0{,}4&0{,}7\\\hline \Sigma&0{,}4&0{,}6&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}12\) und den Randwert \(P(A)=0{,}4\). Wie groß ist \(P_A(B)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist \(P_A(B)\)?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}12&0{,}38&0{,}5\\\overline{B}&0{,}28&0{,}22&0{,}5\\\hline \Sigma&0{,}4&0{,}6&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}15\), \(P(A)=0{,}6\) und \(P(B)=0{,}3\). Wie groß ist \(P_B(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist \(P_B(A)\)?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}15&0{,}15&0{,}3\\\overline{B}&0{,}45&0{,}25&0{,}7\\\hline \Sigma&0{,}6&0{,}4&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}6\), \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}08\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
+      <text><![CDATA[<p>Sind \(A\) und \(B\) unabhängig? Begründe.\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}08&0{,}12&0{,}2\\\overline{B}&0{,}52&0{,}28&0{,}8\\\hline \Sigma&0{,}6&0{,}4&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap\overline{B})=0{,}3\) und \(P(A)=0{,}5\). Welche bedingte Wahrscheinlichkeit folgt?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist \(P_A(\overline{B})\)?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}2&0{,}15&0{,}35\\\overline{B}&0{,}3&0{,}35&0{,}65\\\hline \Sigma&0{,}5&0{,}5&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2555,25 +2555,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}15\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}8\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -2584,7 +2584,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}4\), \(P(B)=0{,}5\) und \(P(A\cap B)=0{,}2\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
+      <text><![CDATA[<p>Sind \(A\) und \(B\) unabhängig? Begründe.\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}2&0{,}3&0{,}5\\\overline{B}&0{,}2&0{,}3&0{,}5\\\hline \Sigma&0{,}4&0{,}6&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(\overline{A}\cap B)=0{,}18\) und \(P(\overline{A})=0{,}6\). Wie groß ist \(P_{\overline{A}}(B)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist \(P_{\overline{A}}(B)\)?\[\begin{array}{c|cc|c}&A&\overline{A}&\Sigma\\\hline B&0{,}27&0{,}18&0{,}45\\\overline{B}&0{,}13&0{,}42&0{,}55\\\hline \Sigma&0{,}4&0{,}6&1\end{array}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

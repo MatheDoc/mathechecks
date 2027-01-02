@@ -497,7 +497,7 @@
       <text>lineare-algebra__matrizenrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(\vec{z}\) ist ein Zeilenvektor mit 3 Einträgen, \(A\) eine \(3\times2\)-Matrix und \(\vec{s}\) ein Spaltenvektor mit 2 Einträgen. Was ist \(\vec{z}\cdot A\cdot\vec{s}\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Dimension hat dieses Produkt?\[\begin{pmatrix}2&0&1\end{pmatrix}\cdot\begin{pmatrix}1&3\\0&2\\4&1\end{pmatrix}\cdot\begin{pmatrix}1\\2\end{pmatrix}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Eine Zahl (\(1\times1\))</p>]]></text>
+      <text><![CDATA[<p>\(1\times1\), also eine Zahl</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine \(3\times2\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>\(3\times2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Zeilenvektor mit 2 Einträgen</p>]]></text>
+      <text><![CDATA[<p>\(1\times2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nicht definiert</p>]]></text>
+      <text><![CDATA[<p>keine, das Produkt ist nicht definiert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>

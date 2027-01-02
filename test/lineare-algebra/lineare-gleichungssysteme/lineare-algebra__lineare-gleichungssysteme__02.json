@@ -2,27 +2,27 @@
     "fragen": [
         {
             "frage": "Wie lautet die Zeile der erweiterten Koeffizientenmatrix zur Gleichung \\(x_1+2x_2-x_3=4\\)?",
-            "antworten": ["\\((1\\;2\\;-1\\mid4)\\)", "\\((1\\;2\\;1\\mid4)\\)", "\\((1\\;-2\\;-1\\mid4)\\)", "\\((1\\;2\\;-1\\mid0)\\)"],
+            "antworten": ["\\(\\left(\\begin{array}{ccc|c}1&2&-1&4\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}1&2&1&4\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}1&-2&-1&4\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}1&2&-1&0\\end{array}\\right)\\)"],
             "fehler": ["Vorzeichen von \\(x_3\\) verloren", "Vorzeichen von \\(x_2\\) geändert", "Rechte Seite nicht übernommen"]
         },
         {
-            "frage": "Darf man beim Gauß-Algorithmus die Zeile \\(II\\) durch \\(II-2I\\) ersetzen? Begründe.",
-            "antworten": ["Ja, die Lösungsmenge ändert sich dadurch nicht.","Nein, man darf Zeilen nur vertauschen.","Nein, \\(II\\) und \\(I\\) haben verschiedene Lösungen.","Ja, man darf jede Zeile beliebig ändern."],
+            "frage": "Darf man beim Gauß-Algorithmus die Zeile \\(\\mathrm{II}\\) durch \\(\\mathrm{II}-2\\cdot\\mathrm{I}\\) ersetzen? Begründe.",
+            "antworten": ["Ja, die Lösungsmenge ändert sich dadurch nicht.", "Nein, man darf Zeilen nur vertauschen.", "Nein, \\(\\mathrm{II}\\) und \\(\\mathrm{I}\\) haben verschiedene Lösungen.", "Ja, man darf jede Zeile beliebig ändern."],
             "fehler": ["Zulässige Umformungen auf das Vertauschen beschränkt","Einzelne Gleichungen statt des ganzen LGS betrachtet","Nicht beachtet, dass die Lösungsmenge erhalten bleiben muss"]
         },
         {
-            "frage": "Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \\(I=(1\\;1\\;0\\mid3)\\) und \\(II=(2\\;3\\;1\\mid8)\\). Was ergibt \\(II-2I\\)?",
-            "antworten": ["\\((0\\;1\\;1\\mid2)\\)", "\\((0\\;2\\;1\\mid5)\\)", "\\((1\\;2\\;1\\mid5)\\)", "\\((0\\;1\\;1\\mid5)\\)"],
+            "frage": "Im ersten Schritt des Gauß-Algorithmus rechnest du \\(\\mathrm{II}-2\\cdot\\mathrm{I}\\):\\[\\left(\\begin{array}{ccc|c}1&1&0&3\\\\2&3&1&8\\\\1&2&3&9\\end{array}\\right)\\]Wie lautet danach die zweite Zeile?",
+            "antworten": ["\\(\\left(\\begin{array}{ccc|c}0&1&1&2\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}0&2&1&5\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}1&2&1&5\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}0&1&1&5\\end{array}\\right)\\)"],
             "fehler": ["Faktor 2 nur auf den ersten Eintrag angewendet", "Zeile I nur einmal subtrahiert", "Rechte Seite nur einmal vermindert"]
         },
         {
-            "frage": "Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Diagonaleintrag bereits null. Welcher Eintrag wird als Nächstes eliminiert?",
-            "antworten": ["Der Eintrag in Zeile III, Spalte 2", "Der erste Diagonaleintrag", "Der Eintrag in Zeile I, Spalte 3", "Die rechte Seite von Zeile III"],
-            "fehler": ["Diagonaleintrag muss erhalten bleiben", "Eintrag liegt oberhalb statt unterhalb der Diagonalen", "Rechte Seiten werden nicht separat eliminiert"]
+            "frage": "Beim Gauß-Algorithmus hast du diesen Stand erreicht:\\[\\left(\\begin{array}{ccc|c}1&2&-1&4\\\\0&1&3&5\\\\0&2&1&0\\end{array}\\right)\\]Welche Zeilenumformung führt jetzt auf die Dreiecksform?",
+            "antworten": ["\\(\\mathrm{III}-2\\cdot\\mathrm{II}\\)", "\\(\\mathrm{III}-2\\cdot\\mathrm{I}\\)", "\\(\\mathrm{II}-2\\cdot\\mathrm{III}\\)", "\\(\\mathrm{III}+2\\cdot\\mathrm{II}\\)"],
+            "fehler": ["Falsche Zeile benutzt, vorne verschwindet die Null", "Falsche Zeile verändert: \\(\\mathrm{II}\\) statt \\(\\mathrm{III}\\)", "Vorzeichen des Vielfachen falsch gewählt"]
         },
         {
-            "frage": "Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \\(II=(0\\;1\\;2\\mid5)\\) und \\(III=(0\\;3\\;7\\mid16)\\). Was ergibt \\(III-3II\\)?",
-            "antworten": ["\\((0\\;0\\;1\\mid1)\\)", "\\((0\\;0\\;5\\mid11)\\)", "\\((0\\;2\\;5\\mid11)\\)", "\\((0\\;0\\;1\\mid16)\\)"],
+            "frage": "Im letzten Schritt des Gauß-Algorithmus rechnest du \\(\\mathrm{III}-3\\cdot\\mathrm{II}\\):\\[\\left(\\begin{array}{ccc|c}1&2&1&8\\\\0&1&2&5\\\\0&3&7&16\\end{array}\\right)\\]Wie lautet danach die dritte Zeile?",
+            "antworten": ["\\(\\left(\\begin{array}{ccc|c}0&0&1&1\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}0&0&5&11\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}0&2&5&11\\end{array}\\right)\\)", "\\(\\left(\\begin{array}{ccc|c}0&0&1&16\\end{array}\\right)\\)"],
             "fehler": ["Faktor 3 nur auf den zweiten Eintrag angewendet", "Zeile II nur einmal subtrahiert", "Rechte Seite nicht mit umgeformt"]
         },
         {
@@ -89,8 +89,8 @@
             ]
         },
         {
-            "frage": "Beim Gauß-Algorithmus ist der erste Eintrag der ersten Matrixzeile 0, darunter steht eine 1. Was ist ein sinnvoller erster Schritt?",
-            "antworten": ["Die beiden Zeilen vertauschen", "Die erste Zeile mit 0 multiplizieren", "Die erste Spalte streichen", "Zur letzten Zeile springen"],
+            "frage": "Dieses LGS soll mit dem Gauß-Algorithmus gelöst werden:\\[\\left(\\begin{array}{ccc|c}0&1&2&3\\\\1&1&1&2\\\\2&1&3&5\\end{array}\\right)\\]Was ist ein sinnvoller erster Schritt?",
+            "antworten": ["Die Zeilen \\(\\mathrm{I}\\) und \\(\\mathrm{II}\\) vertauschen", "Die erste Zeile mit 0 multiplizieren", "Die erste Spalte streichen", "Zur letzten Zeile springen"],
             "fehler": ["Erzeugt eine Nullzeile", "Verändert das LGS unzulässig", "Oben links bleibt eine 0 stehen"]
         }
     ]

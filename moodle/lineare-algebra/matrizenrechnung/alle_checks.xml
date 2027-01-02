@@ -1567,7 +1567,7 @@
       <text>lineare-algebra__matrizenrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(\vec{z}\) ist ein Zeilenvektor mit 3 Einträgen, \(A\) eine \(3\times2\)-Matrix und \(\vec{s}\) ein Spaltenvektor mit 2 Einträgen. Was ist \(\vec{z}\cdot A\cdot\vec{s}\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Dimension hat dieses Produkt?\[\begin{pmatrix}2&0&1\end{pmatrix}\cdot\begin{pmatrix}1&3\\0&2\\4&1\end{pmatrix}\cdot\begin{pmatrix}1\\2\end{pmatrix}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1591,25 +1591,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Eine Zahl (\(1\times1\))</p>]]></text>
+      <text><![CDATA[<p>\(1\times1\), also eine Zahl</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine \(3\times2\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>\(3\times2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Zeilenvektor mit 2 Einträgen</p>]]></text>
+      <text><![CDATA[<p>\(1\times2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nicht definiert</p>]]></text>
+      <text><![CDATA[<p>keine, das Produkt ist nicht definiert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1731,7 +1731,7 @@
       <text>lineare-algebra__matrizenrechnung__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gauß-Jordan-Ansatz \((A\mid E_2)\) mit \(A=\begin{pmatrix}1&2\\2&3\end{pmatrix}\): Welcher linke Teil der zweiten Zeile entsteht aus \(\mathrm{II}-2\cdot\mathrm{I}\)?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Algorithmus rechnest du im ersten Schritt \(\mathrm{II}-2\cdot\mathrm{I}\):\[(A\mid E_2)=\left(\begin{array}{cc|cc}1&3&1&0\\2&5&0&1\end{array}\right)\]Wie lautet danach die zweite Zeile?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1755,25 +1755,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}0&-1\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{cc|cc}0&-1&-2&1\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}0&1\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{cc|cc}0&-1&0&1\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}1&1\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{cc|cc}0&1&2&-1\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}2&-1\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{cc|cc}0&-1&2&1\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1784,7 +1784,7 @@
       <text>lineare-algebra__matrizenrechnung__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Verfahren mit \((A\mid E_2)\) beginnt die zweite Zeile links mit \(\begin{pmatrix}0&-1\end{pmatrix}\). Welche Umformung macht daraus \(\begin{pmatrix}0&1\end{pmatrix}\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Zeilenumformung macht aus\[\left(\begin{array}{cc|cc}1&4&1&0\\0&-1&-3&1\end{array}\right)\]die Matrix\[\left(\begin{array}{cc|cc}1&4&1&0\\0&1&3&-1\end{array}\right)?\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>lineare-algebra__matrizenrechnung__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Verfahren mit \((A\mid E_2)\) steht links \(\begin{pmatrix}1&2\\0&1\end{pmatrix}\). Welche Umformung macht den Eintrag über dem zweiten Diagonaleintrag zu null?</p>]]></text>
+      <text><![CDATA[<p>Welche Zeilenumformung macht aus\[\left(\begin{array}{cc|cc}1&2&1&0\\0&1&-3&1\end{array}\right)\]die Matrix\[\left(\begin{array}{cc|cc}1&0&7&-2\\0&1&-3&1\end{array}\right)?\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>lineare-algebra__matrizenrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Umformen von \((A\mid E_2)\) entsteht links eine Nullzeile. Ist \(A\) invertierbar? Begründe.</p>]]></text>
+      <text><![CDATA[<p>Aus \((A\mid E_2)\) entsteht durch Zeilenumformungen\[\left(\begin{array}{cc|cc}1&2&1&0\\0&0&-3&1\end{array}\right).\]Ist \(A\) invertierbar? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2266,7 +2266,7 @@
       <text>lineare-algebra__matrizenrechnung__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) steht links \(\begin{pmatrix}1&0&2\\0&1&3\\0&0&1\end{pmatrix}\). Welche Umformung macht die \(2\) oben rechts zu null?</p>]]></text>
+      <text><![CDATA[<p>Welche Zeilenumformung macht aus\[\left(\begin{array}{ccc|ccc}1&0&2&1&0&0\\0&1&3&0&1&0\\0&0&1&-1&0&1\end{array}\right)\]die Matrix\[\left(\begin{array}{ccc|ccc}1&0&0&3&0&-2\\0&1&3&0&1&0\\0&0&1&-1&0&1\end{array}\right)?\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>lineare-algebra__matrizenrechnung__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) lauten die ersten Einträge der Zeilen \(\mathrm{I},\mathrm{II},\mathrm{III}\) links \(1,1,3\). Welche Umformung macht den ersten Eintrag in \(\mathrm{III}\) zu null?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Algorithmus hast du diesen Stand erreicht:\[\left(\begin{array}{ccc|ccc}1&2&0&1&0&0\\0&1&1&-1&1&0\\3&1&0&0&0&1\end{array}\right)\]Mit welcher Zeilenumformung erzeugst du aus der \(3\) eine Null?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>lineare-algebra__matrizenrechnung__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine 3×3-Matrix wird durch Vorwärtselimination in obere Dreiecksform gebracht. Welches Nullmuster ist das Ziel?</p>]]></text>
+      <text><![CDATA[<p>Wie sieht eine \(3\times3\)-Matrix in oberer Dreiecksform aus? Schreibe \(*\) für beliebige Einträge.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>lineare-algebra__matrizenrechnung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) ist der dritte Diagonaleintrag links \(-1\). Welche Umformung macht ihn zu \(1\)?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Algorithmus hast du diesen Stand erreicht:\[\left(\begin{array}{ccc|ccc}1&0&0&3&-1&0\\0&1&0&-2&1&0\\0&0&-1&-1&1&-1\end{array}\right)\]Welcher Schritt fehlt noch, damit rechts \(A^{-1}\) steht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2801,7 +2801,7 @@
       <text>lineare-algebra__matrizenrechnung__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie wird \(A\cdot X+C=B\) zuerst nach dem Produkt mit \(X\) umgestellt?</p>]]></text>
+      <text><![CDATA[<p>Löse \(A\cdot (B+X)=C\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2825,25 +2825,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cdot X=B-C\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot C-B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot X=B+C\)</p>]]></text>
+      <text><![CDATA[<p>\(X=C\cdot A^{-1}-B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot X=C-B\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot (C-B)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot X=B\cdot C\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot C+B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -3119,7 +3119,7 @@
       <text>lineare-algebra__matrizenrechnung__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lässt sich \(A\cdot X+X=B\) durch Ausklammern umschreiben?</p>]]></text>
+      <text><![CDATA[<p>Klammere in \(A\cdot X+X\) die Matrix \(X\) aus.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3143,25 +3143,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((A+E)\cdot X=B\)</p>]]></text>
+      <text><![CDATA[<p>\((A+E)\cdot X\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((A+1)\cdot X=B\)</p>]]></text>
+      <text><![CDATA[<p>\((A+1)\cdot X\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X\cdot (A+E)=B\)</p>]]></text>
+      <text><![CDATA[<p>\(X\cdot (A+E)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot X^2=B\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot X^2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>

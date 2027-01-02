@@ -20,7 +20,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Koeffizientenmatrix \(A\) in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist ihr Rang \(\operatorname{rg}(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist der Rang der Matrix \(A\)?\[A=\begin{pmatrix}1&2&3\\0&4&1\\0&0&0\end{pmatrix}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der Stufenform der erweiterten Matrix \((A\mid y)\) tritt die Zeile \((0\;0\mid1)\) auf. Wie wirkt sie auf die Ränge?</p>]]></text>
+      <text><![CDATA[<p>Bestimme \(\operatorname{rg}(A)\) und \(\operatorname{rg}(A\mid y)\).\[(A\mid y)=\left(\begin{array}{ccc|c}1&2&1&3\\0&1&4&2\\0&0&0&1\end{array}\right)\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,25 +97,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie erhöht \(\operatorname{rg}(A\mid y)\), aber nicht \(\operatorname{rg}(A)\).</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=2\) und \(\operatorname{rg}(A\mid y)=3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie erhöht beide Ränge.</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=3\) und \(\operatorname{rg}(A\mid y)=3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie erhöht nur \(\operatorname{rg}(A)\).</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=2\) und \(\operatorname{rg}(A\mid y)=2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie verändert keinen Rang.</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=3\) und \(\operatorname{rg}(A\mid y)=2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>

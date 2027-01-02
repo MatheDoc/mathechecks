@@ -6,8 +6,8 @@
             "fehler": ["Identität mit Widerspruch verwechselt", "Nullzeile als Wert einer Unbekannten gedeutet", "Eindeutigkeit folgt nicht aus einer Nullzeile"]
         },
         {
-            "frage": "Die Stufenform eines LGS mit drei Unbekannten endet mit einer Nullzeile, ein Widerspruch tritt nicht auf. Welche Festlegung ist möglich?",
-            "antworten": ["\\(x_3=t\\)", "\\(x_3=0\\) zwingend", "\\(x_1=x_2=x_3\\)", "\\(t=0\\) zwingend"],
+            "frage": "Ein LGS hat nach dem Gauß-Algorithmus die Form\\[\\left(\\begin{array}{ccc|c}1&2&1&6\\\\0&1&1&1\\\\0&0&0&0\\end{array}\\right).\\]Mit welchem Ansatz gibst du alle Lösungen an?",
+            "antworten": ["\\(x_3=t\\)", "\\(x_3=0\\)", "\\(x_1=x_2=x_3\\)", "\\(t=0\\)"],
             "fehler": ["Freie Unbekannte unnötig festgelegt", "Gleichheit der Unbekannten folgt nicht", "Parameter darf beliebige Werte annehmen"]
         },
         {
@@ -75,7 +75,7 @@
             ]
         },
         {
-            "frage": "Ein LGS hat drei Unbekannte. Nach dem Gauß-Algorithmus bleiben zwei Gleichungen ohne Widerspruch übrig. Wie viele freie Parameter werden benötigt?",
+            "frage": "Ein LGS hat nach dem Gauß-Algorithmus die Form\\[\\left(\\begin{array}{ccc|c}1&0&2&3\\\\0&1&-1&2\\\\0&0&0&0\\end{array}\\right).\\]Wie viele freie Parameter brauchst du, um alle Lösungen anzugeben?",
             "antworten": ["Einer", "Keiner", "Zwei", "Drei"],
             "fehler": ["Eindeutigkeit angenommen", "Anzahl der Gleichungen statt der freien Unbekannten gezählt", "Alle Unbekannten als frei behandelt"]
         },

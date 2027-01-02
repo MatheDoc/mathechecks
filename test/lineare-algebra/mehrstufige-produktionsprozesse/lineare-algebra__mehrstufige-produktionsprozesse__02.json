@@ -67,11 +67,11 @@
             ]
         },
         {
-            "frage": "Die erste Zeile der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) ist \\(\\begin{pmatrix}2&1\\end{pmatrix}\\), die zweite Spalte der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\) ist \\(\\begin{pmatrix}3\\\\4\\end{pmatrix}\\). Wie groß ist der Eintrag \\((RE)_{1,2}\\) der Rohstoff-Endprodukt-Matrix \\(RE\\)?",
+            "frage": "Gegeben sind die Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) und die Zwischenprodukt-Endprodukt-Matrix \\(ZE\\):\\[RZ=\\begin{pmatrix}2&1\\\\0&6\\end{pmatrix}\\]\\[ZE=\\begin{pmatrix}7&3\\\\0&4\\end{pmatrix}\\]Berechne den Eintrag \\((RE)_{1,2}\\) der Rohstoff-Endprodukt-Matrix \\(RE\\).",
             "antworten": ["\\(10\\)", "\\(7\\)", "\\(11\\)", "\\(24\\)"],
             "fehler": ["Nur die Einträge der Spalte addiert", "Über Kreuz multipliziert", "Alle vier Zahlen miteinander multipliziert"],
             "vorlage": {
-                "frage": "Die erste Zeile der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) ist \\(\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\), die zweite Spalte der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\) ist \\(\\begin{pmatrix}[[c]]\\\\[[d]]\\end{pmatrix}\\). Wie groß ist der Eintrag \\((RE)_{1,2}\\) der Rohstoff-Endprodukt-Matrix \\(RE\\)?",
+                "frage": "Gegeben sind die Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) und die Zwischenprodukt-Endprodukt-Matrix \\(ZE\\):\\[RZ=\\begin{pmatrix}[[a]]&[[b]]\\\\0&6\\end{pmatrix}\\]\\[ZE=\\begin{pmatrix}7&[[c]]\\\\0&[[d]]\\end{pmatrix}\\]Berechne den Eintrag \\((RE)_{1,2}\\) der Rohstoff-Endprodukt-Matrix \\(RE\\).",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a*c+b*d", "f1": "c+d", "f2": "a*d+b*c", "f3": "a*b*c*d"},

@@ -324,5 +324,5 @@ $P_B(A)=1$ bedeutet: Immer wenn $B$ eintritt, tritt auch $A$ ein. Umgekehrt gilt
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="2,3,5,6,7" data-titel="Abschlusscheck"></div>
+<div data-ab-test="2,3,5,7,6" data-titel="Abschlusscheck"></div>
 </section>

@@ -285,7 +285,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der Rohstoff-Zwischenprodukt-Matrix \(RZ\) gilt \((RZ)_{2,3}=4\). Was bedeutet dieser Eintrag?</p>]]></text>
+      <text><![CDATA[<p>Was bedeutet der Eintrag \(4\) in der Rohstoff-Zwischenprodukt-Matrix \(RZ\)?\[RZ=\begin{pmatrix}1&0&2\\3&1&4\end{pmatrix}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der Zwischenprodukt-Endprodukt-Matrix \(ZE\) gilt \((ZE)_{1,2}=3\). Was bedeutet dieser Eintrag?</p>]]></text>
+      <text><![CDATA[<p>Was bedeutet der Eintrag \(3\) in der Zwischenprodukt-Endprodukt-Matrix \(ZE\)?\[ZE=\begin{pmatrix}1&3\\2&0\end{pmatrix}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information enthält die 2. Zeile der Rohstoff-Zwischenprodukt-Matrix \(RZ\)?</p>]]></text>
+      <text><![CDATA[<p>Was gibt die zweite Zeile der Rohstoff-Zwischenprodukt-Matrix \(RZ\) an?\[RZ=\begin{pmatrix}2&1\\3&5\\0&4\end{pmatrix}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information enthält die 3. Spalte der Zwischenprodukt-Endprodukt-Matrix \(ZE\)?</p>]]></text>
+      <text><![CDATA[<p>Was gibt die dritte Spalte der Zwischenprodukt-Endprodukt-Matrix \(ZE\) an?\[ZE=\begin{pmatrix}0&2&1\\3&1&5\end{pmatrix}\]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -873,7 +873,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die erste Zeile der Rohstoff-Zwischenprodukt-Matrix \(RZ\) ist \(\begin{pmatrix}2&1\end{pmatrix}\), die zweite Spalte der Zwischenprodukt-Endprodukt-Matrix \(ZE\) ist \(\begin{pmatrix}3\\4\end{pmatrix}\). Wie groß ist der Eintrag \((RE)_{1,2}\) der Rohstoff-Endprodukt-Matrix \(RE\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind die Rohstoff-Zwischenprodukt-Matrix \(RZ\) und die Zwischenprodukt-Endprodukt-Matrix \(ZE\):\[RZ=\begin{pmatrix}2&1\\0&6\end{pmatrix}\]\[ZE=\begin{pmatrix}7&3\\0&4\end{pmatrix}\]Berechne den Eintrag \((RE)_{1,2}\) der Rohstoff-Endprodukt-Matrix \(RE\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

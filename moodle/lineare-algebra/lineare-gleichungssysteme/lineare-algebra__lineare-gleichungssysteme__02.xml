@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((1\;2\;-1\mid4)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}1&2&-1&4\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((1\;2\;1\mid4)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}1&2&1&4\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((1\;-2\;-1\mid4)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}1&-2&-1&4\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((1\;2\;-1\mid0)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}1&2&-1&0\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Darf man beim Gauß-Algorithmus die Zeile \(II\) durch \(II-2I\) ersetzen? Begründe.</p>]]></text>
+      <text><![CDATA[<p>Darf man beim Gauß-Algorithmus die Zeile \(\mathrm{II}\) durch \(\mathrm{II}-2\cdot\mathrm{I}\) ersetzen? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -109,7 +109,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nein, \(II\) und \(I\) haben verschiedene Lösungen.</p>]]></text>
+      <text><![CDATA[<p>Nein, \(\mathrm{II}\) und \(\mathrm{I}\) haben verschiedene Lösungen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \(I=(1\;1\;0\mid3)\) und \(II=(2\;3\;1\mid8)\). Was ergibt \(II-2I\)?</p>]]></text>
+      <text><![CDATA[<p>Im ersten Schritt des Gauß-Algorithmus rechnest du \(\mathrm{II}-2\cdot\mathrm{I}\):\[\left(\begin{array}{ccc|c}1&1&0&3\\2&3&1&8\\1&2&3&9\end{array}\right)\]Wie lautet danach die zweite Zeile?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,25 +150,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((0\;1\;1\mid2)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}0&1&1&2\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;2\;1\mid5)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}0&2&1&5\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((1\;2\;1\mid5)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}1&2&1&5\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;1\;1\mid5)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}0&1&1&5\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Diagonaleintrag bereits null. Welcher Eintrag wird als Nächstes eliminiert?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Algorithmus hast du diesen Stand erreicht:\[\left(\begin{array}{ccc|c}1&2&-1&4\\0&1&3&5\\0&2&1&0\end{array}\right)\]Welche Zeilenumformung führt jetzt auf die Dreiecksform?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Eintrag in Zeile III, Spalte 2</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{III}-2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der erste Diagonaleintrag</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{III}-2\cdot\mathrm{I}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Eintrag in Zeile I, Spalte 3</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{II}-2\cdot\mathrm{III}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die rechte Seite von Zeile III</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{III}+2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \(II=(0\;1\;2\mid5)\) und \(III=(0\;3\;7\mid16)\). Was ergibt \(III-3II\)?</p>]]></text>
+      <text><![CDATA[<p>Im letzten Schritt des Gauß-Algorithmus rechnest du \(\mathrm{III}-3\cdot\mathrm{II}\):\[\left(\begin{array}{ccc|c}1&2&1&8\\0&1&2&5\\0&3&7&16\end{array}\right)\]Wie lautet danach die dritte Zeile?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((0\;0\;1\mid1)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}0&0&1&1\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;0\;5\mid11)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}0&0&5&11\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;2\;5\mid11)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}0&2&5&11\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;0\;1\mid16)\)</p>]]></text>
+      <text><![CDATA[<p>\(\left(\begin{array}{ccc|c}0&0&1&16\end{array}\right)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Algorithmus ist der erste Eintrag der ersten Matrixzeile 0, darunter steht eine 1. Was ist ein sinnvoller erster Schritt?</p>]]></text>
+      <text><![CDATA[<p>Dieses LGS soll mit dem Gauß-Algorithmus gelöst werden:\[\left(\begin{array}{ccc|c}0&1&2&3\\1&1&1&2\\2&1&3&5\end{array}\right)\]Was ist ein sinnvoller erster Schritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,7 +521,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die beiden Zeilen vertauschen</p>]]></text>
+      <text><![CDATA[<p>Die Zeilen \(\mathrm{I}\) und \(\mathrm{II}\) vertauschen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>

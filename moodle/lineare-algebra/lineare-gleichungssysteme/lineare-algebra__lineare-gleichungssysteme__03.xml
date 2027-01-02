@@ -73,7 +73,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Stufenform eines LGS mit drei Unbekannten endet mit einer Nullzeile, ein Widerspruch tritt nicht auf. Welche Festlegung ist möglich?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat nach dem Gauß-Algorithmus die Form\[\left(\begin{array}{ccc|c}1&2&1&6\\0&1&1&1\\0&0&0&0\end{array}\right).\]Mit welchem Ansatz gibst du alle Lösungen an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -103,7 +103,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_3=0\) zwingend</p>]]></text>
+      <text><![CDATA[<p>\(x_3=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -115,7 +115,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=0\) zwingend</p>]]></text>
+      <text><![CDATA[<p>\(t=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein LGS hat drei Unbekannte. Nach dem Gauß-Algorithmus bleiben zwei Gleichungen ohne Widerspruch übrig. Wie viele freie Parameter werden benötigt?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat nach dem Gauß-Algorithmus die Form\[\left(\begin{array}{ccc|c}1&0&2&3\\0&1&-1&2\\0&0&0&0\end{array}\right).\]Wie viele freie Parameter brauchst du, um alle Lösungen anzugeben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

@@ -223,6 +223,7 @@ Vom Fachautor entschieden. Die unabhängige Prüfung meldet diese Punkte nicht, 
 
 - **Aufbau:** keine Überschrift über Infotext und Erarbeitung; kein Merkkasten am Ende; keine Selbsteinschätzung; keine Angaben zur Sozialform; keine Fußzeile.
 - **Differenzierung:** Grundanforderung für alle, die Sternchenaufgabe für Schnelle. Keine eigenen Hilfen für Schwächere, keine Erklärung des Sterns (2026-12-14).
+- **Abschlusscheck mit Vier-Felder-Tafeln:** Zeigen alle gewählten Fragen eine Tafel, setzt `arbeitsblatt.js` sie rechts neben Frage und Antworten und die Fragen zweispaltig; eine übrige letzte Frage bekommt die volle Breite. Die Frage mit den längsten Antworten deshalb zuletzt nennen (2027-01-02).
 - **Abschlusscheck:** kein Rückverweis „falsch → Aufgabe X“ (2026-12-14); die Lösung nennt nur die richtige Antwort, keine Fehlvorstellungen (2027-01-01).
 - **Sprache:** „wir“ im Musterbeispiel, Wechsel zwischen „wir“- und „man“-Stil und uneinheitliches Gendern sind in Ordnung (2026-12-14, 2026-12-16). Die Anrede bleibt „du“.
 - **Umbruch und Leerraum:** Das Musterbeispiel darf über zwei Seiten umbrechen (2026-12-14). Leerraum, weil eine Aufgabe geschlossen auf die nächste Seite rückt, und Leerraum nach der letzten Aufgabe sind in Ordnung.
