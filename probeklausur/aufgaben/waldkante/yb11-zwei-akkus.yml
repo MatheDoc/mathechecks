@@ -1,7 +1,6 @@
 id: waldkante-yb11-zwei-akkus
 kurz: Zwei Akkus
 teil: B
-anspruch: 2
 firma: false
 aehnlich: [waldkante-yb6-speicherseen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__10]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie, nach welcher Zeit beide Akkus denselben Ladestand haben, und geben Sie diesen Ladestand an.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       $A(3{,}79)\approx67{,}4$, beide Akkus sind dann zu etwa 67 % geladen. (1 P)
   - checks: [analysis__lineare-funktionen__10]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie, nach welcher Zeit der Ladestand von Akku B 1,5-mal so hoch ist wie der von Akku A. Prüfen Sie, ob Akku B zu diesem Zeitpunkt schon voll wäre.
     loesung: |
@@ -29,6 +30,7 @@ teilaufgaben:
       $B(5{,}30)\approx86{,}3<100$, Akku B ist dann noch nicht voll. (1 P)
   - checks: [analysis__lineare-funktionen__10]
     punkte: 2
+    afb: II
     text: |
       Akku A soll sparsamer genutzt werden, sodass nach 5 Stunden beide Akkus denselben Ladestand haben. Berechnen Sie, wie viele Prozentpunkte er dafür in jeder Stunde verlieren darf.
     loesung: |

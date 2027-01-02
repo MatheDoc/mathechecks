@@ -1,7 +1,6 @@
 id: waldkante-ha6-reissverschluesse
 kurz: Reißverschlüsse
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Ein Lieferant versichert der Waldkante GmbH, dass höchstens 10 % seiner Reißverschlüsse klemmen. Das soll mit einer Stichprobe von 20 Reißverschlüssen geprüft werden. $X$ ist die Anzahl der klemmenden Reißverschlüsse und wird als binomialverteilt angenommen. Die Diagramme zeigen die Verteilung von $X$ für $p=0{,}1$ und für $p=0{,}3$. Im ersten Diagramm ist der Ablehnungsbereich des Tests dunkel gefärbt. Für $k>12$ sind die Wahrscheinlichkeiten so klein, dass sie nicht dargestellt sind.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: I
     text: |
       Geben Sie die Hypothesen des Tests an und formulieren Sie die Entscheidungsregel im Sachzusammenhang.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Klemmen mindestens 5 der 20 Reißverschlüsse, wird $H_0$ verworfen und die Angabe des Lieferanten angezweifelt. Sonst wird $H_0$ beibehalten. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie mithilfe des ersten Diagramms näherungsweise die Wahrscheinlichkeit für den Fehler 1. Art, wenn genau 10 % der Reißverschlüsse klemmen.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Beim Ablesen sind Werte von $0{,}04$ bis $0{,}045$ in Ordnung.
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: II
     text: |
       Tatsächlich klemmen 30 % der Reißverschlüsse. Bestimmen Sie mithilfe des zweiten Diagramms näherungsweise die Wahrscheinlichkeit, dass der Test dies nicht aufdeckt.
     loesung: |

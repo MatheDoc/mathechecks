@@ -1,7 +1,6 @@
 id: waldkante-da25-wendestellen-grad-vier
 kurz: Zwei Wendestellen
 teil: A
-anspruch: 2
 aehnlich: [waldkante-da7-wendepunkte]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
     punkte: 3
+    afb: I
     text: |
       Zeigen Sie, dass $f$ genau zwei Wendestellen hat.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       $f^{\prime\prime\prime}(1)=-36\neq0$ und $f^{\prime\prime\prime}(4)=36\neq0$: Beides sind Wendestellen, weitere gibt es nicht. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie, in welchen Intervallen der Graph von $f$ linksgekrümmt und in welchen er rechtsgekrümmt ist.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-ma12-schneidebrett
 kurz: Schneidebrett
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH stellt Schneidebretter in den Größen $E_1$ und $E_2$ her. Sie werden nur als Set verkauft. Für 1 Set werden 2 Mengeneinheiten (ME) von $E_1$ und 1 ME von $E_2$ benötigt. Der Preis eines Sets ist die Summe der Verkaufspreise der enthaltenen Bretter. Die Tabelle enthält Angaben in Geldeinheiten je ME (GE/ME). Dazu kommen Fixkosten von 540 GE im Monat.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie, wie viele Sets im Monat verkauft werden müssen, damit die Fixkosten gedeckt sind.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $540:18=30$: Es müssen 30 Sets verkauft werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 2
+    afb: II
     text: |
       Der Preis von $E_2$ wird um 3 GE/ME gesenkt. Bestimmen Sie, wie viele Sets dann mindestens verkauft werden müssen, damit kein Verlust entsteht.
     loesung: |

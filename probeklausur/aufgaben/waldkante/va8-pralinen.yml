@@ -1,7 +1,6 @@
 id: waldkante-va8-pralinen
 kurz: Pralinen und Würfel
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-va1-binomialverteilt]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__01]
     punkte: 2
+    afb: I
     text: |
       Begründen Sie für jede der beiden Zufallsgrößen, dass sie nicht binomialverteilt ist.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $Y$: Die Anzahl der Würfe steht nicht vorher fest. (1 P)
   - checks: [stochastik__binomialverteilung__01]
     punkte: 4
+    afb: III
     text: |
       Ändern Sie beide Zufallsversuche jeweils so ab, dass eine binomialverteilte Zufallsgröße entsteht, und geben Sie die zugehörigen Werte von $n$ und $p$ an.
     loesung: |

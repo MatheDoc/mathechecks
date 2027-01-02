@@ -1,7 +1,6 @@
 id: waldkante-qa28-gleiche-hoehe
 kurz: Punkte auf gleicher Höhe
 teil: A
-anspruch: 3
 aehnlich: [waldkante-qa10-gleichung-aufstellen]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 4
+    afb: II
     text: |
       Eine Parabel verläuft durch die Punkte $A(1\mid3)$, $B(7\mid3)$ und $C(4\mid-6)$. Bestimmen Sie ihre Gleichung.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Auch richtig: ein Gleichungssystem für $f(x)=ax^2+bx+c$ lösen, $f(x)=x^2-8x+10$ (Ansatz und drei Gleichungen zwei Punkte, $a$ und Ergebnis je ein Punkt).
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 2
+    afb: III
     text: |
       Untersuchen Sie, ob es auch eine Parabel durch die Punkte $P(1\mid3)$, $Q(4\mid3)$ und $R(7\mid3)$ gibt.
     loesung: |

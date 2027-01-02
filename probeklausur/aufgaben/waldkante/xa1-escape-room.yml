@@ -1,13 +1,13 @@
 id: waldkante-xa1-escape-room
 kurz: Escape-Room
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   In einem Escape-Room löst eine Gruppe nacheinander zwei Rätsel. Beim ersten Rätsel braucht sie mit der Wahrscheinlichkeit $0{,}5$ einen Hinweis, beim zweiten mit der Wahrscheinlichkeit $0{,}4$, unabhängig davon, wie es beim ersten war. Für jedes Rätsel, bei dem sie einen Hinweis braucht, bekommt sie 5 Strafminuten. $X$ ist die Anzahl der Strafminuten am Ende.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__01]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P(X=5)=0{,}5\cdot0{,}6+0{,}5\cdot0{,}4=0{,}5$ (1 P)
   - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__02]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie den Erwartungswert von $X$.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $E(X)=4{,}5$ (1 P)
   - checks: [stochastik__zufallsgroessen__01]
     punkte: 2
+    afb: III
     text: |
       Begründen Sie, dass sich die Verteilung von $X$ nicht ändert, wenn die Gruppe die beiden Rätsel in umgekehrter Reihenfolge löst.
     loesung: |

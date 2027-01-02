@@ -1,13 +1,13 @@
 id: waldkante-da17-parallele-tangenten
 kurz: Parallele Tangenten
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben sind die Funktion $f$ mit $f(x)=x^3-3x^2-4x$ und die Gerade $g$ mit der Gleichung $y=5x+1$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__04]
     punkte: 6
+    afb: II
     text: |
       Bestimmen Sie die Gleichungen aller Tangenten an den Graphen von $f$, die parallel zu $g$ sind.
     loesung: |

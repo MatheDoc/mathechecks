@@ -1,7 +1,6 @@
 id: waldkante-mb2-auftrag-gewinn
 kurz: Wasserkanister
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Wasserkanister werden in den Größen $E_1$, $E_2$ und $E_3$ hergestellt. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$, $Z_2$ und $Z_3$, daraus dann die Kanister. Die Tabellen geben an, wie viele Mengeneinheiten (ME) der Zwischenprodukte und der Rohstoffe für je 1 ME der Kanister benötigt werden.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 3
+    afb: II
     text: |
       Für eine neue Maschine in der ersten Produktionsstufe muss bekannt sein, wie viele ME der Rohstoffe für je 1 ME der Zwischenprodukte benötigt werden. Ermitteln Sie die zugehörige Matrix.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $=\begin{pmatrix} 2 & 1 & 3 \\ 1 & 4 & 0 \\ 3 & 2 & 1 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 4
+    afb: I
     text: |
       Im Lager liegen 750 ME von $R_1$, 780 ME von $R_2$ und 850 ME von $R_3$. Untersuchen Sie, ob der Vorrat für die Bestellung reicht, und geben Sie an, welche Mengen übrig bleiben oder fehlen.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Übrig bleiben 10 ME von $R_1$ und 40 ME von $R_3$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 6
+    afb: II
     text: |
       Die Tabelle enthält die Kosten und Preise in Geldeinheiten je ME (GE/ME), jeweils in der angegebenen Reihenfolge. Die Fixkosten für die Bestellung betragen 1 200 GE.
 

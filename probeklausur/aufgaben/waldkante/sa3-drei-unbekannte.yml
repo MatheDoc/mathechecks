@@ -1,13 +1,13 @@
 id: waldkante-sa3-drei-unbekannte
 kurz: Drei Unbekannte
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   In dieser Aufgabe geht es um lineare Gleichungssysteme mit den Unbekannten $x_1$, $x_2$ und $x_3$.
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 5
+    afb: I
     text: |
       Lösen Sie das Gleichungssystem.
 
@@ -44,6 +44,7 @@ teilaufgaben:
       Andere Reihenfolgen der Umformungen sind ebenso richtig.
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 2
+    afb: I
     text: |
       Ein Gleichungssystem wurde schon umgeformt. Bestimmen Sie die Lösung.
 
@@ -56,6 +57,7 @@ teilaufgaben:
       $2x_1+1-9=2$, also $x_1=5$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 2
+    afb: III
     text: |
       Jemand ersetzt in einem Gleichungssystem gleichzeitig Zeile $\mathrm{I}$ durch $\mathrm{I}-\mathrm{II}$ und Zeile $\mathrm{II}$ durch $\mathrm{II}-\mathrm{I}$. Beurteilen Sie dieses Vorgehen.
     loesung: |

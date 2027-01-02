@@ -1,7 +1,6 @@
 id: waldkante-ga1-luftmatratze
 kurz: Luftmatratze
 teil: A
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Waldkante GmbH ist einer von vielen Herstellern von Luftmatratzen. Das Diagramm zeigt die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ für den gesamten Markt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-grundlagen__01]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis und das Marktgleichgewicht.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Marktgleichgewicht: Schnittpunkt bei 10 ME und 25 GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__01]
     punkte: 2
+    afb: II
     text: |
       Erläutern Sie im Sachzusammenhang, was die Sättigungsmenge und der Mindestangebotspreis über den Markt für Luftmatratzen aussagen.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Mindestangebotspreis: Erst wenn der Preis darüber liegt, bieten die Hersteller Luftmatratzen an. (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__03]
     punkte: 3
+    afb: I
     text: |
       Zu Beginn der Saison verlangen alle Hersteller 35 GE/ME. Bestimmen Sie mithilfe des Diagramms, welche Marktsituation dadurch entsteht, und geben Sie an, wie viele ME sie umfasst.
     loesung: |
@@ -40,6 +42,7 @@ teilaufgaben:
       Es entsteht ein Angebotsüberschuss von $15-6=9$ ME. (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__01, analysis__marktgleichgewicht-grundlagen__03]
     punkte: 3
+    afb: II
     text: |
       Prüfen Sie mithilfe des Diagramms die Aussage: „Wenn alle Hersteller 35 GE/ME verlangen, nehmen sie zusammen mehr ein als im Marktgleichgewicht.“
     loesung: |

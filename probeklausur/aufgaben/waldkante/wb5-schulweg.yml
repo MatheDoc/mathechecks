@@ -1,13 +1,13 @@
 id: waldkante-wb5-schulweg
 kurz: Schulweg
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   An einer Schule haben 64 % der Schülerinnen und Schüler ein Monatsticket für Bus und Bahn ($M$). Insgesamt kommen 61,6 % mit Bus oder Bahn zur Schule ($B$). 28,8 % haben kein Monatsticket und kommen auch nicht mit Bus oder Bahn.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 4
+    afb: I
     text: |
       Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.
     loesung: |
@@ -31,6 +31,7 @@ teilaufgaben:
       Auch richtig: Baumdiagramm mit $P(M)=0{,}64$, $P_M(B)=0{,}85$ und $P_{\overline{M}}(B)=0{,}2$ sowie den vier Pfadwahrscheinlichkeiten (erste Stufe, die beiden Zweige der zweiten Stufe und Pfadenden je ein Punkt).
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: I
     text: |
       Unter allen, die mit Bus oder Bahn zur Schule kommen, wird eine Person zufällig ausgewählt. Berechnen Sie die Wahrscheinlichkeit, dass sie kein Monatsticket hat.
     loesung: |
@@ -41,6 +42,7 @@ teilaufgaben:
       $P_B(\overline{M})=\frac{0{,}072}{0{,}616}\approx0{,}1169$, also etwa 11,7 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: II
     text: |
       Untersuchen Sie, ob die Ereignisse $M$ und $B$ stochastisch unabhängig sind.
     loesung: |

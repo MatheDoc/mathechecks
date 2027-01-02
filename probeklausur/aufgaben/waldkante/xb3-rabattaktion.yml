@@ -1,13 +1,13 @@
 id: waldkante-xb3-rabattaktion
 kurz: Rabattaktion
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Zum Firmenjubiläum bekommt im Onlineshop der Waldkante GmbH jede Bestellung einen zufälligen Rabatt. $X$ ist der Rabatt in Prozent. Geplant sind 5 %, 10 %, 20 % und ein Höchstrabatt.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__04]
     punkte: 4
+    afb: II
     text: |
       Die Wahrscheinlichkeiten für 10 %, 20 % und den Höchstrabatt $a$ stehen schon fest, die für 5 % noch nicht.
 
@@ -29,6 +29,7 @@ teilaufgaben:
       $a=50$, der Höchstrabatt beträgt 50 %. (1 P)
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 3
+    afb: II
     text: |
       Während der Aktion werden 1200 Bestellungen im Wert von je 80 € erwartet. Der mittlere Rabatt beträgt 8,05 %. Berechnen Sie, wie viel Rabatt die Firma insgesamt erwarten muss, und erläutern Sie, warum der tatsächliche Betrag davon abweichen kann.
     loesung: |
@@ -39,6 +40,7 @@ teilaufgaben:
       Der Erwartungswert ist ein Mittelwert auf lange Sicht. Durch Zufall können hohe Rabatte häufiger oder seltener vorkommen als erwartet. (1 P)
   - checks: [stochastik__zufallsgroessen__04]
     punkte: 4
+    afb: II
     text: |
       Eine Mitarbeiterin schlägt vor, statt des Höchstrabatts einzelne Bestellungen ganz zu verschenken, also 100 % Rabatt zu geben. Die Wahrscheinlichkeiten für 10 % und 20 % bleiben bei $0{,}25$ und $0{,}09$, alle übrigen Bestellungen bekommen 5 %. Der mittlere Rabatt soll 8,05 % betragen. Bestimmen Sie, mit welcher Wahrscheinlichkeit eine Bestellung verschenkt werden darf.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-nb6-klapphocker
 kurz: Klapphocker
 teil: B
-anspruch: 3
 firma: true
 einleitung: |
   Die Waldkante GmbH hat für ihren Klapphocker die Gesamtkosten bei verschiedenen Mengen ermittelt.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__04]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie durch Regression eine quadratische und eine kubische Kostenfunktion mit ihrem Bestimmtheitsmaß. Vergleichen Sie, wie gut die beiden Funktionen zu den Daten passen.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       Beide passen gut, die kubische Funktion passt aber deutlich besser, denn ihr Bestimmtheitsmaß liegt fast bei $1$. (1 P)
   - checks: [analysis__regression__03, analysis__regression__04]
     punkte: 2
+    afb: II
     text: |
       Die Fixkosten betragen 38 GE. Untersuchen Sie, ob die quadratische oder die kubische Regressionsfunktion dazu besser passt.
     loesung: |
@@ -35,6 +36,7 @@ teilaufgaben:
       Die kubische Funktion $K_3$ weicht nur um etwa 0,4 GE ab, die quadratische Funktion $K_2$ um etwa 27,4 GE. Die kubische Funktion passt besser. (1 P)
   - checks: [analysis__regression__03]
     punkte: 3
+    afb: II
     text: |
       Für einen Klapptisch gilt die Kostenfunktion $K(x)=0{,}5x^3-6x^2+26x+45$. Die Kosten sollen höchstens 220 GE betragen. Berechnen Sie, wie viele ME höchstens hergestellt werden können.
     loesung: |

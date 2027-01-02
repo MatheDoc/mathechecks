@@ -1,13 +1,13 @@
 id: waldkante-wa5-zwei-ampeln
 kurz: Zwei Ampeln
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Auf dem Weg zur Arbeit kommt Malik an zwei Ampeln vorbei. $A$ ist das Ereignis, dass die erste Ampel rot zeigt, $B$ das Ereignis, dass die zweite Ampel rot zeigt. Es gilt $P(A)=0{,}6$ und $P(A\cap B)=0{,}18$.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
     punkte: 4
+    afb: II
     text: |
       $A$ und $B$ sind stochastisch unabhängig. Stellen Sie die Situation in einer vollständigen Vier-Felder-Tafel dar.
     loesung: |
@@ -29,6 +29,7 @@ teilaufgaben:
       $$
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: I
     text: |
       $A$ und $B$ sind stochastisch unabhängig. Bestimmen Sie die Wahrscheinlichkeit, dass genau eine der beiden Ampeln rot zeigt.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       $0{,}6\cdot0{,}7+0{,}4\cdot0{,}3=0{,}42+0{,}12=0{,}54$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: II
     text: |
       Später werden die Ampeln neu geschaltet. Nun gilt $P_A(B)=0{,}4$ und $P_{\overline{A}}(B)=0{,}05$. Begründen Sie, dass $A$ und $B$ jetzt stochastisch abhängig sind, und deuten Sie die beiden Werte im Sachzusammenhang.
     loesung: |

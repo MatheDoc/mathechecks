@@ -1,7 +1,6 @@
 id: waldkante-wa2-theaterabend
 kurz: Theaterabend
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Vor einer Theatervorstellung kaufen manche Gäste ein Programmheft (Ereignis $H$), manche geben eine Jacke an der Garderobe ab (Ereignis $J$). Ob ein Gast ein Programmheft kauft, hat keinen Einfluss darauf, ob er eine Jacke abgibt. 30 % der Gäste kaufen ein Programmheft, 24 % kaufen ein Programmheft und geben eine Jacke ab.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 4
+    afb: II
     text: |
       Ergänzen Sie im Baumdiagramm die fehlenden Wahrscheinlichkeiten an den Ästen und an den Pfadenden.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Pfadenden: $P(H\cap J)=0{,}24$, $P(H\cap\overline{J})=0{,}06$, $P(\overline{H}\cap J)=0{,}56$, $P(\overline{H}\cap\overline{J})=0{,}14$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass ein Gast ein Programmheft kauft oder eine Jacke abgibt (oder beides).
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Auch richtig: $P(H)+P(J)-P(H\cap J)=0{,}3+0{,}8-0{,}24=0{,}86$ (jeweils $P(J)$, Ansatz und Ergebnis je ein Punkt).
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Für ein anderes Theater gilt $P(H)=0{,}2$, $P_H(J)=0{,}9$ und $P_{\overline{H}}(J)=0{,}4$. Berechnen Sie $P_J(H)$ für dieses Theater.
     loesung: |

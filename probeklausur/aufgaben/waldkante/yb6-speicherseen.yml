@@ -1,13 +1,13 @@
 id: waldkante-yb6-speicherseen
 kurz: Speicherseen
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Der Wasserstand zweier Speicherseen ändert sich gleichmäßig. See A steht zu Beginn bei 48,2 m und fällt jeden Tag um 0,35 m. See B steht zu Beginn bei 36,5 m und steigt jeden Tag um 0,2 m.
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__10]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie, nach welcher Zeit beide Wasserstände gleich sind, und geben Sie diesen Wasserstand an.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $A(21{,}27)\approx40{,}8$, der Wasserstand ist dann etwa 40,8 m. (1 P)
   - checks: [analysis__lineare-funktionen__10]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie den Zeitraum, in dem sich die Wasserstände um höchstens 3 m unterscheiden.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Etwa 15,8 bis 26,7 Tage nach Beginn beträgt der Unterschied höchstens 3 m. (1 P)
   - checks: [analysis__lineare-funktionen__09]
     punkte: 2
+    afb: II
     text: |
       Nach starkem Regen steigt See B schneller: Der Wasserstand nimmt gleichmäßig zu, in 12 Stunden von 36,5 m auf 39,2 m. Berechnen Sie, wie lange es insgesamt dauert, bis er 41 m beträgt.
     loesung: |

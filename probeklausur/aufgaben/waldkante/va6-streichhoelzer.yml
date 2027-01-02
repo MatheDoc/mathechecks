@@ -1,13 +1,13 @@
 id: waldkante-va6-streichhoelzer
 kurz: Feuchte Streichhölzer
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Beim Zelten sind Streichhölzer feucht geworden. Jedes zündet nur noch mit einer Wahrscheinlichkeit von 40 %, unabhängig von den anderen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__03]
     punkte: 4
+    afb: I
     text: |
       Mila probiert zwei Streichhölzer aus. Berechnen Sie die Wahrscheinlichkeit, dass genau eines davon zündet, und die Wahrscheinlichkeit, dass mindestens eines davon zündet.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $=1-0{,}36=0{,}64$ (1 P)
   - checks: [stochastik__binomialverteilung__06]
     punkte: 4
+    afb: II
     text: |
       Mila möchte so viele Streichhölzer mitnehmen, dass mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens eines zündet. Bestimmen Sie mithilfe der Tabelle, wie viele sie mindestens braucht.
 

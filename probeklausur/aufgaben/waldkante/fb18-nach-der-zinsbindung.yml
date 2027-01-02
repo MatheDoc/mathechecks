@@ -1,7 +1,6 @@
 id: waldkante-fb18-nach-der-zinsbindung
 kurz: Nach der Zinsbindung
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-fb14-neuer-zinssatz]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__06]
     punkte: 5
+    afb: II
     text: |
       Ab dem 11. Jahr gilt ein Zinssatz von 4,2 %. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie, um wie viel Euro die Annuität steigt.
 
@@ -28,6 +28,7 @@ teilaufgaben:
       Die beiden Punkte für die Restschuld gibt es nur mit Ansatz.
   - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__02]
     punkte: 4
+    afb: II
     text: |
       Stattdessen zahlt das Unternehmen auch bei 4,2 % weiter 80 658,85 € pro Jahr. Ermitteln Sie, in welchem Jahr das Darlehen dann vollständig getilgt ist.
     loesung: |
@@ -42,6 +43,7 @@ teilaufgaben:
       Auch richtig: Nach 20 Jahren sind noch etwa $60\,789{,}98$ € offen (2 Punkte). Mit Zinsen ist das weniger als eine Annuität (1 Punkt), also ist das Darlehen im 21. Jahr getilgt (1 Punkt).
   - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Das Unternehmen kann höchstens 90 000 € pro Jahr zahlen. Untersuchen Sie, ob es das Darlehen auch bei einem Zinssatz von 5 % ab dem 11. Jahr nach insgesamt 20 Jahren tilgen könnte.
     loesung: |

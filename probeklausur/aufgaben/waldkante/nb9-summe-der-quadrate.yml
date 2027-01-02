@@ -1,13 +1,13 @@
 id: waldkante-nb9-summe-der-quadrate
 kurz: Summe der Quadrate
 teil: B
-anspruch: 4
 firma: false
 einleitung: |
   Zu Datenpunkten wird die Funktion gesucht, bei der die Summe $S$ der quadrierten Abweichungen am kleinsten ist.
 teilaufgaben:
   - checks: [analysis__regression__02]
     punkte: 6
+    afb: II
     text: |
       Gegeben sind die Punkte $(0\mid2)$, $(1\mid3)$ und $(2\mid7)$. Bestimmen Sie die Regressionsgerade $f(x)=mx+b$, indem Sie $S(m,b)$ aufstellen und ein lineares Gleichungssystem lösen.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $15+6b=24$, also $b=1{,}5$ und $f(x)=2{,}5x+1{,}5$ (1 P)
   - checks: [analysis__regression__02]
     punkte: 3
+    afb: II
     text: |
       Gegeben sind die Punkte $(1\mid2)$, $(2\mid5)$ und $(3\mid10)$. Die gesuchte Gerade soll durch den Ursprung verlaufen, also $g(x)=mx$. Bestimmen Sie $m$ so, dass $S(m)$ am kleinsten ist.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       Wegen $S^{\prime\prime}(m)=28>0$ ist es ein Minimum.
   - checks: [analysis__regression__02]
     punkte: 2
+    afb: III
     text: |
       Eine Regressionsfunktion hat den Ansatz $h(x)=ax^3+cx$. Geben Sie an, welche Bedingungen für das kleinste $S(a,c)$ gelten, und begründen Sie, dass sie ein lineares Gleichungssystem bilden.
     loesung: |

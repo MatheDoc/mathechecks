@@ -1,7 +1,6 @@
 id: waldkante-b9-feuerstarter
 kurz: Feuerstarter
 teil: B
-anspruch: 3
 aehnlich: [waldkante-a1-polypol-ablesen, waldkante-a7-monopol-kurz, waldkante-a14-kletterhelm, waldkante-b6-isolierkanne, waldkante-b8-luftbett]
 einleitung: |
   Der Feuerstarter „Zunder“ zündet sogar unter Wasser. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin (Angebotsmonopol). Es gilt
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie, bei welchen Mengen die Grenzkosten unter 10 GE/ME liegen.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Dazwischen ist z. B. $K'(8)=7{,}52<10$. Die Grenzkosten liegen bei Mengen zwischen etwa 4,61 ME und 12,06 ME unter 10 GE/ME. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 6
+    afb: II
     text: |
       Um bekannter zu werden, will die Waldkante GmbH mit dem Feuerstarter einen möglichst großen Erlös erzielen statt eines möglichst großen Gewinns. Berechnen Sie, auf wie viel Gewinn sie dadurch verzichtet.
     loesung: |
@@ -39,6 +40,7 @@ teilaufgaben:
       Die Waldkante GmbH verzichtet auf etwa 28,35 GE Gewinn. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 3
+    afb: II
     text: |
       Im Herbst werden 16 ME hergestellt. Der Preis wird so festgelegt, dass 12 ME verkauft werden. Die übrigen 4 ME verschenkt die Waldkante GmbH auf einer Messe. Berechnen Sie, wie viel Gewinn die Waldkante GmbH dadurch weniger erzielt, als wenn sie nur 12 ME hergestellt hätte.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-la7-zwei-nachtlichter
 kurz: Zwei Nachtlichter
 teil: A
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-la8-verkaufsbericht]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__01]
     punkte: 2
+    afb: I
     text: |
       Ein Modell wird nur für begrenzte Zeit verkauft, das andere soll dauerhaft im Sortiment bleiben. Ordnen Sie zu und begründen Sie mit dem Diagramm.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Werte zwischen 4,5 und 5,5 sind in Ordnung.
   - checks: [analysis__produktlebenszyklus__01]
     punkte: 3
+    afb: II
     text: |
       Beurteilen Sie die Aussagen anhand des Diagramms.
 

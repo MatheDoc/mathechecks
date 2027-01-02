@@ -1,7 +1,6 @@
 id: waldkante-ma6-fehlende-eintraege
 kurz: Ohrenschützer
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Zwei Modelle von Ohrenschützern, $E_1$ und $E_2$, werden aus den Rohstoffen $R_1$ und $R_2$ über die Zwischenprodukte $Z_1$ und $Z_2$ hergestellt. Alle Mengen sind in Mengeneinheiten (ME) angegeben. In den Unterlagen sind drei Zahlen nicht mehr lesbar. Sie sind durch $a$, $b$ und $c$ ersetzt:
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie die fehlenden Zahlen $a$, $b$ und $c$.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Zweite Zeile, zweite Spalte: $c=1\cdot1+3\cdot4=13$ (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
     punkte: 2
+    afb: I
     text: |
       Geben Sie an, welche Bedeutung die Zahl $b$ im Sachzusammenhang hat, und begründen Sie, dass sie nicht negativ sein kann.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Eine benötigte Menge kann nicht negativ sein. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: II
     text: |
       Ein Kunde bestellt 10 ME von $E_1$ und 5 ME von $E_2$. Berechnen Sie, wie viele ME von $R_1$ und von $Z_1$ dafür benötigt werden.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-na5-zwei-geraden
 kurz: Zwei Geraden vergleichen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben sind vier Datenpunkte und die Geraden $g(x)=-x+10$ und $h(x)=-x+9$.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__02]
     punkte: 4
+    afb: I
     text: |
       Untersuchen Sie mit der Summe der quadrierten Abweichungen, welche der beiden Geraden besser zu den Datenpunkten passt.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       $6<10$, also passt $g$ besser. (1 P)
   - checks: [analysis__regression__01]
     punkte: 4
+    afb: I
     text: |
       Untersuchen Sie, ob $g$ die Regressionsgerade ist.
     loesung: |
@@ -39,6 +40,7 @@ teilaufgaben:
       $b=6-(-1)\cdot4=10$, also ist $g$ die Regressionsgerade. (1 P)
   - checks: [analysis__regression__01]
     punkte: 2
+    afb: III
     text: |
       Andere Datenreihen können dieselben Mittelwerte haben wie die vier gegebenen Punkte. Begründen Sie, dass $h$ für keine dieser Datenreihen die Regressionsgerade ist.
     loesung: |

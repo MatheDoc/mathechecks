@@ -1,7 +1,6 @@
 id: waldkante-wb4-carsharing
 kurz: Carsharing
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   In einer Großstadt wird untersucht, wer Carsharing nutzt, also Autos, die sich viele Menschen teilen. $A$ ist das Ereignis, dass eine zufällig ausgewählte Person ein eigenes Auto besitzt, $C$ das Ereignis, dass sie Carsharing nutzt.
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: I
     text: |
       Ergänzen Sie die fehlenden Werte in der Vier-Felder-Tafel.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       Innere Felder: $P(\overline{A}\cap C)=0{,}134$, $P(A\cap\overline{C})=0{,}544$ und $P(\overline{A}\cap\overline{C})=0{,}286$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 4
+    afb: II
     text: |
       Ein Mitarbeiter der Stadt behauptet: „Unter den Personen ohne eigenes Auto ist der Anteil derjenigen, die Carsharing nutzen, mehr als fünfmal so groß wie unter den Personen mit eigenem Auto.“ Prüfen Sie diese Behauptung.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       $0{,}3190:0{,}0621\approx5{,}14>5$: Die Behauptung stimmt. (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie, welcher Anteil der Personen Carsharing nutzen und ein eigenes Auto besitzen würde, wenn $A$ und $C$ bei gleichen Werten für $P(A)$ und $P(C)$ stochastisch unabhängig wären. Deuten Sie den Unterschied zum tatsächlichen Wert.
     loesung: |

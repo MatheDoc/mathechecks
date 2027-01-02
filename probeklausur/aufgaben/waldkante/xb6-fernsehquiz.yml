@@ -1,13 +1,13 @@
 id: waldkante-xb6-fernsehquiz
 kurz: Fernsehquiz
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   In einem Fernsehquiz werden nacheinander höchstens drei Fragen gestellt. Erfahrungsgemäß wird die erste Frage mit der Wahrscheinlichkeit $0{,}8$ richtig beantwortet. Nach einer richtigen Antwort folgt die nächste Frage; die zweite wird mit der Wahrscheinlichkeit $0{,}5$ und die dritte mit $0{,}25$ richtig beantwortet. Nach einer falschen Antwort ist das Spiel beendet. $X$ ist der Betrag in €, der am Ende ausgezahlt wird: nichts bei keiner richtigen Antwort, 200 € bei einer, 500 € bei zwei und 2000 € bei drei richtigen Antworten.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__01]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P(X=2000)=0{,}8\cdot0{,}5\cdot0{,}25=0{,}1$ (1 P)
   - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__02]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie, welchen Betrag der Sender im Mittel pro Spiel auszahlen muss.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $E(X)=430$, also im Mittel 430 € (1 P)
   - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__04]
     punkte: 3
+    afb: II
     text: |
       Der Sender möchte im Mittel nur 400 € pro Spiel auszahlen und dafür den Betrag für drei richtige Antworten senken. Bestimmen Sie den neuen Betrag.
     loesung: |
@@ -38,6 +40,7 @@ teilaufgaben:
       $a=1700$, für drei richtige Antworten gibt es dann 1 700 €. (1 P)
   - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
     punkte: 3
+    afb: II
     text: |
       In einer Sondersendung darf man vor der dritten Frage aufhören und bekommt dann sicher 500 €. Wer weiterspielt, bekommt 2000 €, wenn die Antwort richtig ist, sonst nur 200 €. Beurteilen Sie, ob sich das Weiterspielen lohnt.
     loesung: |

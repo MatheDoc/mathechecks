@@ -1,7 +1,6 @@
 id: waldkante-gb4-schafwolle
 kurz: Schafwolle
 teil: B
-anspruch: 4
 firma: kurz
 einleitung: |
   Für ihre Decken kauft die Waldkante GmbH Schafwolle ein. Für den gesamten Wollmarkt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-grundlagen__02, analysis__marktgleichgewicht-grundlagen__03]
     punkte: 4
+    afb: II
     text: |
       Zuerst war im Gespräch, dass Wolle nur zu genau 35 GE/ME verkauft werden darf. Untersuchen Sie, ob das den Schafbetrieben geholfen hätte.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Die Betriebe würden für jede ME weniger bekommen als ohne Vorschrift, der Preis hätte ihnen also geschadet. (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__03]
     punkte: 3
+    afb: II
     text: |
       Der Staat möchte wissen, was ihn ein festgelegter Preis von 45 GE/ME kostet. Berechnen Sie die Ausgaben für die abgenommene Wolle.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Der Staat nimmt 51 ME ab: $51\cdot45=2\,295$ GE (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__03]
     punkte: 4
+    afb: III
     text: |
       Im nächsten Jahr stehen dem Staat für die Abnahme der Wolle nur 1 500 GE zur Verfügung. Bestimmen Sie, wie hoch er den Preis dann höchstens festlegen kann.
     loesung: |

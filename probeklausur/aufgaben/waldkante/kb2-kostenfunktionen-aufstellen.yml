@@ -1,12 +1,12 @@
 id: waldkante-kb2-kostenfunktionen-aufstellen
 kurz: Bollerwagen
 teil: B
-anspruch: 4
 einleitung: |
   Die Waldkante GmbH plant faltbare Bollerwagen. Für jedes Modell wird eine ertragsgesetzliche Kostenfunktion der Form $K(x)=ax^3+bx^2+cx+d$ gesucht.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 6
+    afb: II
     text: |
       Beim Modell „Lastesel“ betragen die Fixkosten 90 GE. Bei 6 ME geht der degressive in den progressiven Kostenanstieg über. Bei 8 ME betragen die variablen Stückkosten 20 GE/ME, bei 10 ME betragen die Grenzkosten 30 GE/ME. Bestimmen Sie die Kostenfunktion.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       $K(x)=0{,}5x^3-9x^2+60x+90$ (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 6
+    afb: II
     text: |
       Beim Modell „Packtier“ betragen die Fixkosten 72 GE. Das Betriebsminimum liegt bei 4 ME, das Betriebsoptimum bei 6 ME. Die langfristige Preisuntergrenze beträgt 26 GE/ME. Bestimmen Sie die Kostenfunktion.
     loesung: |
@@ -39,6 +40,7 @@ teilaufgaben:
       $K(x)=0{,}5x^3-4x^2+20x+72$ (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 4
+    afb: III
     text: |
       Beim Modell „Karawane“ sind diese vier Angaben bekannt: Fixkosten 100 GE, Übergang vom degressiven zum progressiven Kostenanstieg bei 4 ME, Betriebsminimum bei 6 ME, kurzfristige Preisuntergrenze 15 GE/ME. Untersuchen Sie, ob die Kostenfunktion damit eindeutig bestimmt ist.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-eb9-zwanzigflaechiger-wuerfel
 kurz: Zwanzigflächiger Würfel
 teil: B
-anspruch: 2
 fest: true
 firma: false
 aehnlich: [waldkante-eb6-zwei-wuerfel, waldkante-eb1-fensterplaetze]
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 3
+    afb: I
     text: |
       Geben Sie $A$ und $A\cap B$ in aufzählender Mengenschreibweise an und beschreiben Sie das Ereignis $\overline{A}\cap B$ in Worten.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Die Zahl ist kleiner als 9 und nicht durch 4 teilbar. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: I
     text: |
       Zeigen Sie auf zwei Wegen, dass $P(A\cup B)=0{,}55$ gilt: durch Zählen und mit dem Satz von Sylvester.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $0{,}25+0{,}4-0{,}1=0{,}55$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 4
+    afb: III
     text: |
       Bei einem Spiel gewinnt Jana, wenn die Zahl durch 4 teilbar oder kleiner als 9 ist, sonst gewinnt Timo. Timo möchte in der Spielregel „kleiner als 9“ die 9 durch eine andere natürliche Zahl ersetzen, sodass beide mit derselben Wahrscheinlichkeit gewinnen. Der Würfel bleibt unverändert. Bestimmen Sie diese Zahl.
     loesung: |
@@ -48,6 +50,7 @@ teilaufgaben:
       Auch richtig: gleich die 7 angeben und mit den 10 Zahlen begründen (volle Punktzahl)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: III
     optional: true
     text: |
       $C$ ist das Ereignis, dass die Zahl durch $t$ teilbar ist. Es gilt $P(C)=0{,}15$. Bestimmen Sie die natürliche Zahl $t$ und berechnen Sie die Wahrscheinlichkeit, dass die Zahl weder durch 4 noch durch $t$ teilbar ist.

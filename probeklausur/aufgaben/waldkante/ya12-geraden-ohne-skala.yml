@@ -1,7 +1,6 @@
 id: waldkante-ya12-geraden-ohne-skala
 kurz: Geraden ohne Skala
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ya2-geraden-zuordnen]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Geben Sie für jede Gerade an, ob $m$ positiv oder negativ ist und ob $b$ positiv oder negativ ist.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $C$: $m>0$ und $b<0$ (1 P)
   - checks: [analysis__lineare-funktionen__02]
     punkte: 2
+    afb: III
     text: |
       Eine Gerade hat die Gleichung $y=cx-c$, dabei ist $c$ eine Zahl ungleich $0$. Bestimmen Sie, welche der drei abgebildeten Geraden das sein können.
     loesung: |

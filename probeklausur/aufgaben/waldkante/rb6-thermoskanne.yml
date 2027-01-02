@@ -1,7 +1,6 @@
 id: waldkante-rb6-thermoskanne
 kurz: Thermoskanne
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-rb3-neoprenanzug, waldkante-rb8-tauchmaske]
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Sättigungsmenge und das Marktgleichgewicht.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       $p_G=p_N(x_G)\approx57{,}10$ GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__04]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die Konsumentenrente und erläutern Sie ihre Bedeutung im Sachzusammenhang.
 
@@ -38,6 +39,7 @@ teilaufgaben:
       So viel sparen die Kundinnen und Kunden insgesamt, wenn alle den Gleichgewichtspreis zahlen, weil manche auch mehr bezahlt hätten. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__05]
     punkte: 3
+    afb: II
     text: |
       Geplant ist ein Einführungspreis von 70 GE/ME. Berechnen Sie, wie viel Prozent der Konsumentenrente dadurch abgeschöpft werden.
     loesung: |
@@ -48,6 +50,7 @@ teilaufgaben:
       $\frac{224}{521}\approx0{,}43$, also etwa 43 % (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 4
+    afb: III
     text: |
       Bestimmen Sie den Einführungspreis, bei dem der abgeschöpfte Betrag am größten ist, und geben Sie diesen Betrag an.
     loesung: |
@@ -60,6 +63,7 @@ teilaufgaben:
       Abgeschöpfter Betrag: $A(12{,}53)\approx283$ GE (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 3
+    afb: III
     text: |
       Der frühere Verkaufsstart verursacht einmalig Kosten von 200 GE. Ermitteln Sie, bei welchen Einführungspreisen der abgeschöpfte Betrag höher ist als diese Kosten.
     loesung: |

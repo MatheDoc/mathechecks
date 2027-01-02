@@ -1,7 +1,6 @@
 id: waldkante-wa8-wochenmarkt
 kurz: Wochenmarkt
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Auf einem Wochenmarkt wird eine Person zufällig ausgewählt, die dort einkauft. Betrachtet werden die Ereignisse
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
     punkte: 3
+    afb: III
     text: |
       Ordnen Sie $P(T)$, $P(T\cup K)$ und $P(T\cap K)$ der Größe nach. Beginnen Sie mit dem kleinsten Wert und begründen Sie Ihre Reihenfolge im Sachzusammenhang.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       Auch richtig: dieselbe Reihenfolge mit „<“. Gleich sind zwei Werte nur in Sonderfällen, z. B. wenn alle mit Tasche auch mit Karte bezahlen.
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: III
     text: |
       Untersuchen Sie, ob $P_T(K)$ kleiner als $P(T\cap K)$ sein kann.
     loesung: |

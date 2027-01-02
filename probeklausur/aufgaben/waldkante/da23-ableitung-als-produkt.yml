@@ -1,7 +1,6 @@
 id: waldkante-da23-ableitung-als-produkt
 kurz: Ableitung als Produkt
 teil: A
-anspruch: 3
 aehnlich: [waldkante-da8-besondere-stellen]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
     punkte: 4
+    afb: II
     text: |
       Untersuchen Sie, an welchen Stellen der Graph von $f$ Extrempunkte oder Sattelpunkte hat.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Auch richtig: Vorzeichen mit einzelnen Werten prüfen, z. B. $f'(-4)=-36$, $f'(0)=12$, $f'(3)=6$
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
     punkte: 2
+    afb: I
     text: |
       Geben Sie die Monotonieintervalle von $f$ an und begründen Sie Ihre Angabe.
     loesung: |

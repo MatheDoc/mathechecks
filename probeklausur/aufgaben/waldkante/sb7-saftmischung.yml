@@ -1,7 +1,6 @@
 id: waldkante-sb7-saftmischung
 kurz: Saftmischung
 teil: B
-anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-sb1-proviant]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 4
+    afb: II
     text: |
       Begründen Sie die Gleichung $10x_1+16x_2+r\cdot x_3=390$ und ergänzen Sie sie zu einem Gleichungssystem für die drei Mengen. Berechnen Sie für $r=17$, wie viel Liter von jedem Saft gebraucht werden.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Gebraucht werden 16 Liter Apfelsaft, 8 Liter Traubensaft und 6 Liter des dritten Saftes. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 4
+    afb: III
     text: |
       Zeigen Sie, dass aus dem Gleichungssystem $(r-12)\cdot x_3=30$ folgt, und untersuchen Sie, für welche Werte von $r$ es lösbar ist. Erklären Sie das Ergebnis für $r=12$ im Sachzusammenhang.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       Ob die Mengen sinnvoll sind, ist hier nicht gefragt. Für $r<12$ ist $x_3$ negativ.
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 3
+    afb: III
     text: |
       Ermitteln Sie, wie viel Gramm Zucker 100 ml des dritten Saftes mindestens enthalten müssen, damit keine der drei Mengen negativ ist.
     loesung: |
@@ -48,6 +50,7 @@ teilaufgaben:
       Auch richtig: Apfel- und Traubensaft enthalten im Verhältnis 2 : 1 zusammen 12 g je 100 ml. Für 13 g in der Mischung muss der dritte Saft mindestens 13 g enthalten. Bei genau 13 g besteht die Mischung nur aus ihm.
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 3
+    afb: III
     text: |
       Jetzt soll die Mischung nur 12 g Zucker je 100 ml enthalten, und 100 ml des dritten Saftes enthalten ebenfalls 12 g. Alle anderen Vorgaben bleiben gleich. Bestimmen Sie alle möglichen Mischungen.
     loesung: |

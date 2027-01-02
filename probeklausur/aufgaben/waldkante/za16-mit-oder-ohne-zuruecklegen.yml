@@ -1,7 +1,6 @@
 id: waldkante-za16-mit-oder-ohne-zuruecklegen
 kurz: Mit oder ohne Zurücklegen
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-za5-teebeutel, waldkante-zb6-batterien]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass beide gezogenen Stifte noch schreiben,
 
@@ -20,6 +20,7 @@ teilaufgaben:
       Zu 2: $\frac45\cdot\frac34=\frac{12}{20}=0{,}6$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       Untersuchen Sie, ob die Wahrscheinlichkeit, genau einmal den eingetrockneten Stift zu ziehen, mit oder ohne Zurücklegen größer ist.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Ohne Zurücklegen ist sie größer. (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: III
     text: |
       In einer großen Kiste liegen 500 Filzstifte, 400 davon schreiben noch. Auch hier wird zweimal gezogen. Begründen Sie, warum es für die Wahrscheinlichkeiten kaum eine Rolle spielt, ob der erste Stift zurückgelegt wird.
     loesung: |

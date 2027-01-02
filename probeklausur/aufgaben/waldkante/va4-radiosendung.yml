@@ -1,7 +1,6 @@
 id: waldkante-va4-radiosendung
 kurz: Radiosendung
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   In einer Radiosendung rufen 15 Personen an, um sich ein Lied zu wünschen. Jede wünscht sich mit einer Wahrscheinlichkeit von 40 % ein Lied aus den letzten fünf Jahren. $X$ ist die Anzahl dieser Wünsche und wird als binomialverteilt angenommen. Das Diagramm zeigt die kumulierten Wahrscheinlichkeiten $P(X\leq k)$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__05]
     punkte: 5
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeiten der drei Ereignisse.
 
@@ -32,6 +32,7 @@ teilaufgaben:
       Abweichungen bis $0{,}02$ durch das Ablesen sind in Ordnung.
   - checks: [stochastik__binomialverteilung__05]
     punkte: 3
+    afb: II
     text: |
       Die Moderatorin möchte $P(4\leq X\leq9)$ bestimmen. Sie zieht dazu die Höhe des Balkens über 4 von der Höhe des Balkens über 9 ab. Erläutern Sie ihren Fehler und bestimmen Sie die richtige Wahrscheinlichkeit.
     loesung: |

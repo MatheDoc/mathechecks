@@ -1,7 +1,6 @@
 id: waldkante-wb11-online-kurs
 kurz: Online-Kurs
 teil: B
-anspruch: 3
 firma: false
 aehnlich: [waldkante-wb3-halbmarathon]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01, stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Gesucht ist die Wahrscheinlichkeit, dass eine Person, die den Test bestanden hat, nicht alle Videos angesehen hat. Drücken Sie diese Wahrscheinlichkeit in symbolischer Schreibweise aus und berechnen Sie sie.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $P_B(\overline{V})=\frac{0{,}364}{0{,}672}\approx0{,}5417$, also etwa 54 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: II
     text: |
       Beschreiben Sie im Sachzusammenhang, welche Wahrscheinlichkeiten mit $1-P(\overline{V}\cap\overline{B})$ und mit $P_{\overline{B}}(V)$ angegeben werden.
     loesung: |
@@ -29,6 +30,7 @@ teilaufgaben:
       $P_{\overline{B}}(V)$: Wahrscheinlichkeit, dass eine Person, die den Test nicht besteht, alle Videos angesehen hat. (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: III
     text: |
       Ein Teilnehmer sagt: „Die meisten, die bestehen, haben gar nicht alle Videos angesehen. Die Videos bringen also nichts.“ Beurteilen Sie seine Schlussfolgerung und erklären Sie, wie es zu dieser Mehrheit kommt.
     loesung: |

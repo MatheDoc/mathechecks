@@ -1,13 +1,13 @@
 id: waldkante-hb5-naehmaschine
 kurz: Neue Nähmaschine
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Bisher müssen 12 % der Schlafsäcke der Waldkante GmbH nach dem Nähen nachgebessert werden. Eine neue Nähmaschine soll diesen Anteil senken. Sie wird nur gekauft, wenn ein Hypothesentest für einen gesunkenen Anteil spricht. Dazu werden auf einer geliehenen Maschine 250 Schlafsäcke genäht. Die Anzahl der Schlafsäcke, die nachgebessert werden müssen, wird als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__hypothesentests__02]
     punkte: 5
+    afb: II
     text: |
       Weil die Maschine teuer ist, soll das Signifikanzniveau nur 1 % betragen. Leiten Sie eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Müssen höchstens 18 der 250 Schlafsäcke nachgebessert werden, wird die Maschine gekauft, sonst nicht. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: III
     text: |
       Der Hersteller der Maschine möchte lieber mit einem Signifikanzniveau von 10 % testen. Erläutern Sie, welches Interesse er daran hat und welches Risiko für die Waldkante GmbH dadurch steigt.
     loesung: |

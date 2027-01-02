@@ -1,7 +1,6 @@
 id: waldkante-wb9-gaertnerei
 kurz: Gärtnerei
 teil: B
-anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-wb4-carsharing]
@@ -19,6 +18,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: I
     text: |
       Ergänzen Sie die fehlenden Werte in der Vier-Felder-Tafel.
     loesung: |
@@ -29,6 +29,7 @@ teilaufgaben:
       $P(\overline{G}\cap\overline{E})=0{,}393$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 4
+    afb: II
     text: |
       Eine Gärtnerin sagt: „Von den Pflanzen im Freien geht ein mehr als doppelt so großer Anteil ein wie von den Pflanzen im Gewächshaus.“ Prüfen Sie diese Aussage.
 
@@ -43,6 +44,7 @@ teilaufgaben:
       Das Doppelte von $0{,}05$ ist $0{,}1<0{,}1068$. Die Aussage stimmt. (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: I
     optional: true
     text: |
       Eine Pflanze ist nicht eingegangen. Berechnen Sie die Wahrscheinlichkeit, dass sie im Gewächshaus steht.
@@ -52,6 +54,7 @@ teilaufgaben:
       $\approx0{,}5751$, also etwa 58 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__04, stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 4
+    afb: III
     text: |
       Die Gärtnerei schützt nun alle Pflanzen im Freien mit einem Vlies. Danach sind $G$ und $E$ stochastisch unabhängig. $P(G)$ und $P_G(E)$ haben sich nicht geändert. Bestimmen Sie, wie viele von 2 000 Pflanzen im Mittel weniger eingehen als vorher.
     loesung: |

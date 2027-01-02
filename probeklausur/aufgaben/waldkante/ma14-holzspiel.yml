@@ -1,7 +1,6 @@
 id: waldkante-ma14-holzspiel
 kurz: Holzspiel
 teil: A
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-ma4-lager-raeumen]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie, welche Werte $t$ im Sachzusammenhang annehmen kann.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Das ergibt $t\le12$, $t\le16$ und $t\ge0$, insgesamt also $0\le t\le12$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
+    afb: II
     text: |
       Jemand sagt: „$E_3$ hat den höchsten Preis. Der Erlös ist also am größten, wenn wir möglichst viel von $E_3$ herstellen.“ Beurteilen Sie diese Aussage.
     loesung: |

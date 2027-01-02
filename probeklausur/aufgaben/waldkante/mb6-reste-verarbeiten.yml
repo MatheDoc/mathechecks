@@ -1,7 +1,6 @@
 id: waldkante-mb6-reste-verarbeiten
 kurz: Kulturbeutel
 teil: B
-anspruch: 4
 firma: kurz
 einleitung: |
   Drei Modelle eines Kulturbeutels, $E_1$, $E_2$ und $E_3$, werden aus den Rohstoffen $R_1$ und $R_2$ hergestellt. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe für je 1 ME der Modelle benötigt werden.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: I
     text: |
       Die Maschine für $E_3$ ist zurzeit defekt. Bestimmen Sie, wie viele ME von $E_1$ und $E_2$ hergestellt werden müssen, wenn von $E_3$ nichts hergestellt wird.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Es müssen 30 ME von $E_1$ und 40 ME von $E_2$ hergestellt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 5
+    afb: III
     text: |
       Das Modell $E_3$ verkauft sich am besten. Ermitteln Sie, wie viele ME von $E_3$ höchstens hergestellt werden können, wenn das Lager vollständig geräumt wird.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       Höchstens 20 ME von $E_3$ können hergestellt werden, dazu 10 ME von $E_1$ und 0 ME von $E_2$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 4
+    afb: II
     text: |
       Eine Drogeriekette kauft alle Kulturbeutel, die daraus noch hergestellt werden. Sie verlangt von $E_1$ und $E_2$ gleich viele ME. Ermitteln Sie die Mengen der drei Modelle.
     loesung: |

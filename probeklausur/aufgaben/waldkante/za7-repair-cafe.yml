@@ -1,7 +1,6 @@
 id: waldkante-za7-repair-cafe
 kurz: Repair-Café
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-zb1-kundenanfragen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__02]
     punkte: 4
+    afb: I
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       ![Baumdiagramm zur Lösung](za7-repair-cafe-loesung.png){width=60 %}\ 
   - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 3
+    afb: II
     text: |
       Durch eine Schulung sollen künftig 82 % aller Gegenstände repariert werden können. Die Schulung wirkt sich nur auf Elektrogeräte aus. Bestimmen Sie, welcher Anteil der Elektrogeräte dann repariert werden muss.
     loesung: |

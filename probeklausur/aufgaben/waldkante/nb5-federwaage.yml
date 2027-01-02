@@ -1,7 +1,6 @@
 id: waldkante-nb5-federwaage
 kurz: Federwaage
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   An eine Schraubenfeder werden verschiedene Massen gehängt. Gemessen wird jeweils die Länge der Feder.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__04]
     punkte: 5
+    afb: II
     text: |
       Führen Sie eine lineare Regression durch und geben Sie das Bestimmtheitsmaß an. Bei einem der Messwerte wurden beim Aufschreiben zwei Ziffern vertauscht. Begründen Sie, welcher es ist, und berichtigen Sie ihn. Beurteilen Sie, wie sich die Berichtigung auf die Regressionsgerade und das Bestimmtheitsmaß auswirkt.
     loesung: |
@@ -29,6 +29,7 @@ teilaufgaben:
       Die Gerade ändert sich nur wenig und verläuft etwas flacher. Sie passt nun aber sehr gut, denn $R^2$ liegt fast bei $1$. (1 P)
   - checks: [analysis__regression__03]
     punkte: 2
+    afb: I
     text: |
       Für eine andere Feder gilt $g(x)=0{,}05x+12$ mit der Masse $x$ in g und der Länge $g(x)$ in cm. Geben Sie an, wie lang sie ohne Belastung ist, und berechnen Sie, welche Masse sie auf 21 cm dehnt.
     loesung: |

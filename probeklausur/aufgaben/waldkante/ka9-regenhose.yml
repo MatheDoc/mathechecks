@@ -1,7 +1,6 @@
 id: waldkante-ka9-regenhose
 kurz: Regenhose
 teil: A
-anspruch: 2
 einleitung: |
   Für die Regenhose „Pfützenspringer“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion. Drei ganzrationale Funktionen dritten Grades mit positiven Fixkosten stehen zur Auswahl. Das Diagramm zeigt die zugehörigen Grenzkostenfunktionen $A$, $B$ und $C$.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 4
+    afb: II
     text: |
       Begründen Sie mithilfe des Diagramms, welche der drei Funktionen zu einem ertragsgesetzlichen Kostenverlauf gehört und warum die beiden anderen nicht infrage kommen.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $C$ steigt für $x\geq0$ durchgehend. Die Kosten steigen also von Anfang an progressiv, der degressive Abschnitt fehlt. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 2
+    afb: II
     text: |
       Jemand behauptet: „Bei 5 ME sind die Gesamtkosten, die zum Graphen $A$ gehören, am niedrigsten.“ Beurteilen Sie diese Aussage.
     loesung: |

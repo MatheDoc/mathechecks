@@ -1,13 +1,13 @@
 id: waldkante-fb2-sparplan
 kurz: Sparplan
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH plant den Bau eines neuen Werks. Bei allen Zahlungen wird mit einem Zinssatz von 3 % pro Jahr gerechnet.
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Für die Maschinen zahlt das Unternehmen 8 Jahre lang jeweils am Jahresende 60 000 € auf ein Konto ein. Berechnen Sie das Guthaben am Ende des 8. Jahres.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $R_8\approx533\,540{,}16$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__05]
     punkte: 3
+    afb: II
     text: |
       Für das Gebäude sind bereits 150 000 € vorhanden. In 6 Jahren sollen es 600 000 € sein. Dafür wird zusätzlich jeweils am Jahresanfang ein fester Betrag eingezahlt. Berechnen Sie diesen Betrag.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $r\approx\frac{420\,892{,}16}{6{,}662462}\approx63\,173{,}67$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__05]
     punkte: 3
+    afb: II
     text: |
       Während der Bauzeit wird eine Halle gemietet. Dafür werden 400 000 € angelegt und jeweils am Jahresanfang 75 000 € Miete entnommen. Bestimmen Sie, wie viele Jahresmieten vollständig bezahlt werden können.
     loesung: |
@@ -38,6 +40,7 @@ teilaufgaben:
       Auch richtig: das Guthaben Jahr für Jahr berechnen
   - checks: [finanzmathematik__rentenrechnung__06]
     punkte: 3
+    afb: III
     text: |
       Das alte Werk soll verkauft werden. Es gibt zwei Angebote.
 

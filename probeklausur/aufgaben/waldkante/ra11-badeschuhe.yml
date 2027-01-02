@@ -1,7 +1,6 @@
 id: waldkante-ra11-badeschuhe
 kurz: Badeschuhe
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH untersucht den Markt für Badeschuhe. Für alle Hersteller und alle Kundinnen und Kunden zusammen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -20,6 +19,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 3
+    afb: II
     text: |
       Geben Sie an, in welcher Zeile der Fehler steckt, erklären Sie ihn und berechnen Sie den richtigen Gleichgewichtspreis.
     loesung: |
@@ -32,6 +32,7 @@ teilaufgaben:
       Auch richtig: $p_G=p_A(4)=16+8+24=48$ GE/ME
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 2
+    afb: III
     text: |
       Begründen Sie ohne Berechnung des Marktgleichgewichts, warum der Gleichgewichtspreis nicht 80 GE/ME sein kann.
     loesung: |

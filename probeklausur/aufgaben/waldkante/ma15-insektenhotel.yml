@@ -1,7 +1,6 @@
 id: waldkante-ma15-insektenhotel
 kurz: Insektenhotel
 teil: A
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-ma13-windlicht]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 3
+    afb: II
     text: |
       Die erste Gärtnerei möchte von $E_2$ dreimal so viele ME wie von $E_1$. Bestimmen Sie die Mengen der drei Modelle.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Hergestellt werden 12 ME von $E_1$, 36 ME von $E_2$ und 4 ME von $E_3$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 2
+    afb: II
     text: |
       Die zweite Gärtnerei möchte insgesamt genau 60 ME. Untersuchen Sie, ob das möglich ist.
     loesung: |

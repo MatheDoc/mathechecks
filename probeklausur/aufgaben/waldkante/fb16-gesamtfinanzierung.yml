@@ -1,13 +1,13 @@
 id: waldkante-fb16-gesamtfinanzierung
 kurz: Gesamtfinanzierung
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH plant den Bau eines neuen Werks. Guthaben werden mit 3 % pro Jahr verzinst, für Darlehen gilt ein Zinssatz von 4 %.
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__05, finanzmathematik__tilgungsrechnung__04]
     punkte: 5
+    afb: II
     text: |
       In 5 Jahren soll der Bau 3 000 000 € kosten. Dafür werden heute 800 000 € angelegt und zusätzlich jeweils am Jahresende 150 000 € eingezahlt. Der Rest wird mit einem Annuitätendarlehen über 20 Jahre finanziert. Berechnen Sie die Annuität.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $A\approx93\,905{,}79$ € (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__02, finanzmathematik__rentenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Für die Einrichtung könnten heute einmalig 200 000 € angelegt werden. Stattdessen könnte 6 Jahre lang jeweils am Jahresende ein fester Betrag eingezahlt werden. Berechnen Sie, wie hoch dieser Betrag sein muss, damit nach 6 Jahren gleich viel Geld zur Verfügung steht.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $r\approx36\,919{,}50$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Für die Fahrzeuge ist ein Darlehen über 620 000 € mit einer Laufzeit von 12 Jahren nötig. Eine Bank verlangt dafür jeweils am Jahresende 65 000 €. Untersuchen Sie, ob dieses Angebot günstiger ist als ein Annuitätendarlehen zu 4 % mit derselben Laufzeit.
     loesung: |

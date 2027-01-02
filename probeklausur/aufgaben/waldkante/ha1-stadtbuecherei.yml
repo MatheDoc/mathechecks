@@ -1,13 +1,13 @@
 id: waldkante-ha1-stadtbuecherei
 kurz: Stadtbücherei
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   In einer Stadtbücherei werden bisher 30 % der reservierten Bücher nicht abgeholt. Seit Kurzem erinnert eine App an die Abholung. Die Leiterin vermutet, dass der Anteil dadurch gesunken ist, und prüft 40 zufällig ausgewählte Reservierungen. Werden davon höchstens 7 Bücher nicht abgeholt, geht sie von einem gesunkenen Anteil aus.
 teilaufgaben:
   - checks: [stochastik__hypothesentests__01]
     punkte: 2
+    afb: I
     text: |
       Geben Sie die Nullhypothese, die Gegenhypothese und den Ablehnungsbereich dieses Tests an.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Ablehnungsbereich: $\{0,1,\ldots,7\}$ (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 2
+    afb: II
     text: |
       Beschreiben Sie im Sachzusammenhang, worin der Fehler 1. Art und der Fehler 2. Art hier bestehen.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       Fehler 2. Art: Die Leiterin geht nicht von einem gesunkenen Anteil aus, obwohl tatsächlich weniger als 30 % nicht abgeholt werden. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: III
     text: |
       In der Stichprobe werden 9 Bücher nicht abgeholt. Ein Mitarbeiter sagt: „Damit ist bewiesen, dass die App nichts bringt.“ Beurteilen Sie diese Aussage.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-za5-teebeutel
 kurz: Teebeutel
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   In einer Dose liegen 10 Teebeutel, 6 mit Pfefferminztee und 4 mit Kamillentee. Emre nimmt nacheinander zwei Beutel heraus, ohne hinzusehen, und legt sie nicht zurück.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass Emre zwei Beutel der gleichen Sorte herausnimmt.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $\frac{30}{90}+\frac{12}{90}=\frac{42}{90}=\frac{7}{15}$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass mindestens ein Kamillentee dabei ist.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $1-\frac{1}{3}=\frac{2}{3}$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: III
     text: |
       In einer anderen Dose liegen ebenfalls 10 Teebeutel, einige davon mit Früchtetee. Nimmt man zwei Beutel ohne Zurücklegen heraus, sind es mit einer Wahrscheinlichkeit von $\frac{1}{15}$ zwei Früchtetees. Bestimmen Sie, wie viele Beutel mit Früchtetee in dieser Dose liegen.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-zb1-kundenanfragen
 kurz: Kundenanfragen
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH hat 2000 Kundenanfragen ausgewertet. Sie kommen per Telefon ($T$), per E-Mail ($M$) oder per Chat ($C$) und werden sofort ($S$) oder erst später gelöst. Ein Viertel der Anfragen kommt per Telefon, 45 % kommen per E-Mail. 390 Anfragen kommen per Telefon und werden sofort gelöst. Von den E-Mails werden 36 % sofort gelöst. Insgesamt werden 54,9 % aller Anfragen sofort gelöst.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 5
+    afb: II
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Äste zu $\overline{S}$: $0{,}22$, $0{,}64$ und $0{,}36$, Pfadenden: $0{,}055$, $0{,}288$ und $0{,}108$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie, wie viele der 2000 Anfragen nicht sofort gelöst wurden.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $2000\cdot0{,}451=902$ Anfragen (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 4
+    afb: II
     text: |
       Künftig sollen 60 % aller Anfragen sofort gelöst werden. Dafür sollen nur die E-Mails schneller bearbeitet werden, alles andere bleibt gleich. Bestimmen Sie, welcher Anteil der E-Mails dann sofort gelöst werden muss.
     loesung: |

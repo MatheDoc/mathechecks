@@ -1,13 +1,13 @@
 id: waldkante-xb7-trekkingstoecke
 kurz: Trekkingstöcke
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH stellt Trekkingstöcke her. Wie viel sie an einem Paar verdient, hängt davon ab, ob es einwandfrei ist. $X$ ist der Deckungsbeitrag für ein hergestelltes Paar in €, also der Verkaufserlös minus alle Kosten, die für dieses Paar anfallen.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__01]
     punkte: 4
+    afb: II
     text: |
       Beim Modell „Grat“ klemmt mit der Wahrscheinlichkeit $0{,}04$ der Verschluss. Unabhängig davon ist mit der Wahrscheinlichkeit $0{,}1$ der Lack zerkratzt. Einwandfreie Paare werden für 48 € verkauft, Paare mit genau einem Fehler für 36 €. Paare mit beiden Fehlern werden für 2 € entsorgt. Die variablen Kosten betragen 22 € je Paar. Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Beide Fehler: $-22-2=-24$ mit $P(X=-24)=0{,}04\cdot0{,}1=0{,}004$ (1 P)
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 3
+    afb: I
     text: |
       Beim Modell „Tal“ gilt für den Deckungsbeitrag:
 
@@ -39,6 +40,7 @@ teilaufgaben:
       $\sigma(X)\approx9{,}40$ (1 P)
   - checks: [stochastik__zufallsgroessen__04]
     punkte: 4
+    afb: III
     text: |
       Für ein neues Modell mit variablen Kosten von 30 € je Paar wird noch der Verkaufspreis gesucht. 90 % der Paare sind einwandfrei. 8 % haben kleine Fehler und werden 25 % billiger verkauft. Die übrigen sind unverkäuflich, ihre Entsorgung kostet nichts. Im Mittel soll der Deckungsbeitrag 18 € je Paar betragen. Bestimmen Sie den Verkaufspreis für einwandfreie Paare.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-qa7-schnittpunkte
 kurz: Parabel und Gerade
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist die Parabel mit der Gleichung $f(x)=x^2-3x-1$.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Schnittpunkte der Parabel mit der Geraden $g$ mit $g(x)=x+4$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Einsetzen in $g$: $S_1(-1\mid3)$ und $S_2(5\mid9)$ (1 P)
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 2
+    afb: I
     text: |
       Zeigen Sie, dass die Gerade $h$ mit $h(x)=x-6$ die Parabel nicht schneidet.
     loesung: |

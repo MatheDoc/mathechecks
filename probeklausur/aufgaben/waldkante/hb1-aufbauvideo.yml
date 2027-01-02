@@ -1,13 +1,13 @@
 id: waldkante-hb1-aufbauvideo
 kurz: Aufbauvideo
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Bisher wenden sich 25 % der Käuferinnen und Käufer eines Zeltes mit Fragen zum Aufbau an die Waldkante GmbH. Nun liegt jedem Zelt ein Link zu einem Aufbauvideo bei. Um zu prüfen, ob der Anteil dadurch gesunken ist, werden 150 zufällig ausgewählte Käufe untersucht. Wenn es dabei in höchstens 28 Fällen Fragen zum Aufbau gibt, geht das Unternehmen von einem gesunkenen Anteil aus. Die Anzahl $X$ der Käufe mit Fragen zum Aufbau wird als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: I
     text: |
       Geben Sie die Hypothesen an und berechnen Sie die Wahrscheinlichkeit für den Fehler 1. Art bei unverändertem Anteil.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Das ist der größtmögliche Wert: Läge der Anteil über 25 %, wäre die Wahrscheinlichkeit noch kleiner.
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: II
     text: |
       Tatsächlich ist der Anteil auf 18 % gesunken. Berechnen Sie die Wahrscheinlichkeit, dass das Unternehmen die Verbesserung mit diesem Test nicht erkennt.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $P(X\geq29)=1-P(X\leq28)\approx0{,}3673$, also etwa 36,7 % (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 2
+    afb: II
     text: |
       Eine Mitarbeiterin schlägt vor, erst bei höchstens 24 Fällen von einem gesunkenen Anteil auszugehen. Erläutern Sie ohne Rechnung, wie sich dadurch die Wahrscheinlichkeiten für die beiden Fehler verändern.
     loesung: |
@@ -38,6 +40,7 @@ teilaufgaben:
       Der Annahmebereich wird größer, also steigt die Wahrscheinlichkeit für den Fehler 2. Art. (1 P)
   - checks: [stochastik__hypothesentests__03]
     punkte: 4
+    afb: III
     text: |
       Es bleibt bei der Grenze von höchstens 28 Fällen. Eine Verbesserung soll mit einer Wahrscheinlichkeit von mindestens 95 % erkannt werden. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil dafür höchstens noch sein darf.
     loesung: |

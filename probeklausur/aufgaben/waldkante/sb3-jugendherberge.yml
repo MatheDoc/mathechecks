@@ -1,13 +1,13 @@
 id: waldkante-sb3-jugendherberge
 kurz: Jugendherberge
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   Eine Jugendherberge hat Zimmer mit 2, 4 und 6 Betten.
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 4
+    afb: II
     text: |
       Insgesamt sind es 26 Zimmer mit zusammen 100 Betten. Es gibt doppelt so viele Zimmer mit 4 Betten wie Zimmer mit 6 Betten. Berechnen Sie, wie viele Zimmer jeder Art es gibt.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $x_1=8$, $x_2=12$, $x_3=6$, also 8 Zimmer mit 2 Betten, 12 mit 4 Betten und 6 mit 6 Betten (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__01]
     punkte: 3
+    afb: I
     text: |
       Eine Klasse mit 20 Jugendlichen und 2 Erwachsenen zahlt für eine Nacht 542 €. Eine andere mit 28 Jugendlichen und 3 Erwachsenen zahlt 765 €. Berechnen Sie den Preis pro Nacht für Jugendliche und für Erwachsene.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $x=24$ und $y=31$. Jugendliche zahlen 24 €, Erwachsene 31 €. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 4
+    afb: II
     text: |
       In einer anderen Herberge gibt es nur Zimmer mit 2 und mit 4 Betten. Auf der Internetseite steht: „15 Zimmer, 50 Betten, doppelt so viele Zimmer mit 4 Betten wie Zimmer mit 2 Betten.“ Untersuchen Sie mit dem Rangkriterium, ob diese Angaben zusammenpassen.
     loesung: |

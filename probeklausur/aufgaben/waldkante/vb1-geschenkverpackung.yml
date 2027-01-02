@@ -1,13 +1,13 @@
 id: waldkante-vb1-geschenkverpackung
 kurz: Geschenkverpackung
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Im Onlineshop der Waldkante GmbH kann man Bestellungen als Geschenk verpacken lassen. Erfahrungsgemäß wird das bei 15 % der Bestellungen gewünscht. $X$ ist die Anzahl der Geschenkverpackungen bei 200 Bestellungen und wird als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__01]
     punkte: 3
+    afb: II
     text: |
       Erläutern Sie im Sachzusammenhang zwei Bedingungen, die für diese Annahme erfüllt sein müssen, und geben Sie an, warum eine davon kurz vor Weihnachten fraglich ist.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Vor Weihnachten werden mehr Geschenke bestellt, die Wahrscheinlichkeit bleibt dann nicht bei 15 %. (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 5
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeiten der drei Ereignisse.
 
@@ -38,6 +39,7 @@ teilaufgaben:
       $P(C)\approx0{,}4984$ (1 P)
   - checks: [stochastik__binomialverteilung__07]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie den Erwartungswert und die Standardabweichung von $X$.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       $\sigma=\sqrt{200\cdot0{,}15\cdot0{,}85}\approx5{,}05$ (1 P)
   - checks: [stochastik__binomialverteilung__06]
     punkte: 4
+    afb: II
     text: |
       Für die nächsten 200 Bestellungen soll genug Geschenkpapier bereitliegen. Bestimmen Sie, für wie viele Verpackungen es mindestens reichen muss, damit es mit einer Wahrscheinlichkeit von mindestens 99 % genügt.
     loesung: |

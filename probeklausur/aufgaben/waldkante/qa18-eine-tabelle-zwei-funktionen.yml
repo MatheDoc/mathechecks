@@ -1,7 +1,6 @@
 id: waldkante-qa18-eine-tabelle-zwei-funktionen
 kurz: Eine Tabelle, zwei Funktionen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Die Wertetabelle gehört zu zwei quadratischen Funktionen $f$ und $g$.
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie die Gleichungen von $f$ und $g$ in Scheitelpunktform.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       $g(x)=-3(x-1)^2+4$ (1 P)
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 2
+    afb: II
     text: |
       Für eine dritte Funktion gilt $h(x)=f(x)+g(x)$. Auch $h$ ist quadratisch. Bestimmen Sie den Scheitelpunkt des Graphen von $h$.
     loesung: |

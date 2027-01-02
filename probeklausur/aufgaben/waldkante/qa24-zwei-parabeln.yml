@@ -1,13 +1,13 @@
 id: waldkante-qa24-zwei-parabeln
 kurz: Gemeinsame Punkte zweier Parabeln
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Zwei Parabeln können sich schneiden, berühren oder aneinander vorbei verlaufen.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Schnittpunkte der Graphen von $f$ und $g$.
       $$f(x)=2x^2-2x-10 \qquad g(x)=x^2+x+8$$
@@ -21,6 +21,7 @@ teilaufgaben:
       Einsetzen in $g$: $S_1(-3\mid14)$ und $S_2(6\mid50)$ (1 P)
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 2
+    afb: III
     text: |
       Begründen Sie, dass zwei verschiedene Parabeln nie drei gemeinsame Punkte haben. Beide Parabeln sind Graphen quadratischer Funktionen.
     loesung: |

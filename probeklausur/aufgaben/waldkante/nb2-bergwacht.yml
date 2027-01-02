@@ -1,7 +1,6 @@
 id: waldkante-nb2-bergwacht
 kurz: Bergwacht
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Eine Bergwacht vergleicht für sechs Wochenenden, wie viele Menschen in ihrem Gebiet unterwegs waren und wie oft sie ausrücken musste.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__01]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Regressionsgerade mit den Regressionsformeln. Geben Sie die Mittelwerte und die beiden Summen an.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       $m=\frac{70}{56}=1{,}25$ und $b=8-1{,}25\cdot5=1{,}75$, also $f(x)=1{,}25x+1{,}75$ (1 P)
   - checks: [analysis__regression__01, analysis__regression__03]
     punkte: 3
+    afb: I
     text: |
       Erläutern Sie, was die Steigung der Regressionsgeraden für die Bergwacht bedeutet, und berechnen Sie, mit wie vielen Einsätzen sie bei 8 000 Besuchern rechnen kann.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Zu erwarten sind etwa 12 Einsätze. (1 P)
   - checks: [analysis__regression__04]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie das Bestimmtheitsmaß für die lineare Regression und beurteilen Sie, ob sich die Zahl der Einsätze allein mit der Zahl der Besucher vorhersagen lässt.
     loesung: |

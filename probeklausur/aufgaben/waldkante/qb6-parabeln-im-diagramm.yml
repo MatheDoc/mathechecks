@@ -1,7 +1,6 @@
 id: waldkante-qb6-parabeln-im-diagramm
 kurz: Zwei Parabeln im Diagramm
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   Das Diagramm zeigt die Parabeln $p$ und $q$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 4
+    afb: II
     text: |
       Prüfen Sie für jede der drei Gleichungen, ob sie zu $q$ gehört.
       $$\begin{align*}
@@ -29,6 +29,7 @@ teilaufgaben:
       Auch richtig bei $q_3$: drei abgelesene Punkte einsetzen, zum Beispiel $(-1\mid1)$, $(1\mid-2)$ und $(3\mid1)$ (Einsetzen und Folgerung je ein Punkt). Zwei Punkte reichen nicht.
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Gleichung von $p$ in faktorisierter Form.
     loesung: |
@@ -39,6 +40,7 @@ teilaufgaben:
       $a=-0{,}5$, also $p(x)=-0{,}5(x+4)(x-1)$ (1 P)
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 2
+    afb: II
     text: |
       Die Parabel $p$ wird an der $x$-Achse gespiegelt und danach um $2$ Einheiten nach rechts verschoben. Geben Sie die Nullstellen der neuen Parabel an und begründen Sie, in welche Richtung sie geöffnet ist.
     loesung: |

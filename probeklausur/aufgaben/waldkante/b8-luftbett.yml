@@ -1,7 +1,6 @@
 id: waldkante-b8-luftbett
 kurz: Luftbett
 teil: B
-anspruch: 4
 aehnlich: [waldkante-b2-monopol-entscheidungen]
 fest: true
 einleitung: |
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 5
+    afb: I
     text: |
       Berechnen Sie den Cournotschen Punkt und den maximalen Gewinn.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       $G(15{,}95)\approx860{,}02$: Der maximale Gewinn beträgt etwa 860,02 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 4
+    afb: II
     text: |
       Eine Handelskette möchte mit dem Luftbett Kundschaft in ihre Läden locken. Es würde dann nur noch dort verkauft, und zwar zu 67 GE/ME. Diesen Betrag erhält die Waldkante GmbH in voller Höhe. Die Preis-Absatz-Funktion gilt weiterhin. Die Kette übernimmt den Transport, dadurch sinken die Kosten der Waldkante GmbH um 8 GE je ME. Beurteilen Sie dieses Angebot.
 
@@ -40,6 +41,7 @@ teilaufgaben:
       Das sind etwa 10 GE mehr als der bisherige maximale Gewinn von 860 GE. Obwohl der Preis deutlich niedriger ist, lohnt sich das Angebot. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 4
+    afb: II
     text: |
       Die Waldkante GmbH verkauft das Luftbett doch selbst. Sie möchte den Preis in den nächsten Monaten verändern, um die Reaktion der Kundschaft zu testen. Der Gewinn soll dabei mindestens 800 GE betragen. Bestimmen Sie, in welchem Bereich der Preis liegen darf.
     loesung: |
@@ -53,6 +55,7 @@ teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     optional: true
     punkte: 3
+    afb: II
     text: |
       Eine zweite Kette macht das gleiche Angebot, ebenfalls mit 67 GE/ME. Wie stark die Kosten dadurch sinken, steht noch nicht fest: um $s$ GE je ME. Ermitteln Sie, für welche Werte von $s$ der Gewinn mindestens so hoch ist wie der bisherige maximale Gewinn von 860 GE.
     loesung: |

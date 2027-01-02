@@ -1,7 +1,6 @@
 id: waldkante-wb13-bus-und-zug
 kurz: Bus und Zug
 teil: B
-anspruch: 3
 firma: false
 aehnlich: [waldkante-wa5-zwei-ampeln, waldkante-wb10-tag-der-offenen-tuer]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: I
     text: |
       Yasmin nimmt an, dass $B$ und $Z$ stochastisch unabhängig sind, und rechnet mit $P(B)=0{,}12$ und $P(Z)=0{,}25$. Stellen Sie die Situation unter dieser Annahme in einem vollständigen Baumdiagramm dar.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Auch richtig: Baumdiagramm, das mit $Z$ beginnt.
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 4
+    afb: II
     text: |
       Ein Jahr lang schreibt Yasmin mit: An 200 Arbeitstagen war der Bus 24-mal verspätet und der Zug 50-mal. An 15 Tagen waren beide verspätet. Untersuchen Sie, ob die Annahme der Unabhängigkeit zu diesen Daten passt, und nennen Sie einen möglichen Grund für das Ergebnis.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Auch richtig: Vergleich von $\frac{15}{24}=0{,}625$ mit $0{,}25$ (Anteile, Vergleich und Folgerung je ein Punkt).
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: II
     text: |
       Auf einer anderen Strecke sind Verspätungen von Bus und Zug tatsächlich unabhängig voneinander. Der Bus ist dort mit einer Wahrscheinlichkeit von 20 % verspätet, und mit einer Wahrscheinlichkeit von 72 % sind beide pünktlich. Berechnen Sie die Wahrscheinlichkeit, dass auf dieser Strecke beide verspätet sind.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-fb8-aufbau-und-abbau
 kurz: Kapitalaufbau und -abbau
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Auf verschiedenen Konten mit jährlicher Verzinsung liegt jeweils ein Startkapital. Zusätzlich wird jedes Jahr ein gleich hoher Betrag eingezahlt oder entnommen.
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 2
+    afb: I
     text: |
       Das Startkapital beträgt 26 000 €, der Zinssatz 2,4 %. Jeweils am Jahresende werden 1 800 € eingezahlt. Berechnen Sie das Guthaben nach 11 Jahren.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $E_{11}\approx33\,749{,}93+22\,355{,}57=56\,105{,}50$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Jeweils am Jahresanfang werden 3 500 € entnommen. Der Zinssatz beträgt 3,2 %. Nach 9 Jahren sind noch 15 000 € vorhanden. Berechnen Sie das Startkapital.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $K_0\approx39\,160{,}23$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Das Startkapital beträgt 90 000 €, der Zinssatz 2,5 %. Durch gleich hohe Entnahmen am Jahresende soll das Guthaben in 12 Jahren auf 30 000 € sinken. Berechnen Sie die Höhe einer Entnahme.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       $r\approx6\,599{,}23$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 4
+    afb: II
     text: |
       Das Startkapital beträgt 12 000 €, der Zinssatz 3 %. Jeweils am Jahresende werden 2 000 € eingezahlt. Bestimmen Sie, nach wie vielen Jahren das Guthaben erstmals mindestens 50 000 € beträgt.
     loesung: |

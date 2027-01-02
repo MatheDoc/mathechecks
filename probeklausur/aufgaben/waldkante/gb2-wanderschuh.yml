@@ -1,7 +1,6 @@
 id: waldkante-gb2-wanderschuh
 kurz: Wanderschuh
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH verkauft Wanderschuhe in einem Land, in dem der Staat den Preis für Schuhe festlegt. Für den gesamten Markt gelten dort die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-grundlagen__03]
     punkte: 3
+    afb: I
     text: |
       Bisher ist der Preis auf 90 GE/ME festgelegt. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Angebotsüberschuss von etwa $128{,}89-75=53{,}89$ ME (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__02, analysis__marktgleichgewicht-grundlagen__03]
     punkte: 4
+    afb: II
     text: |
       Die Regierung überlegt, die Preisvorschrift ganz aufzuheben. Untersuchen Sie, ob der Umsatz auf dem gesamten Markt dann größer ist als beim festgelegten Preis von 90 GE/ME.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $94{,}4\cdot74{,}48\approx7\,031$ GE: Der Umsatz ist ohne Vorschrift größer. (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__03]
     punkte: 4
+    afb: III
     text: |
       Eine Partei möchte, dass Schuhe günstiger werden, und schlägt einen festen Preis unter dem Gleichgewichtspreis vor. Der Nachfrageüberschuss soll dabei aber höchstens 25 ME betragen. Bestimmen Sie den niedrigsten Preis, der diese Bedingung erfüllt.
     loesung: |

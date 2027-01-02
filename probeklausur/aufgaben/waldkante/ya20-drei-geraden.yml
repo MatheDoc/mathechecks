@@ -1,7 +1,6 @@
 id: waldkante-ya20-drei-geraden
 kurz: Drei Geraden, ein Punkt
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ya7-schnitt-zweier-geraden]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__08]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie $m$ so, dass sich die Graphen von $f$, $g$ und $h$ in einem gemeinsamen Punkt schneiden.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $m=1{,}5$ (1 P)
   - checks: [analysis__lineare-funktionen__08]
     punkte: 1
+    afb: I
     text: |
       Geben Sie an, für welchen Wert von $m$ sich die Graphen von $f$ und $h$ nicht schneiden.
     loesung: |

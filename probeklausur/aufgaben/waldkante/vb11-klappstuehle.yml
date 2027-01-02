@@ -1,13 +1,13 @@
 id: waldkante-vb11-klappstuehle
 kurz: Klappstühle
 teil: B
-anspruch: 4
 firma: kurz
 einleitung: |
   Im Lager der Waldkante GmbH stehen Klappstühle aus einer Rückrufaktion. Jeder fünfte hat eine lockere Schraube. Ein Mitarbeiter nimmt nacheinander 5 Stühle zufällig heraus und stellt sie nicht zurück. $X$ ist die Anzahl der Stühle mit lockerer Schraube unter diesen 5 Stühlen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__01]
     punkte: 2
+    afb: I
     text: |
       Im Lager stehen 30 Stühle, 6 davon haben eine lockere Schraube. Begründen Sie mithilfe der ersten beiden Züge, dass $X$ nicht binomialverteilt ist.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Sie hängt also vom ersten Zug ab. Bei einer Binomialverteilung müsste sie immer gleich sein. (1 P)
   - checks: [stochastik__binomialverteilung__01]
     punkte: 4
+    afb: II
     text: |
       Nun stehen 3 000 Stühle im Lager, 600 davon haben eine lockere Schraube. Berechnen Sie die Wahrscheinlichkeit, dass keiner der 5 Stühle eine lockere Schraube hat, einmal genau und einmal mit einer Binomialverteilung. Beurteilen Sie damit, ob sich $X$ hier näherungsweise als binomialverteilt ansehen lässt.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Die Werte stimmen fast überein, weil sich der Anteil durch 5 entnommene Stühle kaum ändert. $X$ lässt sich näherungsweise als binomialverteilt ansehen. (1 P)
   - checks: [stochastik__binomialverteilung__02]
     punkte: 4
+    afb: II
     text: |
       Gehen Sie hier von einer Binomialverteilung mit $n=5$ und $p=0{,}2$ aus. Beschreiben Sie jeweils ein Ereignis, dessen Wahrscheinlichkeit mit dem Term berechnet wird.
 

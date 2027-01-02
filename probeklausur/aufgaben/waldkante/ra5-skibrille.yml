@@ -1,7 +1,6 @@
 id: waldkante-ra5-skibrille
 kurz: Skibrille
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Skibrillen mit einem neuartigen Filterglas kommen auf den Markt. Das Diagramm zeigt für alle Hersteller und alle Kundinnen und Kunden zusammen die Angebotsfunktion $p_A$ und die Nachfragefunktion $p_N$ mit $p_N(x)=-3x+60$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Vor der Saison bietet nur die Waldkante GmbH solche Brillen an und verlangt mehr als den Gleichgewichtspreis. Danach verkaufen alle Hersteller zum Gleichgewichtspreis. So schöpft die Waldkante GmbH einen Teil der Konsumentenrente ab.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 4
+    afb: II
     text: |
       Vor der Saison verlangt die Waldkante GmbH 45 GE/ME. Bestimmen Sie den Betrag, der dadurch abgeschöpft wird, und beschreiben Sie, welche Fläche im Diagramm ihm entspricht.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Rechteck von 0 bis 5 ME zwischen den Höhen 24 und 45 GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 4
+    afb: III
     text: |
       Bestimmen Sie den Preis vor der Saison, bei dem der abgeschöpfte Betrag am größten ist.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-fb22-zinssatz-sinkt
 kurz: Der Zinssatz sinkt
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-fb14-neuer-zinssatz, waldkante-fb18-nach-der-zinsbindung]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Die Annuität wird zunächst so festgelegt, als würde der Zinssatz von 4,5 % für die gesamte Laufzeit gelten. Berechnen Sie diese Annuität.
 
@@ -20,6 +20,7 @@ teilaufgaben:
       $A\approx69\,835{,}36$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__06]
     punkte: 4
+    afb: II
     text: |
       Nach 6 Jahren wird die Annuität an den neuen Zinssatz angepasst. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie die neue Annuität.
 
@@ -34,6 +35,7 @@ teilaufgaben:
       Das sind etwa $65\,195{,}41$ €. (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__03]
     punkte: 2
+    afb: I
     optional: true
     text: |
       Angenommen, das Unternehmen zahlt auch nach dem Zinssatzwechsel weiter 69 835,36 € pro Jahr. Berechnen Sie die Tilgung im 7. Jahr.
@@ -43,6 +45,7 @@ teilaufgaben:
       Tilgung: $69\,835{,}36-15\,228{,}56=54\,606{,}80$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__03]
     punkte: 2
+    afb: II
     optional: true
     text: |
       Angenommen, das Unternehmen zahlt nach dem Zinssatzwechsel weiter 69 835,36 € pro Jahr. Berechnen Sie die Restschuld nach insgesamt 10 Jahren.

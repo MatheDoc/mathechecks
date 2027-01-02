@@ -1,7 +1,6 @@
 id: waldkante-ra12-strandtuch
 kurz: Strandtuch
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Strandtücher werden von vielen Herstellern angeboten, auch von der Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 5
+    afb: II
     text: |
       Berechnen Sie das Marktgleichgewicht.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-qa10-gleichung-aufstellen
 kurz: Gleichung aufstellen
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Von zwei Parabeln sind jeweils einige Punkte bekannt.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 3
+    afb: II
     text: |
       Eine Parabel hat den Scheitelpunkt $S(3\mid-1)$ und verläuft durch den Punkt $P(1\mid-3)$. Bestimmen Sie ihre Gleichung in Scheitelpunktform.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $a=-0{,}5$, also $f(x)=-0{,}5(x-3)^2-1$ (1 P)
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 4
+    afb: II
     text: |
       Eine andere Parabel verläuft durch die Punkte $A(-1\mid11)$, $B(0\mid4)$ und $C(1\mid3)$. Bestimmen Sie ihre Gleichung in Normalform.
     loesung: |

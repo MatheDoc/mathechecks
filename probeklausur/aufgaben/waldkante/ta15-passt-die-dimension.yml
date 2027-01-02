@@ -1,7 +1,6 @@
 id: waldkante-ta15-passt-die-dimension
 kurz: Passt die Dimension?
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-ta4-produkte]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 2
+    afb: II
     text: |
       $A$ ist eine $2\times3$-Matrix und $B$ eine $2\times4$-Matrix. Bestimmen Sie die Dimension von $X$, wenn $A\cdot X=B$ gilt, und begründen Sie Ihre Antwort.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $X$ hat so viele Spalten wie $B$, also vier. $X$ ist eine $3\times4$-Matrix. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02, lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       $C$ ist eine $3\times3$-Matrix und $D$ eine $3\times2$-Matrix. Entscheiden Sie für jede Gleichung, ob es eine passende Dimension für $X$ gibt, und geben Sie diese an. Begründen Sie Ihre Entscheidung, wenn es keine gibt.
 

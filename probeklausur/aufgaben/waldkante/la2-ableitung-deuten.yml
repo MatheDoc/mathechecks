@@ -1,7 +1,6 @@
 id: waldkante-la2-ableitung-deuten
 kurz: Kinderzelt
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Das Kinderzelt „Fuchsbau“ wird 15 Monate lang verkauft. Die Funktion $a$ beschreibt den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat), $t$ ist die Zeit in Monaten seit der Markteinführung. Das Diagramm zeigt den Graphen der Ableitung $a'$ für $0\le t\le15$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__02]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie den Zeitraum, in dem der Absatz steigt, und den Zeitpunkt des höchsten Absatzes. Begründen Sie Ihre Angaben.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Der höchste Absatz wird nach 10 Monaten erreicht. (1 P)
   - checks: [analysis__produktlebenszyklus__02]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie, wann der Absatz am stärksten steigt und wann er am stärksten sinkt. Geben Sie auch an, wie stark er zu diesen Zeitpunkten steigt oder sinkt.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Er sinkt dort um 9 ME/Monat pro Monat. (1 P)
   - checks: [analysis__produktlebenszyklus__02]
     punkte: 2
+    afb: III
     text: |
       Ein Praktikant sagt: „Nach dem 10. Monat ist der Graph negativ. Dann wird also kein Kinderzelt mehr verkauft.“ Nehmen Sie dazu Stellung.
     loesung: |

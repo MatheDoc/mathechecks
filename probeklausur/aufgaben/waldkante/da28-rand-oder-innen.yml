@@ -1,7 +1,6 @@
 id: waldkante-da28-rand-oder-innen
 kurz: Rand oder innen?
 teil: A
-anspruch: 3
 aehnlich: [waldkante-da10-groesste-und-kleinste-werte]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
     punkte: 4
+    afb: I
     text: |
       Untersuchen Sie, ob $f$ seinen größten Wert am Rand oder im Inneren des Intervalls annimmt.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Der größte Wert ist 130, er wird am rechten Rand angenommen. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
     punkte: 4
+    afb: II
     text: |
       Untersuchen Sie, ob die Steigung des Graphen von $f$ am Rand oder im Inneren des Intervalls am kleinsten ist.
     loesung: |

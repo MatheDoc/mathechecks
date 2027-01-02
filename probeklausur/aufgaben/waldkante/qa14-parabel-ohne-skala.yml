@@ -1,7 +1,6 @@
 id: waldkante-qa14-parabel-ohne-skala
 kurz: Parabel ohne Skala
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Die Skizze zeigt den Graphen einer quadratischen Funktion $f$ mit $f(x)=ax^2+bx+c$. Auf den Achsen sind keine Zahlen angegeben.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Geben Sie an, ob $a$ und $c$ positiv oder negativ sind und wie viele positive und negative Nullstellen $f$ hat. Begründen Sie jeweils kurz mit dem Graphen.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Der Graph schneidet die $x$-Achse zweimal rechts vom Ursprung, $f$ hat also zwei positive Nullstellen und keine negative. (1 P)
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 2
+    afb: I
     text: |
       Nur eine der drei Gleichungen kann zum Graphen gehören. Entscheiden Sie, welche das ist, indem Sie die beiden anderen ausschließen.
       $$\begin{align*}

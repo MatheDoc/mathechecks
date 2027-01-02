@@ -1,13 +1,13 @@
 id: waldkante-xb1-schlafsack-zur-probe
 kurz: Schlafsack zur Probe
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH verkauft einen Schlafsack für 140 €. Die variablen Kosten betragen 85 € je Stück. Neu ist ein Angebot: Wer den Schlafsack innerhalb von 30 Tagen zurückschickt, bekommt den vollen Preis erstattet. Die Firma rechnet damit, dass 12 % der verkauften Schlafsäcke zurückkommen. Jede Rücksendung kostet sie 8 €. Von den zurückgeschickten Schlafsäcken kann sie 75 % gebraucht für 90 € verkaufen, die übrigen gar nicht mehr. $X$ ist der Deckungsbeitrag für einen Schlafsack in €, also alle Einnahmen, die der Firma bleiben, minus variable Kosten und Kosten der Rücksendung.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__01]
     punkte: 5
+    afb: II
     text: |
       Stellen Sie die Situation in einem Baumdiagramm dar und bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $P(X=-3)=0{,}12\cdot0{,}75=0{,}09$ und $P(X=-93)=0{,}12\cdot0{,}25=0{,}03$ (1 P)
   - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__02]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie den Erwartungswert und die Standardabweichung von $X$.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $\sigma(X)\approx29{,}44$ (1 P)
   - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
     punkte: 3
+    afb: II
     text: |
       Ohne das Angebot verkauft die Firma 500 Schlafsäcke im Jahr und nimmt keinen zurück. Mit dem Angebot rechnet sie mit 620 verkauften Schlafsäcken. Beurteilen Sie, ob sich das Angebot auf lange Sicht lohnt.
     loesung: |

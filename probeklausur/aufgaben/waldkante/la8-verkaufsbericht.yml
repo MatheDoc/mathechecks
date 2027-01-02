@@ -1,7 +1,6 @@
 id: waldkante-la8-verkaufsbericht
 kurz: Verkaufsbericht
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH verkauft einen Eiskratzer. Das Diagramm zeigt den monatlichen Absatz $a(t)$ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__01]
     punkte: 4
+    afb: II
     text: |
       Zwei der vier Sätze aus einem Bericht passen nicht zum Diagramm. Finden Sie diese und berichtigen Sie sie.
 
@@ -29,6 +29,7 @@ teilaufgaben:
       Werte zwischen 2,5 und 3,5 sind in Ordnung.
   - checks: [analysis__produktlebenszyklus__01]
     punkte: 1
+    afb: I
     text: |
       Bestimmen Sie näherungsweise, wann der Absatz am stärksten zurückgeht.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-ka13-waermflasche
 kurz: Wärmflasche
 teil: A
-anspruch: 2
 aehnlich: [waldkante-ka3-kennzahlen-ablesen]
 einleitung: |
   Das Diagramm zeigt für die Wärmflasche „Hüttenglut“ der Waldkante GmbH die Stückkostenfunktion $k$ und die Grenzkostenfunktion $K'$. Der Kostenverlauf ist ertragsgesetzlich.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms das Betriebsoptimum, die langfristige Preisuntergrenze und die Menge, bei der der degressive in den progressiven Kostenanstieg übergeht.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Übergang vom degressiven zum progressiven Kostenanstieg beim Tiefpunkt von $K'$: 4 ME (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
     punkte: 3
+    afb: II
     text: |
       Ein Händler bietet 12 GE/ME. Untersuchen Sie, ob die Waldkante GmbH die Wärmflasche zu diesem Preis auf Dauer verkaufen sollte. Erläutern Sie, welche Kennzahl man zusätzlich braucht, um über einen kurzfristigen Verkauf zu entscheiden.
     loesung: |

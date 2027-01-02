@@ -1,7 +1,6 @@
 id: waldkante-zb9-mahnungen
 kurz: Mahnungen
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-zb2-bewerbungen]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 5
+    afb: II
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
 
@@ -28,6 +28,7 @@ teilaufgaben:
       ![Baumdiagramm zur Lösung](zb9-mahnungen-loesung.png){width=55 %}\ 
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie, wie viele der 2 000 Rechnungen am Ende bezahlt wurden.
     loesung: |
@@ -38,6 +39,7 @@ teilaufgaben:
       Auch richtig: $0{,}78+0{,}165+0{,}033=0{,}978$ (Anteil ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       Jede verschickte Mahnung kostet die Waldkante GmbH 3,20 €. Berechnen Sie die Kosten für alle Mahnungen.
     loesung: |
@@ -48,6 +50,7 @@ teilaufgaben:
       $(440+110)\cdot3{,}20=1\,760$, also 1 760 € (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: II
     optional: true
     text: |
       Erläutern Sie im Sachzusammenhang, was mit dem Term $0{,}22\cdot0{,}25\cdot0{,}6$ berechnet wird, und geben Sie die zugehörige Anzahl der Rechnungen an.
@@ -57,6 +60,7 @@ teilaufgaben:
       $2\,000\cdot0{,}033=66$ Rechnungen (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: III
     text: |
       In der Buchhaltung heißt es: „Die erste Mahnung wirkt besser als die zweite, denn nach ihr wurden fünfmal so viele Rechnungen bezahlt.“ Beurteilen Sie die Aussage und die Begründung.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-fb23-anfangstilgung
 kurz: Anfangstilgung
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-fb11-annuitaetenformel, waldkante-fb20-drei-angebote]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
     punkte: 4
+    afb: II
     text: |
       Im 1. Jahr sollen 3 % der Darlehenssumme getilgt werden. Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Das Darlehen ist im 23. Jahr vollständig getilgt. (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
     punkte: 4
+    afb: II
     text: |
       Jemand behauptet: „Wenn im 1. Jahr 4 % statt 2 % der Darlehenssumme getilgt werden, ist das Darlehen in weniger als zwei Dritteln der Zeit getilgt.“ Untersuchen Sie diese Aussage.
     loesung: |
@@ -35,6 +36,7 @@ teilaufgaben:
       Auch richtig: mit ganzen Jahren, 19 von 30 Jahren sind etwa 63 %.
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 3
+    afb: III
     text: |
       Begründen Sie, dass die Laufzeit nicht von der Höhe des Darlehens abhängt, wenn der Zinssatz 3,5 % beträgt und im 1. Jahr 2 % der Darlehenssumme getilgt werden.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-rb2-handwaermer
 kurz: Handwärmer
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH lässt den Markt für wiederaufladbare Handwärmer untersuchen. Eine Umfrage liefert drei Angaben zur Nachfrage: Ab einem Preis von 48 GE/ME kauft niemand mehr Handwärmer. Bei 40 GE/ME werden 20 ME nachgefragt. Würden die Handwärmer verschenkt, würden 60 ME nachgefragt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Es gilt 1 ME = 1 000 Paar und 1 GE = 1 000 €.
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 6
+    afb: II
     text: |
       Die Nachfragefunktion ist quadratisch. Für das Angebot aller Hersteller gilt $p_A(x)=6e^{0{,}04x}$. Bestimmen Sie die Nachfragefunktion und geben Sie an, wie viele Paar Handwärmer im Marktgleichgewicht zu welchem Preis pro Paar verkauft werden.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Verkauft werden etwa 37 300 Paar zu je 26,65 €. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 3
+    afb: II
     text: |
       Eine Mitarbeiterin schlägt für die Nachfrage die Funktion $q_N$ mit $q_N(x)=48e^{-0{,}02x}$ vor. Untersuchen Sie, welche der drei Angaben aus der Umfrage zu dieser Funktion passen.
     loesung: |

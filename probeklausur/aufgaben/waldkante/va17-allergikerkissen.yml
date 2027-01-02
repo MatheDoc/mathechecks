@@ -1,7 +1,6 @@
 id: waldkante-va17-allergikerkissen
 kurz: Kissen für Allergiker
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   In einer Pension übernachten 18 Gäste. Jeder Gast möchte mit einer Wahrscheinlichkeit von 20 % ein Kissen für Allergiker, unabhängig von den anderen. $X$ ist die Anzahl dieser Gäste. Das Diagramm zeigt die kumulierten Wahrscheinlichkeiten $P(X\leq k)$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__05]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass mindestens 2 und höchstens 5 Gäste ein Kissen für Allergiker möchten.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Abweichungen bis $0{,}02$ durch das Ablesen sind in Ordnung.
   - checks: [stochastik__binomialverteilung__05, stochastik__binomialverteilung__06]
     punkte: 3
+    afb: II
     text: |
       Die Kissen sollen mit einer Wahrscheinlichkeit von mindestens 90 % für alle reichen, die eines möchten. Bestimmen Sie mithilfe des Diagramms, wie viele Kissen die Pension mindestens bereithalten muss.
     loesung: |

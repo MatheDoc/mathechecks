@@ -1,7 +1,6 @@
 id: waldkante-nb7-graben
 kurz: Graben
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Der Querschnitt eines Grabens wird vermessen. Das Koordinatensystem liegt so, dass die $y$-Achse durch die Mitte des Grabens verläuft. Alle Angaben sind in m. Der Querschnitt soll durch eine quadratische Regressionsfunktion der Form $f(x)=ax^2+c$ beschrieben werden.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__02]
     punkte: 2
+    afb: II
     text: |
       Begründen Sie, dass der Ansatz $f(x)=ax^2+c$ hier sinnvoll ist.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Er ist in der Mitte am tiefsten, das passt zu einer Parabel. Wegen der Symmetrie fällt der Summand $bx$ weg. (1 P)
   - checks: [analysis__regression__02]
     punkte: 5
+    afb: II
     text: |
       Bestimmen Sie $a$ und $c$ mit der Summe der quadrierten Abweichungen und einem linearen Gleichungssystem.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       $a=0{,}2375$ und $c=0{,}2125$, also $f(x)=0{,}2375x^2+0{,}2125$ (1 P)
   - checks: [analysis__regression__02, analysis__regression__03]
     punkte: 3
+    afb: II
     text: |
       Im Graben steht Wasser bis zur Höhe $y=2$. Berechnen Sie mit der Regressionsfunktion, wie breit die Wasseroberfläche ist.
     loesung: |

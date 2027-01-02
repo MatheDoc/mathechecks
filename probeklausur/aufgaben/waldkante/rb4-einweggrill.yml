@@ -1,7 +1,6 @@
 id: waldkante-rb4-einweggrill
 kurz: Einweggrill
 teil: B
-anspruch: 4
 firma: kurz
 einleitung: |
   Einweggrills verursachen viel Müll. Deshalb sollen alle Hersteller, auch die Waldkante GmbH, für jede verkaufte ME eine Umweltabgabe von $s$ GE an den Staat zahlen. Sie schlagen die Abgabe auf ihren Preis auf. Für den gesamten Markt gelten dann die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_{A,s}$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Beschreiben Sie, wie eine höhere Umweltabgabe den Graphen der Angebotsfunktion und das Marktgleichgewicht verändert.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       und der Gleichgewichtspreis steigt. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Umweltabgabe, bei der im Marktgleichgewicht 30 ME verkauft werden, und den Preis pro ME, den die Kundinnen und Kunden dann bezahlen.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $s=23$ GE pro ME (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 5
+    afb: III
     text: |
       Der Finanzminister möchte, dass der Staat durch die Umweltabgabe möglichst viel einnimmt. Bestimmen Sie die Abgabe, bei der das der Fall ist.
     loesung: |

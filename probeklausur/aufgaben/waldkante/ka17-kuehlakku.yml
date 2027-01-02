@@ -1,7 +1,6 @@
 id: waldkante-ka17-kuehlakku
 kurz: Kühlakku
 teil: A
-anspruch: 2
 aehnlich: [waldkante-kb6-dachbox]
 einleitung: |
   Die Waldkante GmbH sucht eine neue Halle für die Herstellung des Kühlakkus „Eiszapfen“. Die Miete bestimmt die Höhe der Fixkosten $f$ mit $f>0$. Die Kostenfunktion ist ertragsgesetzlich:
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
+    afb: II
     text: |
       Die Stückkosten sollen bei 3 ME am niedrigsten sein. Bestimmen Sie den passenden Wert von $f$ und die zugehörige langfristige Preisuntergrenze.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $k_{36}(3)=18-24+15+12=21$. Die langfristige Preisuntergrenze beträgt 21 GE/ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 3
+    afb: III
     text: |
       Untersuchen Sie, wie sich das Betriebsminimum und die langfristige Preisuntergrenze ändern, wenn eine teurere Halle gemietet wird.
     loesung: |

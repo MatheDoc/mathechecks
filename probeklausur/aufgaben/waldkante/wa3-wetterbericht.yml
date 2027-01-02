@@ -1,7 +1,6 @@
 id: waldkante-wa3-wetterbericht
 kurz: Wetterbericht
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Lea notiert viele Tage lang, ob der Wetterbericht für ihren Ort Regen ankündigt (Ereignis $A$) und ob es dort tatsächlich regnet (Ereignis $R$). Das Baumdiagramm zeigt ihre Ergebnisse als Wahrscheinlichkeiten.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass der Wetterbericht an einem Tag falsch liegt.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $0{,}4\cdot0{,}25+0{,}6\cdot0{,}1=0{,}1+0{,}06=0{,}16$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       An einem Tag regnet es. Bestimmen Sie die Wahrscheinlichkeit, dass der Wetterbericht dies angekündigt hatte.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $P_R(A)=\frac{0{,}3}{0{,}36}=\frac{5}{6}$, also etwa 83 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Begründen Sie, dass die Ereignisse $A$ und $R$ stochastisch abhängig sind, und erläutern Sie, warum das bei einem Wetterbericht auch so sein sollte.
     loesung: |

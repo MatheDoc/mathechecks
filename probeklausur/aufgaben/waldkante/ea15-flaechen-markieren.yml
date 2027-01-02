@@ -1,7 +1,6 @@
 id: waldkante-ea15-flaechen-markieren
 kurz: Flächen markieren
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ea6-markierte-flaechen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: I
     text: |
       Skizzieren Sie drei solche Venn-Diagramme und markieren Sie darin jeweils die Fläche zu dem Ereignis.
 
@@ -25,6 +25,7 @@ teilaufgaben:
       ![Drei Venn-Diagramme zur Lösung](ea15-flaechen-markieren-loesung.png){width=95 %}\ 
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: II
     text: |
       Die Flächen zu 2 und 3 werden zusammengefasst. Beschreiben Sie das zugehörige Ereignis in Worten und geben Sie es in symbolischer Schreibweise an.
     loesung: |

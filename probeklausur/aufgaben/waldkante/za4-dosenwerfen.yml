@@ -1,13 +1,13 @@
 id: waldkante-za4-dosenwerfen
 kurz: Dosenwerfen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Beim Dosenwerfen auf einem Schulfest hat man höchstens drei Würfe. Sobald man trifft, ist das Spiel gewonnen und zu Ende. Jana trifft beim ersten Wurf mit einer Wahrscheinlichkeit von 40 %. Weil sie sich einwirft, trifft sie beim zweiten Wurf mit 50 % und beim dritten mit 60 %.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 4
+    afb: I
     text: |
       Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P(NNT)=0{,}6\cdot0{,}5\cdot0{,}6=0{,}18$ und $P(NNN)=0{,}6\cdot0{,}5\cdot0{,}4=0{,}12$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass Jana gewinnt.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Auch richtig: $0{,}4+0{,}3+0{,}18=0{,}88$ (Ansatz und Ergebnis je ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       Janas Bruder meint: „Beim dritten Wurf triffst du am besten. Also gewinnst du am häufigsten erst mit dem dritten Wurf.“ Beurteilen Sie diese Aussage.
     loesung: |

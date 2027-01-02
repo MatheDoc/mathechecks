@@ -1,13 +1,13 @@
 id: waldkante-ya10-gefaesse-fuellen
 kurz: Gefäße füllen
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Verschiedene Gefäße werden mit Wasser gefüllt. In jeder Sekunde fließt gleich viel Wasser hinein. Betrachtet wird die Höhe des Wasserstands in Abhängigkeit von der Zeit.
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__01]
     punkte: 2
+    afb: II
     text: |
       Entscheiden Sie jeweils, ob die Höhe linear von der Zeit abhängt, und begründen Sie.
 
@@ -19,6 +19,7 @@ teilaufgaben:
       Zu 2: linear, denn das Aquarium ist überall gleich breit. Die Höhe nimmt in jeder Sekunde um denselben Betrag zu, die 6 cm sind nur der Startwert. (1 P)
   - checks: [analysis__lineare-funktionen__01]
     punkte: 3
+    afb: II
     text: |
       Bei einer Vase wurde die Höhe gemessen:
 

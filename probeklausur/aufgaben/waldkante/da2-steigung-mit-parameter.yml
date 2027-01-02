@@ -1,19 +1,20 @@
 id: waldkante-da2-steigung-mit-parameter
 kurz: Steigung mit Parameter
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Für jede reelle Zahl $k$ ist die Funktion $g_k$ mit $g_k(x)=(x-2)(x^2+k)$ gegeben.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
     punkte: 1
+    afb: II
     text: |
       Zeigen Sie, dass alle Graphen einen gemeinsamen Punkt auf der $x$-Achse haben.
     loesung: |
       $g_k(2)=0\cdot(4+k)=0$ für jede Zahl $k$. Alle Graphen verlaufen durch $(2\mid0)$. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__02, analysis__differentialrechnung-ganzrationaler-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie $k$ so, dass der Graph von $g_k$ an der Stelle $x=2$ die Steigung $1$ hat.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       Auch richtig: mit der Produktregel $g_k'(x)=(x^2+k)+(x-2)\cdot2x$ (dafür zwei Punkte).
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__02, analysis__differentialrechnung-ganzrationaler-funktionen__03]
     punkte: 3
+    afb: III
     text: |
       Bestimmen Sie alle Zahlen $k$, für die der Graph von $g_k$ keine waagerechte Tangente hat.
     loesung: |

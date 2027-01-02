@@ -1,7 +1,6 @@
 id: waldkante-la12-vier-absatzfunktionen
 kurz: Vier Absatzfunktionen
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH beschreibt den monatlichen Absatz von vier Produkten durch die Funktionen $a$, $b$, $c$ und $d$. Dabei ist $t$ die Zeit in Monaten seit der Markteinführung. Der Absatz wird in Mengeneinheiten pro Monat (ME/Monat) angegeben. Jede Funktion gilt ab $t=0$ und nur, solange der Absatz nicht negativ ist.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: II
     text: |
       Ordnen Sie jeder Beschreibung die passende Funktion zu und begründen Sie jeweils kurz.
 
@@ -34,6 +34,7 @@ teilaufgaben:
       Auch richtig: eine Zuordnung durch Ausschließen, wenn es begründet ist
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 1
+    afb: II
     text: |
       Geben Sie eine Funktion an, bei der der Absatz bei der Markteinführung 4 ME/Monat beträgt und sich langfristig 1 ME/Monat nähert.
     loesung: |

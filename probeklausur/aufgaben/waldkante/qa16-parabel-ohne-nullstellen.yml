@@ -1,7 +1,6 @@
 id: waldkante-qa16-parabel-ohne-nullstellen
 kurz: Parabel ohne Nullstellen
 teil: A
-anspruch: 2
 aehnlich: [waldkante-qa2-gleichung-ablesen]
 firma: false
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Gleichung von $f$ in Scheitelpunktform.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $a=0{,}5$, also $f(x)=0{,}5(x+2)^2+1$ (1 P)
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 2
+    afb: II
     text: |
       Begründen Sie mit dem Graphen, dass sich die Gleichung von $f$ nicht in faktorisierter Form angeben lässt.
     loesung: |

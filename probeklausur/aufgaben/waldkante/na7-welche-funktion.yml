@@ -1,13 +1,13 @@
 id: waldkante-na7-welche-funktion
 kurz: Welche Funktion passt?
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Zu Messwerten soll jeweils eine passende Funktion gefunden werden.
 teilaufgaben:
   - checks: [analysis__regression__04]
     punkte: 3
+    afb: II
     text: |
       Zur Auswahl stehen eine lineare, eine quadratische und eine exponentielle Regression. Ordnen Sie jeder Messreihe die Regression zu, die am besten passt, und begründen Sie Ihre Zuordnung.
 
@@ -27,6 +27,7 @@ teilaufgaben:
       Messreihe 3: linear, denn die Werte nehmen jeweils um etwa $3$ ab. (1 P)
   - checks: [analysis__regression__03]
     punkte: 3
+    afb: I
     text: |
       Eine Messreihe wird durch das Modell $f(x)=5\cdot2^x$ beschrieben. Berechnen Sie damit eine Prognose für $x=5$ und bestimmen Sie, für welche ganzzahligen $x$ der Funktionswert größer als $1\,000$ ist.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       $f$ ist monoton steigend, also gilt es für alle ganzen Zahlen $x\ge8$. (1 P)
   - checks: [analysis__regression__02, analysis__regression__04]
     punkte: 4
+    afb: III
     text: |
       Bestimmen Sie die quadratische Regressionsfunktion zu den drei Punkten $(0\mid1)$, $(1\mid2)$ und $(2\mid7)$ und geben Sie das Bestimmtheitsmaß an. Begründen Sie Ihre Angabe.
     loesung: |

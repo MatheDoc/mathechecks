@@ -1,13 +1,13 @@
 id: waldkante-hb2-fahrradhelme
 kurz: Fahrradhelme
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   In einer Stadt trugen bisher 42 % der Radfahrenden einen Helm. Mit einer Plakataktion wirbt die Stadt nun für das Tragen von Helmen. Durch Zählungen soll geprüft werden, ob der Anteil gestiegen ist. Die Gezählten gelten als Zufallsstichprobe, und die Anzahl der Radfahrenden mit Helm wird als binomialverteilt angenommen. Das Signifikanzniveau beträgt 5 %.
 teilaufgaben:
   - checks: [stochastik__hypothesentests__02]
     punkte: 5
+    afb: II
     text: |
       Es sollen 400 Radfahrende gezählt werden. Leiten Sie eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Werden mindestens 185 Radfahrende mit Helm gezählt, geht die Stadt von einem gestiegenen Anteil aus, sonst nicht. (1 P)
   - checks: [stochastik__hypothesentests__02]
     punkte: 3
+    afb: II
     text: |
       In einem Vorort mit demselben bisherigen Anteil werden nur 250 Radfahrende gezählt, 119 davon tragen einen Helm. Untersuchen Sie, ob dieses Ergebnis auf dem Signifikanzniveau von 5 % für einen gestiegenen Anteil spricht.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Auch richtig: den Ablehnungsbereich $\{119,120,\ldots,250\}$ bestimmen und vergleichen (Ansatz, Bereich und Entscheidung je ein Punkt).
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: III
     text: |
       Nach einer Zählung schreibt eine Zeitung: „Der Test war erfolgreich. Damit tragen zu 95 % Wahrscheinlichkeit jetzt mehr Menschen einen Helm.“ Erläutern Sie, was das Signifikanzniveau von 5 % tatsächlich aussagt, und beurteilen Sie den Satz der Zeitung.
     loesung: |

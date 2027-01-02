@@ -1,7 +1,6 @@
 id: waldkante-ka3-kennzahlen-ablesen
 kurz: Biwaksack
 teil: A
-anspruch: 2
 einleitung: |
   Das Diagramm zeigt für den Biwaksack „Kokon“ die Stückkostenfunktion $k$, die variable Stückkostenfunktion $k_v$ und die Grenzkostenfunktion $K'$. Der Kostenverlauf ist ertragsgesetzlich.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
     punkte: 5
+    afb: I
     text: |
       Ein Händler möchte über den Preis verhandeln. Zur Vorbereitung braucht die Waldkante GmbH einen Überblick über ihre Kosten. Bestimmen Sie mithilfe des Diagramms das Betriebsminimum, die kurzfristige Preisuntergrenze, das Betriebsoptimum, die langfristige Preisuntergrenze und die Menge, bei der der degressive in den progressiven Kostenanstieg übergeht.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Tiefpunkt von $K'$: Der Übergang liegt bei 2 ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
     punkte: 3
+    afb: II
     text: |
       Der Marktpreis sinkt auf 16 GE/ME. Erläutern Sie mithilfe des Diagramms, ob die Waldkante GmbH den Biwaksack kurzfristig und ob sie ihn auf Dauer weiter herstellen sollte.
     loesung: |
@@ -33,6 +34,7 @@ teilaufgaben:
       Der Graph von $k$ liegt überall über 16 GE/ME. Bei jeder Menge entsteht Verlust, auf Dauer sollte die Herstellung also eingestellt werden. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie mithilfe des Diagramms die Gesamtkosten bei 5 ME und die Fixkosten.
     loesung: |

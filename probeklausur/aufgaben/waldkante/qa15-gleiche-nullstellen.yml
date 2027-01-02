@@ -1,7 +1,6 @@
 id: waldkante-qa15-gleiche-nullstellen
 kurz: Gleiche Nullstellen
 teil: A
-anspruch: 1
 aehnlich: [waldkante-qa1-graphen-zuordnen]
 firma: false
 einleitung: |
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Ordnen Sie jeder Parabel die passende Gleichung zu und begründen Sie Ihre Zuordnung.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $B$ gehört zu $f_3$: Die Parabel ist nach oben geöffnet und schmaler als $A$, denn der Öffnungsfaktor ist $1$ statt $0{,}5$. (1 P)
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 2
+    afb: II
     text: |
       Geben Sie die Gleichung einer weiteren Parabel an, die dieselben Nullstellen hat und breiter ist als $A$, $B$ und $C$. Begründen Sie, dass sie breiter ist.
     loesung: |

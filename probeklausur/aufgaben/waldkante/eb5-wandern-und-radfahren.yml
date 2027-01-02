@@ -1,7 +1,6 @@
 id: waldkante-eb5-wandern-und-radfahren
 kurz: Wandern und Radfahren
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH hat 400 Personen gefragt, ob sie im Urlaub wandern ($W$) und ob sie Rad fahren ($R$). Im Venn-Diagramm steht in jeder Teilfläche die Anzahl der Personen.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie $P(W)$ und $P(W\cup R)$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P(W\cup R)=\frac{148+92+76}{400}=0{,}79$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: I
     text: |
       Beschreiben Sie in Worten, welche Personen in der Teilfläche mit der Zahl 76 erfasst sind, und geben Sie das zugehörige Ereignis in symbolischer Schreibweise an.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $\overline{W}\cap R$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: III
     text: |
       Ein Ereignis, das sich mit $W$ und $R$ beschreiben lässt, hat die Wahrscheinlichkeit 0,58. Bestimmen Sie dieses Ereignis.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       Diese beiden Teilflächen liegen außerhalb von $R$. Das Ereignis ist $\overline{R}$: Die Person fährt im Urlaub nicht Rad. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: III
     text: |
       In einer zweiten Umfrage wandern 52 % der Befragten und 37 % fahren Rad. 61 % machen genau eines von beidem. Berechnen Sie den Anteil der Befragten, die beides machen.
     loesung: |

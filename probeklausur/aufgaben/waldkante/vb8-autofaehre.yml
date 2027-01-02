@@ -1,7 +1,6 @@
 id: waldkante-vb8-autofaehre
 kurz: Autofähre
 teil: B
-anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-vb12-tierpark]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__09]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       $P(59\leq X\leq73)\approx0{,}7043$ (1 P)
   - checks: [stochastik__binomialverteilung__09]
     punkte: 3
+    afb: I
     text: |
       Die Reederei nennt einen Tag auffällig, wenn $X$ um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. Berechnen Sie die Wahrscheinlichkeit für einen auffälligen Tag.
 
@@ -36,6 +37,7 @@ teilaufgaben:
       $P(X\leq51)+P(X\geq81)\approx0{,}0429$, also etwa 4,3 % (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass von 30 Tagen höchstens 2 auffällig sind. Nehmen Sie dabei an, dass die Tage voneinander unabhängig sind.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       $P(Y\leq2)\approx0{,}863$, also etwa 86 % (1 P)
   - checks: [stochastik__binomialverteilung__06]
     punkte: 4
+    afb: III
     optional: true
     text: |
       Eine kleinere Fähre hat 18 lange Stellplätze für Fahrzeuge mit Anhänger. Auch hier wird die Anzahl der Fahrzeuge mit Anhänger als binomialverteilt mit $p=0{,}22$ angenommen. Bestimmen Sie, wie viele Fahrzeuge höchstens mitfahren dürfen, damit die langen Stellplätze mit einer Wahrscheinlichkeit von mindestens 95 % ausreichen.

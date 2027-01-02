@@ -1,7 +1,6 @@
 id: waldkante-ka14-nackenrolle
 kurz: Nackenrolle
 teil: A
-anspruch: 2
 einleitung: |
   Die Tabelle zeigt für die Nackenrolle „Murmeltier“ die Stückkosten $k$ und die variablen Stückkosten $k_v$. Der Kostenverlauf ist ertragsgesetzlich, und $k_v$ ist eine quadratische Funktion.
 
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie die Fixkosten.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Die Fixkosten betragen $48\cdot4=192$ GE. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 2
+    afb: II
     text: |
       Begründen Sie, dass das Betriebsminimum bei 5 ME liegt.
     loesung: |
@@ -31,6 +32,7 @@ teilaufgaben:
       Der Tiefpunkt liegt wegen der Symmetrie genau in der Mitte, also bei 5 ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 3
+    afb: II
     text: |
       Der Marktpreis beträgt zurzeit nur 30 GE/ME. Untersuchen Sie, ob es kurzfristig günstiger ist, 8 ME herzustellen und zu verkaufen oder die Produktion einzustellen.
     loesung: |

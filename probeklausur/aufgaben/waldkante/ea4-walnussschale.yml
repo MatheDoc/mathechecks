@@ -1,7 +1,6 @@
 id: waldkante-ea4-walnussschale
 kurz: Walnussschale
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Eine halbe Walnussschale bleibt nach dem Werfen auf der runden Seite oder auf dem Rand liegen. Ada, Bo und Cem werfen dieselbe Schale mehrmals und zählen, wie oft sie auf der runden Seite landet.
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie mithilfe aller Würfe einen Schätzwert für die Wahrscheinlichkeit, dass die Schale auf der runden Seite landet.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       $\frac{348}{600}=0{,}58$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: II
     text: |
       Ada sagt: „Bei mir landete die Schale in acht von zehn Würfen auf der runden Seite. Die Wahrscheinlichkeit ist also 0,8.“ Beurteilen Sie diese Aussage.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Zehn Würfe sind aber sehr wenige, dabei schwankt die relative Häufigkeit stark. Als Schätzwert ist 0,8 nicht verlässlich. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: II
     text: |
       Angenommen, die Schale wird noch zehnmal geworfen und landet jedes Mal auf der runden Seite. Vergleichen Sie, wie stark sich dadurch die relative Häufigkeit bei Ada ändern würde und wie stark die aus allen Würfen zusammen. Eine Abschätzung genügt.
     loesung: |

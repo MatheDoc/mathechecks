@@ -1,13 +1,13 @@
 id: waldkante-va10-postkarten
 kurz: Postkarten
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Nele verschickt aus dem Urlaub 6 Postkarten. Jede kommt mit einer Wahrscheinlichkeit von 80 % innerhalb einer Woche an, unabhängig von den anderen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__02]
     punkte: 3
+    afb: II
     text: |
       Ben möchte die Wahrscheinlichkeit berechnen, dass genau 4 der 6 Karten innerhalb einer Woche ankommen. Er notiert $0{,}8^4\cdot0{,}2^2$. Erläutern Sie seinen Fehler und geben Sie einen richtigen Term an.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Richtig ist $\binom{6}{4}\cdot0{,}8^4\cdot0{,}2^2$. (1 P)
   - checks: [stochastik__binomialverteilung__02]
     punkte: 3
+    afb: II
     text: |
       Untersuchen Sie, ob es wahrscheinlicher ist, dass alle 6 Karten innerhalb einer Woche ankommen, oder dass es genau 5 sind.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-ma13-windlicht
 kurz: Windlicht
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Ein Restlager der Waldkante GmbH soll vollständig zu den Windlichtern $E_1$, $E_2$ und $E_3$ verarbeitet werden. Dafür gibt es mehrere Möglichkeiten, die von einem Parameter $t$ abhängen. Das Diagramm zeigt die Mengen der drei Modelle in Mengeneinheiten (ME), die sich rechnerisch für die Werte von $t$ ergeben.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie mit dem Diagramm, welche Werte $t$ im Sachzusammenhang annehmen kann.
     loesung: |
@@ -18,12 +18,14 @@ teilaufgaben:
       Die Menge von $E_1$ ist ab $t=2$ nicht mehr negativ, die von $E_2$ nur bis $t=8$. Also gilt $2\le t\le8$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 1
+    afb: II
     text: |
       Ein Händler möchte von $E_1$ und $E_2$ gleich viele ME. Geben Sie die Mengen aller drei Modelle an.
     loesung: |
       Die Geraden zu $E_1$ und $E_2$ schneiden sich bei $t=5$: Es sind 6 ME von $E_1$, 6 ME von $E_2$ und 11 ME von $E_3$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 2
+    afb: III
     text: |
       Untersuchen Sie, für welchen Wert von $t$ insgesamt am meisten hergestellt wird.
     loesung: |

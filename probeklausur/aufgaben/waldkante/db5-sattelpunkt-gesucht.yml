@@ -1,13 +1,13 @@
 id: waldkante-db5-sattelpunkt-gesucht
 kurz: Sattelpunkt gesucht
 teil: B
-anspruch: 4
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=0{,}05x^5-0{,}25x^4+2x$ und für jede Zahl $k>0$ die Funktion $h_k$ mit $h_k(x)=0{,}4x^3-kx^2+2{,}7x$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
     punkte: 5
+    afb: II
     text: |
       Untersuchen Sie den Graphen von $f$ auf Wendepunkte.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $f(3)=-2{,}1$, der einzige Wendepunkt ist $W(3\mid-2{,}1)$. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
     punkte: 5
+    afb: III
     text: |
       Bestimmen Sie $k$ so, dass der Graph von $h_k$ einen Sattelpunkt hat, und geben Sie dessen Koordinaten an.
     loesung: |

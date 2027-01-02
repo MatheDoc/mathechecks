@@ -1,7 +1,6 @@
 id: waldkante-va15-extra-kaese
 kurz: Extra Käse
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   In einer Pizzeria wird bei jeder Bestellung mit einer Wahrscheinlichkeit von 25 % extra Käse gewünscht, unabhängig von den anderen. $X$ ist die Anzahl dieser Bestellungen in einer Stunde. Das Diagramm zeigt einen Ausschnitt der Verteilung von $X$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__04, stochastik__binomialverteilung__07]
     punkte: 3
+    afb: II
     text: |
       In dieser Stunde ist der Erwartungswert von $X$ eine ganze Zahl. Bestimmen Sie mithilfe des Diagramms, wie viele Bestellungen eingehen.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $n=\frac{\mu}{p}=\frac{4}{0{,}25}=16$: Es gehen 16 Bestellungen ein. (1 P)
   - checks: [stochastik__binomialverteilung__04]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass bei mehr als 2, aber weniger als 6 Bestellungen extra Käse gewünscht wird.
     loesung: |

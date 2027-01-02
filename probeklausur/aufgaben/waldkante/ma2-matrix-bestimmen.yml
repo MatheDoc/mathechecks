@@ -1,7 +1,6 @@
 id: waldkante-ma2-matrix-bestimmen
 kurz: Sitzkissen
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Das Sitzkissen „Rastplatz“ wird in den Ausführungen $E_1$ und $E_2$ angeboten. Aus den Rohstoffen $R_1$ und $R_2$ entstehen zuerst die Zwischenprodukte $Z_1$ und $Z_2$, daraus dann die Sitzkissen. Alle Mengen sind in Mengeneinheiten (ME) angegeben. Bekannt sind die Rohstoff-Zwischenprodukt-Matrix $RZ$ und die Rohstoff-Endprodukt-Matrix $RE$:
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
     punkte: 2
+    afb: I
     text: |
       Geben Sie die Bedeutung der Zahl 11 in der Matrix $RE$ und der Zahl 3 in der Matrix $RZ$ im Sachzusammenhang an.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       3: Für 1 ME von $Z_1$ werden 3 ME von $R_2$ benötigt. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 4
+    afb: II
     text: |
       Die Unterlagen zur zweiten Produktionsstufe sind verloren gegangen. Bestimmen Sie die Zwischenprodukt-Endprodukt-Matrix $ZE$.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Auch richtig: $ZE=RZ^{-1}\cdot RE$ mit $RZ^{-1}=\begin{pmatrix} 2 & -1 \\ -3 & 2 \end{pmatrix}$ (Ansatz und Inverse je ein Punkt, Ergebnis zwei Punkte).
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 2
+    afb: I
     text: |
       Geplant ist eine dritte Ausführung $E_3$. Für 1 ME davon werden 3 ME von $Z_1$ und 2 ME von $Z_2$ benötigt. Berechnen Sie, wie viele ME der beiden Rohstoffe für 1 ME von $E_3$ benötigt werden.
     loesung: |

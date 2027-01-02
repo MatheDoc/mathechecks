@@ -1,7 +1,6 @@
 id: waldkante-qa2-gleichung-ablesen
 kurz: Gleichung ablesen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie die Gleichung von $f$ in Scheitelpunktform und in faktorisierter Form.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Nullstellen $-2$ und $6$, also $f(x)=0{,}25(x+2)(x-6)$ (1 P)
   - checks: [analysis__quadratische-funktionen__03, analysis__quadratische-funktionen__07]
     punkte: 2
+    afb: II
     text: |
       Geben Sie an, für welche Zahlen $c$ die Gleichung $f(x)=c$ genau zwei Lösungen hat. Begründen Sie mit dem Graphen.
     loesung: |

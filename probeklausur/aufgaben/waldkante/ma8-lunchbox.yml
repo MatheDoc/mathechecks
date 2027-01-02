@@ -1,7 +1,6 @@
 id: waldkante-ma8-lunchbox
 kurz: Lunchbox
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH stellt zwei Lunchboxen, $E_1$ und $E_2$, aus den Rohstoffen $R_1$ und $R_2$ über die Zwischenprodukte $Z_1$ und $Z_2$ her. Alle Mengen sind in Mengeneinheiten (ME) angegeben. Bekannt sind die Rohstoff-Zwischenprodukt-Matrix $RZ$, die Zwischenprodukt-Endprodukt-Matrix $ZE$ und die Rohstoff-Endprodukt-Matrix $RE$:
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 2
+    afb: II
     text: |
       Geben Sie an, welche Einträge von $RE$ sich dadurch ändern, und begründen Sie Ihre Antwort.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: die neue Matrix $\begin{pmatrix} 8 & 6 \\ 13 & 6 \end{pmatrix}$ berechnen und mit $RE$ vergleichen
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02, lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie, wie viele ME von $R_1$ durch das neue Verfahren gespart werden, wenn 10 ME von $E_1$ und 20 ME von $E_2$ hergestellt werden.
     loesung: |

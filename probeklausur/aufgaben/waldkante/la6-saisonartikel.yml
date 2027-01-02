@@ -1,7 +1,6 @@
 id: waldkante-la6-saisonartikel
 kurz: Sonnenhut
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Den Sonnenhut „Schattenspender“ verkauft die Waldkante GmbH nur im Sommer. Die Saison dauert 12 Wochen. Der wöchentliche Absatz wird beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: I
     text: |
       Rund um den Zeitpunkt des höchsten Absatzes sollen Aushilfen eingestellt werden. Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Auch richtig: Der Graph ist eine nach unten geöffnete Parabel mit den Nullstellen 0 und 12, der Scheitelpunkt liegt also bei $t=6$ (zwei Punkte).
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: I
     text: |
       Die Produktion findet schon im Winter statt. Berechnen Sie, wie viele ME für die ganze Saison gebraucht werden.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $A(12)-A(0)=-288+432=144$: Es werden 144 ME gebraucht. (1 P)
   - checks: [analysis__produktlebenszyklus__03, analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: II
     text: |
       Zeigen Sie, dass der durchschnittliche wöchentliche Absatz genau zwei Drittel des höchsten wöchentlichen Absatzes beträgt.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-tb8-farben-umrechnen
 kurz: Farben umrechnen
 teil: B
-anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-tb6-graustufenbild]
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie $\vec s$ für Rot 240, Grün 160 und Blau 40. Untersuchen Sie, für welche Farben der zweite und der dritte Eintrag von $\vec s$ beide null sind.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       Beide sind genau dann null, wenn Rot, Grün und Blau gleich groß sind. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__03]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie $M^{-1}$ und berechnen Sie damit die Farbe, zu der $\vec s=\begin{pmatrix} 100 \\ 40 \\ -20 \end{pmatrix}$ gehört.
 
@@ -40,6 +41,7 @@ teilaufgaben:
       Die Farbe hat Rot 135, Grün 95 und Blau 75. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: III
     text: |
       Bei einer beliebigen Farbe wird in $\vec s$ nur die Helligkeit um 20 erhöht. Bestimmen Sie, wie sich Rot, Grün und Blau dadurch ändern. Gehen Sie davon aus, dass die neuen Werte höchstens 255 sind.
     loesung: |
@@ -52,6 +54,7 @@ teilaufgaben:
       Auch richtig: Der zweite und der dritte Eintrag bleiben gleich, also ändern sich alle drei Werte um dieselbe Zahl $x$ (1 Punkt). Aus $0{,}25x+0{,}5x+0{,}25x=20$ (1 Punkt) folgt $x=20$ (1 Punkt).
   - checks: [lineare-algebra__matrizenrechnung__03, lineare-algebra__matrizenrechnung__05]
     punkte: 4
+    afb: III
     text: |
       Für ein Graubild werden in $\vec s$ der zweite und der dritte Eintrag auf null gesetzt, danach wird mit $M^{-1}$ zurückgerechnet. Bestimmen Sie eine Matrix $G$, die $\vec f$ direkt in die neue Farbe umrechnet. Begründen Sie, dass sich die ursprüngliche Farbe daraus nicht mehr bestimmen lässt.
     loesung: |

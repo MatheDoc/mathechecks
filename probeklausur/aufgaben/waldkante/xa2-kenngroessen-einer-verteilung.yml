@@ -1,7 +1,6 @@
 id: waldkante-xa2-kenngroessen-einer-verteilung
 kurz: Verteilungen vergleichen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Die Diagramme zeigen die Wahrscheinlichkeitsverteilungen der Zufallsgrößen $Y$ und $Z$.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 2
+    afb: II
     text: |
       Geben Sie die Erwartungswerte von $Y$ und $Z$ an. Begründen Sie Ihre Angabe ohne Rechnung.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Beide Verteilungen sind symmetrisch zu $3$. Werte links und rechts davon gleichen sich im Mittel aus. (1 P)
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 2
+    afb: II
     text: |
       Entscheiden Sie, welche der beiden Zufallsgrößen die größere Standardabweichung hat. Begründen Sie ohne Rechnung.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Bei $Z$ sind die Werte $1$ und $5$, die weit vom Erwartungswert entfernt liegen, am wahrscheinlichsten. Bei $Y$ sind es die Werte nahe am Erwartungswert. (1 P)
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 3
+    afb: I
     text: |
       Eine weitere Zufallsgröße $X$ hat die folgende Verteilung.
 

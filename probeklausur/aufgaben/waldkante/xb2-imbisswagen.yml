@@ -1,7 +1,6 @@
 id: waldkante-xb2-imbisswagen
 kurz: Imbisswagen
 teil: B
-anspruch: 4
 firma: false
 einleitung: |
   Ein Imbisswagen kann samstags entweder am Badesee oder in der Innenstadt stehen. Der Gewinn hängt vom Wetter ab. $S$ ist der Gewinn am See und $T$ der Gewinn in der Innenstadt, jeweils in € für einen Samstag.
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 6
+    afb: I
     text: |
       Berechnen Sie für beide Standorte den Erwartungswert und die Standardabweichung des Gewinns.
     loesung: |
@@ -33,6 +33,7 @@ teilaufgaben:
       $\sigma(T)\approx114{,}47$ (1 P)
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 3
+    afb: II
     text: |
       In den Sommerferien ist das Wetter meist besser. Der Betreiber rechnet dann mit $E(S)=645$, $\sigma(S)\approx368$, $E(T)=540$ und $\sigma(T)\approx95$. Vergleichen Sie die beiden Standorte und empfehlen Sie einen davon.
     loesung: |
@@ -45,6 +46,7 @@ teilaufgaben:
       Auch richtig: die Innenstadt mit der Begründung, dass der Gewinn dort viel besser planbar ist.
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 4
+    afb: III
     text: |
       Die Wahrscheinlichkeit für wechselhaftes Wetter bleibt bei $0{,}3$, aber die Wahrscheinlichkeit $r$ für Regen ändert sich. Bestimmen Sie, für welche Werte von $r$ in der Innenstadt im Mittel mehr Gewinn zu erwarten ist als am See.
     loesung: |

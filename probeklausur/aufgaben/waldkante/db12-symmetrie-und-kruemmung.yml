@@ -1,7 +1,6 @@
 id: waldkante-db12-symmetrie-und-kruemmung
 kurz: Symmetrie und Krümmung
 teil: B
-anspruch: 4
 aehnlich: [waldkante-db5-sattelpunkt-gesucht]
 firma: false
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
     punkte: 5
+    afb: II
     text: |
       Gesucht ist außerdem eine ganzrationale Funktion $f$ fünften Grades. Ihr Graph ist punktsymmetrisch zum Ursprung, hat dort eine waagerechte Tangente und besitzt den Tiefpunkt $T(3\mid-8{,}1)$. Bestimmen Sie eine Gleichung von $f$.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       Der Rechner liefert $a=0{,}05$ und $b=-0{,}75$, also $f(x)=0{,}05x^5-0{,}75x^3$. Wegen $f^{\prime\prime}(3)=13{,}5>0$ ist $T$ wirklich ein Tiefpunkt. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
     punkte: 5
+    afb: II
     text: |
       Untersuchen Sie den Graphen von $g$ auf Wendestellen.
     loesung: |
@@ -41,6 +42,7 @@ teilaufgaben:
       Das Vorzeichen wechselt nicht, bei $x=-1$ liegt keine Wendestelle. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie, in welchen Intervallen der Graph von $h$ linksgekrümmt und in welchen er rechtsgekrümmt ist.
     loesung: |

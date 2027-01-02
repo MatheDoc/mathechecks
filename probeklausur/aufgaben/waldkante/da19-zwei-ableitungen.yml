@@ -1,7 +1,6 @@
 id: waldkante-da19-zwei-ableitungen
 kurz: Zwei Ableitungen
 teil: A
-anspruch: 2
 aehnlich: [waldkante-da4-graph-der-ableitung]
 firma: false
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
     punkte: 4
+    afb: II
     text: |
       Untersuchen Sie mithilfe des Diagramms, welche der beiden Funktionen Extremstellen hat. Geben Sie diese Stellen und die Art der Extrempunkte an.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Bei $x=1$ wechselt es von $+$ nach $-$: Der Graph von $g$ hat dort einen Hochpunkt. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
     punkte: 2
+    afb: I
     text: |
       Geben Sie die Wendestellen von $f$ und $g$ an.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-mb10-blumenkasten
 kurz: Blumenkasten
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-mb5-ausverkauf]
 einleitung: |
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
+    afb: II
     text: |
       Ermitteln Sie die geringsten variablen Kosten und die zugehörigen Mengen der drei Modelle.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       $K_v(25)=1\,260$ GE, dabei werden 56 ME von $E_1$, 0 ME von $E_2$ und 5 ME von $E_3$ hergestellt. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05, lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 4
+    afb: III
     text: |
       Ein Gartencenter verlangt mindestens 30 ME von $E_1$ und mindestens 20 ME von $E_2$. Ermitteln Sie, bei welchen Mengen der drei Modelle es insgesamt möglichst viele Blumenkästen bekommt.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Das sind 30 ME von $E_1$, 26 ME von $E_2$ und 18 ME von $E_3$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
+    afb: II
     text: |
       Jemand sagt: „Egal, für welche Mengen wir uns entscheiden: Der Deckungsbeitrag unterscheidet sich um höchstens 100 GE.“ Prüfen Sie diese Aussage für alle $t$ mit $-3\le t\le25$.
     loesung: |

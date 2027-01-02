@@ -1,7 +1,6 @@
 id: waldkante-fb29-waechst-das-guthaben
 kurz: Wächst das Guthaben?
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-fb8-aufbau-und-abbau, waldkante-fb10-wartung]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 2
+    afb: I
     text: |
       Entnommen werden jedes Jahr 12 000 €. Berechnen Sie das Guthaben nach 10 Jahren.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $E_{10}\approx265\,608{,}36$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie den höchsten Betrag, der jedes Jahr entnommen werden kann, ohne dass das Guthaben von Jahr zu Jahr kleiner wird.
     loesung: |
@@ -25,6 +26,7 @@ teilaufgaben:
       $0{,}03\cdot300\,000=9\,000$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 4
+    afb: II
     text: |
       Entnommen werden jedes Jahr 15 000 €. Ermitteln Sie, nach wie vielen Jahren das Guthaben erstmals unter 200 000 € liegt.
     loesung: |
@@ -39,6 +41,7 @@ teilaufgaben:
       Auch richtig: Guthaben Jahr für Jahr berechnen, nach 14 Jahren sind es etwa $197\,482{,}06$ €.
   - checks: [finanzmathematik__rentenrechnung__04]
     punkte: 4
+    afb: II
     text: |
       Jemand behauptet: „Bei einer Entnahme von 18 000 € pro Jahr reicht das Geld mehr als doppelt so lange wie bei 36 000 € pro Jahr.“ Prüfen Sie diese Aussage.
     loesung: |

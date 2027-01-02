@@ -1,7 +1,6 @@
 id: waldkante-zb14-drei-wuerfel
 kurz: Drei besondere Würfel
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Für ein Spiel gibt es drei Würfel mit jeweils sechs gleich wahrscheinlichen Seiten:
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 4
+    afb: II
     text: |
       Grün spielt gegen Rot. Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten dar und zeigen Sie, dass Grün mit einer Wahrscheinlichkeit von $\frac59$ gewinnt.
     loesung: |
@@ -30,6 +30,7 @@ teilaufgaben:
       Auch richtig: Baumdiagramm, das mit Rot beginnt. Oder: Mit einer 8 gewinnt Grün immer, dieser Pfad darf früher enden, also $\frac13+\frac23\cdot\frac13=\frac59$.
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 4
+    afb: III
     text: |
       Mia lässt ihren Gegner zuerst einen Würfel aussuchen und wählt danach einen der beiden anderen. Zeigen Sie, dass Mia bei jeder Wahl des Gegners einen Würfel nehmen kann, mit dem sie mit einer Wahrscheinlichkeit von mehr als 50 % gewinnt.
     loesung: |

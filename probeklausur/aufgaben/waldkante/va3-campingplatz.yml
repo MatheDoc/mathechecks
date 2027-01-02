@@ -1,7 +1,6 @@
 id: waldkante-va3-campingplatz
 kurz: Campingplatz
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Auf einem Campingplatz reisen Gruppen mit einer Wahrscheinlichkeit von 35 % mit dem Fahrrad an. $X$ ist die Anzahl der Fahrradgruppen unter 12 zufällig ausgewählten Gruppen. $X$ wird als binomialverteilt angenommen. Das Diagramm zeigt die Verteilung von $X$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeiten der beiden Ereignisse.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       Beim Ablesen sind für $P(B)$ Werte von $0{,}15$ bis $0{,}16$ in Ordnung.
   - checks: [stochastik__binomialverteilung__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass mehr als 3, aber weniger als 7 Gruppen mit dem Fahrrad anreisen.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       $P(4\leq X\leq6)\approx0{,}57$ (1 P)
   - checks: [stochastik__binomialverteilung__04, stochastik__binomialverteilung__07]
     punkte: 2
+    afb: II
     text: |
       Auf einem anderen Campingplatz beträgt die Wahrscheinlichkeit 60 %. Begründen Sie, dass das Diagramm nicht zu 12 Gruppen dieses Platzes gehören kann.
     loesung: |

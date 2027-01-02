@@ -1,7 +1,6 @@
 id: waldkante-la13-huettenschuhe
 kurz: Hüttenschuhe
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH verkauft Hüttenschuhe aus Filz und aus Fleece. Das Diagramm zeigt für die ersten 10 Monate den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__04]
     punkte: 2
+    afb: II
     text: |
       Jemand sagt: „Nach 5 Monaten wurden von beiden Modellen insgesamt gleich viele verkauft.“ Beurteilen Sie diese Aussage.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Auch richtig: Filz $\frac{12+7}{2}\cdot5=47{,}5$ ME, Fleece $\frac{2+7}{2}\cdot5=22{,}5$ ME
   - checks: [analysis__produktlebenszyklus__04]
     punkte: 3
+    afb: II
     text: |
       Untersuchen Sie, ob in den 10 Monaten von einem der beiden Modelle insgesamt mehr verkauft wird.
     loesung: |

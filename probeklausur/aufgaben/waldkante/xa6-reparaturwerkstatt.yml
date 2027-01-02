@@ -1,13 +1,13 @@
 id: waldkante-xa6-reparaturwerkstatt
 kurz: Reparaturwerkstatt
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   In einer Werkstatt für Elektrogeräte können 80 % der gebrachten Geräte sofort repariert werden. Für die übrigen wird ein Ersatzteil bestellt. Damit gelingt die Reparatur in der Hälfte der Fälle, sonst bleibt das Gerät defekt. Eine sofortige Reparatur kostet 5 €, eine Reparatur mit Ersatzteil 20 €. Bleibt das Gerät defekt, wird nichts bezahlt. $X$ ist der Betrag in €, der für ein Gerät bezahlt wird.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__01]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $P(X=20)=0{,}2\cdot0{,}5=0{,}1$ und $P(X=0)=0{,}2\cdot0{,}5=0{,}1$ (1 P)
   - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: II
     text: |
       Es gilt $E(X)=6$. Deuten Sie diesen Wert im Sachzusammenhang und bestimmen Sie, welche Einnahmen die Werkstatt bei 150 Geräten erwarten kann.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $150\cdot6=900$, zu erwarten sind etwa 900 €. (1 P)
   - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__04]
     punkte: 3
+    afb: II
     text: |
       Die Werkstatt möchte im Mittel 8,40 € je Gerät einnehmen. Nur der Preis für eine sofortige Reparatur soll sich ändern. Bestimmen Sie diesen Preis.
     loesung: |

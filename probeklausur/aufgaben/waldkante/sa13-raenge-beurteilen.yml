@@ -1,7 +1,6 @@
 id: waldkante-sa13-raenge-beurteilen
 kurz: Ränge beurteilen
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-sa5-rang-und-loesungen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 3
+    afb: III
     text: |
       Beurteilen Sie die Aussage: „Ein Gleichungssystem mit drei Gleichungen und vier Unbekannten hat nie genau eine Lösung.“
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Auch richtig: In der Stufenform bleiben höchstens drei Zeilen für vier Unbekannte. Ist das System lösbar, ist mindestens eine Unbekannte frei wählbar.
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 2
+    afb: III
     text: |
       Bei einem Gleichungssystem mit drei Gleichungen und drei Unbekannten ist $\operatorname{rg}(A)=2$. Jemand sagt: „Dann gibt es keine Lösung.“ Beurteilen Sie diese Aussage.
     loesung: |

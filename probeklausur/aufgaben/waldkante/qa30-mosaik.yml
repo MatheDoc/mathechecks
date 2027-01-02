@@ -1,7 +1,6 @@
 id: waldkante-qa30-mosaik
 kurz: Mosaik
 teil: A
-anspruch: 3
 aehnlich: [waldkante-qa9-regenrinne]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__12]
     punkte: 5
+    afb: III
     text: |
       Die Mosaiksteine sind teuer, deshalb sollen beide Felder zusammen möglichst wenig Fläche haben. Bestimmen Sie die passende Seitenlänge des Quadrats und den kleinsten gesamten Flächeninhalt.
     loesung: |

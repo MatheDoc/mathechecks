@@ -1,7 +1,6 @@
 id: waldkante-ka16-schneeschaufel
 kurz: Schneeschaufel
 teil: A
-anspruch: 2
 einleitung: |
   Für die Schneeschaufel „Flockenschreck“ ist nur die Grenzkostenfunktion $K'$ als Graph gegeben. Der Graph ist eine Parabel. Der Kostenverlauf ist ertragsgesetzlich, die Fixkosten betragen 40 GE.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 5
+    afb: II
     text: |
       Bestimmen Sie die Gleichung der Kostenfunktion $K$ mit $K(x)=ax^3+bx^2+cx+d$.
     loesung: |

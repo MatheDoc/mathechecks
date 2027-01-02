@@ -1,13 +1,13 @@
 id: waldkante-fb9-leasing-und-ruecklagen
 kurz: Leasing und Rücklagen
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH plant den Bau eines neuen Werks. Bei allen Zahlungen wird mit einem Zinssatz von 2,6 % pro Jahr gerechnet.
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Für die Gabelstapler fallen 10 Jahre lang jeweils am Jahresanfang Leasingraten von 18 000 € an. Berechnen Sie, welcher Betrag heute angelegt werden muss, damit alle Raten daraus bezahlt werden können.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $\overline{R}_0\approx160\,801{,}10$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Für die Einrichtung der Büros sollen in 7 Jahren 250 000 € bereitstehen. Dafür wird jeweils am Jahresende derselbe Betrag eingezahlt. Berechnen Sie diesen Betrag.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       $r\approx\frac{250\,000}{7{,}570285}\approx33\,023{,}86$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Für eine spätere Erweiterung werden jeweils am Jahresende 35 000 € eingezahlt. Bestimmen Sie, nach wie vielen Jahren das Guthaben erstmals höher als 300 000 € ist.
     loesung: |
@@ -34,6 +36,7 @@ teilaufgaben:
       Das Guthaben ist erstmals nach 8 Jahren höher als 300 000 €. (1 P)
   - checks: [finanzmathematik__rentenrechnung__06]
     punkte: 3
+    afb: II
     text: |
       Für eine Produktionsanlage gibt es drei Zahlungsweisen.
 

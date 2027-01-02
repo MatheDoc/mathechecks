@@ -1,7 +1,6 @@
 id: waldkante-va11-licht-im-haus
 kurz: Licht im Haus
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   In einem Haus gibt es 9 Wohnungen. Um 22 Uhr brennt in jeder Wohnung mit einer Wahrscheinlichkeit von 60 % Licht, unabhängig von den anderen Wohnungen. Gegeben sind vier Terme:
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__02]
     punkte: 3
+    afb: I
     text: |
       Ordnen Sie jedem der drei Ereignisse den Term zu, mit dem seine Wahrscheinlichkeit berechnet wird.
 
@@ -32,6 +32,7 @@ teilaufgaben:
       $C$ gehört zu Term (3). (1 P)
   - checks: [stochastik__binomialverteilung__02]
     punkte: 2
+    afb: II
     text: |
       Erläutern Sie, welches Ereignis zu Term (2) gehört.
     loesung: |

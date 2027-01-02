@@ -1,7 +1,6 @@
 id: waldkante-tb7-kletterhalle
 kurz: Kletterhalle
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Eine Kletterhalle verkauft Tageskarten für Erwachsene und für Jugendliche. In der Matrix $A$ steht, wie viele Karten an einem Wochenende verkauft wurden. Die erste Zeile gehört zu den Erwachsenen, die zweite zu den Jugendlichen. Die erste Spalte gehört zum Samstag, die zweite zum Sonntag.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__06]
     punkte: 4
+    afb: II
     text: |
       Am Samstag wurden 830 € eingenommen, am Sonntag 800 €. Die Preise stehen im Zeilenvektor $\vec p$. Bestimmen Sie die Preise mithilfe einer Matrizengleichung.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Erwachsene zahlen 14 €, Jugendliche 9 €. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: I
     text: |
       Die Halle überlegt, von Erwachsenen 15 € und von Jugendlichen 8 € zu verlangen. Berechnen Sie mit einem Matrizenprodukt, wie viel sie damit bei gleichen Besucherzahlen am ganzen Wochenende eingenommen hätte.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Zusammen sind das $840+775=1\,615$, also 1 615 €. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__04]
     punkte: 2
+    afb: II
     text: |
       An einem anderen Wochenende werden die Karten in der Matrix $\begin{pmatrix} 20 & 40 \\ 15 & 30 \end{pmatrix}$ festgehalten. Begründen Sie, dass sich aus den Einnahmen dieser beiden Tage die Preise nicht eindeutig bestimmen lassen.
     loesung: |

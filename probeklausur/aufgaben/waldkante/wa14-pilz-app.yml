@@ -1,13 +1,13 @@
 id: waldkante-wa14-pilz-app
 kurz: Pilz-App
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Eine App soll auf Fotos giftige Pilze erkennen. In einem Wald sind 10 % der Pilze giftig ($G$). Ist ein Pilz giftig, warnt die App ($W$) in 90 % der Fälle. Ist er nicht giftig, warnt sie trotzdem in 20 % der Fälle.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: I
     text: |
       Betrachten Sie 1 000 Pilze aus diesem Wald. Geben Sie in einer Vier-Felder-Tafel an, welche Anzahlen im Mittel zu erwarten sind.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       $$
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: I
     text: |
       Die App warnt vor einem Pilz. Bestimmen Sie die Wahrscheinlichkeit, dass er tatsächlich giftig ist.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Auch richtig: $\frac{0{,}1\cdot0{,}9}{0{,}1\cdot0{,}9+0{,}9\cdot0{,}2}=\frac{0{,}09}{0{,}27}=\frac{1}{3}$
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: III
     text: |
       Eine Nutzerin meint: „Wenn die App nicht warnt, kann ich den Pilz bedenkenlos essen.“ Beurteilen Sie diese Aussage.
     loesung: |

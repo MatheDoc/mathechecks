@@ -1,13 +1,13 @@
 id: waldkante-za14-tanzschule
 kurz: Tanzschule
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Eine Tanzschule unterrichtet 200 Jugendliche. 30 Jugendliche besuchen den Hip-Hop-Kurs ($K$) und treten beim Sommerfest auf ($S$). 20 Jugendliche besuchen den Hip-Hop-Kurs und treten nicht auf. Insgesamt treten 60 Jugendliche auf.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 5
+    afb: II
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       ![Baumdiagramm zur Lösung](za14-tanzschule-loesung.png){width=60 %}\ 
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie den Anteil der Jugendlichen, die entweder den Hip-Hop-Kurs besuchen oder beim Sommerfest auftreten, aber nicht beides.
     loesung: |

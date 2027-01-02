@@ -1,7 +1,6 @@
 id: waldkante-a16-gummistiefel
 kurz: Gummistiefel
 teil: A
-anspruch: 3
 einleitung: |
   Der Gummistiefel „Pfütze“ wird zu einem festen Marktpreis verkauft (Angebotspolypol). Zurzeit werden die Kosten beschrieben durch
   $$K(x)=x^3-6x^2+18x+35.$$
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
+    afb: II
     text: |
       Untersuchen Sie, ob die Menge, bei der das Kostenwachstum von degressiv zu progressiv übergeht, von $f$ abhängt.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Der Übergang liegt immer bei 2 ME, er hängt nicht von $f$ ab. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
+    afb: II
     text: |
       Der Marktpreis beträgt 24 GE/ME. Ermitteln Sie, für welche Werte von $f$ die Waldkante GmbH beim Verkauf von 5 ME Verlust macht.
     loesung: |

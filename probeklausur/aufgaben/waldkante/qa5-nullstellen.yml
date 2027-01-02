@@ -1,13 +1,13 @@
 id: waldkante-qa5-nullstellen
 kurz: Nullstellen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Die Nullstellen einer quadratischen Funktion lassen sich je nach Form des Terms unterschiedlich schnell bestimmen.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__06]
     punkte: 5
+    afb: I
     text: |
       Bestimmen Sie die Nullstellen der drei Funktionen.
       $$f(x)=3(x-4)(x+7) \qquad g(x)=2x^2-14x \qquad h(x)=(x+2)^2-25$$
@@ -25,6 +25,7 @@ teilaufgaben:
       Auch richtig, aber länger: ausmultiplizieren und die pq-Formel anwenden (gleiche Punkte).
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Nullstellen von $k(x)=3x^2+9x-30$.
     loesung: |
@@ -35,6 +36,7 @@ teilaufgaben:
       $x_1=2$, $x_2=-5$ (1 P)
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 2
+    afb: III
     text: |
       Bestimmen Sie, für welche Zahlen $q$ die Funktion $m$ mit $m(x)=x^2-6x+q$ keine Nullstelle hat.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-qb8-drei-punkte
 kurz: Parabel durch drei Punkte
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Von zwei quadratischen Funktionen $f$ und $g$ ist bekannt, durch welche Punkte ihre Graphen verlaufen.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 5
+    afb: II
     text: |
       Der Graph von $f$ verläuft durch $A(0\mid5)$, $B(2\mid1)$ und $C(5\mid2{,}5)$. Bestimmen Sie die Gleichung von $f$ in Normalform.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Auch richtig: das Gleichungssystem mit dem Rechner lösen (Ansatz, drei Gleichungen und Ergebnis je ein Punkt).
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 3
+    afb: II
     text: |
       Der Graph von $g$ schneidet die $x$-Achse bei $-1{,}5$ und $4$ und verläuft durch $D(2\mid-10{,}5)$. Bestimmen Sie die Gleichung von $g$. Die Form dürfen Sie selbst wählen.
     loesung: |

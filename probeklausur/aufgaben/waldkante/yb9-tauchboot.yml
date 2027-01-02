@@ -1,7 +1,6 @@
 id: waldkante-yb9-tauchboot
 kurz: Tauchboot
 teil: B
-anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-yb1-fallschirmsprung, waldkante-ya8-aufzug, waldkante-ya21-sanduhr]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__09]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Gleichung einer linearen Funktion $T$, die die Tiefe in m beim Sinken beschreibt. Geben Sie an, wie schnell das Boot sinkt und wie tief es zu Beginn der Messung war.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       Zu Beginn der Messung war es 22 m tief. (1 P)
   - checks: [analysis__lineare-funktionen__07, analysis__lineare-funktionen__09]
     punkte: 2
+    afb: II
     optional: true
     text: |
       Das Boot ist vor Beginn der Messung genauso schnell gesunken. Berechnen Sie, wie lange vor Beginn der Messung es an der Wasseroberfläche losgefahren ist.
@@ -35,6 +36,7 @@ teilaufgaben:
       Auch richtig: $22:10{,}5\approx2{,}1$ (Ansatz und Ergebnis je ein Punkt).
   - checks: [analysis__lineare-funktionen__09]
     punkte: 2
+    afb: II
     text: |
       28 Minuten nach Beginn der Messung erreicht das Boot das Wrack. Berechnen Sie, in welcher Tiefe das Wrack liegt und wie viele Minuten nach Beginn der Messung die Hälfte dieser Tiefe erreicht war.
 
@@ -45,6 +47,7 @@ teilaufgaben:
       $10{,}5t+22=158$ ergibt $t\approx12{,}95$, also etwa 13 Minuten nach Beginn der Messung. (1 P)
   - checks: [analysis__lineare-funktionen__09]
     punkte: 4
+    afb: II
     text: |
       Das Boot bleibt 45 Minuten am Wrack und steigt danach gleichmäßig um 16 m pro Minute. Bestimmen Sie die Gleichung einer linearen Funktion, die die Tiefe beim Aufsteigen beschreibt ($t$ weiterhin in Minuten seit Beginn der Messung), und berechnen Sie, wann das Boot wieder an der Oberfläche ist.
     loesung: |
@@ -57,6 +60,7 @@ teilaufgaben:
       $-16t+1\,484=0$ ergibt $t=92{,}75$, also knapp 93 Minuten nach Beginn der Messung. (1 P)
   - checks: [analysis__lineare-funktionen__09]
     punkte: 3
+    afb: III
     optional: true
     text: |
       Der Strom an Bord wird gleichmäßig verbraucht und reicht ab Beginn der Messung für 120 Minuten. Zur Sicherheit sollen bei der Ankunft an der Oberfläche noch 20 % davon übrig sein. Berechnen Sie, wie lange das Boot dann höchstens am Wrack bleiben darf.

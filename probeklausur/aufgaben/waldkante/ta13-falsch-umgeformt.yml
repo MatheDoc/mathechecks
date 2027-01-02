@@ -1,7 +1,6 @@
 id: waldkante-ta13-falsch-umgeformt
 kurz: Falsch umgeformt
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-ta8-matrizengleichungen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__06]
     punkte: 2
+    afb: II
     text: |
       $E$ ist die Einheitsmatrix, und die Matrix $A+E$ hat eine Inverse. Jemand löst die Gleichung $X\cdot A+X=B$ so auf: $X=(A+E)^{-1}\cdot B$. Erklären Sie den Fehler und geben Sie das richtige Ergebnis an.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $X=B\cdot(A+E)^{-1}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__04, lineare-algebra__matrizenrechnung__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Matrix $X$, für die $\begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}\cdot X=\begin{pmatrix} 3 & 1 \\ 8 & 2 \end{pmatrix}$ gilt.
     loesung: |

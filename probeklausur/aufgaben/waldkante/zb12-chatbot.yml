@@ -1,7 +1,6 @@
 id: waldkante-zb12-chatbot
 kurz: Chatbot im Rathaus
 teil: B
-anspruch: 2
 firma: false
 aehnlich: [waldkante-zb1-kundenanfragen, waldkante-zb3-sprachkurse]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 4
+    afb: II
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       ![Baumdiagramm zur Lösung](zb12-chatbot-loesung.png){width=60 %}\ 
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 3
+    afb: II
     text: |
       An einem Tag gehen 1 500 Anfragen ein. Eine beschäftigte Person kann am Tag 60 weitergegebene Anfragen bearbeiten. Berechnen Sie, wie viele Personen dafür mindestens eingeplant werden müssen.
     loesung: |
@@ -33,6 +34,7 @@ teilaufgaben:
       $\frac{537}{60}=8{,}95$, also mindestens 9 Personen (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 3
+    afb: II
     text: |
       Die Stadt möchte wissen, woher die weitergegebenen Anfragen kommen. Jemand vermutet: „Es werden etwa dreimal so viele sonstige Anfragen weitergegeben wie Anfragen zu Terminen.“ Prüfen Sie diese Vermutung.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-fb20-drei-angebote
 kurz: Drei Angebote
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-fb11-annuitaetenformel, waldkante-fb23-anfangstilgung]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
     punkte: 2
+    afb: I
     text: |
       Bank A bietet einen Zinssatz von 3,6 % und eine Laufzeit von 10 Jahren an. Berechnen Sie die Annuität.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $A\approx43\,505{,}35$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Bei Bank B beträgt der Zinssatz 3,4 % und die Annuität 40 000 €. Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.
     loesung: |
@@ -29,6 +30,7 @@ teilaufgaben:
       Auch richtig: Annuitätenformel nach $n$ auflösen
   - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Bank C verlangt einen Zinssatz von 4 %. Das Unternehmen möchte dort 10 Jahre lang jeweils 42 000 € zahlen. Untersuchen Sie, ob sich damit die gesamten 360 000 € finanzieren lassen.
     loesung: |

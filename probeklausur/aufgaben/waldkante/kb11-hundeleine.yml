@@ -1,7 +1,6 @@
 id: waldkante-kb11-hundeleine
 kurz: Hundeleine
 teil: B
-anspruch: 3
 fest: true
 einleitung: |
   Die Kosten der Hundeleine „Spürnase“ hängen vom Materialpreis ab. Das beschreibt der Parameter $c$ mit $22\leq c\leq35$: Je teurer das Material, desto größer ist $c$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
+    afb: II
     text: |
       Zeigen Sie, dass das Betriebsoptimum nicht vom Materialpreis abhängt, und berechnen Sie es.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       $k_c^{\prime\prime}(25)=0{,}08+\frac{500}{25^3}=0{,}112>0$, das Betriebsoptimum liegt bei 25 ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 3
+    afb: II
     text: |
       Die Hundeleine wird dauerhaft für 21 GE/ME verkauft. Bestimmen Sie, für welche Werte von $c$ dabei alle Kosten gedeckt werden können.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Zusammen mit dem gegebenen Bereich gilt $22\leq c\leq26$. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
+    afb: III
     text: |
       Beurteilen Sie die Aussage: „Je teurer das Material wird, desto weiter liegen die kurzfristige und die langfristige Preisuntergrenze auseinander.“
     loesung: |

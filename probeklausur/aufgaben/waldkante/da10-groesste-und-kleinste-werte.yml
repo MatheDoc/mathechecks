@@ -1,13 +1,13 @@
 id: waldkante-da10-groesste-und-kleinste-werte
 kurz: Größte und kleinste Werte
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=x^3-3x^2-45x+100$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie den größten und den kleinsten Funktionswert von $f$ auf dem Intervall $[-2;6]$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Der größte Funktionswert ist $170$ (bei $x=-2$), der kleinste ist $-75$ (bei $x=5$). (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie die größte und die kleinste Steigung des Graphen von $f$ auf dem Intervall $[-2;6]$.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Die größte Steigung ist $27$ (bei $x=6$), die kleinste ist $-48$ (bei $x=1$). (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
     punkte: 2
+    afb: II
     text: |
       Nun ist $f$ auf ganz $\mathbb{R}$ definiert. Begründen Sie, dass es dann weder einen größten noch einen kleinsten Funktionswert gibt.
     loesung: |

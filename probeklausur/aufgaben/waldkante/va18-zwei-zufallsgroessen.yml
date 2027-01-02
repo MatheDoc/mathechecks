@@ -1,7 +1,6 @@
 id: waldkante-va18-zwei-zufallsgroessen
 kurz: Zwei Zufallsgrößen
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-va19-kann-das-sein]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__08]
     punkte: 3
+    afb: II
     text: |
       Für $X$ gilt $p=0{,}1$ und $\sigma=6$. Berechnen Sie $n$ und $\mu$.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       $\mu=400\cdot0{,}1=40$ (1 P)
   - checks: [stochastik__binomialverteilung__08]
     punkte: 3
+    afb: II
     text: |
       $Y$ und $Z$ haben beide den Erwartungswert 20. Für $Y$ gilt $\sigma=4$, für $Z$ gilt $\sigma=2$. Untersuchen Sie, welche der beiden Zufallsgrößen die größere Trefferwahrscheinlichkeit hat.
     loesung: |

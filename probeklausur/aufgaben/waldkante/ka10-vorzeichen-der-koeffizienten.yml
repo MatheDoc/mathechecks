@@ -1,13 +1,13 @@
 id: waldkante-ka10-vorzeichen-der-koeffizienten
 kurz: Vorzeichen der Koeffizienten
 teil: A
-anspruch: 4
 firma: false
 einleitung: |
   Die Funktion $K$ mit $K(x)=ax^3+bx^2+cx+d$ und $a>0$ beschreibt einen ertragsgesetzlichen Kostenverlauf.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 4
+    afb: III
     text: |
       Begründen Sie, dass $b$ negativ und $c$ positiv ist.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $K'$ ist am kleinsten bei $x_w>0$ und dort nicht negativ. Bei $x=0$ ist $K'$ größer als an dieser Stelle, also ist $c>0$. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 3
+    afb: II
     text: |
       Lena meint: „Umgekehrt gilt das auch: Ist $a>0$, $b<0$, $c>0$ und $d>0$, dann ist der Kostenverlauf immer ertragsgesetzlich.“ Untersuchen Sie diese Aussage mithilfe von $f(x)=x^3-6x^2+6x+20$.
     loesung: |

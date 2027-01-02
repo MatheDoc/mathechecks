@@ -1,7 +1,6 @@
 id: waldkante-na1-gerade-berechnen
 kurz: Regressionsgerade
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Gegeben sind vier Datenpunkte.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__01]
     punkte: 5
+    afb: I
     text: |
       Berechnen Sie die Gleichung der Regressionsgeraden.
     loesung: |
@@ -29,6 +29,7 @@ teilaufgaben:
       $b=7-1{,}7\cdot5=-1{,}5$, also $f(x)=1{,}7x-1{,}5$ (1 P)
   - checks: [analysis__regression__01]
     punkte: 2
+    afb: III
     text: |
       Der Punkt $(5\mid7)$ kommt als fünfter Datenpunkt hinzu. Begründen Sie, dass sich die Regressionsgerade dadurch nicht ändert.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Seine Abweichungen sind $0$, beide Summen in der Formel für $m$ bleiben gleich. Also ändern sich auch $m$ und $b$ nicht. (1 P)
   - checks: [analysis__regression__01]
     punkte: 2
+    afb: II
     text: |
       Bei einer anderen Datenreihe ist $\bar x=6$ und $\bar y=15$. Die Regressionsgerade schneidet die $y$-Achse bei $3$. Bestimmen Sie ihre Steigung.
     loesung: |

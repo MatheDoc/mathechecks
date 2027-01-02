@@ -1,7 +1,6 @@
 id: waldkante-sa11-zwei-darstellungen
 kurz: Zwei Darstellungen
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-sa10-eine-gleichung-mehr]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 3
+    afb: III
     text: |
       Zeigen Sie, dass beide Ergebnisse dieselben Lösungen beschreiben.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       Auch richtig: Beide Ergebnisse beschreiben Geraden mit parallelen Richtungsvektoren und einem gemeinsamen Punkt. Die Geraden sind also gleich.
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 2
+    afb: III
     text: |
       Leo gibt als Ergebnis $\vec x=\begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix}+r\cdot\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$ mit $r\in\mathbb{R}$ an. Untersuchen Sie, ob es dieselben Lösungen beschreibt wie Bens Ergebnis.
     loesung: |

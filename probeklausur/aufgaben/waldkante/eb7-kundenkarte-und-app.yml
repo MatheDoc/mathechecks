@@ -1,7 +1,6 @@
 id: waldkante-eb7-kundenkarte-und-app
 kurz: Kundenkarte und App
 teil: B
-anspruch: 2
 fest: true
 firma: kurz
 aehnlich: [waldkante-eb5-wandern-und-radfahren, waldkante-eb4-solaranlage-und-waermepumpe]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 4
+    afb: I
     text: |
       Stellen Sie die Situation in einem Venn-Diagramm dar und geben Sie zu jeder der vier Teilflächen die Wahrscheinlichkeit an.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       ![Venn-Diagramm zur Lösung](eb7-kundenkarte-und-app-loesung.png){width=45 %}\ 
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie $P(A)$. Beschreiben Sie $P(\overline{K}\cup\overline{A})$ im Sachzusammenhang und berechnen Sie den Wert.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       $1-P(K\cap A)=1-0{,}196=0{,}804$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Zur Wahl stehen zwei Aktionen: Entweder erhalten alle Personen, auf die genau eines von beidem zutrifft, einen Gutschein über 5 €, oder alle Personen mit App erhalten einen Gutschein über 4 €. Berechnen Sie, welche Aktion bei 8 000 Personen mit denselben Anteilen teurer ist und um wie viel.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       Die erste Aktion ist um 5 472 € teurer. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: II
     text: |
       Ein Jahr später steht in einem Bericht: „50 % haben eine Kundenkarte, 45 % nutzen die App, auf 30 % trifft beides zu und auf 30 % keines von beiden.“ Prüfen Sie, ob diese Angaben zusammenpassen.
     loesung: |
@@ -58,6 +61,7 @@ teilaufgaben:
       Auch richtig: Nur Kundenkarte 20 %, nur App 15 %, beides 30 % und keines 30 % ergeben zusammen 95 % statt 100 %.
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: II
     optional: true
     text: |
       In einer Filiale nutzen 18 von 40 Befragten die App. Beurteilen Sie, ob man daraus schließen kann, dass die App dort beliebter ist als insgesamt.

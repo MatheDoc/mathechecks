@@ -1,7 +1,6 @@
 id: waldkante-ta9-vorschrift-gesucht
 kurz: Vorschrift gesucht
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ta1-bildungsvorschriften]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 3
+    afb: II
     text: |
       Gegeben ist die Matrix $A=\begin{pmatrix} 2 & 5 & 8 \\ 3 & 6 & 9 \\ 4 & 7 & 10 \end{pmatrix}$. Bestimmen Sie eine Vorschrift der Form $a_{ij}=p\cdot i+q\cdot j+r$, mit der sich alle Einträge von $A$ berechnen lassen.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Auch richtig: drei Einträge einsetzen (1 Punkt) und das Gleichungssystem für $p$, $q$ und $r$ lösen (2 Punkte).
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 2
+    afb: II
     text: |
       Die Matrix $B=(b_{ij})$ hat 20 Zeilen und 30 Spalten. Für ihre Einträge gilt $b_{ij}=2i-j$. Bestimmen Sie, wie viele Einträge in Zeile 5 negativ sind.
     loesung: |

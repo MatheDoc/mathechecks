@@ -1,12 +1,12 @@
 id: waldkante-ka6-kostenfunktion-aufstellen
 kurz: Campingtisch
 teil: A
-anspruch: 3
 einleitung: |
   Für zwei Campingtische sollen ertragsgesetzliche Kostenfunktionen dritten Grades aufgestellt werden.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 5
+    afb: II
     text: |
       Für das Modell „Picknick“ hat die Kostenfunktion die Form $K(x)=x^3+bx^2+cx+d$. Die Fixkosten betragen 45 GE. Das Betriebsminimum liegt bei 4 ME, die kurzfristige Preisuntergrenze beträgt 9 GE/ME. Bestimmen Sie $b$, $c$ und $d$.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $c=25$, also $K(x)=x^3-8x^2+25x+45$ (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 4
+    afb: I
     text: |
       Für das größere Modell „Tafelrunde“ wurden bereits vier Gleichungen notiert. Geben Sie an, welche Information jeweils dahintersteckt.
 

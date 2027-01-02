@@ -1,7 +1,6 @@
 id: waldkante-ta12-inverse-mit-unbekannten
 kurz: Inverse mit Unbekannten
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-ta6-inverse-zweimal-zwei]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie alle Zahlen $k$, für die $M=\begin{pmatrix} k & -3 \\ 1 & -k \end{pmatrix}$ ihre eigene Inverse ist.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Auch richtig: $M^{-1}=\frac{1}{3-k^2}\cdot\begin{pmatrix} -k & 3 \\ -1 & k \end{pmatrix}$ (1 Punkt), der Vergleich mit $M$ ergibt $3-k^2=-1$ (1 Punkt), also $k=2$ oder $k=-2$ (1 Punkt).
   - checks: [lineare-algebra__matrizenrechnung__04]
     punkte: 2
+    afb: III
     text: |
       $A$ ist eine $2\times2$-Matrix mit der Inversen $A^{-1}$. Jemand sagt: „Die Inverse von $2\cdot A$ ist $\frac12\cdot A^{-1}$.“ Beurteilen Sie diese Aussage.
     loesung: |

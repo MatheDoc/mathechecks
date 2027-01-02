@@ -1,7 +1,6 @@
 id: waldkante-da3-batteriespeicher
 kurz: Batteriespeicher
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Ein Haus mit Solaranlage hat einen Batteriespeicher. Das Diagramm zeigt für einen Zeitraum von zwölf Stunden, wie viel Energie $S(t)$ gespeichert ist. Dabei ist $t$ die Zeit in Stunden und $S(t)$ die gespeicherte Energie in Kilowattstunden (kWh).
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die mittlere Änderungsrate von $S$ auf dem Intervall $[3;9]$ und deuten Sie das Ergebnis im Sachzusammenhang.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       In diesen sechs Stunden nimmt die gespeicherte Energie durchschnittlich um $\frac{2}{3}$ kWh pro Stunde ab. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
     punkte: 2
+    afb: II
     text: |
       Geben Sie ein Intervall der Länge $9$ an, auf dem die mittlere Änderungsrate null ist, und beschreiben Sie, wie sich die gespeicherte Energie in dieser Zeit verändert.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Auch richtig: $[3;12]$, denn $S(3)=S(12)=5$. Die Energie sinkt zuerst auf 1 kWh und steigt dann wieder auf 5 kWh.
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
     punkte: 3
+    afb: III
     text: |
       Bestimmen Sie mithilfe des Diagramms alle Zeitpunkte $b$ mit $0<b\le12$, für die die mittlere Änderungsrate auf dem Intervall $[0;b]$ genau $\frac{1}{3}$ kWh pro Stunde beträgt. Beschreiben Sie Ihr Vorgehen.
     loesung: |

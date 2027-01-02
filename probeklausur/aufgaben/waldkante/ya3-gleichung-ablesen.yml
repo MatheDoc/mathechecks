@@ -1,7 +1,6 @@
 id: waldkante-ya3-gleichung-ablesen
 kurz: Geradengleichung ablesen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Das Diagramm zeigt die Graphen der linearen Funktionen $f$ und $g$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__03]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Funktionsgleichungen von $f$ und $g$.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Von $(0\mid-2)$ nach $(5\mid1)$: $m=\frac35=0{,}6$, also $g(x)=0{,}6x-2$ (1 P)
   - checks: [analysis__lineare-funktionen__03, analysis__lineare-funktionen__06]
     punkte: 2
+    afb: I
     text: |
       Der Punkt $P(-20\mid16)$ liegt außerhalb des Diagramms. Untersuchen Sie, wie er zum Graphen von $f$ liegt.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $16<17$, also liegt $P$ unterhalb des Graphen. (1 P)
   - checks: [analysis__lineare-funktionen__03]
     punkte: 1
+    afb: I
     text: |
       Der Graph von $g$ wird um 3 Einheiten nach oben verschoben. Geben Sie die Gleichung der neuen Geraden an.
     loesung: |

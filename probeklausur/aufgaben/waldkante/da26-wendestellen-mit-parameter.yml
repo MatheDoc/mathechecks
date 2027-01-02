@@ -1,7 +1,6 @@
 id: waldkante-da26-wendestellen-mit-parameter
 kurz: Wendestellen mit Parameter
 teil: A
-anspruch: 4
 aehnlich: [waldkante-da8-besondere-stellen, waldkante-da23-ableitung-als-produkt]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Wendestellen von $g_k$ für $k=-1$.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       Bei $x=3$ wechselt das Vorzeichen nicht, weil $(x-3)^2$ nie negativ ist: keine Wendestelle (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
     punkte: 3
+    afb: III
     text: |
       Jemand behauptet: „Es gibt genau einen Wert von $k$, für den $x=3$ eine Wendestelle von $g_k$ ist.“ Beurteilen Sie diese Aussage.
     loesung: |

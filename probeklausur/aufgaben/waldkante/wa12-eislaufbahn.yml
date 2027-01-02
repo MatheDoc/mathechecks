@@ -1,13 +1,13 @@
 id: waldkante-wa12-eislaufbahn
 kurz: Eislaufbahn
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Auf einer Eislaufbahn sind 200 Personen, darunter 80 Kinder ($K$). Insgesamt haben 50 Personen eigene Schlittschuhe ($E$), die übrigen leihen welche aus.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie, wie viele Kinder eigene Schlittschuhe haben müssten, damit $K$ und $E$ stochastisch unabhängig sind. Geben Sie für diesen Fall eine vollständige Vier-Felder-Tafel mit Anzahlen an.
     loesung: |
@@ -31,6 +31,7 @@ teilaufgaben:
       Auch richtig: $\frac{80}{200}\cdot\frac{50}{200}=0{,}4\cdot0{,}25=0{,}1$, und $0{,}1\cdot200=20$ Kinder (Ansatz und Ergebnis je ein Punkt).
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: II
     text: |
       Tatsächlich haben 32 Kinder eigene Schlittschuhe. Untersuchen Sie, ob eigene Schlittschuhe unter den Kindern oder unter den übrigen Personen verbreiteter sind, und geben Sie an, was daraus für $K$ und $E$ folgt.
     loesung: |

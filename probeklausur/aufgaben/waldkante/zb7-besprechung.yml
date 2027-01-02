@@ -1,13 +1,13 @@
 id: waldkante-zb7-besprechung
 kurz: Besprechung
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Bei der Waldkante GmbH treffen sich jeden Montag drei Personen zu einer Besprechung: die Projektleitung, eine Person aus dem Einkauf und eine aus dem Vertrieb. Erfahrungsgemäß fehlt die Projektleitung mit einer Wahrscheinlichkeit von 6 %, die Person aus dem Einkauf mit 8 % und die aus dem Vertrieb mit 2,5 %. Ob eine Person fehlt, hängt nicht davon ab, ob die anderen da sind.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass alle drei da sind.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $=0{,}84318$, also etwa 84,3 % (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 4
+    afb: II
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass genau eine der drei Personen fehlt.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Summe: $0{,}14876$, also etwa 14,9 % (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       Die Besprechung findet nur statt, wenn die Projektleitung und mindestens eine der beiden anderen Personen da sind. Berechnen Sie die Wahrscheinlichkeit dafür.
     loesung: |

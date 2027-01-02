@@ -1,7 +1,6 @@
 id: waldkante-va13-stadtfuehrung
 kurz: Stadtführung
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   An einer Stadtführung nehmen 25 Personen teil. Erfahrungsgemäß kommen 40 % der Teilnehmenden aus dem Ausland. $X$ ist die Anzahl der Teilnehmenden aus dem Ausland und wird als binomialverteilt angenommen. Die Tabelle zeigt gerundete Werte von $P(X\leq k)$.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__03]
     punkte: 5
+    afb: I
     text: |
       Bestimmen Sie mithilfe der Tabelle die Wahrscheinlichkeiten der drei Ereignisse.
 

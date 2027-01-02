@@ -1,7 +1,6 @@
 id: waldkante-za8-fehler-im-baumdiagramm
 kurz: Fehler im Baumdiagramm
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben sind zwei Baumdiagramme, in denen jeweils genau ein Wert falsch ist. Das erste ist abgebildet:
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__02]
     punkte: 3
+    afb: II
     text: |
       Im abgebildeten Baumdiagramm ist ein Wert an den Ästen falsch. Die Pfadenden sind richtig: $P(A\cap B)=0{,}14$, $P(A\cap\overline{B})=0{,}56$, $P(\overline{A}\cap B)=0{,}18$ und $P(\overline{A}\cap\overline{B})=0{,}12$. Finden Sie den falschen Wert, begründen Sie Ihre Wahl und geben Sie den richtigen Wert an.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: nur die Produkte prüfen, $0{,}3\cdot0{,}5=0{,}15\ne0{,}18$, und dann $\frac{0{,}18}{0{,}3}=0{,}6$ berechnen (falscher Wert, Begründung und richtiger Wert je ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__02]
     punkte: 3
+    afb: II
     text: |
       Das zweite Baumdiagramm gehört zu den Ereignissen $C$ und $D$. Die Werte an den Ästen sind richtig, darunter $P(C)=0{,}5$ und der Wert $0{,}4$ am Ast von $\overline{C}$ nach $D$. An den Pfadenden steht:
 

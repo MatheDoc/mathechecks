@@ -1,7 +1,6 @@
 id: waldkante-ka12-steigeisen
 kurz: Steigeisen
 teil: A
-anspruch: 3
 einleitung: |
   Die Waldkante GmbH möchte für die Steigeisen „Firnbeißer“ in eine kompaktere Halle umziehen. Das beschreibt der Parameter $a$: Je kompakter die Halle, desto größer ist $a$, desto niedriger ist die Miete und desto kürzer sind die Wege. Die Kosten werden durch
 
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 5
+    afb: III
     text: |
       Bestimmen Sie alle Werte von $a$, für die $K_a$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
     loesung: |

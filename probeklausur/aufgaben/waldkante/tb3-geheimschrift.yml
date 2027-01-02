@@ -1,7 +1,6 @@
 id: waldkante-tb3-geheimschrift
 kurz: Geheimschrift
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Zwei Freundinnen verschlüsseln Wörter mit vier Buchstaben. Jeder Buchstabe wird durch seine Nummer im Alphabet ersetzt (A = 1, B = 2, …, Z = 26). Die ersten beiden Zahlen bilden die erste Spalte einer Matrix $N$, die letzten beiden die zweite Spalte. Verschickt wird die Matrix $G=C\cdot N$ mit dem Schlüssel
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: I
     text: |
       Verschlüsseln Sie das Wort WALD.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $G=\begin{pmatrix} 118 & 72 \\ 71 & 44 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03, lineare-algebra__matrizenrechnung__04]
     punkte: 4
+    afb: II
     text: |
       Eine der beiden erhält die Matrix $G=\begin{pmatrix} 25 & 111 \\ 16 & 68 \end{pmatrix}$. Bestimmen Sie das Wort.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Die Zahlen $2$, $5$, $18$, $7$ ergeben das Wort BERG. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__04]
     punkte: 2
+    afb: III
     text: |
       Als neuer Schlüssel wird $\begin{pmatrix} 6 & 4 \\ 9 & 6 \end{pmatrix}$ vorgeschlagen. Beurteilen Sie diesen Vorschlag.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       Damit lässt sich die Verschlüsselung nicht eindeutig rückgängig machen. Der Schlüssel ist ungeeignet. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 2
+    afb: II
     text: |
       Zur Sicherheit soll jedes Wort zweimal nacheinander mit $C$ verschlüsselt werden. Bestimmen Sie eine Matrix, mit der das in einem Schritt geht.
     loesung: |

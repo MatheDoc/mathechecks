@@ -1,7 +1,6 @@
 id: waldkante-la10-welche-ableitung-passt
 kurz: Welche Ableitung passt?
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH verkauft einen Wanderhut und Wandersocken. Das erste Diagramm zeigt den monatlichen Absatz $h(t)$ des Wanderhuts und $s(t)$ der Wandersocken in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__02]
     punkte: 4
+    afb: II
     text: |
       Ordnen Sie $h'$ und $s'$ jeweils den passenden Graphen zu und begründen Sie Ihre Wahl.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       $h$ steigt schon bei der Markteinführung, und zwar am stärksten. Also ist $h'(0)>0$, und nur Graph III passt. (1 P)
   - checks: [analysis__produktlebenszyklus__02]
     punkte: 1
+    afb: I
     text: |
       Der übrige Graph gehört zu einem dritten Produkt. Geben Sie an, wann dessen Absatz am stärksten steigt.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-lb1-trekkingschirm
 kurz: Trekkingschirm
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Der monatliche Absatz des Trekkingschirms „Wolkenbruch“ wird beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: II
     text: |
       Der Trekkingschirm soll dauerhaft im Sortiment bleiben. Bestimmen Sie den Absatz bei der Markteinführung und den Absatz, mit dem langfristig zu rechnen ist.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Langfristig ist mit etwa 5 ME/Monat zu rechnen. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie, wann der monatliche Absatz am höchsten ist und wie hoch er dann ist.
     loesung: |
@@ -38,6 +39,7 @@ teilaufgaben:
       Auch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt).
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: I
     text: |
       Kurz bevor der Absatz am stärksten zurückgeht, soll eine neue Farbe erscheinen. Berechnen Sie, wann der Absatz am stärksten zurückgeht, und geben Sie die Änderungsrate zu diesem Zeitpunkt an.
     loesung: |
@@ -54,6 +56,7 @@ teilaufgaben:
       Auch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt).
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: II
     text: |
       Liegt der Absatz über 12 ME/Monat, braucht das Lager eine zusätzliche Aushilfe. Bestimmen Sie, wie lange die Aushilfe gebraucht wird.
     loesung: |

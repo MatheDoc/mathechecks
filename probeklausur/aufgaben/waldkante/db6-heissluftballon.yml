@@ -1,7 +1,6 @@
 id: waldkante-db6-heissluftballon
 kurz: Heißluftballon
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   Ein Heißluftballon ist schon in der Luft, als eine Messung beginnt. Das Diagramm zeigt für die nächsten zwölf Minuten, wie schnell sich seine Höhe $h$ ändert, also den Graphen von $h'$. Dabei ist $t$ die Zeit in Minuten seit Beginn der Messung und $h'(t)$ die Änderungsrate der Höhe in Metern pro Minute.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Zeitpunkte, zu denen der Ballon vom Steigen ins Sinken oder vom Sinken ins Steigen übergeht. Begründen Sie mit dem Diagramm.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Bei $t=10$ wechselt $h'$ von $-$ nach $+$: Er geht vom Sinken ins Steigen über. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
     punkte: 2
+    afb: II
     text: |
       Geben Sie an, wann der Ballon am schnellsten sinkt und wie schnell er dann sinkt. Beschreiben Sie, welche Besonderheit der Graph von $h$ zu diesem Zeitpunkt hat.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $h'$ hat dort ein Minimum, der Graph von $h$ hat also einen Wendepunkt. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
     punkte: 2
+    afb: II
     text: |
       Jemand behauptet: „Nach sechs Minuten beginnt der Ballon zu steigen, denn ab dort geht der Graph nach oben.“ Beurteilen Sie diese Aussage.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       Zwischen $t=6$ und $t=10$ ist $h'(t)<0$. Der Ballon sinkt also weiter, nur immer langsamer. Die Aussage ist falsch, er steigt erst nach zehn Minuten. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05, analysis__differentialrechnung-ganzrationaler-funktionen__06]
     punkte: 2
+    afb: III
     text: |
       Prüfen Sie, ob sich aus dem Diagramm ablesen lässt, in welcher Höhe der Ballon nach zwei Minuten ist.
     loesung: |

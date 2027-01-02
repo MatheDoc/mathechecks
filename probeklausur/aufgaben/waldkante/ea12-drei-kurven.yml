@@ -1,7 +1,6 @@
 id: waldkante-ea12-drei-kurven
 kurz: Drei Kurven
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Drei verschiedene Glücksräder werden je 600-mal gedreht. Das Diagramm soll die relative Häufigkeit von „Rot“ nach $n$ Drehungen zeigen. Eine der drei Kurven ist aber falsch gezeichnet.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: III
     text: |
       Geben Sie an, welche Kurve falsch ist, und begründen Sie Ihre Wahl.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Für den zweiten Punkt genügt die Begründung in Worten.
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: I
     text: |
       Geben Sie für die beiden anderen Glücksräder einen Schätzwert für die Wahrscheinlichkeit von „Rot“ an. Begründen Sie, warum sich dafür der rechte Rand des Diagramms besser eignet als der linke.
     loesung: |

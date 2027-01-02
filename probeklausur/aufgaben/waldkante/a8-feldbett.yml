@@ -1,7 +1,6 @@
 id: waldkante-a8-feldbett
 kurz: Feldbett
 teil: A
-anspruch: 2
 einleitung: |
   Das Feldbett „Nickerchen“ faltet sich auf Knopfdruck von selbst zusammen. Nur die Waldkante GmbH stellt solche Betten her (Angebotsmonopol). Das Diagramm zeigt die Erlösfunktion $E$ und die Kostenfunktion $K$.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie den Preis, zu dem die Waldkante GmbH das Feldbett verkauft, wenn sie den größtmöglichen Erlös erzielt.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       Für 8 ME werden 320 GE eingenommen, der Preis beträgt also $\frac{320}{8}=40$ GE/ME. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 3
+    afb: II
     text: |
       Mit zwei verschiedenen Mengen erzielt die Waldkante GmbH jeweils einen Erlös von 240 GE. Bestimmen Sie diese Mengen und entscheiden Sie begründet, welche der beiden mehr Gewinn bringt.
     loesung: |

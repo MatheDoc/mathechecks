@@ -1,12 +1,12 @@
 id: waldkante-ka2-parameter-ertragsgesetz
 kurz: Trekkingstöcke
 teil: A
-anspruch: 4
 einleitung: |
   Die Kosten der Trekkingstöcke „Gipfelpaar“ hängen von Material und Fertigung ab. Deshalb enthält die Kostenfunktion einen Parameter.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 5
+    afb: III
     text: |
       Der Materialpreis geht als Parameter $a$ in die Kostenfunktion ein:
 
@@ -27,6 +27,7 @@ teilaufgaben:
       Für $a=12$ hat $K_a'$ genau eine Nullstelle, $K_a$ wächst trotzdem monoton.
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 5
+    afb: III
     text: |
       Für eine andere Fertigung wird der Parameter $b$ verwendet:
 

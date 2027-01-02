@@ -1,13 +1,13 @@
 id: waldkante-sa5-rang-und-loesungen
 kurz: Rang und Lösungen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   $A$ ist die Koeffizientenmatrix eines linearen Gleichungssystems, $(A\mid y)$ die erweiterte Koeffizientenmatrix.
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 4
+    afb: I
     text: |
       Gegeben ist
 
@@ -30,6 +30,7 @@ teilaufgaben:
       Beide Ränge sind gleich und kleiner als die Anzahl $n=3$ der Unbekannten, also gibt es unendlich viele Lösungen. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 2
+    afb: II
     text: |
       Ein Gleichungssystem besteht aus vier Gleichungen mit drei Unbekannten. Es gilt $\operatorname{rg}(A)=3$. Geben Sie an, welche Werte $\operatorname{rg}(A\mid y)$ haben kann und wie viele Lösungen es jeweils gibt.
     loesung: |
@@ -38,6 +39,7 @@ teilaufgaben:
       $\operatorname{rg}(A\mid y)=4$: Der Rang von $A$ ist kleiner, es gibt keine Lösung. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 2
+    afb: III
     text: |
       Beurteilen Sie die Aussage: „Ein Gleichungssystem mit zwei Gleichungen und drei Unbekannten hat immer unendlich viele Lösungen.“
     loesung: |

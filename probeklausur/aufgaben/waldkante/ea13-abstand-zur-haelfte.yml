@@ -1,13 +1,13 @@
 id: waldkante-ea13-abstand-zur-haelfte
 kurz: Abstand zur Hälfte
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Eine faire Münze wird 200-mal geworfen, dabei fällt 108-mal Kopf. Bei 1 800 weiteren Würfen fällt 912-mal Kopf.
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die relative Häufigkeit von Kopf nach 200 Würfen und nach allen 2 000 Würfen. Geben Sie jeweils auch an, um wie viel die Anzahl von Kopf von der Hälfte der Würfe abweicht.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Abweichungen: $108-100=8$ und $1\,020-1\,000=20$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: II
     text: |
       Jemand sagt: „Je öfter man wirft, desto näher liegt die Anzahl von Kopf an der Hälfte der Würfe.“ Beurteilen Sie diese Aussage.
     loesung: |

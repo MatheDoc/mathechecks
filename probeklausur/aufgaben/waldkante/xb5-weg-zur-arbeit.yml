@@ -1,13 +1,13 @@
 id: waldkante-xb5-weg-zur-arbeit
 kurz: Zwei Wege zur Arbeit
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   Frau Yilmaz kann über die Autobahn oder über die Landstraße zur Arbeit fahren. $A$ und $L$ sind die Fahrzeiten in Minuten für eine Fahrt über die Autobahn und über die Landstraße. Sie hat ihre Fahrten lange notiert und geht von $E(A)=32$, $\sigma(A)=9$, $E(L)=36$ und $\sigma(L)=2$ aus.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: II
     text: |
       Vergleichen Sie die beiden Wege mithilfe der vier Angaben.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Die Fahrzeit schwankt dort aber viel stärker, über die Landstraße ist sie fast immer ähnlich lang. (1 P)
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: I
     text: |
       Ein Wert heißt ungewöhnlich, wenn er um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. Bestimmen Sie für beide Wege, welche Fahrzeiten nicht ungewöhnlich sind.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       Landstraße: $36-2\cdot2=32$ und $36+2\cdot2=40$, also Fahrzeiten von 32 bis 40 Minuten (1 P)
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 3
+    afb: III
     text: |
       An einem Morgen hat Frau Yilmaz einen wichtigen Termin und nur noch 42 Minuten Zeit. Empfehlen Sie einen Weg und begründen Sie mit den Angaben.
     loesung: |
@@ -34,6 +36,7 @@ teilaufgaben:
       Sie sollte über die Landstraße fahren, obwohl die Fahrt im Mittel länger dauert. (1 P)
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: I
     text: |
       Im Jahr fährt Frau Yilmaz an 210 Tagen zur Arbeit und zurück. Für den Rückweg gelten dieselben Werte. Berechnen Sie, wie viele Stunden sie im Jahr voraussichtlich spart, wenn sie immer über die Autobahn statt über die Landstraße fährt.
     loesung: |

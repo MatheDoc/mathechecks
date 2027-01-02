@@ -1,13 +1,13 @@
 id: waldkante-za3-freibad
 kurz: Freibad
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   60 % der Gäste eines Freibads kommen mit dem Fahrrad ($F$). Von diesen kauft die Hälfte etwas am Kiosk ($K$). Insgesamt kaufen 46 % aller Gäste etwas am Kiosk.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 4
+    afb: II
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Nach $\overline{F}$ zu $K$: $\frac{0{,}16}{0{,}4}=0{,}4$, zu $\overline{K}$: $0{,}6$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 3
+    afb: II
     text: |
       Jemand rechnet: „60 % kommen mit dem Fahrrad und 46 % kaufen am Kiosk. Also gilt für 106 % der Gäste mindestens eins von beidem. Das kann nicht stimmen.“ Erklären Sie den Denkfehler und bestimmen Sie den richtigen Anteil.
     loesung: |

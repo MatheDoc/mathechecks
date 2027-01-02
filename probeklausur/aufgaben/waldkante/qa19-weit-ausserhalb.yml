@@ -1,7 +1,6 @@
 id: waldkante-qa19-weit-ausserhalb
 kurz: Weit außerhalb der Tabelle
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Die Wertetabelle gehört zu einer quadratischen Funktion $f$.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 5
+    afb: II
     text: |
       Berechnen Sie $f(19)$.
     loesung: |

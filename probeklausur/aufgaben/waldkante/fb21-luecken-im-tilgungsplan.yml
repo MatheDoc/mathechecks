@@ -1,7 +1,6 @@
 id: waldkante-fb21-luecken-im-tilgungsplan
 kurz: Lücken im Tilgungsplan
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-fb13-auszug-tilgungsplan, waldkante-fb17-zwei-zeilen-tilgungsplan]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__02]
     punkte: 5
+    afb: II
     text: |
       In einem Tilgungsplan sind nur diese Werte lesbar:
 
@@ -43,6 +43,7 @@ teilaufgaben:
       Auch richtig für die Tilgung $T$ im 3. Jahr: Die Annuität ist in beiden Jahren gleich, also $8\,000+T=0{,}05\cdot(160\,000-T)+26\,250$.
   - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__01]
     punkte: 3
+    afb: II
     text: |
       In diesem Tilgungsplan beträgt der Zinssatz 4 %. In einer Zeile steckt ein Fehler:
 
@@ -64,6 +65,7 @@ teilaufgaben:
       Richtige Restschuld am Jahresende: $45\,728-18\,170{,}88=27\,557{,}12$ (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__05]
     punkte: 2
+    afb: III
     text: |
       Bei einem Darlehen mit einem Zinssatz von 4 % sind die Zinsen im 2. Jahr um 900 € niedriger als im 1. Jahr. Bestimmen Sie die Tilgung im 1. Jahr.
     loesung: |

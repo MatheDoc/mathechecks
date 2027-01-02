@@ -1,7 +1,6 @@
 id: waldkante-ma11-teebox
 kurz: Teebox
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH stellt eine Teebox aus den Zwischenprodukten $Z_1$ und $Z_2$ her. Diese werden aus den Rohstoffen $R_1$ und $R_2$ gefertigt. Mengen sind in Mengeneinheiten (ME), Kosten in Geldeinheiten je ME (GE/ME) angegeben. Die Tabelle zeigt, wie viele ME der Rohstoffe für je 1 ME der Zwischenprodukte benötigt werden, und dazu die Kosten.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 3
+    afb: II
     text: |
       Ein Zulieferer bietet $Z_1$ für 17 GE/ME an. Für 1 ME der Teebox werden 3 ME von $Z_1$ benötigt. Zeigen Sie, dass sich der Kauf lohnt, und berechnen Sie, wie viel dadurch je ME der Teebox gespart wird.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Je ME von $Z_1$ werden 2 GE gespart, je ME der Teebox also $3\cdot2=6$ GE. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 2
+    afb: I
     text: |
       Für $Z_2$ verlangt der Zulieferer 16 GE/ME. Untersuchen Sie, ob sich auch hier der Kauf lohnt.
     loesung: |

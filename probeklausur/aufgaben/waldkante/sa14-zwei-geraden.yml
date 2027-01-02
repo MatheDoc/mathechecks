@@ -1,7 +1,6 @@
 id: waldkante-sa14-zwei-geraden
 kurz: Zwei Geraden
 teil: A
-anspruch: 4
 firma: false
 einleitung: |
   Die beiden Gleichungen
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 5
+    afb: III
     text: |
       Untersuchen Sie, für welche Werte von $a$ sich die Geraden in genau einem Punkt schneiden, für welche sie parallel und verschieden sind und für welche sie gleich sind.
     loesung: |

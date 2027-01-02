@@ -1,13 +1,13 @@
 id: waldkante-fb15-pause-und-sondertilgung
 kurz: Pause und Sondertilgung
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH nimmt für die Lagertechnik in ihrem neuen Werk ein Annuitätendarlehen über 480 000 € auf. Der Zinssatz beträgt 4,2 %, die Laufzeit 12 Jahre und die jährliche Annuität 51 740,31 €.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__07]
     punkte: 5
+    afb: II
     text: |
       Angenommen, im 7. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Die Gesamtlaufzeit von 12 Jahren soll gleich bleiben. Berechnen Sie die Zahlung im 7. Jahr und die Annuität für die Jahre danach.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $A\approx60\,871{,}37$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__07]
     punkte: 4
+    afb: II
     text: |
       Angenommen, das Unternehmen zahlt zusammen mit der 4. Annuität 60 000 € zusätzlich zurück. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie die neue Annuität.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $A\approx42\,754{,}90$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__07]
     punkte: 2
+    afb: III
     text: |
       Eine Sondertilgung ist entweder am Ende des 2. oder am Ende des 8. Jahres möglich, der Betrag ist in beiden Fällen gleich. Danach wird weiter dieselbe Annuität gezahlt. Entscheiden Sie, bei welchem Zeitpunkt insgesamt weniger Zinsen gezahlt werden, und begründen Sie Ihre Entscheidung.
     loesung: |

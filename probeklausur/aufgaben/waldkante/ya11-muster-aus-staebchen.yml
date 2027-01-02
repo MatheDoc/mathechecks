@@ -1,7 +1,6 @@
 id: waldkante-ya11-muster-aus-staebchen
 kurz: Muster aus Stäbchen
 teil: A
-anspruch: 1
 firma: false
 aehnlich: [waldkante-ya10-gefaesse-fuellen]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__01]
     punkte: 3
+    afb: II
     text: |
       Begründen Sie, dass die Anzahl der Stäbchen bei Muster 1 linear von $n$ abhängt, und berechnen Sie die Anzahl für $n=20$.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Auch richtig: Anzahl $3n+1$, das ist ein linearer Term, $3\cdot20+1=61$ (Term, Begründung und Ergebnis je ein Punkt)
   - checks: [analysis__lineare-funktionen__01]
     punkte: 2
+    afb: II
     text: |
       Untersuchen Sie, ob auch bei Muster 2 die Anzahl der Stäbchen linear von $n$ abhängt.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-wb10-tag-der-offenen-tuer
 kurz: Tag der offenen Tür
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-wb6-werbewege]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 4
+    afb: II
     text: |
       Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem vollständigen Baumdiagramm dar, das mit $K$ beginnt.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       ![Baumdiagramm zur Lösung](wb10-tag-der-offenen-tuer-loesung.png){width=60 %}\ 
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Eine Person hat am ersten Tag mindestens eines der beiden Angebote genutzt, also einen Katalog mitgenommen oder an einer Führung teilgenommen. Berechnen Sie die Wahrscheinlichkeit, dass sie beide genutzt hat.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       $\frac{0{,}144}{0{,}626}\approx0{,}2300$, also etwa 23 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 4
+    afb: II
     text: |
       Am zweiten Tag werden Kataloge vor allem am Ende der Führung verteilt. 50 % der Personen nehmen an einer Führung teil. Von ihnen nehmen 60 % einen Katalog mit, von den übrigen nur 15 %.
 
@@ -52,6 +54,7 @@ teilaufgaben:
       Auch richtig: Vergleich von $P_K(F)=0{,}8$ mit $P(F)=0{,}5$ oder von $P(K\cap F)=0{,}3$ mit $P(K)\cdot P(F)=0{,}1875$.
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: III
     optional: true
     text: |
       Am dritten Tag sind $K$ und $F$ wieder stochastisch unabhängig. 50 % der Personen nehmen einen Katalog mit, und 70 % nutzen mindestens eines der beiden Angebote. Bestimmen Sie $P(F)$ für diesen Tag.

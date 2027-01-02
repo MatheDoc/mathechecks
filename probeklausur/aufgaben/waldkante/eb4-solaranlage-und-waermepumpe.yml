@@ -1,13 +1,13 @@
 id: waldkante-eb4-solaranlage-und-waermepumpe
 kurz: Solaranlage und Wärmepumpe
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   In einem Landkreis haben 23,5 % der Wohnhäuser eine Solaranlage ($S$) und 17,2 % eine Wärmepumpe ($W$). 68,4 % der Häuser haben weder das eine noch das andere. Ein Wohnhaus wird zufällig ausgewählt.
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass das Haus eine Solaranlage und eine Wärmepumpe hat.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $P(S\cap W)=0{,}091$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: I
     text: |
       In einem Venn-Diagramm mit den Kreisen $S$ und $W$ gibt es vier Teilflächen. Geben Sie für jede Teilfläche das Ereignis in symbolischer Schreibweise und die Wahrscheinlichkeit an.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Nur in $W$: $P(\overline{S}\cap W)=0{,}172-0{,}091=0{,}081$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: I
     text: |
       Beschreiben Sie $P(\overline{S}\cup\overline{W})$ im Sachzusammenhang und berechnen Sie den Wert.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       $1-P(S\cap W)=1-0{,}091=0{,}909$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: III
     text: |
       In zehn Jahren sollen 40 % der Häuser eine Solaranlage und 35 % eine Wärmepumpe haben. Bestimmen Sie, wie groß der Anteil der Häuser ohne beides dann mindestens und höchstens ist.
     loesung: |

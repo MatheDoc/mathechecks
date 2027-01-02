@@ -1,13 +1,13 @@
 id: waldkante-ta6-inverse-zweimal-zwei
 kurz: Inverse, 2×2
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   In dieser Aufgabe geht es um die Inversen von $2\times2$-Matrizen.
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__04]
     punkte: 2
+    afb: I
     text: |
       Prüfen Sie, ob $P=\begin{pmatrix} 4 & 3 \\ 5 & 4 \end{pmatrix}$ und $Q=\begin{pmatrix} 4 & -3 \\ -5 & 4 \end{pmatrix}$ zueinander invers sind.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $P\cdot Q=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}=E$, also sind $P$ und $Q$ zueinander invers. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__04]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Inverse von $A=\begin{pmatrix} 3 & 4 \\ 4 & 6 \end{pmatrix}$.
     loesung: |
@@ -48,6 +49,7 @@ teilaufgaben:
       Auch richtig: andere Reihenfolgen der Umformungen oder die Formel $A^{-1}=\frac{1}{ad-bc}\cdot\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ (Formel 1 P, $3\cdot6-4\cdot4=2$ 1 P, Einsetzen 1 P, Ergebnis 1 P).
   - checks: [lineare-algebra__matrizenrechnung__04]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie die Zahl $k$, für die $\begin{pmatrix} k & 6 \\ 10 & 4 \end{pmatrix}$ keine Inverse hat.
     loesung: |

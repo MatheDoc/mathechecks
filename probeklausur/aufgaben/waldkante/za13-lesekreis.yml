@@ -1,7 +1,6 @@
 id: waldkante-za13-lesekreis
 kurz: Lesekreis
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-zb5-haustiere, waldkante-zb8-bergbahn]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 3
+    afb: II
     text: |
       Beschreiben Sie zu jedem Term ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit damit berechnet wird.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       Wird das Ereignis zu 2 direkt richtig beschrieben: beide Punkte.
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass ein Mitglied das Buch nicht zu Ende gelesen hat oder nicht zum Treffen kommt (oder beides).
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-va14-kartentrick
 kurz: Kartentrick
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Nils führt einen Kartentrick 5-mal vor. $X$ ist die Anzahl der Vorführungen, bei denen der Trick gelingt, und wird als binomialverteilt angenommen. Das Diagramm zeigt die Verteilung von $X$, der Balken über 2 fehlt jedoch.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Höhe des fehlenden Balkens.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Beim Ablesen sind Werte von $0{,}33$ bis $0{,}36$ in Ordnung.
   - checks: [stochastik__binomialverteilung__04]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie die Wahrscheinlichkeit, dass der Trick öfter gelingt als misslingt.
     loesung: |

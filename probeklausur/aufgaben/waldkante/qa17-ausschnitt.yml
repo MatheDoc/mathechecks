@@ -1,7 +1,6 @@
 id: waldkante-qa17-ausschnitt
 kurz: Ausschnitt einer Parabel
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Das Diagramm zeigt einen Ausschnitt des Graphen einer quadratischen Funktion $f$. Der Scheitelpunkt ist nicht zu sehen.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 5
+    afb: II
     text: |
       Bestimmen Sie die Gleichung von $f$ in faktorisierter Form und in Scheitelpunktform.
     loesung: |

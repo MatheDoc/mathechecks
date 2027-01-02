@@ -1,7 +1,6 @@
 id: waldkante-a9-feuerschale
 kurz: Feuerschale
 teil: A
-anspruch: 3
 aehnlich: [waldkante-b2-monopol-entscheidungen]
 einleitung: |
   Die Feuerschale „Funkenflug“ wird zu einem festen Marktpreis verkauft (Angebotspolypol). Das Diagramm zeigt die Gewinnfunktion $G$.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie, wie viel Gewinn mit der Feuerschale höchstens möglich ist und welche Menge dafür hergestellt und verkauft werden muss.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Dafür müssen rund 10 ME hergestellt und verkauft werden. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 3
+    afb: II
     text: |
       Vom Gewinn mit der Feuerschale möchte die Waldkante GmbH 60 GE für die Aufforstung eines Waldes spenden. Bestimmen Sie, bei welchen Mengen danach noch Gewinn übrig bleibt, und erläutern Sie Ihr Vorgehen.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-fb5-festgeld
 kurz: Festgeld
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH plant den Bau eines neuen Werks und legt dafür Geld an. Die Zinsen bleiben jeweils auf dem Konto.
 teilaufgaben:
   - checks: [finanzmathematik__zinseszinsrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Für die Außenanlagen werden in 8 Jahren 500 000 € benötigt. Berechnen Sie, welcher Betrag dafür heute zu 2,9 % angelegt werden muss.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $K_0\approx397\,783{,}72$ € (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Vor 10 Jahren wurden 280 000 € angelegt, in den ersten 5 Jahren zu 2,4 %. Danach galt ein anderer Zinssatz. Heute beträgt das Guthaben 362 000 €. Berechnen Sie den Zinssatz der letzten 5 Jahre.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $q=\sqrt[5]{\frac{362\,000}{315\,251{,}97}}\approx1{,}0280$, der Zinssatz beträgt etwa 2,80 %. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 3
+    afb: II
     text: |
       320 000 € werden 3 Jahre lang zu 1,9 % verzinst, danach zu 3,1 %. Bestimmen Sie, nach wie vielen vollen Jahren insgesamt erstmals mindestens 400 000 € auf dem Konto sind.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       Es dauert $3+6=9$ Jahre. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Für eine Maschine bietet der Hersteller drei Zahlungsweisen an.
 

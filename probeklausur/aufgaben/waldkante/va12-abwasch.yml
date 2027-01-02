@@ -1,13 +1,13 @@
 id: waldkante-va12-abwasch
 kurz: Abwasch
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Mia und ihr Bruder werfen an 5 Abenden jeweils eine Münze. Fällt „Kopf“, muss Mia abwaschen, sonst ihr Bruder.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass Mia an genau 4 der 5 Abende abwaschen muss.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $=5\cdot\frac{1}{32}=\frac{5}{32}$ (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass Mia an mindestens 2 der 5 Abende abwaschen muss.
     loesung: |

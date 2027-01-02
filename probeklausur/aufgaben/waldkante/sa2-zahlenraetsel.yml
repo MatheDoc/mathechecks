@@ -1,13 +1,13 @@
 id: waldkante-sa2-zahlenraetsel
 kurz: Zahlenrätsel
 teil: A
-anspruch: 4
 firma: false
 einleitung: |
   In dieser Aufgabe geht es um Zahlenrätsel.
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__01]
     punkte: 4
+    afb: II
     text: |
       Eine zweistellige Zahl hat die Quersumme 12. Vertauscht man ihre beiden Ziffern, wird die Zahl um 18 kleiner. Eine Zahl mit der Zehnerziffer $x$ und der Einerziffer $y$ hat den Wert $10x+y$. Bestimmen Sie die Zahl mithilfe eines Gleichungssystems.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Die Zahl ist 75. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 3
+    afb: I
     text: |
       Von drei Zahlen werden immer zwei addiert. Die Summe der ersten und der zweiten Zahl ist 11, die der zweiten und der dritten ist 4, die der ersten und der dritten ist 9. Bestimmen Sie die drei Zahlen.
     loesung: |

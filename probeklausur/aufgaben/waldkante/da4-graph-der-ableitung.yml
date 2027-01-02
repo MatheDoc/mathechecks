@@ -1,7 +1,6 @@
 id: waldkante-da4-graph-der-ableitung
 kurz: Graph der Ableitung
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Das Diagramm zeigt den Graphen der Ableitungsfunktion $f'$ einer ganzrationalen Funktion $f$ vierten Grades. Alle Nullstellen und Extremstellen von $f'$ sind ganzzahlig und im Diagramm zu sehen.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Extremstelle von $f$ und die Art des Extrempunkts. Begründen Sie, dass es keine weitere Extremstelle gibt.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Die einzige andere Nullstelle von $f'$ ist $x=-2$. Dort wechselt $f'$ das Vorzeichen nicht, also liegt keine Extremstelle vor. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Wendestellen von $f$ und geben Sie jeweils an, wie sich die Krümmung ändert.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Bei $x=0$ hat $f'$ ein Maximum: Der Graph wechselt von linksgekrümmt zu rechtsgekrümmt. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
     punkte: 2
+    afb: II
     text: |
       Entscheiden Sie, welcher der Werte $f(-3)$ und $f(0)$ größer ist. Begründen Sie.
     loesung: |
@@ -38,6 +40,7 @@ teilaufgaben:
       Also steigt $f$ dort streng monoton und $f(0)$ ist größer. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
     punkte: 2
+    afb: III
     text: |
       Begründen Sie, dass $f$ höchstens zwei Nullstellen hat.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-ya19-vorzeichen-bekannt
 kurz: Vorzeichen bekannt
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ya6-nullstelle-und-vorzeichen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__07]
     punkte: 3
+    afb: II
     text: |
       Für eine lineare Funktion $f$ gilt: $f(x)>0$ genau für $x<-5$. Der Graph schneidet die $y$-Achse bei $-2$. Bestimmen Sie die Funktionsgleichung von $f$.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       $f(x)=-0{,}4x-2$ (1 P)
   - checks: [analysis__lineare-funktionen__07]
     punkte: 2
+    afb: III
     text: |
       Von einer linearen Funktion $g$ ist nur bekannt: $g(2)<0$ und $g(5)>0$. Jemand behauptet: „Dann ist $g(x)>0$ für alle $x>5$.“ Beurteilen Sie diese Aussage.
     loesung: |

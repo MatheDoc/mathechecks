@@ -1,7 +1,6 @@
 id: waldkante-qb4-motocross
 kurz: Motocross-Sprung
 teil: B
-anspruch: 4
 firma: false
 einleitung: |
   Bei einer Motocross-Show springt eine Fahrerin von einer Rampe ab und landet auf einem Hügel. Ihre Flugbahn wird annähernd durch $f(x)=-0{,}025x^2+0{,}5x+3$ beschrieben. Im Koordinatensystem entspricht eine Einheit einem Meter, die $x$-Achse liegt auf dem Boden und der Absprung erfolgt bei $x=0$. Die Skizze zeigt die Situation.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__11]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie, über welche waagerechte Strecke die Fahrerin höher als 5 m ist.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Dazwischen liegt die Bahn über 5 m, denn die Parabel ist nach unten geöffnet. Die Strecke ist $14{,}47-5{,}53=8{,}94$, also etwa 8,94 m lang. (1 P)
   - checks: [analysis__quadratische-funktionen__11]
     punkte: 3
+    afb: III
     text: |
       Unter der Flugbahn steht ein 3,4 m hoher Lkw. Er reicht von $x=2$ bis $x=12$. Prüfen Sie, ob der senkrechte Abstand zwischen Flugbahn und Lkw überall mindestens 0,5 m beträgt.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Der kleinste Abstand ist $3{,}9-3{,}4=0{,}5$, also genau 0,5 m bei $x=2$. Die Bedingung ist erfüllt. (1 P)
   - checks: [analysis__quadratische-funktionen__08, analysis__quadratische-funktionen__11]
     punkte: 4
+    afb: II
     text: |
       Der Landehügel fällt gleichmäßig ab. Er wird für $15\le x\le30$ durch $g(x)=-0{,}3x+9$ beschrieben. Berechnen Sie den Punkt, in dem die Fahrerin landet.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       $g(20)=3$: Sie landet im Punkt $(20\mid3)$, also in 3 m Höhe. (1 P)
   - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
     punkte: 3
+    afb: II
     text: |
       Beim zweiten Sprung ist die Fahrerin schneller. Sie springt wieder in 3 m Höhe ab und erreicht nach 16 m, waagerecht gemessen, ihre größte Höhe von 7 m. Auch diese Flugbahn ist annähernd eine Parabel. Bestimmen Sie eine Gleichung der Flugbahn.
     loesung: |

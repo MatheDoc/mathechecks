@@ -1,13 +1,13 @@
 id: waldkante-hb3-online-tickets
 kurz: Online-Tickets
 teil: B
-anspruch: 5
 firma: false
 einleitung: |
   Eine Kinokette vermutet, dass inzwischen mehr Gäste ihr Ticket online kaufen als früher. In mehreren Städten werden dazu zufällig ausgewählte Gäste befragt. Die Anzahl der Gäste mit Online-Ticket wird jeweils als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__hypothesentests__03]
     punkte: 4
+    afb: III
     text: |
       In Stadt A werden 120 Gäste befragt. Haben mindestens 60 von ihnen online gekauft, geht die Kette von einem gestiegenen Anteil aus. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt bei unverändertem Anteil 0,0287. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil der Gäste mit Online-Ticket in Stadt A bisher war.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.
   - checks: [stochastik__hypothesentests__03]
     punkte: 4
+    afb: III
     text: |
       In Stadt B kauften bisher 30 % der Gäste online. Haben mindestens 40 der Befragten online gekauft, geht die Kette von einem gestiegenen Anteil aus. Tatsächlich beträgt der Anteil inzwischen 40 %. Die Wahrscheinlichkeit, dass der Anstieg nicht erkannt wird, beträgt 0,0946. Bestimmen Sie, wie viele Gäste befragt werden.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       Auch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.
   - checks: [stochastik__hypothesentests__03]
     punkte: 2
+    afb: III
     text: |
       In Stadt C werden mehr Gäste befragt als geplant. Die Anzahl, ab der die Kette von einem gestiegenen Anteil ausgeht, bleibt aber unverändert. Erläutern Sie, wie sich dadurch die Wahrscheinlichkeiten für die beiden Fehler verändern.
     loesung: |

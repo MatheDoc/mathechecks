@@ -1,7 +1,6 @@
 id: waldkante-lb2-gesamtabsatz
 kurz: Faltschüssel
 teil: B
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Faltschüssel „Spülfix“ wurde genau ein Jahr lang verkauft. Der monatliche Absatz wird beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: I
     text: |
       Nach dem Verkaufsende zieht die Waldkante GmbH Bilanz. Berechnen Sie, wie viele ME insgesamt verkauft wurden.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $\approx143{,}85$: Insgesamt wurden etwa 143,85 ME verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie den durchschnittlichen monatlichen Absatz im zweiten Halbjahr.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $\approx8{,}70$: Im zweiten Halbjahr wurden durchschnittlich etwa 8,70 ME pro Monat verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Sobald insgesamt 100 ME verkauft waren, hatte die Faltschüssel ihre Entwicklungskosten gedeckt. Bestimmen Sie, wann das der Fall war.
     loesung: |
@@ -38,6 +40,7 @@ teilaufgaben:
       Nach etwa 6,5 Monaten waren 100 ME verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Die Vertriebsleitung behauptet, dass mehr als 60 % aller Faltschüsseln schon im ersten Halbjahr verkauft wurden. Prüfen Sie diese Behauptung.
     loesung: |
@@ -48,6 +51,7 @@ teilaufgaben:
       Das ist mehr als 60 %, die Behauptung stimmt. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: III
     text: |
       Alle Faltschüsseln wurden schon vor dem Verkaufsstart hergestellt, insgesamt 150 ME. Als nur noch 20 ME im Lager waren, wurde eine neue Werbung gestartet. Bestimmen Sie, wie hoch der monatliche Absatz zu diesem Zeitpunkt war.
     loesung: |

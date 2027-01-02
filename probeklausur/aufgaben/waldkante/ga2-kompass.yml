@@ -1,7 +1,6 @@
 id: waldkante-ga2-kompass
 kurz: Kompass
 teil: A
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Waldkante GmbH möchte künftig auch Kompasse herstellen und untersucht vorher den Markt. Für alle Hersteller und alle Kundinnen und Kunden zusammen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-grundlagen__02]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $p_G=p_A(20)=0{,}5\cdot20+20=30$ GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__02]
     punkte: 3
+    afb: II
     text: |
       Der Vertrieb rechnet mit einem Preis von 65 GE/ME. Die Produktion geht davon aus, dass auf dem gesamten Markt 45 ME verkauft werden können. Begründen Sie rechnerisch, dass beide Annahmen unrealistisch sind.
     loesung: |

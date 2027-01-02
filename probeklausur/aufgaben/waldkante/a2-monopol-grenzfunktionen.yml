@@ -1,7 +1,6 @@
 id: waldkante-a2-monopol-grenzfunktionen
 kurz: Stirnlampe
 teil: A
-anspruch: 2
 einleitung: |
   Die Stirnlampe „Nachtfalter“ lädt sich beim Gehen von selbst auf. Diese Technik hat nur die Waldkante GmbH (Angebotsmonopol). Das Diagramm zeigt die Grenzerlösfunktion $E'$ und die Grenzkostenfunktion $K'$.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie die erlösmaximale Menge und begründen Sie Ihre Antwort.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       Links davon ist $E'(x)>0$, der Erlös steigt; rechts davon ist $E'(x)<0$, der Erlös fällt. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Zurzeit werden 2 ME hergestellt und verkauft. Bestimmen Sie den Grenzgewinn bei dieser Menge und deuten Sie den Wert im Sachzusammenhang.
     loesung: |
@@ -25,6 +26,7 @@ teilaufgaben:
       Eine zusätzliche Mengeneinheit erhöht den Gewinn um ungefähr 30 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Die Geschäftsführung möchte die Menge so weit erhöhen, bis der Gewinn nicht mehr wächst. Ermitteln Sie diese Menge und begründen Sie Ihr Vorgehen.
     loesung: |

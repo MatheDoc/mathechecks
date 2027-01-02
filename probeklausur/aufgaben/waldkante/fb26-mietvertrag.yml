@@ -1,7 +1,6 @@
 id: waldkante-fb26-mietvertrag
 kurz: Mietvertrag
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-fb9-leasing-und-ruecklagen, waldkante-fb10-wartung]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__02, finanzmathematik__rentenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Der Mietvertrag läuft 10 Jahre. Berechnen Sie den Barwert aller Mietzahlungen.
 
@@ -20,6 +20,7 @@ teilaufgaben:
       $\overline{R}_0\approx421\,733{,}23$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__02, finanzmathematik__rentenrechnung__06]
     punkte: 2
+    afb: II
     text: |
       Der Vermieter bietet an, dass das Unternehmen stattdessen sofort einmalig 380 000 € für die 10 Jahre zahlt. Berechnen Sie, wie hoch die Jahresmiete sein müsste, damit beide Möglichkeiten gleichwertig sind.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $r=\frac{380\,000\cdot1{,}03^{10}\cdot0{,}03}{1{,}03\cdot(1{,}03^{10}-1)}\approx43\,250{,}09$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__02, finanzmathematik__rentenrechnung__06]
     punkte: 4
+    afb: II
     text: |
       Das Unternehmen überlegt, die Halle vielleicht weniger als 10 Jahre zu nutzen. Die Einmalzahlung von 380 000 € bliebe dann gleich, die Jahresmiete würde nur für die genutzten Jahre gezahlt. Ermitteln Sie, ab wie vielen ganzen Jahren die Einmalzahlung günstiger ist.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       Auch richtig: Barwerte der Mieten für 8 Jahre (etwa $347\,053{,}58$ €) und 9 Jahre (etwa $384\,945{,}23$ €) mit 380 000 € vergleichen.
   - checks: [finanzmathematik__rentenrechnung__06]
     punkte: 4
+    afb: III
     text: |
       Ein anderer Vermieter bietet eine vergleichbare Halle an. Dort sind die ersten beiden Jahre mietfrei, danach werden 8 Jahre lang jeweils am Jahresanfang 58 000 € gezahlt. Entscheiden Sie, welcher der beiden Mietverträge mit jährlicher Zahlung für die 10 Jahre günstiger ist.
     loesung: |

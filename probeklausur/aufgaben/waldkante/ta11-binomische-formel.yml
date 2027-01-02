@@ -1,7 +1,6 @@
 id: waldkante-ta11-binomische-formel
 kurz: Binomische Formel
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-ta4-produkte]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie $A\cdot B$ und $B\cdot A$ für $A=\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ und $B=\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $B\cdot A=\begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: III
     text: |
       Beurteilen Sie, ob $(C+D)^2=C^2+2\cdot C\cdot D+D^2$ für alle $2\times2$-Matrizen $C$ und $D$ gilt.
     loesung: |

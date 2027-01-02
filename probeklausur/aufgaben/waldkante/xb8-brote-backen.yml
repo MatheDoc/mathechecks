@@ -1,7 +1,6 @@
 id: waldkante-xb8-brote-backen
 kurz: Brote backen
 teil: B
-anspruch: 3
 fest: true
 firma: false
 einleitung: |
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__05]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie $x$ und $y$.
 
@@ -30,6 +30,7 @@ teilaufgaben:
       $y=0{,}5$ und $x=0{,}1$ (1 P)
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Standardabweichung von $X$.
     loesung: |
@@ -38,6 +39,7 @@ teilaufgaben:
       $\sigma(X)=\sqrt{64}=8$ (1 P)
   - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
     punkte: 5
+    afb: III
     text: |
       Ein Brot kostet in der Herstellung 1,50 € und wird für 5 € verkauft. Was am Abend übrig ist, wird verschenkt. Untersuchen Sie, ob die Bäckerei auf lange Sicht mit 30 oder mit 40 gebackenen Broten pro Tag mehr Gewinn macht.
     loesung: |
@@ -54,6 +56,7 @@ teilaufgaben:
       Auch richtig: die Verteilungen des Gewinns aufstellen (2 Punkte), bei 30 Broten 55 € und 105 €, bei 40 Broten 40 €, 90 € und 140 €. Oder nur die zehn zusätzlichen Brote betrachten: Sie kosten 15 € (1 Punkt) und werden mit der Wahrscheinlichkeit $0{,}3+0{,}1=0{,}4$ verkauft (1 Punkt). Das bringt im Mittel $0{,}4\cdot50=20$ € ein (1 Punkt), also 5 € mehr Gewinn (1 Punkt). 40 Brote sind besser (1 Punkt).
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: III
     text: |
       Die Bäckerei backt jeden Tag 40 Brote. Erklären Sie, warum sie im Mittel trotzdem weniger als 34 Brote verkauft.
     loesung: |

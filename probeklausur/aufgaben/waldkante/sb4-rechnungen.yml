@@ -1,7 +1,6 @@
 id: waldkante-sb4-rechnungen
 kurz: Drei Rechnungen
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Sportgeschäfte kaufen dort Zelte, Isomatten und Lampen. Die Preise sind für alle Geschäfte gleich.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 3
+    afb: I
     text: |
       Geschäft 3 zahlt 630 € für 3 Zelte, 1 Isomatte und 2 Lampen. Berechnen Sie die Preise der drei Artikel.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $x_1=180$, $x_2=40$, $x_3=25$. Ein Zelt kostet 180 €, eine Isomatte 40 € und eine Lampe 25 €. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 3
+    afb: II
     text: |
       Geschäft 4 zahlt 915 € für 3 Zelte, 5 Isomatten und 7 Lampen. Untersuchen Sie, ob sich die Preise aus den Rechnungen der Geschäfte 1, 2 und 4 eindeutig bestimmen lassen.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Das ist kleiner als $n=3$. Es gibt unendlich viele Lösungen, die Preise lassen sich nicht eindeutig bestimmen. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 4
+    afb: III
     text: |
       Jemand kennt nur die Rechnungen der Geschäfte 1 und 2 und weiß, dass eine Lampe 20 € bis 30 € kostet. Bestimmen Sie, in welchem Bereich der Preis für ein Zelt liegt.
     loesung: |

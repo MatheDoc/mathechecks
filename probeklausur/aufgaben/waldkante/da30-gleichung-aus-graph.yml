@@ -1,7 +1,6 @@
 id: waldkante-da30-gleichung-aus-graph
 kurz: Gleichung aus dem Graphen
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Das Diagramm zeigt den Graphen einer ganzrationalen Funktion $f$ vierten Grades. Er ist symmetrisch zur $y$-Achse, seine Extrempunkte haben ganzzahlige Koordinaten.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
     punkte: 6
+    afb: II
     text: |
       Bestimmen Sie eine Gleichung von $f$.
     loesung: |

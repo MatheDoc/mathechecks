@@ -1,7 +1,6 @@
 id: waldkante-qb11-planschbecken
 kurz: Planschbecken
 teil: B
-anspruch: 2
 fest: true
 firma: false
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie den Wasserstand nach 40 Minuten, ohne eine Gleichung von $h$ aufzustellen.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       $h(40)=6{,}4-4{,}8=1{,}6$: Das Wasser steht noch 1,6 cm hoch. (1 P)
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 4
+    afb: II
     text: |
       Nach 50 Minuten ist das Becken leer. Dort hat der Graph von $h$ seinen Scheitelpunkt. Bestimmen Sie eine Gleichung von $h$ in Scheitelpunktform und prüfen Sie sie mit einem weiteren Wert aus der Tabelle.
 
@@ -37,6 +38,7 @@ teilaufgaben:
       Zum Beispiel $h(20)=0{,}016\cdot900=14{,}4$, das stimmt mit der Tabelle überein. (1 P)
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 3
+    afb: I
     text: |
       Wandeln Sie die Gleichung von $h$ in die Normalform um. Deuten Sie die Zahl, die darin ohne $t$ steht, im Sachzusammenhang.
     loesung: |
@@ -47,6 +49,7 @@ teilaufgaben:
       $40=h(0)$ ist der Wasserstand in Zentimetern zu Beginn. (1 P)
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 4
+    afb: I
     text: |
       Das Becken der Nachbarn wird über einen Schlauch geleert. Sein Wasserstand in Zentimetern wird durch $w(t)=0{,}01t^2-1{,}3t+36$ beschrieben, bis es leer ist. Berechnen Sie, wie lange das dauert. Erklären Sie, warum die zweite Lösung der Gleichung nicht passt.
     loesung: |
@@ -60,6 +63,7 @@ teilaufgaben:
   - checks: [analysis__quadratische-funktionen__07]
     optional: true
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie, nach wie vielen Minuten das Wasser im ersten Becken nur noch ein Viertel so hoch steht wie zu Beginn.
     loesung: |

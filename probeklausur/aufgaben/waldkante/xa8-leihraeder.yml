@@ -1,7 +1,6 @@
 id: waldkante-xa8-leihraeder
 kurz: Leihräder
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-xa5-kinokarten]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__05]
     punkte: 3
+    afb: II
     text: |
       Ein Rad am Bahnhof wird an einem Tag gar nicht, einmal oder zweimal ausgeliehen, im Mittel 1,4-mal. Zweimal kommt dabei dreimal so oft vor wie einmal. Bestimmen Sie die drei zugehörigen Wahrscheinlichkeiten.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       Einmal: $0{,}2$, zweimal: $0{,}6$, gar nicht: $1-0{,}2-0{,}6=0{,}2$ (1 P)
   - checks: [stochastik__zufallsgroessen__05, stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: III
     text: |
       Ein Rad am Rathaus wird höchstens zweimal am Tag ausgeliehen, im Mittel 1,2-mal. Jemand behauptet: „Dann wird dieses Rad an mehr als der Hälfte der Tage ausgeliehen.“ Begründen Sie, dass das stimmt.
     loesung: |

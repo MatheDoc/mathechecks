@@ -1,13 +1,13 @@
 id: waldkante-qa25-gerade-durch-den-scheitelpunkt
 kurz: Gerade durch den Scheitelpunkt
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=(x+3)^2+2$.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 5
+    afb: II
     text: |
       Eine Gerade mit der Steigung $4$ verläuft durch den Scheitelpunkt des Graphen von $f$. Berechnen Sie, in welchem Punkt sie den Graphen ein zweites Mal schneidet.
     loesung: |

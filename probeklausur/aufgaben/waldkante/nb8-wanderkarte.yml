@@ -1,7 +1,6 @@
 id: waldkante-nb8-wanderkarte
 kurz: Wanderkarte
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH bietet eine neue Wanderkarte an. Die Tabelle zeigt, wie viele Karten in den ersten sechs Wochen verkauft wurden.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__04]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie durch Regression eine kubische Funktion $f$ und eine exponentielle Funktion $g$, die die Verkaufszahlen beschreiben. Geben Sie jeweils das Bestimmtheitsmaß an und vergleichen Sie.
     loesung: |
@@ -29,6 +29,7 @@ teilaufgaben:
       Auch richtig: Rechner, die exponentielle Funktionen mit einem anderen Verfahren anpassen, liefern $g(t)\approx11{,}20\cdot e^{0{,}288t}$ mit $R^2\approx0{,}97$.
   - checks: [analysis__regression__03, analysis__regression__04]
     punkte: 3
+    afb: II
     text: |
       In der 7. Woche wurden 64 Karten verkauft. Untersuchen Sie, ob die kubische oder die exponentielle Regressionsfunktion aus den ersten sechs Wochen diesen Wert besser vorhersagt, und erläutern Sie, woran das liegt.
     loesung: |
@@ -41,6 +42,7 @@ teilaufgaben:
       Auch richtig: $g(7)\approx84{,}2$ mit einer Abweichung von etwa 20 Karten, wenn der Rechner die exponentielle Funktion mit einem anderen Verfahren anpasst.
   - checks: [analysis__regression__03, analysis__regression__04]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie mit der kubischen Regressionsfunktion, ab welcher der ersten sechs Wochen mehr als 45 Karten verkauft wurden, und vergleichen Sie mit der Tabelle.
     loesung: |

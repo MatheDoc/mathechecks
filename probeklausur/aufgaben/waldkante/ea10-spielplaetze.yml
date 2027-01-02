@@ -1,7 +1,6 @@
 id: waldkante-ea10-spielplaetze
 kurz: Spielplätze
 teil: A
-anspruch: 1
 firma: false
 aehnlich: [waldkante-ea2-flohmarkt]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: II
     text: |
       Zwei der vier Übersetzungen sind falsch. Finden Sie diese und berichtigen Sie jeweils den Term.
 
@@ -29,6 +29,7 @@ teilaufgaben:
       Zu 3: richtig ist $P(R\cup S)$, auch richtig: $1-P(\overline{R}\cap\overline{S})$. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 2
+    afb: II
     text: |
       Beschreiben Sie $P(\overline{R}\cup S)$ im Sachzusammenhang. Geben Sie außerdem an, auf welche Spielplätze die Beschreibung nicht zutrifft.
     loesung: |

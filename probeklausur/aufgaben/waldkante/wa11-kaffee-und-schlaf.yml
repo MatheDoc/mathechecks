@@ -1,7 +1,6 @@
 id: waldkante-wa11-kaffee-und-schlaf
 kurz: Kaffee und Schlaf
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Greta schreibt auf, ob sie nachmittags Kaffee trinkt (Ereignis $K$) und ob sie in der folgenden Nacht schlecht schläft (Ereignis $S$). Das Baumdiagramm zeigt ihre Ergebnisse als Wahrscheinlichkeiten.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: II
     text: |
       Für Gretas Bruder gelten dieselben Werte für $P(K)$ und $P_K(S)$. Bei ihm sind $K$ und $S$ aber stochastisch unabhängig. Geben Sie alle Wahrscheinlichkeiten auf der zweiten Stufe und an den Pfadenden an, die sich dadurch von Gretas Werten unterscheiden.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Pfadenden: $P(\overline{K}\cap S)=P(\overline{K}\cap\overline{S})=0{,}7\cdot0{,}5=0{,}35$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: II
     text: |
       Gretas Schwester trinkt genauso oft Kaffee wie Greta und schläft insgesamt genauso oft schlecht. Bei ihr sind $K$ und $S$ ebenfalls stochastisch unabhängig. Bestimmen Sie die vier Wahrscheinlichkeiten auf der zweiten Stufe ihres Baumdiagramms.
     loesung: |

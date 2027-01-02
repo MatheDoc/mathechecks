@@ -1,13 +1,13 @@
 id: waldkante-qa12-fliesenmuster
 kurz: Fliesenmuster
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Ein quadratisches Muster besteht innen aus $n$ Reihen mit je $n$ hellen Fliesen. Ringsherum verläuft ein Rand aus dunklen Fliesen, der überall eine Fliese breit ist. Alle Fliesen sind gleich große Quadrate.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__01]
     punkte: 3
+    afb: III
     text: |
       Geben Sie die Anzahl $H(n)$ der hellen und die Anzahl $D(n)$ der dunklen Fliesen jeweils als Term an. Entscheiden Sie, ob die Anzahl linear oder quadratisch von $n$ abhängt.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Auch richtig: $D(n)=4n+4$ direkt abzählen (vier Seiten mit je $n$ Fliesen und vier Ecken).
   - checks: [analysis__quadratische-funktionen__01]
     punkte: 2
+    afb: II
     text: |
       Jemand behauptet: „Von einem Muster zum nächstgrößeren kommen immer gleich viele Fliesen dazu.“ Beurteilen Sie diese Aussage getrennt für die hellen und die dunklen Fliesen.
     loesung: |

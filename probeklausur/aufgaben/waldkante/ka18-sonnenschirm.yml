@@ -1,7 +1,6 @@
 id: waldkante-ka18-sonnenschirm
 kurz: Sonnenschirm
 teil: A
-anspruch: 3
 einleitung: |
   Beim Sonnenschirm „Schattenspender“ hängen die Kosten davon ab, wie gut die Arbeitsschritte aufeinander abgestimmt sind. Das beschreibt der Parameter $a$ mit $1\leq a\leq5$: Je besser die Abstimmung, desto größer ist $a$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
+    afb: II
     text: |
       Ein Händler bietet für eine kurze Aktion 12 GE/ME. Bestimmen Sie den Wert von $a$, für den die kurzfristige Preisuntergrenze genau so hoch ist wie dieser Preis.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $20-0{,}5a^2=12$ ergibt $a^2=16$, wegen $1\leq a\leq5$ also $a=4$. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 2
+    afb: II
     text: |
       Beurteilen Sie die Aussage: „Steigt $a$ um 1, sinkt die kurzfristige Preisuntergrenze immer um denselben Betrag.“
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-la15-picknickkorb
 kurz: Picknickkorb
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH bringt einen Picknickkorb auf den Markt. In den ersten 10 Monaten wird der monatliche Absatz beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie, nach wie vielen Monaten insgesamt 60 ME verkauft sind.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $z=6$ (die zweite Lösung $z=-10$ liegt vor der Markteinführung): Nach 6 Monaten sind 60 ME verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie den durchschnittlichen monatlichen Absatz vom Ende des 2. bis zum Ende des 10. Monats.
     loesung: |

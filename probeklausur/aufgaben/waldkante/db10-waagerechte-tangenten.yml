@@ -1,7 +1,6 @@
 id: waldkante-db10-waagerechte-tangenten
 kurz: Waagerechte Tangenten
 teil: B
-anspruch: 4
 aehnlich: [waldkante-db4-kurvenuntersuchung, waldkante-db5-sattelpunkt-gesucht, waldkante-db9-wendetangente]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__07]
     punkte: 5
+    afb: I
     text: |
       Bestimmen Sie für $k=1$ die Koordinaten und die Art der Extrempunkte. Runden Sie auf zwei Nachkommastellen.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       $f_1^{\prime\prime}(x_2)\approx5{,}48>0$ und $f_1(x_2)\approx-12{,}09$: Tiefpunkt $T(3{,}83\mid-12{,}09)$ (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
     punkte: 5
+    afb: III
     text: |
       Untersuchen Sie, wie viele Stellen mit waagerechter Tangente der Graph von $f_k$ in Abhängigkeit von $k$ hat. Geben Sie an, für welchen Wert von $k$ ein Sattelpunkt vorliegt.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       $f_6'$ wechselt bei $x=2$ das Vorzeichen nicht, für $k=6$ liegt dort also ein Sattelpunkt vor. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
     punkte: 4
+    afb: II
     text: |
       Zeigen Sie, dass der Graph von $f_k$ für jeden Wert von $k$ genau einen Wendepunkt hat, und bestimmen Sie $k$ so, dass dieser auf der $x$-Achse liegt.
     loesung: |

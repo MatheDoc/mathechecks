@@ -1,13 +1,13 @@
 id: waldkante-zb3-sprachkurse
 kurz: Sprachkurse
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Eine Volkshochschule wertet ihre Sprachkurse aus. 72 % der Teilnehmenden besuchen einen Abendkurs ($A$), die übrigen einen Kurs am Vormittag. 59,4 % aller Teilnehmenden besuchen einen Abendkurs und bleiben bis zum Ende dabei ($E$). Insgesamt bleiben 77,6 % aller Teilnehmenden bis zum Ende dabei.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 5
+    afb: II
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Pfadenden: $P(A\cap E)=0{,}594$, $P(A\cap\overline{E})=0{,}126$, $P(\overline{A}\cap E)=0{,}182$ und $P(\overline{A}\cap\overline{E})=0{,}098$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person einen Abendkurs besucht oder bis zum Ende dabeibleibt, aber nicht beides.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $0{,}126+0{,}182=0{,}308$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 4
+    afb: II
     text: |
       Im nächsten Jahr sollen nur noch 60 % der Teilnehmenden einen Abendkurs besuchen. Untersuchen Sie, wie sich das auf den Anteil derjenigen auswirkt, die bis zum Ende dabeibleiben. Gehen Sie davon aus, dass dieser Anteil innerhalb der Abendkurse und innerhalb der Vormittagskurse jeweils gleich bleibt.
     loesung: |

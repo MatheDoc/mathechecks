@@ -1,7 +1,6 @@
 id: waldkante-ra14-radhose
 kurz: Radhose
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH und viele andere Hersteller verkaufen Radhosen in zwei Ländern. Das Diagramm zeigt für den gesamten Markt die Nachfragefunktionen $p_{N1}$ in Land 1 und $p_{N2}$ in Land 2. $p_{N1}$ ist linear. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Im Marktgleichgewicht werden in jedem der beiden Länder 10 ME zu einem Preis von 20 GE/ME verkauft.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__03]
     punkte: 2
+    afb: III
     text: |
       Jemand sagt: „Höchstpreis, Menge und Preis sind in beiden Ländern gleich. Also sparen auch alle Kundinnen und Kunden zusammen in beiden Ländern gleich viel.“ Beurteilen Sie diese Aussage mithilfe des Diagramms.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Der Graph von $p_{N2}$ verläuft dort unter dem Graphen von $p_{N1}$. Die Fläche ist in Land 2 kleiner, die Aussage ist falsch. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__03, analysis__marktgleichgewicht-vertiefung__04]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die Konsumentenrente in Land 1 und den Betrag, den die Käuferinnen und Käufer dort für die 10 ME insgesamt höchstens bezahlt hätten.
     loesung: |

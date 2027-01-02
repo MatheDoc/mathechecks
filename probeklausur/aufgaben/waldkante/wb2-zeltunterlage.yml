@@ -1,13 +1,13 @@
 id: waldkante-wb2-zeltunterlage
 kurz: Zeltunterlage
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH bietet beim Kauf eines Zeltes eine passende Unterlage an. Von den verkauften Zelten sind 45 % kleine, 35 % mittlere und 20 % große Zelte. Bei kleinen Zelten wird in 22 % der Fälle eine Unterlage dazugekauft, bei mittleren in 40 % und bei großen in 65 % der Fälle.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie, bei welchem Anteil aller verkauften Zelte eine Unterlage dazugekauft wird.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $=0{,}369$: Bei 36,9 % der Zelte wird eine Unterlage dazugekauft. (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie, zu welcher Zeltgröße die meisten Unterlagen verkauft werden und welchen Anteil sie an allen verkauften Unterlagen hat.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $\frac{0{,}14}{0{,}099+0{,}14+0{,}13}=\frac{0{,}14}{0{,}369}\approx0{,}3794$: Das sind etwa 38 % aller Unterlagen. (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
     punkte: 3
+    afb: II
     text: |
       Bei kleinen Zelten soll künftig mehr für die Unterlage geworben werden. Bestimmen Sie, bei welchem Anteil der kleinen Zelte eine Unterlage dazugekauft werden muss, damit es insgesamt 45 % sind. Alle anderen Angaben bleiben gleich.
     loesung: |

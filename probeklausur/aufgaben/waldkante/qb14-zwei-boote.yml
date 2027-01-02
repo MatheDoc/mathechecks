@@ -1,7 +1,6 @@
 id: waldkante-qb14-zwei-boote
 kurz: Zwei Boote
 teil: B
-anspruch: 5
 fest: true
 firma: false
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__12]
     punkte: 3
+    afb: II
     text: |
       Die Funktion $D$ gibt das Quadrat des Abstands der beiden Boote in km² an. Stellen Sie eine Gleichung von $D$ auf.
 
@@ -23,6 +23,7 @@ teilaufgaben:
       $D(t)=100-120t+36t^2+64t^2=100t^2-120t+100$ (1 P)
   - checks: [analysis__quadratische-funktionen__12]
     punkte: 4
+    afb: II
     text: |
       Der Abstand ist am kleinsten, wenn sein Quadrat am kleinsten ist. Ermitteln Sie, nach wie vielen Minuten sich die Boote am nächsten sind und wie groß ihr Abstand dann ist.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
   - checks: [analysis__quadratische-funktionen__07]
     optional: true
     punkte: 4
+    afb: II
     text: |
       Die Funkgeräte der Boote reichen 9 km weit. Berechnen Sie, in welchem Zeitraum sich die Boote gegenseitig erreichen können. Geben Sie ihn in Minuten nach dem Start an.
     loesung: |

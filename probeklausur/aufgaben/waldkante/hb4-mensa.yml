@@ -1,13 +1,13 @@
 id: waldkante-hb4-mensa
 kurz: Mensa
 teil: B
-anspruch: 4
 firma: false
 einleitung: |
   In einer Schulmensa waren bisher 35 % der verkauften Essen vegetarisch. Die Schülervertretung vermutet, dass dieser Anteil gestiegen ist. Der Betreiber der Mensa glaubt dagegen, dass er gesunken ist. Beide wollen ihre Vermutung mit einem Hypothesentest belegen. Die Anzahl der vegetarischen Essen in einer Zufallsstichprobe wird als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__hypothesentests__02]
     punkte: 5
+    afb: II
     text: |
       Die Schülervertretung will 250 zufällig ausgewählte Essen auswerten. Leiten Sie für ihren Test eine Entscheidungsregel auf einem Signifikanzniveau von 5 % her.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Sind mindestens 101 der 250 Essen vegetarisch, geht die Schülervertretung von einem gestiegenen Anteil aus, sonst nicht. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 3
+    afb: III
     text: |
       Aus Zeitgründen werden nur 120 Essen ausgewertet. Die Schülervertretung hat vorher festgelegt, dass sie ab 52 vegetarischen Essen von einem gestiegenen Anteil ausgeht. In der Stichprobe sind 48 Essen vegetarisch. Ein Schüler sagt: „48 von 120 sind 40 %, also mehr als 35 %. Damit ist der Anteil gestiegen.“ Beurteilen Sie diese Aussage.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Die 40 % gelten nur für die Stichprobe. Der Schluss auf alle Essen ist nicht zulässig, die Aussage ist also nicht haltbar. Widerlegt ist ein Anstieg damit aber auch nicht. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 4
+    afb: III
     text: |
       Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum diese Wahrscheinlichkeit über 5 % liegen kann, obwohl beide das Signifikanzniveau einhalten.
     loesung: |

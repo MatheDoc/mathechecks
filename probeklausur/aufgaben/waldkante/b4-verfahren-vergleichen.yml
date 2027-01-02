@@ -1,7 +1,6 @@
 id: waldkante-b4-verfahren-vergleichen
 kurz: Packsack
 teil: B
-anspruch: 1
 einleitung: |
   Für den wasserdichten Packsack „Otter“ gibt es einen festen Marktpreis (Angebotspolypol). Die Waldkante GmbH kann ihn auf zwei Arten herstellen: genäht (Kostenfunktion $K_1$) oder mit einer neuen Schweißanlage (Kostenfunktion $K_2$). Mit beiden Verfahren sind höchstens 14 ME möglich. Das Diagramm zeigt die beiden Kostenfunktionen und die Erlösfunktion $E$.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie, um wie viel GE die Fixkosten mit der Schweißanlage höher sind als beim Nähen.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       Mit der Schweißanlage sind sie um 80 GE höher. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie für beide Verfahren die Gewinnschwelle und erläutern Sie Ihr Vorgehen.
     loesung: |
@@ -25,6 +26,7 @@ teilaufgaben:
       Nähen: 5 ME (1 P), Schweißanlage: 6 ME (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Die Vertriebsabteilung ist unsicher, ob sich 7 ME oder 12 ME verkaufen lassen. Entscheiden Sie für beide Fälle begründet, welches Verfahren günstiger ist. Geben Sie außerdem an, ab welcher Menge die Schweißanlage günstiger ist als das Nähen.
     loesung: |

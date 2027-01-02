@@ -1,7 +1,6 @@
 id: waldkante-ga3-wasserfilter
 kurz: Wasserfilter
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Nach einem Hochwasser sind tragbare Wasserfilter gefragt, die auch die Waldkante GmbH herstellt. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-grundlagen__03]
     punkte: 3
+    afb: I
     text: |
       Untersuchen Sie, ob bei diesem Preis ein Nachfrage- oder ein Angebotsüberschuss entsteht, und berechnen Sie seine Größe.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Es entsteht ein Nachfrageüberschuss von $24-12=12$ ME. (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__02, analysis__marktgleichgewicht-grundlagen__03]
     punkte: 3
+    afb: II
     text: |
       Eine Bürgerinitiative fordert, den Preis noch weiter auf 5 GE/ME zu senken. Beurteilen Sie diese Forderung.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-kb5-maschinen-vergleichen
 kurz: Fußmatte
 teil: B
-anspruch: 4
 einleitung: |
   Die Fußmatte „Zeltdiele“ kann mit zwei Maschinen hergestellt werden. Die Kosten sind ertragsgesetzlich:
 
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 6
+    afb: II
     text: |
       Die Fußmatte soll auf Dauer möglichst günstig angeboten werden. Vergleichen Sie dazu die langfristigen Preisuntergrenzen der beiden Maschinen.
     loesung: |
@@ -30,6 +30,7 @@ teilaufgaben:
       Die langfristige Preisuntergrenze ist mit der alten Maschine niedriger: 18 GE/ME statt etwa 18,91 GE/ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 3
+    afb: II
     text: |
       Für die Hauptsaison sind größere Mengen geplant. Bestimmen Sie, bei welchen Mengen die Kosten mit der neuen Maschine niedriger sind.
     loesung: |
@@ -40,6 +41,7 @@ teilaufgaben:
       Von mehr als 28 ME bis zur Kapazitätsgrenze von 40 ME sind die Kosten mit der neuen Maschine niedriger. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 3
+    afb: II
     text: |
       Begründen Sie, dass das Betriebsminimum bei beiden Maschinen gleich ist, und berechnen Sie den Unterschied der kurzfristigen Preisuntergrenzen.
     loesung: |

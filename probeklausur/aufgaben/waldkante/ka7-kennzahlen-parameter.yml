@@ -1,7 +1,6 @@
 id: waldkante-ka7-kennzahlen-parameter
 kurz: Fleecedecke
 teil: A
-anspruch: 4
 einleitung: |
   Die Kosten der Fleecedecke „Kaminfeuer“ hängen davon ab, wie gut die Zuschneidemaschine eingestellt ist. Das beschreibt der Parameter $a$ mit $4\leq a\leq10$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $k_{v,a}\left(\frac{a}{2}\right)=\frac{a^2}{4}-\frac{a^2}{2}+40=40-\frac{a^2}{4}$: Das ist die kurzfristige Preisuntergrenze in GE/ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 3
+    afb: II
     text: |
       Geplant ist eine Produktion von 5 ME. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den Wert von $a$, für den das Betriebsoptimum bei 5 ME liegt.
     loesung: |
@@ -33,6 +34,7 @@ teilaufgaben:
       Nicht verlangt: Ein Minimum liegt vor, denn $k_a^{\prime\prime}(x)=2+\frac{100}{x^3}$ ist für $x>0$ positiv.
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 3
+    afb: II
     text: |
       Für eine andere Decke gilt $K_c(x)=x^3-6x^2+cx+50$ mit $c\geq12$. Untersuchen Sie, wie sich Betriebsminimum und kurzfristige Preisuntergrenze ändern, wenn $c$ um 1 größer wird.
     loesung: |

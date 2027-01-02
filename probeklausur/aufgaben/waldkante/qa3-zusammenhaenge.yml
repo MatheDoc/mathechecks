@@ -1,13 +1,13 @@
 id: waldkante-qa3-zusammenhaenge
 kurz: Zusammenhänge erkennen
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Nicht jeder Zusammenhang zwischen zwei Größen ist linear oder quadratisch.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__01]
     punkte: 4
+    afb: I
     text: |
       Entscheiden Sie jeweils begründet, ob die Werte von $f$ und $g$ und der Term von $h$ zu einer linearen Funktion, zu einer quadratischen Funktion oder zu keiner von beiden passen.
       $$\begin{array}{c|ccccc}
@@ -28,6 +28,7 @@ teilaufgaben:
       $x^2$ fällt weg, $h$ ist linear. (1 P)
   - checks: [analysis__quadratische-funktionen__01]
     punkte: 2
+    afb: II
     text: |
       Bei einem Rechteck ist eine Seite $x$ cm lang, die andere ist 3 cm länger. Jemand behauptet: „Umfang und Flächeninhalt hängen beide linear von $x$ ab.“ Beurteilen Sie diese Aussage.
     loesung: |

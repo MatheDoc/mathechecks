@@ -1,7 +1,6 @@
 id: waldkante-lb6-faltkajak
 kurz: Faltkajak
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.
 
@@ -25,6 +25,7 @@ teilaufgaben:
       $f(2{,}78)\approx13{,}04$: Der Absatz ist nach etwa 2,78 Monaten mit etwa 13,04 ME/Monat am höchsten. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: I
     text: |
       Eine Werbekampagne soll beginnen, wenn der Absatz am stärksten zurückgeht. Bestimmen Sie diesen Zeitpunkt.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Auch richtig: Tiefpunkt von $f'$ mit dem Rechner bestimmen
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 2
+    afb: I
     text: |
       Sobald der Absatz nach seinem höchsten Wert auf 3 ME/Monat gesunken ist, wird die Produktion eingestellt. Ermitteln Sie, wie viele Monate nach der Markteinführung das der Fall ist.
 
@@ -47,6 +49,7 @@ teilaufgaben:
       Der Rechner liefert für $t\ge0$ nur die Lösung $t\approx12{,}13$. Die Produktion wird nach etwa 12,13 Monaten eingestellt. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Damit sich die Ausgaben für Entwicklung und Werbung lohnen, müssen insgesamt mindestens 90 ME verkauft werden. Untersuchen Sie, ob dieses Ziel bis zum Ende der Produktion erreicht wird, und berechnen Sie den durchschnittlichen monatlichen Absatz in dieser Zeit.
     loesung: |
@@ -57,6 +60,7 @@ teilaufgaben:
       Durchschnittlicher Absatz: $\frac{104{,}04}{12{,}13}\approx8{,}58$ ME/Monat (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Die Vertriebsleiterin möchte die Produktion schon nach 9 Monaten beenden. Nehmen Sie dazu Stellung, indem Sie berechnen, wie viel Prozent des bisher geplanten Gesamtabsatzes dadurch wegfallen würden.
     loesung: |

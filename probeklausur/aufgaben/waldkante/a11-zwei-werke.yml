@@ -1,7 +1,6 @@
 id: waldkante-a11-zwei-werke
 kurz: Hundebett
 teil: A
-anspruch: 2
 einleitung: |
   Das Hundebett „Körbchen“ wird in zwei Werken hergestellt, in Nord und in Süd. Das Diagramm zeigt die Grenzkosten der beiden Werke ($K_N'$ für Nord, $K_S'$ für Süd) in Abhängigkeit von der Menge, die im jeweiligen Werk hergestellt wird.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie für jedes Werk die Menge, bei der das Kostenwachstum von degressiv zu progressiv übergeht.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       Nord: 4 ME (1 P), Süd: 8 ME (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 3
+    afb: III
     text: |
       Zurzeit stellt jedes der beiden Werke 10 ME her. Nun soll insgesamt eine ME mehr hergestellt werden. Eine Mitarbeiterin schlägt dafür das Werk Nord vor: „Dort sind die niedrigsten Grenzkosten möglich.“ Beurteilen Sie diesen Vorschlag.
     loesung: |

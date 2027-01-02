@@ -1,13 +1,13 @@
 id: waldkante-qa22-anzahl-der-nullstellen
 kurz: Anzahl der Nullstellen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Wie viele Nullstellen eine quadratische Funktion hat, lässt sich oft schon am Term erkennen.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__06]
     punkte: 3
+    afb: II
     text: |
       Geben Sie an, wie viele Nullstellen die Funktionen haben. Begründen Sie jeweils.
       $$f(x)=-2(x-4)^2-3 \qquad g(x)=4(x+6)^2 \qquad h(x)=x^2+7x$$
@@ -19,6 +19,7 @@ teilaufgaben:
       $h$ hat zwei Nullstellen: $h(x)=x(x+7)$, jeder der beiden Faktoren kann null werden. (1 P)
   - checks: [analysis__quadratische-funktionen__06]
     punkte: 2
+    afb: II
     text: |
       Die Funktion $k$ mit $k(x)=-2(x-4)^2+e$ hat die Nullstellen $1$ und $7$. Bestimmen Sie die Zahl $e$.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-la11-reisewecker
 kurz: Reisewecker
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Ein Reisewecker wird in neuer Verpackung noch einmal auf den Markt gebracht. Die Waldkante GmbH erwartet den monatlichen Absatz
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: II
     text: |
       Zeigen Sie, dass der Absatz von Anfang an sinkt.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Für $t\ge0$ ist die Klammer negativ und $e^{-0{,}25t}>0$, also $a'(t)<0$. Der Absatz sinkt von Anfang an. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 2
+    afb: III
     text: |
       Jemand sagt: „Die Gleichung $a'(t)=0$ hat für $t\ge0$ keine Lösung. Also gibt es keinen höchsten monatlichen Absatz.“ Der erste Satz stimmt. Beurteilen Sie die Folgerung.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-fb3-baudarlehen
 kurz: Baudarlehen
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH nimmt für den Bau eines neuen Werks ein Annuitätendarlehen über 1 350 000 € auf. Der Zinssatz beträgt 3,9 %, die Laufzeit 18 Jahre und die jährliche Annuität 105 776,04 €.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__01]
     punkte: 3
+    afb: I
     text: |
       Stellen Sie den Tilgungsplan für die ersten beiden Jahre auf.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       Werte des 2. Jahres (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Restschuld nach 11 Jahren.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $RK_{11}\approx637\,226{,}41$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__04]
     punkte: 2
+    afb: I
     text: |
       Angenommen, das Unternehmen kann jährlich höchstens 90 000 € aufbringen. Berechnen Sie, wie hoch das Darlehen bei gleichem Zinssatz und gleicher Laufzeit höchstens sein darf.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       $K_0=\frac{90\,000\cdot(1{,}039^{18}-1)}{1{,}039^{18}\cdot0{,}039}\approx1\,148\,653{,}32$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__07]
     punkte: 5
+    afb: II
     text: |
       Zusammen mit der 7. Annuität zahlt das Unternehmen zusätzlich 250 000 € zurück. Die Annuität bleibt danach unverändert. Untersuchen Sie, ob das Darlehen dadurch mindestens drei Jahre früher getilgt ist.
     loesung: |

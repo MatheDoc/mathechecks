@@ -1,7 +1,6 @@
 id: waldkante-rb8-tauchmaske
 kurz: Tauchmaske
 teil: B
-anspruch: 5
 firma: kurz
 aehnlich: [waldkante-rb3-neoprenanzug]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 3
+    afb: II
     text: |
       Die Waldkante GmbH verlangt zuerst 100 GE/ME und danach 70 GE/ME. Berechnen Sie den Betrag, der dadurch insgesamt abgeschöpft wird.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       Auch richtig: $13{,}72\cdot(100-70)+22{,}75\cdot(70-40)\approx1\,094$
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 4
+    afb: III
     text: |
       Geplant sind genau zwei Stufen. Der Preis der ersten steht mit 100 GE/ME fest, der Preis der zweiten noch nicht. Bestimmen Sie den Preis der zweiten Stufe, bei dem insgesamt am meisten abgeschöpft wird.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Preis der zweiten Stufe: $p_N(x)\approx71{,}8$ GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__05]
     punkte: 2
+    afb: III
     text: |
       Jemand sagt: „Auch mit noch so vielen Preisstufen lassen sich keine 2 000 GE abschöpfen.“ Prüfen Sie diese Aussage.
     loesung: |

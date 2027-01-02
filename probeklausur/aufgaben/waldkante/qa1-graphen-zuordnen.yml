@@ -1,7 +1,6 @@
 id: waldkante-qa1-graphen-zuordnen
 kurz: Parabeln zuordnen
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Ordnen Sie jeder Parabel die passende Gleichung zu. Begründen Sie jeweils mit Eigenschaften, die nur zu dieser Gleichung passen.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $C$ gehört zu $f_3$: Scheitelpunkt $S(3\mid-4)$. (1 P)
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 2
+    afb: I
     text: |
       Eine weitere Parabel ist nicht eingezeichnet. Sie hat die Gleichung $f_5(x)=-3x(x-4)$. Geben Sie ihre Öffnungsrichtung und ihre Nullstellen an und bestimmen Sie ihren Scheitelpunkt.
     loesung: |

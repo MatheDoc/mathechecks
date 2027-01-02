@@ -1,13 +1,13 @@
 id: waldkante-fb6-baukosten
 kurz: Baukosten
 teil: B
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Waldkante GmbH plant den Bau eines neuen Werks.
 teilaufgaben:
   - checks: [finanzmathematik__zinseszinsrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Heute würde der Bau 2 400 000 € kosten. Das Unternehmen rechnet damit, dass die Baukosten jedes Jahr um 3,5 % steigen. Berechnen Sie die Kosten in 5 Jahren.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Die Baukosten betragen dann etwa $2\,850\,447{,}13$ €. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Das Unternehmen möchte 150 000 € für 8 Jahre anlegen. Die Zinsen bleiben auf dem Konto. Zwei Banken machen ein Angebot.
 
@@ -31,6 +32,7 @@ teilaufgaben:
       Das Angebot von Bank A ist besser. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Ein Konto wurde 4 Jahre lang mit 1,8 % verzinst. Das Guthaben beträgt jetzt 215 000 €. In den nächsten 6 Jahren gilt ein Zinssatz von 3,9 %. Berechnen Sie, welcher Betrag vor 4 Jahren angelegt wurde und wie hoch das Guthaben in 6 Jahren ist.
     loesung: |
@@ -39,6 +41,7 @@ teilaufgaben:
       In 6 Jahren: $215\,000\cdot1{,}039^6\approx270\,477{,}87$ € (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__04]
     punkte: 2
+    afb: II
     text: |
       Für die alten Maschinen bietet ein Interessent 40 000 € sofort oder 44 500 € in 4 Jahren. Entscheiden Sie, welche Zahlung für die Waldkante GmbH bei einem Zinssatz von 3 % günstiger ist.
     loesung: |

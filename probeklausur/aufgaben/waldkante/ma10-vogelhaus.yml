@@ -1,7 +1,6 @@
 id: waldkante-ma10-vogelhaus
 kurz: Vogelhaus
 teil: A
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-mb3-verhaeltnis-und-raeumung]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: II
     text: |
       Im ersten Lager liegen 70 ME von $R_1$ und 60 ME von $R_2$. Bestimmen Sie, wie viele ME von $E_1$ und $E_2$ daraus hergestellt werden.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       $y=60-30=30$: Es werden 10 ME von $E_1$ und 30 ME von $E_2$ hergestellt. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 2
+    afb: II
     text: |
       Im zweiten Lager liegen 20 ME von $R_1$ und 70 ME von $R_2$. Untersuchen Sie, ob sich auch dieser Vorrat vollständig verarbeiten lässt.
     loesung: |

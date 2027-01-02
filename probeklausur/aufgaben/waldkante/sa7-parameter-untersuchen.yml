@@ -1,7 +1,6 @@
 id: waldkante-sa7-parameter-untersuchen
 kurz: Lösbarkeit mit Parameter
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist das folgende Gleichungssystem mit einer reellen Zahl $r$.
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 4
+    afb: I
     text: |
       Lösen Sie das Gleichungssystem für $r=0$.
     loesung: |
@@ -28,6 +28,7 @@ teilaufgaben:
       $x_1=1+6-2\cdot2=3$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 5
+    afb: II
     text: |
       Untersuchen Sie, für welche Werte von $r$ das Gleichungssystem keine, genau eine oder unendlich viele Lösungen hat.
     loesung: |
@@ -46,6 +47,7 @@ teilaufgaben:
       Unendlich viele Lösungen gibt es für kein $r$, weil rechts immer $4$ und nie $0$ steht. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 3
+    afb: II
     text: |
       Auf der rechten Seite der dritten Gleichung wird die Zahl $12$ durch eine Zahl $s$ ersetzt. Bestimmen Sie $r$ und $s$ so, dass es unendlich viele Lösungen gibt.
     loesung: |

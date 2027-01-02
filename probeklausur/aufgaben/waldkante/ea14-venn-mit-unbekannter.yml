@@ -1,7 +1,6 @@
 id: waldkante-ea14-venn-mit-unbekannter
 kurz: Venn-Diagramm mit Unbekannter
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   In jeder Teilfläche des Venn-Diagramms steht die zugehörige Wahrscheinlichkeit. $x$ ist eine Zahl.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie $x$ sowie $P(A)$ und $P(B)$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P(A)=3x=0{,}45$ und $P(B)=0{,}15+0{,}2=0{,}35$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 2
+    afb: II
     text: |
       Für zwei andere Ereignisse $C$ und $D$ gilt $P(C)=0{,}6$ und $P(C\cup D)=0{,}7$. Außerdem ist $P(C\cap D)$ doppelt so groß wie $P(C\cap\overline{D})$. Bestimmen Sie $P(D)$.
     loesung: |

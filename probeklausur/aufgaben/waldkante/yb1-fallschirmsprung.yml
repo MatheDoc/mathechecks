@@ -1,7 +1,6 @@
 id: waldkante-yb1-fallschirmsprung
 kurz: Fallschirmsprung
 teil: B
-anspruch: 3
 fest: true
 firma: false
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__03]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Gleichung der dargestellten Funktion $h$ und geben Sie die Bedeutung der Steigung an.
 
@@ -23,6 +23,7 @@ teilaufgaben:
       Die Springerin sinkt um 5 m pro Sekunde. (1 P)
   - checks: [analysis__lineare-funktionen__03, analysis__lineare-funktionen__06]
     punkte: 3
+    afb: I
     optional: true
     text: |
       Berechnen Sie, wie hoch die Springerin nach 75 Sekunden ist und nach welcher Zeit sie noch 140 m hoch ist.
@@ -34,6 +35,7 @@ teilaufgaben:
       $t=152$, also nach 152 Sekunden (1 P)
   - checks: [analysis__lineare-funktionen__09]
     punkte: 4
+    afb: II
     optional: true
     text: |
       Ein zweiter Springer sinkt ebenfalls gleichmäßig. 30 Sekunden nach dem Öffnen seines Schirms ist er 760 m hoch, nach 80 Sekunden 460 m. Berechnen Sie, wie lange er vom Öffnen des Schirms bis zur Landung braucht.

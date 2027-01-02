@@ -1,13 +1,13 @@
 id: waldkante-da24-gegenbeispiele
 kurz: Gegenbeispiele
 teil: A
-anspruch: 4
 firma: false
 einleitung: |
   Jemand hat sich zwei Merksätze über ganzrationale Funktionen aufgeschrieben. Beide sind falsch.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
     punkte: 3
+    afb: III
     text: |
       Erster Merksatz: „Hat der Graph von $f$ an der Stelle $a$ einen Hochpunkt, dann ist $f^{\prime\prime}(a)<0$.“ Widerlegen Sie den Satz mit einem Gegenbeispiel.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $f^{\prime\prime}(x)=-12x^2$, also ist $f^{\prime\prime}(0)=0$ und nicht negativ. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
     punkte: 3
+    afb: III
     text: |
       Zweiter Merksatz: „Hat $f^{\prime\prime}$ genau zwei Nullstellen, dann hat $f$ genau zwei Wendestellen.“ Geben Sie einen Term für $f^{\prime\prime}$ an, der den Satz widerlegt, und begründen Sie Ihre Wahl.
     loesung: |

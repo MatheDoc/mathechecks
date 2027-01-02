@@ -1,13 +1,13 @@
 id: waldkante-da8-besondere-stellen
 kurz: Besondere Stellen
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben sind die Funktionen $f$ und $g$ mit $f(x)=3x^4-8x^3+2$ und $g(x)=\frac{1}{4}x^4-4x^3+24x^2-x+1$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
     punkte: 5
+    afb: II
     text: |
       Untersuchen Sie den Graphen von $f$ auf Extrempunkte und Sattelpunkte.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Auch richtig: bei $x=2$ mit $f^{\prime\prime}(2)=48>0$ begründen.
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
     punkte: 3
+    afb: II
     text: |
       Zeigen Sie, dass der Graph von $g$ keinen Wendepunkt hat, obwohl $g^{\prime\prime}$ eine Nullstelle hat.
     loesung: |

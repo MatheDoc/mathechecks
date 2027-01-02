@@ -1,7 +1,6 @@
 id: waldkante-tb2-verkauf-in-drei-laeden
 kurz: Verkauf in drei Läden
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH verkauft Kocher, Brotdosen und Trinkflaschen in drei Läden. Die Matrizen $V$ und $W$ geben an, wie viel Stück in zwei Wochen verkauft wurden: $V$ in der ersten, $W$ in der zweiten Woche. Die Zeilen gehören zu den Läden 1 bis 3, die Spalten der Reihe nach zu Kochern, Brotdosen und Trinkflaschen.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: I
     text: |
       In der ersten Woche kostet ein Kocher 35 €, eine Brotdose 12 € und eine Trinkflasche 18 €. Berechnen Sie mit einem Matrizenprodukt, wie viel jeder Laden in dieser Woche mit den drei Produkten einnimmt.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Laden 1 nimmt 368 € ein, Laden 2 nimmt 202 € ein und Laden 3 nimmt 291 € ein. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Die Firma rechnet damit, dass in der dritten Woche jeder Laden von jedem Produkt so viel verkauft wie im Mittel der ersten beiden Wochen. Berechnen Sie die zugehörige Matrix.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Halbe Stückzahlen sind als Mittelwerte zu verstehen.
   - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__06]
     punkte: 4
+    afb: II
     text: |
       In der zweiten Woche gelten neue Preise, die in allen Läden gleich sind. Mit den drei Produkten nimmt Laden 1 damit 372 € ein, Laden 2 nimmt 233 € ein und Laden 3 nimmt 197 € ein. Bestimmen Sie die neuen Preise mithilfe einer Matrizengleichung.
     loesung: |
@@ -44,6 +46,7 @@ teilaufgaben:
       Ein Kocher kostet 34 €, eine Brotdose 14 € und eine Trinkflasche 15 €. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 2
+    afb: II
     text: |
       Berechnen Sie $\begin{pmatrix} 1 & 1 & 1 \end{pmatrix}\cdot V$ und geben Sie die Bedeutung des Ergebnisses an.
     loesung: |

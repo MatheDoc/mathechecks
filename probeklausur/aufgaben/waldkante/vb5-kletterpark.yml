@@ -1,13 +1,13 @@
 id: waldkante-vb5-kletterpark
 kurz: Kletterpark
 teil: B
-anspruch: 4
 firma: false
 einleitung: |
   In einem Kletterpark schaffen Kinder den blauen Parcours jeweils mit einer Wahrscheinlichkeit von 90 %, unabhängig voneinander. Die Kinder klettern in Gruppen zu je 10 Kindern.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__02]
     punkte: 3
+    afb: II
     text: |
       Ein Betreuer berechnet
 
@@ -22,6 +22,7 @@ teilaufgaben:
       Betrachtet wird das Gegenereignis: Höchstens 8 Kinder der Gruppe schaffen den Parcours. (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 4
+    afb: II
     text: |
       Schaffen alle 10 Kinder einer Gruppe den Parcours, bekommt die Gruppe eine Urkunde. Berechnen Sie die Wahrscheinlichkeit, dass von 8 Gruppen mindestens 3 eine Urkunde bekommen.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $P(Y\geq3)\approx0{,}569$, also etwa 56,9 % (1 P)
   - checks: [stochastik__binomialverteilung__06]
     punkte: 3
+    afb: II
     text: |
       Der Parcours soll so vereinfacht werden, dass eine Gruppe mit einer Wahrscheinlichkeit von mindestens 50 % vollständig ans Ziel kommt. Bestimmen Sie, mit welcher Wahrscheinlichkeit ein einzelnes Kind den Parcours dann mindestens schaffen muss. Geben Sie das Ergebnis in ganzen Prozent an.
     loesung: |

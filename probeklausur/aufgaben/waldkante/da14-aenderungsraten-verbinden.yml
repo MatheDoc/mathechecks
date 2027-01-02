@@ -1,13 +1,13 @@
 id: waldkante-da14-aenderungsraten-verbinden
 kurz: Zwei Änderungsraten
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Von einer ganzrationalen Funktion $f$ ist bekannt: Es gilt $f(0)=4$. Die mittlere Änderungsrate auf dem Intervall $[0;2]$ beträgt $5$, auf dem Intervall $[2;8]$ beträgt sie $-1$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die mittlere Änderungsrate von $f$ auf dem Intervall $[0;8]$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Auch richtig: $\frac{2\cdot5+6\cdot(-1)}{8}=\frac{1}{2}$
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
     punkte: 2
+    afb: III
     text: |
       Jemand rechnet $\frac{5+(-1)}{2}=2$ und hält das für die mittlere Änderungsrate auf dem Intervall $[0;8]$. Erläutern Sie den Denkfehler.
     loesung: |

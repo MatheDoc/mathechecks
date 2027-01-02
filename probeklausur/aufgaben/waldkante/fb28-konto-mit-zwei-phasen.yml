@@ -1,7 +1,6 @@
 id: waldkante-fb28-konto-mit-zwei-phasen
 kurz: Konto mit zwei Phasen
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-fb8-aufbau-und-abbau, waldkante-fb24-sparen-und-entnehmen, waldkante-fb2-sparplan]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__04, finanzmathematik__rentenrechnung__05]
     punkte: 2
+    afb: I
     text: |
       Auf einem Konto für Reparaturen liegen zu Beginn 80 000 €. In den ersten 6 Jahren werden jeweils am Jahresende 15 000 € eingezahlt. Berechnen Sie das Guthaben am Ende des 6. Jahres.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $E_6\approx188\,591{,}52$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__04, finanzmathematik__rentenrechnung__05]
     punkte: 3
+    afb: II
     text: |
       Auf ein Konto für neue Maschinen werden 6 Jahre lang jeweils am Jahresende 15 000 € eingezahlt. Am Ende des 6. Jahres sollen dort 200 000 € liegen. Berechnen Sie das nötige Startkapital.
     loesung: |
@@ -27,6 +28,7 @@ teilaufgaben:
       $K_0=\frac{200\,000-95\,816{,}05}{1{,}025^6}\approx89\,837{,}49$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__04, finanzmathematik__rentenrechnung__05]
     punkte: 4
+    afb: II
     text: |
       Auf einem Konto für Mieten liegen am Ende des 6. Jahres 200 000 €. Ab dem 7. Jahr werden jeweils am Jahresanfang 24 000 € entnommen. Ermitteln Sie, wie viele volle Entnahmen möglich sind.
     loesung: |

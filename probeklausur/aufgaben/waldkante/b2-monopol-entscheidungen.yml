@@ -1,7 +1,6 @@
 id: waldkante-b2-monopol-entscheidungen
 kurz: Familienzelt
 teil: B
-anspruch: 4
 einleitung: |
   Das Familienzelt „Dämmerung“ hat ein Dach, das sich auf Knopfdruck verdunkelt. Die Waldkante GmbH hält das Patent darauf und hat deshalb keine Konkurrenz (Angebotsmonopol). Die Kosten werden beschrieben durch
   $$K(x)=0{,}08x^3-1{,}5x^2+20x+150.$$
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 4
+    afb: II
     text: |
       Die Vertriebsleitung möchte das Familienzelt für 90 GE/ME anbieten. Untersuchen Sie mithilfe des Grenzgewinns, ob ein etwas niedrigerer Preis zu mehr Gewinn führen würde.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Mehr Mengeneinheiten lassen sich nur zu einem niedrigeren Preis verkaufen. Ein etwas niedrigerer Preis führt also zu mehr Gewinn. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
+    afb: II
     text: |
       Die Geschäftsführung nimmt das Familienzelt nur ins Sortiment auf, wenn es mindestens 500 GE Gewinn einbringt. Bestimmen Sie, bei welchen Mengen das gelingt.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Dazwischen liegt $G$ über 500, z. B. $G(11)=651{,}02$. Bei Mengen von etwa 7,49 ME bis etwa 18,84 ME beträgt der Gewinn mindestens 500 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
+    afb: III
     text: |
       Durch eine neue Versicherung steigen die Fixkosten um 40 GE. Erläutern Sie, ohne neu zu rechnen, wie sich das auf den gewinnmaximalen Preis, den maximalen Gewinn und die Gewinnzone auswirkt.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       Die Gewinnschwelle liegt weiter rechts, die Gewinngrenze weiter links. Die Gewinnzone wird kleiner. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 7
+    afb: II
     text: |
       In einigen Jahren läuft das Patent aus. Dann rechnet die Waldkante GmbH mit vielen Anbietern und einem Marktpreis von 52 GE/ME; die Kosten bleiben gleich. Der größte Gewinn wird dann mit 19,38 ME erzielt. Vergleichen Sie diese Situation mit dem Gewinnmaximum während des Patentschutzes. Gehen Sie auf Menge, Preis und Gewinn ein.
     loesung: |
@@ -62,6 +65,7 @@ teilaufgaben:
       Auch richtig: Das Gewinnmaximum mit Patent wird am Graphen von $G$ mit dem Rechner bestimmt (dafür ebenfalls beide Punkte).
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 5
+    afb: II
     text: |
       Die Waldkante GmbH überlegt, das Familienzelt stattdessen nur im Ausland zu verkaufen. Dort würden bei einem Preis von 95 GE/ME genau 10 ME verkauft, bei 80 GE/ME wären es 15 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Für den Transport kommen Kosten von 5 GE je ME hinzu. Stellen Sie die Preis-Absatz-Funktion $p_A$ und die Gewinnfunktion $G_A$ für den Verkauf im Ausland auf.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-ga4-gamaschen
 kurz: Gamaschen
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Gamaschen schützen beim Wandern Schuhe und Hosenbeine vor Nässe. Auch die Waldkante GmbH stellt sie her. Durch einen beliebten Film ist Wandern plötzlich in Mode. Das Diagramm zeigt für den gesamten Markt die Angebotsfunktion $p_A$, die Nachfragefunktion $p_{N1}$ vor dem Film und die Nachfragefunktion $p_{N2}$ danach. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-grundlagen__01]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie mithilfe des Diagramms das Marktgleichgewicht vor und nach dem Film und beschreiben Sie die Veränderung.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Es werden 10 ME mehr verkauft, und der Preis steigt um 5 GE/ME. (1 P)
   - checks: [analysis__marktgleichgewicht-grundlagen__01, analysis__marktgleichgewicht-grundlagen__03]
     punkte: 4
+    afb: II
     text: |
       Kurz nach dem Kinostart verkaufen die Händler Gamaschen noch zum alten Gleichgewichtspreis. Untersuchen Sie mithilfe des Diagramms, welche Marktsituation dann vorliegt, und erklären Sie, wie sich der Preis anschließend entwickeln wird.
     loesung: |

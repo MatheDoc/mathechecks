@@ -1,7 +1,6 @@
 id: waldkante-rb9-haengesessel
 kurz: Hängesessel
 teil: B
-anspruch: 4
 firma: kurz
 aehnlich: [waldkante-rb5-kletterseil]
 einleitung: |
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie den Wert von $a$, den die Werbung erreichen muss, und geben Sie seine Bedeutung für den Markt an.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       $a$ ist der Höchstpreis in GE/ME. Die Werbung muss ihn von 120 auf etwa 152,07 GE/ME steigern. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie den Wert von $k$, der mit neuen Maschinen erreicht werden muss, und den Preis pro ME, den die Kundinnen und Kunden dann bezahlen.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       $k\approx12{,}09$ (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__06]
     punkte: 4
+    afb: II
     text: |
       Mit Werbung ist der Gleichgewichtspreis höher als mit neuen Maschinen. Jemand schließt daraus: „Dann ist mit Werbung auch die Produzentenrente größer.“ Prüfen Sie diese Aussage.
     loesung: |

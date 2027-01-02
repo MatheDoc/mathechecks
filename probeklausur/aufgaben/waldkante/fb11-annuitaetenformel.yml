@@ -1,13 +1,13 @@
 id: waldkante-fb11-annuitaetenformel
 kurz: Annuitätenformel
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Die folgenden Teilaufgaben gehören zu verschiedenen Annuitätendarlehen mit jährlicher Zahlung.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Ein Darlehen über 64 000 € wird bei einem Zinssatz von 3,6 % in 9 Jahren getilgt. Berechnen Sie die Annuität.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $A\approx8\,451{,}37$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Ein Darlehen mit einem Zinssatz von 4,2 % wird in 14 Jahren mit einer Annuität von 12 500 € getilgt. Berechnen Sie die Darlehenssumme.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       $K_0=\frac{12\,500\cdot(1{,}042^{14}-1)}{1{,}042^{14}\cdot0{,}042}\approx130\,312{,}61$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 3
+    afb: II
     text: |
       Ein Darlehen über 85 000 € mit einem Zinssatz von 3,8 % wird mit einer Annuität von 9 000 € getilgt. Berechnen Sie die Laufzeit. Runden Sie auf ganze Jahre.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       Auch richtig: Annuitätenformel nach $n$ auflösen
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 3
+    afb: II
     text: |
       Bei einem Darlehen mit einem Zinssatz von 4 % und einer Laufzeit von 10 Jahren beträgt die Tilgung im 1. Jahr 5 000 €. Bestimmen Sie die Annuität und die Darlehenssumme.
     loesung: |

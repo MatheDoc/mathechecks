@@ -1,13 +1,13 @@
 id: waldkante-fa2-zinsen-im-kopf
 kurz: Zinsen ohne Rechner
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.
 teilaufgaben:
   - checks: [finanzmathematik__zinseszinsrechnung__01]
     punkte: 3
+    afb: I
     text: |
       Geben Sie den Zinsfaktor $q$ für die Zinssätze 4 % und 0,5 % an. Geben Sie außerdem den Zinssatz an, der zu $q=1{,}0275$ gehört.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $q=1{,}0275$: 2,75 % (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__01]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie das Endkapital für $K_0=20\,000$ €, $p=10$ und $n=3$.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Auch richtig: Jahr für Jahr $22\,000$ €, $24\,200$ €, $26\,620$ €
   - checks: [finanzmathematik__zinseszinsrechnung__02]
     punkte: 2
+    afb: II
     text: |
       50 000 € werden so angelegt, dass sich das Guthaben alle 18 Jahre verdoppelt. Bestimmen Sie das Guthaben nach 54 Jahren.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       $8\cdot50\,000=400\,000$ € (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__01]
     punkte: 2
+    afb: II
     text: |
       Jemand behauptet: „Bei doppelt so hohem Zinssatz bekommt man auch über mehrere Jahre genau doppelt so viele Zinsen.“ Beurteilen Sie diese Aussage mithilfe eines Beispiels.
     loesung: |

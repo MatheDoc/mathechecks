@@ -1,7 +1,6 @@
 id: waldkante-za15-heisse-getraenke
 kurz: Heiße Getränke
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Ein Café wertet aus, welche Getränke zum Mitnehmen verkauft werden ($M$) und welche heiß sind ($H$).
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeiten an den vier Pfadenden und den Anteil der heißen Getränke an allen verkauften Getränken.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P(H)=0{,}27+0{,}42=0{,}69$, also 69 % (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 2
+    afb: III
     text: |
       Der Anteil der Getränke zum Mitnehmen schwankt von Tag zu Tag, die Werte an den Ästen der zweiten Stufe bleiben gleich. Erläutern Sie, warum der Anteil der heißen Getränke trotzdem nie unter 60 % und nie über 90 % liegt.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-ha2-busspur
 kurz: Busspur
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   In einer Stadt sind bisher 20 % der Busfahrten verspätet. Nun gibt es eine eigene Busspur. Die Verkehrsbetriebe vermuten, dass der Anteil verspäteter Fahrten gesunken ist, und untersuchen 50 zufällig ausgewählte Fahrten. $X$ ist die Anzahl der verspäteten Fahrten und wird als binomialverteilt angenommen. Die Tabelle zeigt Werte von $P(X\leq k)$ für $n=50$.
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__hypothesentests__02]
     punkte: 4
+    afb: II
     text: |
       Leiten Sie für ein Signifikanzniveau von 5 % eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.
     loesung: |
@@ -28,6 +28,7 @@ teilaufgaben:
       Sind höchstens 5 der 50 Fahrten verspätet, gehen die Verkehrsbetriebe von einem gesunkenen Anteil aus, sonst nicht. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 4
+    afb: II
     text: |
       Die Nachbarstadt mit demselben bisherigen Anteil verwendet eine andere Regel: Sind höchstens 7 von 50 Fahrten verspätet, geht sie von einem gesunkenen Anteil aus. Bestimmen Sie die Wahrscheinlichkeit für den Fehler 1. Art. Bestimmen Sie außerdem die Wahrscheinlichkeit für den Fehler 2. Art, falls tatsächlich nur noch 10 % der Fahrten verspätet sind.
     loesung: |

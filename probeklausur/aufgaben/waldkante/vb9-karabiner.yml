@@ -1,7 +1,6 @@
 id: waldkante-vb9-karabiner
 kurz: Karabiner
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-vb3-tempokontrolle]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__08]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie, mit welcher Wahrscheinlichkeit ein Karabiner zerkratzt ist und wie viele Karabiner in einem Karton sind.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       $n=\frac{21}{0{,}06}=350$: In einem Karton sind 350 Karabiner. (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
 
@@ -40,6 +41,7 @@ teilaufgaben:
       $P(B)\approx0{,}7408$ (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 3
+    afb: II
     text: |
       Sind mehr als 7,5 % der Karabiner in einem Karton zerkratzt, verlangt die Waldkante GmbH für diesen Karton einen Preisnachlass. Berechnen Sie die Wahrscheinlichkeit dafür.
 
@@ -52,6 +54,7 @@ teilaufgaben:
       $P(X\geq27)\approx0{,}1105$, also etwa 11 % (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 3
+    afb: II
     optional: true
     text: |
       Mit einer Lieferung kommen 12 Kartons. Berechnen Sie die Wahrscheinlichkeit, dass es für mindestens einen davon einen Preisnachlass gibt. Nehmen Sie dabei an, dass die Kartons voneinander unabhängig sind.

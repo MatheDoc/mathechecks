@@ -1,13 +1,13 @@
 id: waldkante-va5-kenngroessen
 kurz: Kenngrößen
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Die Zufallsgrößen in dieser Aufgabe sind binomialverteilt mit den Parametern $n$ und $p$. Der Erwartungswert heißt $\mu$, die Standardabweichung $\sigma$.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__07]
     punkte: 2
+    afb: I
     text: |
       Für $X$ gilt $n=100$ und $p=0{,}2$. Berechnen Sie $\mu$ und $\sigma$.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $\sigma=\sqrt{100\cdot0{,}2\cdot0{,}8}=\sqrt{16}=4$ (1 P)
   - checks: [stochastik__binomialverteilung__08]
     punkte: 4
+    afb: II
     text: |
       Für $Y$ gilt $\mu=12$ und $\sigma=3$. Berechnen Sie $n$ und $p$.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $n=\frac{\mu}{p}=\frac{12}{0{,}25}=48$ (1 P)
   - checks: [stochastik__binomialverteilung__07]
     punkte: 3
+    afb: III
     text: |
       Jana behauptet: „Wenn man $n$ verdoppelt und $p$ gleich lässt, verdoppeln sich $\mu$ und $\sigma$.“ Beurteilen Sie diese Aussage.
     loesung: |

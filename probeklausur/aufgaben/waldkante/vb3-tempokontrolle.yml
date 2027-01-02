@@ -1,13 +1,13 @@
 id: waldkante-vb3-tempokontrolle
 kurz: Tempokontrolle
 teil: B
-anspruch: 4
 firma: false
 einleitung: |
   Die Polizei kontrolliert an verschiedenen Straßen die Geschwindigkeit. Gezählt wird jeweils, wie viele der kontrollierten Fahrzeuge zu schnell sind. Diese Anzahl wird als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__08]
     punkte: 4
+    afb: II
     text: |
       An der Hauptstraße werden jeden Tag gleich viele Fahrzeuge kontrolliert. Im Mittel sind 36 davon zu schnell, die Standardabweichung beträgt 5,6285. Bestimmen Sie, mit welcher Wahrscheinlichkeit ein Fahrzeug dort zu schnell ist und wie viele Fahrzeuge täglich kontrolliert werden.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $n=\frac{36}{0{,}12}=300$: Täglich werden 300 Fahrzeuge kontrolliert. (1 P)
   - checks: [stochastik__binomialverteilung__08]
     punkte: 3
+    afb: II
     text: |
       In einer Tempo-30-Zone ist jedes vierte Fahrzeug zu schnell. Für die Anzahl der zu schnellen Fahrzeuge an einem Tag gilt $\sigma=6$. Berechnen Sie, wie viele Fahrzeuge kontrolliert werden und wie viele davon im Mittel zu schnell sind.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $\mu=192\cdot0{,}25=48$: Im Mittel sind 48 Fahrzeuge zu schnell. (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 3
+    afb: II
     text: |
       An einer Landstraße sind 8 % der Fahrzeuge zu schnell. Berechnen Sie die Wahrscheinlichkeit, dass sich dort von 180 kontrollierten Fahrzeugen mindestens 90 % an das Tempolimit halten.
     loesung: |

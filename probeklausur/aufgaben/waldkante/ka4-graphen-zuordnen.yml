@@ -1,7 +1,6 @@
 id: waldkante-ka4-graphen-zuordnen
 kurz: Kühltasche
 teil: A
-anspruch: 3
 einleitung: |
   Die Graphen $A$, $B$ und $C$ gehören zur Kühltasche „Polarfuchs“. Dargestellt sind die Stückkostenfunktion $k$, die variable Stückkostenfunktion $k_v$ und die Grenzkostenfunktion $K'$, aber nicht unbedingt in dieser Reihenfolge. Der Kostenverlauf ist ertragsgesetzlich.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
     punkte: 4
+    afb: II
     text: |
       Ordnen Sie jedem Graphen die passende Funktion zu und begründen Sie Ihre Zuordnung.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Auch richtig: $C$ hat den Tiefpunkt bei der kleinsten Menge (4 ME), und die Wendestelle von $K$ liegt immer vor dem Betriebsminimum (beide Schritte je ein Punkt).
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
     punkte: 6
+    afb: II
     text: |
       Beurteilen Sie die drei Aussagen.
 

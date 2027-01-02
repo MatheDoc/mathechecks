@@ -1,13 +1,13 @@
 id: waldkante-va1-binomialverteilt
 kurz: Binomialverteilt oder nicht?
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Nicht jede Zufallsgröße, die eine Anzahl angibt, ist binomialverteilt.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__01]
     punkte: 6
+    afb: II
     text: |
       Entscheiden Sie jeweils begründet, ob die Zufallsgröße binomialverteilt ist.
 

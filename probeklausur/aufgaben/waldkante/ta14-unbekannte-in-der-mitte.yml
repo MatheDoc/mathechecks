@@ -1,7 +1,6 @@
 id: waldkante-ta14-unbekannte-in-der-mitte
 kurz: Unbekannte in der Mitte
 teil: A
-anspruch: 3
 firma: false
 aehnlich: [waldkante-ta13-falsch-umgeformt]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__06]
     punkte: 2
+    afb: II
     text: |
       Die Matrizen $A$ und $B$ haben Inverse. Lösen Sie die Gleichung $A\cdot X\cdot B=C$ nach $X$ auf und begründen Sie, von welcher Seite Sie jeweils multiplizieren.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $A$ steht links von $X$, also wird $A^{-1}$ von links multipliziert. $B$ steht rechts, also wird $B^{-1}$ von rechts multipliziert. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__04, lineare-algebra__matrizenrechnung__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Matrix $X$, für die $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\cdot X\cdot\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}=\begin{pmatrix} 8 & 3 \\ 2 & 1 \end{pmatrix}$ gilt.
     loesung: |

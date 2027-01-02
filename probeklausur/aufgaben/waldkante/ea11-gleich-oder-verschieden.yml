@@ -1,13 +1,13 @@
 id: waldkante-ea11-gleich-oder-verschieden
 kurz: Gleich oder verschieden?
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   $A$ und $B$ sind zwei Ereignisse eines Zufallsexperiments.
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: II
     text: |
       Je zwei der sechs Terme geben immer dieselbe Wahrscheinlichkeit an. Ordnen Sie die Terme einander zu.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       III und VI: $A$ tritt ein, $B$ nicht. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 2
+    afb: III
     text: |
       Jemand behauptet: „Auch $P(A)-P(B)$ gibt immer die Wahrscheinlichkeit an, dass $A$ eintritt und $B$ nicht.“ Widerlegen Sie diese Aussage.
     loesung: |

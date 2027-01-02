@@ -1,13 +1,13 @@
 id: waldkante-zb6-batterien
 kurz: Batterien
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   In einer Schublade liegen 14 gleich aussehende Batterien, 5 davon sind leer. Herr Kaya braucht zwei volle Batterien für eine Taschenlampe. Er nimmt nacheinander zwei Batterien heraus, ohne sie vorher zu prüfen, und legt sie nicht zurück.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass beide Batterien voll sind.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $\approx0{,}3956$, also etwa 39,6 % (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass genau eine der beiden Batterien leer ist.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Auch richtig: $1-\frac{9}{14}\cdot\frac{8}{13}-\frac{5}{14}\cdot\frac{4}{13}\approx0{,}4945$ (Idee, Ansatz und Ergebnis je ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 4
+    afb: III
     text: |
       Für eine Wanduhr genügt eine einzige volle Batterie. Herr Kaya nimmt dafür aus der Schublade mit allen 14 Batterien gleich mehrere heraus. Bestimmen Sie, wie viele er mindestens herausnehmen muss, damit mit einer Wahrscheinlichkeit von mindestens 99 % mindestens eine volle dabei ist.
     loesung: |

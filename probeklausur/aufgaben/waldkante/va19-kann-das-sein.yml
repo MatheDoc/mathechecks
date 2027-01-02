@@ -1,7 +1,6 @@
 id: waldkante-va19-kann-das-sein
 kurz: Kann das sein?
 teil: A
-anspruch: 4
 firma: false
 aehnlich: [waldkante-va5-kenngroessen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__08]
     punkte: 5
+    afb: II
     text: |
       Prüfen Sie jeweils, ob es eine solche Zufallsgröße gibt, und geben Sie gegebenenfalls $n$ und $p$ an.
 

@@ -1,7 +1,6 @@
 id: waldkante-b10-wanderhose
 kurz: Wanderhose
 teil: B
-anspruch: 5
 aehnlich: [waldkante-a16-gummistiefel, waldkante-a4-polypol-parameter]
 einleitung: |
   Die Wanderhose „Distel“ wird im Angebotspolypol verkauft. Die Waldkante GmbH kann zwischen verschieden guten Stoffen wählen. Die Qualität beschreibt der Parameter $q$ mit $0\le q\le5$; je größer $q$ ist, desto besser ist der Stoff. Bessere Hosen lassen sich teurer verkaufen, verursachen aber auch höhere Kosten. Für den Gewinn gilt
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
+    afb: II
     text: |
       Es werden 25 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $q$ der Gewinn mindestens 640 GE beträgt.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Mit wachsendem $q$ steigt der Gewinn, im gegebenen Bereich gilt also $2{,}5\le q\le5$. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
+    afb: II
     text: |
       Im Betrieb heißt es: „Besserer Stoff bringt immer mehr Gewinn.“ Prüfen Sie diese Aussage für den Fall, dass nur 6 ME hergestellt und verkauft werden.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Auch richtig: zwei Werte vergleichen, z. B. $G_0(6)=94{,}56$ und $G_5(6)=54{,}56$ (je ein Punkt, Folgerung ein Punkt).
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 5
+    afb: II
     text: |
       Berechnen Sie, um wie viel die gewinnmaximale Menge größer ist, wenn die Waldkante GmbH den besten Stoff statt des einfachsten wählt.
     loesung: |

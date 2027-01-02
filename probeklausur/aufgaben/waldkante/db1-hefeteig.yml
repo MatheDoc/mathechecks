@@ -1,7 +1,6 @@
 id: waldkante-db1-hefeteig
 kurz: Hefeteig
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Ein Hefeteig geht zuerst auf und fällt dann wieder zusammen, wenn er zu lange steht. Das Volumen eines Teigs wird in den ersten vier Stunden beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
     punkte: 2
+    afb: II
     text: |
       Berechnen Sie die mittlere Änderungsrate des Volumens in den ersten zwei Stunden und deuten Sie das Ergebnis im Sachzusammenhang.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       In den ersten zwei Stunden nimmt das Volumen durchschnittlich um 1 Liter pro Stunde zu. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
     punkte: 4
+    afb: I
     text: |
       Der Teig steht in einer Schüssel, die bis zum Rand 4 Liter fasst. Bestimmen Sie das größte Volumen in den vier Stunden und beurteilen Sie, ob der Teig über den Rand steigt.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Auch richtig: Hochpunkt mit dem Rechner bestimmen.
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie den Zeitpunkt, zu dem das Volumen am schnellsten zunimmt, und die Änderungsrate zu diesem Zeitpunkt.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       $V'(1{,}5)=1{,}35$: Nach 1,5 Stunden wächst der Teig am schnellsten, und zwar mit 1,35 Litern pro Stunde. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Laut Rezept soll der Teig geknetet werden, sobald sich sein Volumen verdoppelt hat. Berechnen Sie diesen Zeitpunkt auf Minuten genau.
     loesung: |

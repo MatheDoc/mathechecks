@@ -1,13 +1,13 @@
 id: waldkante-za12-gluecksrad-und-beutel
 kurz: Glücksrad und zwei Beutel
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Auf einem Stadtteilfest dreht man zuerst ein Glücksrad. Es zeigt mit der Wahrscheinlichkeit $\frac14$ „links“, sonst „rechts“. Danach zieht man ohne hinzusehen einen Spielchip aus dem angezeigten Beutel. Im linken Beutel sind 5 Chips, davon ist einer golden. Im rechten Beutel sind ebenfalls 5 Chips, davon sind 4 golden.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__01]
     punkte: 4
+    afb: I
     text: |
       Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       ![Baumdiagramm zur Lösung](za12-gluecksrad-und-beutel-loesung.png){width=60 %}\ 
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 3
+    afb: II
     text: |
       Jemand sagt: „In beiden Beuteln zusammen sind 5 von 10 Chips golden. Also zieht man mit einer Wahrscheinlichkeit von 50 % einen goldenen Chip.“ Beurteilen Sie diese Aussage.
     loesung: |

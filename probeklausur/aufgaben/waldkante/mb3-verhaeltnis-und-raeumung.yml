@@ -1,7 +1,6 @@
 id: waldkante-mb3-verhaeltnis-und-raeumung
 kurz: Zeltheringe
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Drei Sorten von Zeltheringen, $E_1$, $E_2$ und $E_3$, werden aus den Rohstoffen $R_1$ (Aluminium), $R_2$ (Kunststoff) und $R_3$ (Farbe) hergestellt. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe insgesamt für je 1 ME der Heringe benötigt werden.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: I
     text: |
       Vor der Inventur sollen 165 ME von $R_1$, 115 ME von $R_2$ und 145 ME von $R_3$ vollständig verarbeitet werden. Bestimmen Sie, wie viele ME der drei Sorten dafür hergestellt werden müssen.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Es müssen 25 ME von $E_1$, 10 ME von $E_2$ und 15 ME von $E_3$ hergestellt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 5
+    afb: III
     text: |
       Zum Saisonstart werden die drei Sorten in Sets im Mengenverhältnis $E_1:E_2:E_3=2:1:1$ verkauft. Vorrätig sind 520 ME von $R_1$, 450 ME von $R_2$ und 418 ME von $R_3$. Ermitteln Sie, wie viele ME der drei Sorten höchstens hergestellt werden können.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Höchstens 76 ME von $E_1$, 38 ME von $E_2$ und 38 ME von $E_3$ können hergestellt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 4
+    afb: II
     text: |
       Ein Mitarbeiter schlägt vor, 120 ME von $R_1$, 80 ME von $R_2$ und 155 ME von $R_3$ vollständig zu Zeltheringen zu verarbeiten. Prüfen Sie, ob das möglich ist, und erklären Sie Ihr Ergebnis im Sachzusammenhang.
     loesung: |

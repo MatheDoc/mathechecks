@@ -1,7 +1,6 @@
 id: waldkante-xa7-eier-vom-hof
 kurz: Eier vom Hof
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-xa5-kinokarten]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__05]
     punkte: 3
+    afb: II
     text: |
       30 % der verkauften Schachteln enthalten 10 Eier. Im Mittel sind es 6,8 Eier je Schachtel. Bestimmen Sie $P(X=4)$ und $P(X=6)$.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       Einsetzen von $x=0{,}7-y$ ergibt $2{,}8+2y=3{,}8$, also $y=0{,}5$ und $x=0{,}2$. (1 P)
   - checks: [stochastik__zufallsgroessen__04]
     punkte: 2
+    afb: II
     text: |
       Ein anderer Hof verkauft nur Schachteln mit 4 und mit 10 Eiern, im Mittel sind es 6 Eier je Schachtel. Zeigen Sie, dass dort doppelt so viele Viererschachteln wie Zehnerschachteln verkauft werden.
     loesung: |

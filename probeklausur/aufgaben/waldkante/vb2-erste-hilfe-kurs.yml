@@ -1,13 +1,13 @@
 id: waldkante-vb2-erste-hilfe-kurs
 kurz: Erste-Hilfe-Kurs
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Ein Sportverein lädt Mitglieder zu Erste-Hilfe-Kursen ein. Die Anzahl der Zusagen wird als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__06]
     punkte: 4
+    afb: III
     text: |
       Der erste Kurs findet nur statt, wenn mindestens 12 Mitglieder zusagen. Jedes eingeladene Mitglied sagt mit einer Wahrscheinlichkeit von 30 % zu. Bestimmen Sie, wie viele Mitglieder mindestens eingeladen werden müssen, damit der Kurs mit einer Wahrscheinlichkeit von mindestens 95 % stattfindet.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Es müssen mindestens 57 Mitglieder eingeladen werden. (1 P)
   - checks: [stochastik__binomialverteilung__06]
     punkte: 4
+    afb: III
     text: |
       Zu einem zweiten Kurs werden 40 Mitglieder persönlich eingeladen. Hier werden mindestens 15 Zusagen gebraucht. Bestimmen Sie in ganzen Prozent, wie groß die Wahrscheinlichkeit für eine Zusage mindestens sein muss, damit dieser Kurs mit einer Wahrscheinlichkeit von mindestens 90 % stattfindet.
     loesung: |

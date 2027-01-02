@@ -1,7 +1,6 @@
 id: waldkante-mb1-diagramm-und-rezept
 kurz: Luftpumpe
 teil: B
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Luftpumpe „Puste“ gibt es in drei Größen $E_1$, $E_2$ und $E_3$. Aus den Rohstoffen $R_1$ (Kunststoff), $R_2$ (Gummi) und $R_3$ (Metall) werden zuerst die Zwischenprodukte $Z_1$ (Gehäuseteile) und $Z_2$ (Ventile) hergestellt und daraus die Luftpumpen. Das Verflechtungsdiagramm zeigt, wie viele Mengeneinheiten (ME) jeweils für 1 ME des nächsten Produkts benötigt werden.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
     punkte: 2
+    afb: I
     text: |
       Stellen Sie die Rohstoff-Zwischenprodukt-Matrix und die Zwischenprodukt-Endprodukt-Matrix auf.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $ZE=\begin{pmatrix} 2 & 1 & 5 \\ 3 & 2 & 2 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 4
+    afb: I
     text: |
       Der Einkauf bestellt nur Rohstoffe und braucht deshalb den Bedarf je ME der fertigen Luftpumpen. Berechnen Sie die Rohstoff-Endprodukt-Matrix und geben Sie die Bedeutung ihrer ersten Spalte an.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       21 ME Kunststoff, 16 ME Gummi und 15 ME Metall. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: II
     text: |
       Ein Baumarkt bestellt 25 ME von $E_1$, 40 ME von $E_2$ und 10 ME von $E_3$. Berechnen Sie, wie viele ME der Zwischenprodukte und der Rohstoffe dafür benötigt werden.
     loesung: |
@@ -40,6 +42,7 @@ teilaufgaben:
       Benötigt werden 140 ME von $Z_1$ und 175 ME von $Z_2$ sowie 1 295 ME von $R_1$, 980 ME von $R_2$ und 1 015 ME von $R_3$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 3
+    afb: III
     text: |
       Kunststoff soll gespart werden. Durch neue Ventile sollen für 1 ME von $E_3$ insgesamt höchstens 21 ME Kunststoff benötigt werden, alle anderen Mengen bleiben gleich. Bestimmen Sie, wie viele ME Kunststoff 1 ME der neuen Ventile höchstens enthalten darf.
     loesung: |

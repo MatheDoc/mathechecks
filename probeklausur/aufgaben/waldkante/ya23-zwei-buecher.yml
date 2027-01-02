@@ -1,7 +1,6 @@
 id: waldkante-ya23-zwei-buecher
 kurz: Zwei Bücher
 teil: A
-anspruch: 1
 firma: false
 aehnlich: [waldkante-ya9-wettlauf]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__10]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie, nach wie vielen Tagen beide noch gleich viele Seiten vor sich haben und wie viele Seiten das sind.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Auch richtig: Lea hat zu Beginn 120 Seiten mehr vor sich und holt jeden Tag 15 Seiten auf: $120:15=8$ Tage, dann sind noch $400-8\cdot40=80$ Seiten übrig (Unterschied, Seiten je Tag, Tage und Restseiten je ein Punkt).
   - checks: [analysis__lineare-funktionen__10]
     punkte: 2
+    afb: I
     text: |
       Ali möchte am selben Tag fertig werden wie Lea. Berechnen Sie, wie viele Seiten er dafür jeden Tag lesen muss.
     loesung: |

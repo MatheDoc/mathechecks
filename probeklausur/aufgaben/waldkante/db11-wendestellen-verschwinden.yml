@@ -1,7 +1,6 @@
 id: waldkante-db11-wendestellen-verschwinden
 kurz: Wendestellen verschwinden
 teil: B
-anspruch: 5
 aehnlich: [waldkante-db5-sattelpunkt-gesucht]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
     punkte: 6
+    afb: II
     text: |
       Untersuchen Sie den Graphen von $f_0$ auf Extrempunkte und Sattelpunkte.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       Der Graph hat den Sattelpunkt $S(0\mid0)$. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
     punkte: 6
+    afb: III
     text: |
       Untersuchen Sie, für welche Werte von $a$ der Graph von $f_a$ keinen Wendepunkt hat.
     loesung: |

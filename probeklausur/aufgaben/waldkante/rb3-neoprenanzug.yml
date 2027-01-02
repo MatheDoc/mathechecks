@@ -1,7 +1,6 @@
 id: waldkante-rb3-neoprenanzug
 kurz: Neoprenanzug
 teil: B
-anspruch: 4
 firma: kurz
 einleitung: |
   Besonders leichte Neoprenanzüge zum Surfen kommen auf den Markt. Für alle Kundinnen und Kunden zusammen gilt die Nachfragefunktion $p_N$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 3
+    afb: II
     text: |
       Geplant ist ein Einführungspreis von 200 GE/ME. Berechnen Sie den Betrag, der dadurch abgeschöpft wird.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $3{,}65\cdot(200-89{,}02)\approx405$ GE (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__05]
     punkte: 4
+    afb: III
     text: |
       Bestimmen Sie den Einführungspreis, bei dem der abgeschöpfte Betrag am größten ist, und geben Sie diesen Betrag an.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Abgeschöpfter Betrag: $A(8{,}60)\approx577$ GE (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__05]
     punkte: 4
+    afb: II
     text: |
       Der Vertriebsleiter behauptet: „Bei einem Einführungspreis von 120 GE/ME schöpfen wir mehr als ein Drittel der Konsumentenrente ab.“ Prüfen Sie diese Behauptung.
     loesung: |

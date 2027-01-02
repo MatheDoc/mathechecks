@@ -1,13 +1,13 @@
 id: waldkante-kb10-grillzange
 kurz: Grillzange
 teil: B
-anspruch: 2
 aehnlich: [waldkante-kb2-kostenfunktionen-aufstellen]
 einleitung: |
   Für zwei Grillzangen werden ertragsgesetzliche Kostenfunktionen der Form $K(x)=ax^3+bx^2+cx+d$ gesucht.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 6
+    afb: II
     text: |
       Beim Modell „Glutgreifer“ betragen die Fixkosten 135 GE. Bei 8 ME geht der degressive in den progressiven Kostenanstieg über. Das Betriebsoptimum liegt bei 15 ME, die langfristige Preisuntergrenze beträgt 18 GE/ME. Bestimmen Sie die Kostenfunktion.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $K(x)=0{,}1x^3-2{,}4x^2+22{,}5x+135$ (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 6
+    afb: II
     text: |
       Beim Modell „Rostläufer“ sind nur Zahlen aus der Buchhaltung bekannt: Ohne Produktion fallen Kosten von 300 GE an, bei 10 ME sind es 370 GE und bei 20 ME 420 GE. Bei 30 ME betragen die Grenzkosten 24 GE/ME. Bestimmen Sie die Kostenfunktion.
     loesung: |

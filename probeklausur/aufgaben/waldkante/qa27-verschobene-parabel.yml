@@ -1,13 +1,13 @@
 id: waldkante-qa27-verschobene-parabel
 kurz: Verschobene Parabel
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=x^2-6x+2$.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 4
+    afb: II
     text: |
       Der Graph von $f$ wird um $3$ Einheiten nach rechts und um $2$ Einheiten nach oben verschoben. Bestimmen Sie die Gleichung der neuen Parabel in Normalform.
     loesung: |

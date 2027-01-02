@@ -1,7 +1,6 @@
 id: waldkante-qb9-fahrradhalle
 kurz: Fahrradhalle
 teil: B
-anspruch: 3
 aehnlich: [waldkante-qa8-stahlbogen]
 fest: true
 firma: false
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie eine Gleichung der Funktion $f$, die den Bogen beschreibt, in Normalform.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       $f(x)=-0{,}12x(x-14)=-0{,}12x^2+1{,}68x$ (1 P)
   - checks: [analysis__quadratische-funktionen__11]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie, wie hoch die Halle in der Mitte ist.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $f(7)=-0{,}12\cdot49+1{,}68\cdot7=5{,}88$: Die Halle ist in der Mitte 5,88 m hoch. (1 P)
   - checks: [analysis__quadratische-funktionen__08, analysis__quadratische-funktionen__11]
     punkte: 3
+    afb: II
     text: |
       In der verglasten Rückwand verläuft eine gerade Strebe. Sie beginnt am linken Rand auf dem Boden und steigt je Meter, waagerecht gemessen, um 0,6 m an. Berechnen Sie den Punkt, in dem sie den Bogen trifft.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       $s(9)=5{,}4$: Sie trifft den Bogen im Punkt $(9\mid5{,}4)$. (1 P)
   - checks: [analysis__quadratische-funktionen__11]
     punkte: 4
+    afb: III
     text: |
       Genau in der Mitte der Halle sollen drei Reihen doppelstöckiger Fahrradständer stehen. Jede Reihe ist 2 m tief, dazwischen liegen zwei Gänge von je 2,2 m Breite. Über dem gesamten Bereich muss die Halle mindestens 2,8 m hoch sein. Prüfen Sie, ob das möglich ist.
     loesung: |
@@ -57,6 +60,7 @@ teilaufgaben:
   - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
     optional: true
     punkte: 4
+    afb: III
     text: |
       Ein anderer Entwurf ist am Boden ebenfalls 14 m breit und hat auch die Form einer Parabel. Diese Halle soll über einem 9 m breiten Bereich genau in der Mitte überall mindestens 3 m hoch sein, darf aber insgesamt höchstens 5,5 m hoch werden. Untersuchen Sie, ob das möglich ist.
     loesung: |

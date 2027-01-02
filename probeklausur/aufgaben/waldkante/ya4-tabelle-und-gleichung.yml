@@ -1,13 +1,13 @@
 id: waldkante-ya4-tabelle-und-gleichung
 kurz: Tabelle und Gleichung
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Von linearen Funktionen sind nur einige Werte bekannt.
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__04]
     punkte: 5
+    afb: I
     text: |
       Die Tabelle gehört zu einer linearen Funktion $f$. Bestimmen Sie die Funktionsgleichung und die drei fehlenden Einträge.
 
@@ -29,6 +29,7 @@ teilaufgaben:
       $-1{,}5x+4=-5$ ergibt $x=6$. (1 P)
   - checks: [analysis__lineare-funktionen__04]
     punkte: 3
+    afb: III
     text: |
       Für eine lineare Funktion $g$ gilt $g(1)=a$ und $g(3)=a+8$ mit einer Zahl $a$. Bestimmen Sie die Funktionsgleichung von $g$ in Abhängigkeit von $a$.
     loesung: |

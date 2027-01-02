@@ -1,7 +1,6 @@
 id: waldkante-ya2-geraden-zuordnen
 kurz: Geraden zuordnen
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Das Diagramm zeigt die Geraden $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Ordnen Sie jeder Geraden die passende Gleichung zu und begründen Sie Ihre Zuordnung.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $A$ ist steiler als $C$, also gehört $A$ zu $f_4$ und $C$ zu $f_2$. (1 P)
   - checks: [analysis__lineare-funktionen__02]
     punkte: 2
+    afb: I
     text: |
       Eine Gleichung passt zu keiner der Geraden. Beschreiben Sie den Verlauf des zugehörigen Graphen im Vergleich zu $B$.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Auch richtig: Er entsteht aus $B$ durch Spiegelung an der $y$-Achse.
   - checks: [analysis__lineare-funktionen__02, analysis__lineare-funktionen__08]
     punkte: 2
+    afb: II
     text: |
       Geben Sie die Gleichung einer Geraden an, die keinen gemeinsamen Punkt mit $C$ hat und die $y$-Achse unterhalb von $C$ schneidet. Begründen Sie Ihre Wahl.
     loesung: |

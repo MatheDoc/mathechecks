@@ -1,7 +1,6 @@
 id: waldkante-a10-taschenmesser
 kurz: Taschenmesser
 teil: A
-anspruch: 2
 einleitung: |
   Das Taschenmesser „Specht“ konkurriert mit vielen ähnlichen Modellen (Angebotspolypol). Das Diagramm zeigt die Grenzerlösfunktion $E'$ und die Grenzkostenfunktion $K'$.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 2
+    afb: I
     text: |
       Geben Sie den Marktpreis und die gewinnmaximale Menge an.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       Die Graphen von $E'$ und $K'$ schneiden sich bei 13 ME, das ist die gewinnmaximale Menge. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Der Marktpreis sinkt auf 18 GE/ME, die Kosten bleiben gleich. Bestimmen Sie die neue gewinnmaximale Menge und begründen Sie Ihre Wahl.
     loesung: |

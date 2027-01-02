@@ -1,13 +1,13 @@
 id: waldkante-qa21-eine-nullstelle-bekannt
 kurz: Eine Nullstelle bekannt
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Für jede Zahl $p$ ist eine Funktion $f$ mit $f(x)=x^2+px-14$ gegeben.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 3
+    afb: II
     text: |
       Für einen bestimmten Wert von $p$ ist $2$ eine Nullstelle von $f$. Bestimmen Sie diesen Wert und die zweite Nullstelle.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Auch richtig: Aus $f(x)=(x-2)(x-x_2)$ folgt $2x_2=-14$, also $x_2=-7$, und daraus $p=5$.
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 2
+    afb: III
     text: |
       Jemand behauptet: „Egal welche Zahl man für $p$ einsetzt, $f$ hat immer zwei Nullstellen.“ Beurteilen Sie diese Aussage.
     loesung: |

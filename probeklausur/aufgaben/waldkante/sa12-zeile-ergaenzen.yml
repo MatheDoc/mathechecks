@@ -1,7 +1,6 @@
 id: waldkante-sa12-zeile-ergaenzen
 kurz: Zeile ergänzen
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Von einer erweiterten Koeffizientenmatrix $(A\mid y)$ mit drei Zeilen sind die ersten beiden bekannt:
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 2
+    afb: I
     text: |
       Die dritte Zeile lautet $\begin{array}{ccc|c} 3 & 7 & 0 & 11 \end{array}$. Begründen Sie mit dem Rangkriterium, dass das Gleichungssystem unendlich viele Lösungen hat.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: mit Zeilenumformungen, $\mathrm{II}-2\cdot\mathrm{I}$ und $\mathrm{III}-3\cdot\mathrm{I}$ ergeben beide $\begin{array}{ccc|c} 0 & 1 & 3 & 2 \end{array}$.
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 3
+    afb: III
     text: |
       Geben Sie eine dritte Zeile an, mit der das Gleichungssystem keine Lösung hat, und eine, mit der es genau eine Lösung hat. Geben Sie jeweils $\operatorname{rg}(A)$ und $\operatorname{rg}(A\mid y)$ an.
     loesung: |

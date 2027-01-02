@@ -1,7 +1,6 @@
 id: waldkante-ya13-parallelogramm
 kurz: Parallelogramm
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ya2-geraden-zuordnen]
 einleitung: |
@@ -18,6 +17,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__02]
     punkte: 4
+    afb: I
     text: |
       Ordnen Sie jeder der vier Geraden die passende Gleichung zu und begründen Sie Ihre Zuordnung.
     loesung: |
@@ -30,6 +30,7 @@ teilaufgaben:
       $d$ steigt und schneidet die $y$-Achse bei $4$, also gehört $d$ zu $f_1$. (1 P)
   - checks: [analysis__lineare-funktionen__02, analysis__lineare-funktionen__08]
     punkte: 1
+    afb: I
     text: |
       Begründen Sie mithilfe der Gleichungen, dass das Viereck ein Parallelogramm ist.
     loesung: |

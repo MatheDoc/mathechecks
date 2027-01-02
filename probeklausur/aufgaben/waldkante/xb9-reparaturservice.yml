@@ -1,7 +1,6 @@
 id: waldkante-xb9-reparaturservice
 kurz: Reparaturservice
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-xb8-brote-backen, waldkante-xa6-reparaturwerkstatt, waldkante-xa3-sonnenstunden, waldkante-xb5-weg-zur-arbeit]
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__05]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie $x$ und $y$.
 
@@ -31,6 +31,7 @@ teilaufgaben:
       $y=0{,}25$ und $x=0{,}45$ (1 P)
   - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
     punkte: 4
+    afb: II
     text: |
       Ein Wert heißt ungewöhnlich, wenn er um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. Untersuchen Sie, ob Kosten von 90 € ungewöhnlich sind.
     loesung: |
@@ -45,6 +46,7 @@ teilaufgaben:
       Auch richtig: den Abstand vergleichen, $90-24=66>2\cdot19{,}34=38{,}68$.
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: I
     text: |
       Die Firma verlangt für jede Reparatur pauschal 32 €. Berechnen Sie, welchen Gewinn sie bei 400 Reparaturen erwarten kann.
     loesung: |
@@ -53,6 +55,7 @@ teilaufgaben:
       $400\cdot8=3\,200$ € (1 P)
   - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
     punkte: 3
+    afb: III
     text: |
       Künftig kann man zwischen der Pauschale von 32 € und einer Abrechnung nach Aufwand wählen. Alle, deren Reparatur die Firma 10 € kostet, wählen die Abrechnung nach Aufwand, alle anderen die Pauschale. Untersuchen Sie, ob die Firma mit den pauschal bezahlten Reparaturen auf lange Sicht noch Gewinn macht.
     loesung: |

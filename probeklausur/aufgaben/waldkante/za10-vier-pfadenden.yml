@@ -1,13 +1,13 @@
 id: waldkante-za10-vier-pfadenden
 kurz: Pfadenden gegeben
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Von einem zweistufigen Zufallsexperiment mit den Ereignissen $A$ (erste Stufe) und $B$ (zweite Stufe) sind drei Pfadenden bekannt: $P(A\cap B)=0{,}45$, $P(A\cap\overline{B})=0{,}05$ und $P(\overline{A}\cap B)=0{,}1$.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 4
+    afb: I
     text: |
       Stellen Sie das zugehörige Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       ![Baumdiagramm zur Lösung](za10-vier-pfadenden-loesung.png){width=60 %}\ 
   - checks: [stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 2
+    afb: II
     text: |
       In einem anderen Baumdiagramm sind die Werte für $P(\overline{A}\cap B)$ und $P(\overline{A}\cap\overline{B})$ vertauscht, die beiden übrigen Pfadenden sind gleich geblieben. Geben Sie an, welche Wahrscheinlichkeiten an den Ästen sich dadurch ändern und welche neuen Werte sie haben, und begründen Sie, warum die anderen gleich bleiben.
     loesung: |

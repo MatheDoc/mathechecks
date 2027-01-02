@@ -1,7 +1,6 @@
 id: waldkante-lb9-regenschirm
 kurz: Regenschirm
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-lb1-trekkingschirm]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: II
     text: |
       Die Tabelle zeigt den tatsächlichen monatlichen Absatz zu drei Zeitpunkten.
 
@@ -32,6 +32,7 @@ teilaufgaben:
       Nach 8 Monaten weicht das Modell am stärksten ab. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       In den ersten drei Monaten wurden insgesamt 20 ME verkauft, vom Ende des 3. bis zum Ende des 6. Monats 27 ME. Jemand sagt: „Das Modell weicht in beiden Zeiträumen um weniger als 10 % vom tatsächlichen Gesamtabsatz ab.“ Prüfen Sie diese Aussage.
     loesung: |
@@ -42,6 +43,7 @@ teilaufgaben:
       Beide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: III
     text: |
       Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt. Ändern Sie den Funktionsterm so, dass der langfristige Absatz stimmt und der Absatz bei der Markteinführung gleich bleibt.
     loesung: |

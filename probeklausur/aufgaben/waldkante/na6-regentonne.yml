@@ -1,13 +1,13 @@
 id: waldkante-na6-regentonne
 kurz: Regentonne
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Während eines Regens wird mehrmals gemessen, wie viel Wasser in einer Regentonne ist. Aus den Messwerten ergibt sich die Regressionsgerade $f(x)=6x+10$. Dabei ist $x$ die Zeit in Stunden und $f(x)$ die Wassermenge in Litern.
 teilaufgaben:
   - checks: [analysis__regression__03]
     punkte: 2
+    afb: II
     text: |
       Die Zeit soll in Minuten statt in Stunden angegeben werden. Bestimmen Sie die passende Gleichung.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Die Wassermenge zu Beginn bleibt gleich: $f_1(x)=0{,}1x+10$ mit $x$ in Minuten (1 P)
   - checks: [analysis__regression__01]
     punkte: 3
+    afb: III
     text: |
       Die Skala wurde falsch abgelesen: Alle Wassermengen sind in Wirklichkeit doppelt so groß. Begründen Sie mit den Regressionsformeln, wie sich die Steigung und der $y$-Achsenabschnitt der Regressionsgeraden ändern, wenn die Werte korrigiert werden.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $b=\bar y-m\cdot\bar x$ verdoppelt sich ebenfalls, also $b=20$. (1 P)
   - checks: [analysis__regression__04]
     punkte: 2
+    afb: III
     text: |
       Das Bestimmtheitsmaß der Regressionsgeraden ist $R^2=0{,}97$. Jemand behauptet: „Das bedeutet, dass jeder Messwert höchstens 3 % von der Geraden abweicht.“ Beurteilen Sie diese Aussage.
     loesung: |

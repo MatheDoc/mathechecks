@@ -1,13 +1,13 @@
 id: waldkante-yb4-nullgradgrenze
 kurz: Nullgradgrenze
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   In den Bergen nimmt die Lufttemperatur mit der Höhe annähernd linear ab. An einem Herbsttag gilt $T(h)=-6{,}5h+15{,}6$. Dabei ist $T(h)$ die Temperatur in °C und $h$ die Höhe über dem Meeresspiegel in km.
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__06]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Temperatur auf einem 4 200 m hohen Gipfel und die Höhe, in der es 5 °C warm ist.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $-6{,}5h+15{,}6=5$ ergibt $h\approx1{,}631$, also in etwa 1 630 m Höhe. (1 P)
   - checks: [analysis__lineare-funktionen__07]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie, in welcher Höhe die Temperatur 0 °C beträgt, und geben Sie an, in welchen Höhen es friert.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       Die Temperatur nimmt mit der Höhe ab, also friert es oberhalb von 2 400 m. (1 P)
   - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__07]
     punkte: 4
+    afb: II
     text: |
       An einem anderen Tag werden in 500 m Höhe 8 °C und in 2 000 m Höhe $-1$ °C gemessen. Der Zusammenhang ist wieder linear. Untersuchen Sie, ob die Temperatur von 0 °C an diesem Tag unterhalb von 1 800 m erreicht wird.
     loesung: |

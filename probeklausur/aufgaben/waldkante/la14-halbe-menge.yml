@@ -1,7 +1,6 @@
 id: waldkante-la14-halbe-menge
 kurz: Halbe Menge
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH verkauft einen Sitzsack 12 Monate lang. Das Diagramm zeigt eine vereinfachte Prognose für den monatlichen Absatz $a(t)$ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie den Gesamtabsatz in den 12 Monaten.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: Trapez mit $\frac{12+4}{2}\cdot12=96$
   - checks: [analysis__produktlebenszyklus__04]
     punkte: 2
+    afb: II
     text: |
       Nach einiger Zeit ist die Hälfte des Gesamtabsatzes erreicht. Bestimmen Sie diesen Zeitpunkt.
     loesung: |

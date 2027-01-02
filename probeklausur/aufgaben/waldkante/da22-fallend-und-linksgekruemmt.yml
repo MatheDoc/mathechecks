@@ -1,13 +1,13 @@
 id: waldkante-da22-fallend-und-linksgekruemmt
 kurz: Fallend und linksgekrümmt
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=x^3-15x^2+48x+7$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08, analysis__differentialrechnung-ganzrationaler-funktionen__11]
     punkte: 6
+    afb: II
     text: |
       Bestimmen Sie das Intervall, in dem der Graph von $f$ zugleich fällt und linksgekrümmt ist.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-xa10-flaschenrueckgabe
 kurz: Flaschenrückgabe
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-xa4-entenangeln]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__04]
     punkte: 3
+    afb: II
     text: |
       Im Mittel werden 6,6 Flaschen abgegeben. Ein Wert $a$ und seine Wahrscheinlichkeit fehlen noch.
 
@@ -28,6 +28,7 @@ teilaufgaben:
       $4{,}6+0{,}2a=6{,}6$, also $a=10$ (1 P)
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 2
+    afb: II
     text: |
       Mit der Wahrscheinlichkeit $0{,}1$ werden 20 Flaschen abgegeben. Eine neue Auswertung ergibt, dass es in diesen Fällen 25 Flaschen sind, sonst ändert sich nichts. Begründen Sie, dass der Erwartungswert von $X$ dadurch nur um $0{,}5$ steigt.
     loesung: |

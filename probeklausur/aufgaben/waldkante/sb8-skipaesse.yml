@@ -1,7 +1,6 @@
 id: waldkante-sb8-skipaesse
 kurz: Skipässe
 teil: B
-anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-sb4-rechnungen]
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 4
+    afb: II
     text: |
       Stellen Sie das zugehörige Gleichungssystem auf. Zeigen Sie, dass daraus $(n-3)\cdot x_3=-50$ folgt, und untersuchen Sie, für welche Werte von $n$ es lösbar ist.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       Ob die Preise sinnvoll sind, ist hier nicht gefragt. Für $n>3$ wäre der Kinderpreis negativ.
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 4
+    afb: II
     text: |
       Zeigen Sie, dass sich der Preis für Jugendliche schon aus den Angaben der Familien 1 und 2 eindeutig ergibt, die beiden anderen Preise aber nicht.
     loesung: |
@@ -40,6 +41,7 @@ teilaufgaben:
       Auch richtig: $2\cdot\mathrm{II}-\mathrm{I}$ ergibt $x_2=40$ (2 Punkte). Dann bleibt nur $x_1+x_3=75$ (1 Punkt), und dafür gibt es mehrere Möglichkeiten, zum Beispiel 50 € und 25 € oder 45 € und 30 € (1 Punkt).
   - checks: [lineare-algebra__lineare-gleichungssysteme__02, lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 3
+    afb: III
     text: |
       Familie 3 hat mindestens einen Kinderpass gekauft, und Kinder zahlen weniger als Erwachsene. Ermitteln Sie $n$ und die drei Preise.
     loesung: |
@@ -50,6 +52,7 @@ teilaufgaben:
       $n=1$: $x_3=25$, $x_1=50$ und $x_2=40$. Erwachsene zahlen 50 €, Jugendliche 40 € und Kinder 25 €. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 2
+    afb: II
     optional: true
     text: |
       Familie 4 zahlt 345 € für 3 Erwachsene, 3 Jugendliche und 3 Kinder. Untersuchen Sie mit dem Rangkriterium, ob sich die drei Preise allein aus den Angaben der Familien 1, 2 und 4 eindeutig bestimmen lassen.

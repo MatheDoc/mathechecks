@@ -1,7 +1,6 @@
 id: waldkante-a15-schlauchboot
 kurz: Schlauchboot
 teil: A
-anspruch: 4
 aehnlich: [waldkante-a16-gummistiefel]
 einleitung: |
   Das Schlauchboot „Seerose“ bläst sich selbst auf. Nur die Waldkante GmbH bietet es an (Angebotsmonopol). Wie stark die Kundschaft auf den Preis achtet, ist noch nicht bekannt. Deshalb enthält die Preis-Absatz-Funktion einen Parameter $b$ mit $2\le b\le5$:
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie die Sättigungsmenge in Abhängigkeit von $b$ und geben Sie an, wie sie sich verändert, wenn $b$ größer wird.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       Wird $b$ größer, wird $\frac{60}{b}$ kleiner: Die Sättigungsmenge nimmt ab. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 4
+    afb: II
     text: |
       Untersuchen Sie, wie der Preis, bei dem der Erlös am größten ist, von $b$ abhängt.
     loesung: |

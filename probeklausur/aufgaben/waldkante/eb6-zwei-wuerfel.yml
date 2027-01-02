@@ -1,7 +1,6 @@
 id: waldkante-eb6-zwei-wuerfel
 kurz: Zwei Würfel
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Ein roter und ein blauer Würfel werden zusammen geworfen. Das Ergebnis $(5\mid2)$ bedeutet: Der rote Würfel zeigt 5, der blaue 2. Alle 36 Ergebnisse sind gleich wahrscheinlich. Betrachtet werden die Ereignisse
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: I
     text: |
       Geben Sie $A$ und $A\cap B$ in aufzählender Mengenschreibweise an.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $A\cap B=\lbrace(3\mid2),(4\mid1)\rbrace$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: II
     text: |
       Beschreiben Sie das Ereignis $\lbrace(1\mid1),(2\mid2),(3\mid3),(4\mid4),(5\mid5),(6\mid6)\rbrace$ in Worten und geben Sie es mithilfe von $B$ und $C$ in symbolischer Schreibweise an.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Keiner der beiden Würfel zeigt also die größere Zahl: $\overline{B}\cap\overline{C}$, auch richtig: $\overline{B\cup C}$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie $P(A\cup B)$.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       Auch richtig für die Anzahl: $4+15-2=17$
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: III
     text: |
       $D$ ist das Ereignis, dass das Produkt der Augenzahlen ungerade ist. Begründen Sie, dass $A\cap D=\emptyset$ gilt.
     loesung: |

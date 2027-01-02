@@ -1,13 +1,13 @@
 id: waldkante-ta7-inverse-dreimal-drei
 kurz: Inverse, 3×3
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   In dieser Aufgabe geht es um die Inversen von $3\times3$-Matrizen.
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__05]
     punkte: 5
+    afb: I
     text: |
       Berechnen Sie die Inverse von $A=\begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 1 \\ 0 & 1 & -2 \end{pmatrix}$.
     loesung: |
@@ -46,6 +46,7 @@ teilaufgaben:
       Andere Reihenfolgen der Umformungen sind ebenso richtig.
   - checks: [lineare-algebra__matrizenrechnung__05]
     punkte: 3
+    afb: II
     text: |
       Die Matrizen
 
@@ -62,6 +63,7 @@ teilaufgaben:
       $t=2$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__05]
     punkte: 2
+    afb: II
     text: |
       Begründen Sie, dass $S=\begin{pmatrix} 1 & -2 & 4 \\ 3 & 0 & 1 \\ 2 & 2 & -3 \end{pmatrix}$ keine Inverse hat.
     loesung: |

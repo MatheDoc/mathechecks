@@ -1,13 +1,13 @@
 id: waldkante-la5-ausdruecke-deuten
 kurz: Campinggeschirr
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Funktion $a$ beschreibt den monatlichen Absatz des Campinggeschirrs „Tischlein“ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: I
     text: |
       In einem Bericht stehen drei Angaben:
 
@@ -22,6 +22,7 @@ teilaufgaben:
       Vom Ende des 6. bis zum Ende des 12. Monats wurden durchschnittlich 11 ME pro Monat verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: I
     text: |
       Geben Sie jeweils einen Ausdruck mit einem Integral an für den Gesamtabsatz im zweiten Jahr und für den durchschnittlichen monatlichen Absatz in den ersten 3 Monaten.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Durchschnittlicher Absatz in den ersten 3 Monaten: $\frac13\int_0^3a(t)\,dt$ (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: II
     text: |
       Von einem anderen Campinggeschirr wurden im ersten Halbjahr insgesamt 48 ME verkauft, im zweiten Halbjahr durchschnittlich 10 ME pro Monat. Berechnen Sie den durchschnittlichen monatlichen Absatz dieses Geschirrs im ganzen ersten Jahr.
     loesung: |

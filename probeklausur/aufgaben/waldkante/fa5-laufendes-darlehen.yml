@@ -1,13 +1,13 @@
 id: waldkante-fa5-laufendes-darlehen
 kurz: Laufendes Darlehen
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH hat für den Bau eines neuen Werks ein Annuitätendarlehen aufgenommen. Der Zinssatz beträgt 4 % und die jährliche Annuität 52 000 €. Nach 4 Jahren beträgt die Restschuld 300 000 €.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__03]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Zinsen und die Tilgung im 5. Jahr sowie die Restschuld am Ende dieses Jahres.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Restschuld: $300\,000-40\,000=260\,000$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__07]
     punkte: 2
+    afb: III
     text: |
       Angenommen, im 5. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Danach wird weiter dieselbe Annuität gezahlt. Begründen Sie, dass das Darlehen dadurch genau ein Jahr später getilgt ist.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       Ab dem 6. Jahr läuft die Rückzahlung genauso ab wie sonst ab dem 5. Jahr, alles verschiebt sich um ein Jahr. (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__06]
     punkte: 2
+    afb: III
     text: |
       Angenommen, der Zinssatz steigt nach 4 Jahren auf 5 %. Begründen Sie, dass die Annuität erhöht werden muss, wenn die Gesamtlaufzeit gleich bleiben soll.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       Auch richtig: Begründung ohne Zahlen
   - checks: [finanzmathematik__tilgungsrechnung__04]
     punkte: 2
+    afb: I
     text: |
       Ein zweites Darlehen über 500 000 € wird in 10 Jahren mit einer jährlichen Annuität von 60 000 € vollständig getilgt. Berechnen Sie, wie viel Zinsen dafür insgesamt gezahlt werden.
     loesung: |

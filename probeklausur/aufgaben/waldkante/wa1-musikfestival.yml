@@ -1,7 +1,6 @@
 id: waldkante-wa1-musikfestival
 kurz: Musikfestival
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Die Besucherinnen und Besucher eines Musikfestivals werden befragt. Eine befragte Person wird zufällig ausgewählt. Betrachtet werden die Ereignisse
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: I
     text: |
       Beschreiben Sie die Wahrscheinlichkeiten $P(Z\cap\overline{B})$ und $P_Z(B)$ im Sachzusammenhang.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P_Z(B)$: Wahrscheinlichkeit, dass eine Person, die im Zelt übernachtet, mit der Bahn angereist ist. (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
     punkte: 3
+    afb: I
     text: |
       Drücken Sie die drei Angaben mit den Ereignissen $Z$ und $B$ in symbolischer Schreibweise aus.
 
@@ -36,6 +37,7 @@ teilaufgaben:
       (3) $P(Z\cup B)=0{,}82$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: II
     text: |
       Jemand sagt: „$P_Z(B)$ und $P_B(Z)$ sind gleich, nur die Reihenfolge ist vertauscht.“ Beurteilen Sie diese Aussage.
     loesung: |

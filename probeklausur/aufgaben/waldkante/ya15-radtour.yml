@@ -1,7 +1,6 @@
 id: waldkante-ya15-radtour
 kurz: Radtour
 teil: A
-anspruch: 1
 firma: false
 aehnlich: [waldkante-yb1-fallschirmsprung]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__03]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Gleichung der dargestellten Funktion $f$.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $f(t)=-18t+60$ (1 P)
   - checks: [analysis__lineare-funktionen__03]
     punkte: 2
+    afb: II
     text: |
       Neles Bruder fährt zur selben Zeit genauso schnell los, seine Strecke nach Hause ist aber 15 km kürzer. Beschreiben Sie, wie sein Graph im Vergleich zu Neles Graph verläuft, und geben Sie an, bei welchem Wert er die senkrechte Achse schneidet.
     loesung: |

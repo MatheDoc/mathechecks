@@ -1,7 +1,6 @@
 id: waldkante-zb13-sammelbilder
 kurz: Sammelbilder
 teil: B
-anspruch: 3
 firma: false
 aehnlich: [waldkante-za4-dosenwerfen, waldkante-zb4-pfandautomat]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 2
+    afb: II
     text: |
       Ben beginnt neu zu sammeln und kauft drei Packungen. Berechnen Sie die Wahrscheinlichkeit, dass er drei verschiedene Bilder bekommt.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $=\frac{42}{64}\approx0{,}656$, also etwa 65,6 % (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       Aylin hat schon 5 der 8 Bilder. Sie kauft so lange einzelne Packungen, bis sie ein neues Bild findet, aber höchstens drei. Berechnen Sie die Wahrscheinlichkeit, dass sie ein neues Bild findet.
     loesung: |
@@ -29,6 +30,7 @@ teilaufgaben:
       Auch richtig: $\frac38+\frac58\cdot\frac38+\left(\frac58\right)^2\cdot\frac38\approx0{,}7559$ (Ansatz zwei Punkte, Ergebnis ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 4
+    afb: III
     text: |
       Mehmet fehlen nur noch zwei Bilder. Er kauft genau zwei Packungen. Berechnen Sie die Wahrscheinlichkeit, dass ihm danach genau ein Bild fehlt.
     loesung: |

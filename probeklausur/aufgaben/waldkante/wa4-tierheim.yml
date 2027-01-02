@@ -1,7 +1,6 @@
 id: waldkante-wa4-tierheim
 kurz: Tierheim
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   In einem Tierheim leben 120 Tiere, nur Hunde und Katzen. Die Tafel zeigt, wie viele Tiere Hunde ($H$) sind und wie viele älter als fünf Jahre sind ($A$).
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: I
     text: |
       Ergänzen Sie die fehlenden Werte in der Tafel.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       Jüngere Hunde: $48-18=30$, jüngere Katzen: $72-18=54$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: I
     text: |
       Eines der Tiere wird zufällig ausgewählt. Es ist älter als fünf Jahre. Bestimmen Sie die Wahrscheinlichkeit, dass es ein Hund ist.
     loesung: |
@@ -35,6 +36,7 @@ teilaufgaben:
       $P_A(H)=\frac{18}{36}=0{,}5$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: II
     text: |
       Eine Mitarbeiterin sagt: „Ob ein Tier älter als fünf Jahre ist, hängt nicht davon ab, ob es ein Hund oder eine Katze ist.“ Untersuchen Sie, ob das für dieses Tierheim stimmt.
     loesung: |

@@ -1,12 +1,12 @@
 id: waldkante-kb4-ertragsgesetz-parameter
 kurz: Sonnensegel
 teil: B
-anspruch: 3
 einleitung: |
   Für das Sonnensegel „Schattenplatz“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 4
+    afb: II
     text: |
       Untersuchen Sie, ob $K(x)=0{,}02x^3-0{,}9x^2+15x+200$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Auch richtig: mit dem Rechner zeigen, dass $K'$ keine Nullstelle hat, und $K'(0)=15>0$ angeben (zusammen die letzten beiden Punkte).
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 4
+    afb: III
     text: |
       Bei einem anderen Stoff hängen die Kosten vom Parameter $a$ ab:
 
@@ -39,6 +40,7 @@ teilaufgaben:
       Für $a=9$ sind die Grenzkosten nur an einer Stelle null, die Funktion wächst trotzdem monoton.
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 5
+    afb: III
     text: |
       Bei einer anderen Nähmaschine hängen die Kosten vom Parameter $b$ ab:
 

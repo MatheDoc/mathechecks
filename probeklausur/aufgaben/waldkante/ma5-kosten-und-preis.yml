@@ -1,7 +1,6 @@
 id: waldkante-ma5-kosten-und-preis
 kurz: Warnweste
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Warnweste „Lichtblick“ wird in den Ausführungen $E_1$ und $E_2$ in zwei Stufen aus Rohstoffen und Zwischenprodukten hergestellt. Mengen sind in Mengeneinheiten (ME), Geldbeträge in Geldeinheiten (GE) angegeben. In diesem Jahr gelten die folgenden Werte je ME. Dazu kommen Fixkosten von 200 GE im Monat.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie den Gewinn, den die Waldkante GmbH in diesem Jahr jeden Monat mit der Warnweste erzielt.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Auch richtig ist der Weg über Erlös (1 050 GE), Gesamtkosten (820 GE) und Gewinn mit je einem Punkt.
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 3
+    afb: II
     text: |
       Die Geschäftsführung möchte bei gleichen Mengen einen Gewinn von 330 GE im Monat erreichen. Dazu soll nur der Preis von $E_1$ erhöht werden. Bestimmen Sie den neuen Preis.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $p=35$: Der Preis muss auf 35 GE/ME erhöht werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 4
+    afb: II
     text: |
       Im nächsten Jahr gelten neue Kosten: 2 GE/ME für $R_1$ und 1 GE/ME für $R_2$, für die Fertigung 2 GE/ME bei $Z_1$ und 3 GE/ME bei $Z_2$ sowie 5 GE/ME bei $E_1$ und 8 GE/ME bei $E_2$. Benötigt werden je ME der Warnwesten:
 

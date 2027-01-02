@@ -1,7 +1,6 @@
 id: waldkante-vb7-campinglampe
 kurz: Campinglampe
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__07]
     punkte: 2
+    afb: I
     optional: true
     text: |
       Zunächst sollen 250 Personen angeschrieben werden. Berechnen Sie den Erwartungswert und die Standardabweichung der Anzahl der Bewertungen.
@@ -18,6 +18,7 @@ teilaufgaben:
       $\sigma=\sqrt{250\cdot0{,}16\cdot0{,}84}\approx5{,}80$ (1 P)
   - checks: [stochastik__binomialverteilung__03]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie für 250 Briefe die Wahrscheinlichkeiten der beiden Ereignisse.
 
@@ -34,6 +35,7 @@ teilaufgaben:
       $P(B)\approx0{,}6575$ (1 P)
   - checks: [stochastik__binomialverteilung__06]
     punkte: 4
+    afb: II
     text: |
       Das Unternehmen möchte mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhalten. Bestimmen Sie, wie viele Personen es dafür mindestens anschreiben muss.
 
@@ -48,6 +50,7 @@ teilaufgaben:
       Es müssen mindestens 382 Personen angeschrieben werden. (1 P)
   - checks: [stochastik__binomialverteilung__03, stochastik__binomialverteilung__07]
     punkte: 5
+    afb: III
     optional: true
     text: |
       Alternativ bleibt es bei 250 Briefen, und jede Person, die eine Bewertung abgibt, erhält als Dank einen Aufnäher. Dadurch steigt der Anteil voraussichtlich auf 25 %. Ein Brief kostet 0,90 €, ein Aufnäher 1,50 €.

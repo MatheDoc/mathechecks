@@ -1,7 +1,6 @@
 id: waldkante-rb1-campingdusche
 kurz: Campingdusche
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Campingduschen sind Wassersäcke, die sich in der Sonne erwärmen. Die Waldkante GmbH ist einer von vielen Anbietern. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Sättigungsmenge, das Marktgleichgewicht und den Umsatz, den alle Hersteller zusammen im Marktgleichgewicht erzielen.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Umsatz: $x_G\cdot p_G\approx810$ GE (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__04]
     punkte: 5
+    afb: II
     text: |
       Prüfen Sie die Aussage: „Im Marktgleichgewicht ist die Konsumentenrente mehr als doppelt so groß wie die Produzentenrente.“
     loesung: |
@@ -38,6 +39,7 @@ teilaufgaben:
       $2\cdot232=464<594$, die Aussage ist richtig. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 3
+    afb: II
     text: |
       In einem heißen Sommer legt der Staat den Preis auf 28 GE/ME fest. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.
     loesung: |

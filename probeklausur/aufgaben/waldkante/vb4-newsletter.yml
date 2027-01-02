@@ -1,13 +1,13 @@
 id: waldkante-vb4-newsletter
 kurz: Newsletter
 teil: B
-anspruch: 4
 firma: kurz
 einleitung: |
   Von den Kundinnen und Kunden der Waldkante GmbH lesen 35 % den Newsletter. $X$ ist die Anzahl der Newsletter-Leser unter 400 zufällig ausgewählten Personen aus der Kundschaft. $X$ wird als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__09]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass $X$ um höchstens zwei Standardabweichungen vom Erwartungswert abweicht.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $P(121\leq X\leq159)\approx0{,}9592$ (1 P)
   - checks: [stochastik__binomialverteilung__09]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass $X$ um weniger als 10 % vom Erwartungswert abweicht.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $P(127\leq X\leq153)\approx0{,}8431$ (1 P)
   - checks: [stochastik__binomialverteilung__09]
     punkte: 3
+    afb: II
     text: |
       Statt 400 werden 1 600 Personen ausgewählt. Untersuchen Sie, ob eine Abweichung von mindestens 10 % vom Erwartungswert dadurch wahrscheinlicher oder unwahrscheinlicher wird.
     loesung: |

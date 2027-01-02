@@ -1,7 +1,6 @@
 id: waldkante-vb12-tierpark
 kurz: Tierpark
 teil: B
-anspruch: 4
 firma: false
 aehnlich: [waldkante-vb3-tempokontrolle]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__08]
     punkte: 3
+    afb: II
     text: |
       Mit einer Wahrscheinlichkeit von 30 % hat ein Gast eine Jahreskarte. An Werktagen kommen immer gleich viele Gäste. Für die Anzahl der Gäste mit Jahreskarte an einem Werktag gilt $\sigma=7{,}668$. Bestimmen Sie, wie viele Gäste an einem Werktag kommen und wie viele davon im Mittel eine Jahreskarte haben.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       $\mu=280\cdot0{,}3=84$: Im Mittel haben 84 davon eine Jahreskarte. (1 P)
   - checks: [stochastik__binomialverteilung__09]
     punkte: 3
+    afb: II
     text: |
       Die Fütterung der Pinguine besucht ein Gast mit einer Wahrscheinlichkeit von 45 %. Berechnen Sie die Wahrscheinlichkeit, dass die Anzahl dieser Personen unter 200 Gästen um mehr als 10 % vom Erwartungswert abweicht.
     loesung: |
@@ -29,6 +30,7 @@ teilaufgaben:
       $\approx0{,}1768$ (1 P)
   - checks: [stochastik__binomialverteilung__08, stochastik__binomialverteilung__09]
     punkte: 4
+    afb: II
     text: |
       Jeder zweite Gast kauft eine Tüte Tierfutter. Für die Anzahl dieser Personen an einem Sonntag gilt $\sigma=8$. Berechnen Sie die Wahrscheinlichkeit, dass diese Anzahl um höchstens eine Standardabweichung vom Erwartungswert abweicht.
     loesung: |

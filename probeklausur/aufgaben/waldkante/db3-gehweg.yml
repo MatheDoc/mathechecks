@@ -1,7 +1,6 @@
 id: waldkante-db3-gehweg
 kurz: Neuer Gehweg
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   In einem Park kommt ein gerader Gehweg mit der Steigung $1$ von links unten und endet im Punkt $A(0\mid0)$. Ein zweiter Gehweg beginnt im Punkt $B(4\mid3)$ und verläuft waagerecht nach rechts. Ein neues Wegstück soll $A$ und $B$ so verbinden, dass kein Knick entsteht.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
     punkte: 5
+    afb: II
     text: |
       Das neue Wegstück soll durch eine ganzrationale Funktion $f$ dritten Grades beschrieben werden. Bestimmen Sie eine Gleichung von $f$.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $f(x)=-\frac{1}{32}x^3+\frac{1}{16}x^2+x$ (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
     punkte: 3
+    afb: II
     text: |
       Eine Planerin möchte das neue Wegstück durch eine quadratische Funktion beschreiben. Zeigen Sie, dass keine quadratische Funktion die beiden Gehwege ohne Knick verbindet.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Dann ist $q(4)=-2+4=2\neq3$. Das Wegstück würde nicht in $B$ enden. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
     punkte: 3
+    afb: II
     text: |
       Ein anderer Vorschlag wird durch $w$ mit $w(x)=-\frac{1}{16}x^3+\frac{3}{16}x^2+x$ beschrieben. Prüfen Sie, ob dieser Weg die beiden Gehwege ohne Knick verbindet.
     loesung: |

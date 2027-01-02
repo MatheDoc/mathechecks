@@ -1,13 +1,13 @@
 id: waldkante-za6-kantine
 kurz: Kantine
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   In der Waldkante GmbH arbeiten 20 % der Beschäftigten im Büro ($B$), 30 % im Lager ($L$) und 50 % in der Fertigung ($F$). In der Kantine essen ($K$) 45 % der Beschäftigten aus dem Büro, 60 % aus dem Lager und 70 % aus der Fertigung.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__03]
     punkte: 5
+    afb: I
     text: |
       Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar und berechnen Sie, welcher Anteil aller Beschäftigten in der Kantine isst.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $P(K)=0{,}09+0{,}18+0{,}35=0{,}62$, also 62 % (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 3
+    afb: II
     text: |
       Eine Kollegin meint: „Die Beschäftigten aus dem Büro gehen am seltensten in die Kantine. Also kommen auch die meisten, die nicht in der Kantine essen, aus dem Büro.“ Beurteilen Sie diese Aussage.
     loesung: |

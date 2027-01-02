@@ -1,7 +1,6 @@
 id: waldkante-ra9-rollkoffer
 kurz: Rollkoffer
 teil: A
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-ga4-gamaschen]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__01]
     punkte: 3
+    afb: II
     text: |
       Im Marktgleichgewicht werden in diesem Jahr mehr Rollkoffer verkauft als im letzten Jahr. Untersuchen Sie, ob auch der Umsatz im Marktgleichgewicht gestiegen ist.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Der Umsatz ist nicht gestiegen, sondern um 30 GE gesunken. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__01, analysis__marktgleichgewicht-vertiefung__06]
     punkte: 2
+    afb: III
     text: |
       Jemand sagt: „Rollkoffer sind in diesem Jahr billiger, weil sich weniger Menschen dafür interessieren.“ Beurteilen Sie diese Aussage mithilfe des Diagramms.
     loesung: |

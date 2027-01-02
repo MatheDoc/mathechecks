@@ -1,13 +1,13 @@
 id: waldkante-ea7-ferienlager
 kurz: Ferienlager
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   In einem Ferienlager frühstücken 50 Kinder. 33 von ihnen essen Müsli, 25 essen Brötchen und 6 essen weder Müsli noch Brötchen. Eines dieser Kinder wird zufällig ausgewählt.
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Wahrscheinlichkeit, dass das Kind Müsli und Brötchen isst.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $\frac{14}{50}=0{,}28$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie die Wahrscheinlichkeit, dass das Kind nur eines von beidem isst.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $\frac{19+11}{50}=0{,}6$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: II
     text: |
       In der nächsten Woche werden 200 andere Kinder erwartet. Geben Sie an, wie viele von ihnen ungefähr Müsli essen werden, und erläutern Sie, warum die tatsächliche Anzahl davon abweichen kann.
     loesung: |

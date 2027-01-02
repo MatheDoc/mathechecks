@@ -1,7 +1,6 @@
 id: waldkante-db8-segelflug
 kurz: Segelflug
 teil: B
-anspruch: 3
 fest: true
 firma: false
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
     punkte: 5
+    afb: II
     text: |
       Für ein Abzeichen muss das Flugzeug mindestens 25 Minuten lang ohne Unterbrechung steigen. Prüfen Sie, ob das gelingt.
 
@@ -27,6 +27,7 @@ teilaufgaben:
       Es steigt 30 Minuten lang ohne Unterbrechung, das Abzeichen gelingt. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die größte und die kleinste Höhe des Flugzeugs in den 50 Minuten.
 
@@ -41,6 +42,7 @@ teilaufgaben:
       Die größte Höhe beträgt 760 m nach 40 Minuten, die kleinste 490 m nach 10 Minuten. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie, um wie viele Meter pro Minute das Flugzeug zwischen dem niedrigsten und dem höchsten Punkt seines Flugs im Durchschnitt steigt.
     loesung: |
@@ -52,6 +54,7 @@ teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
     optional: true
     punkte: 4
+    afb: II
     text: |
       Ein Messgerät im Cockpit gibt einen Ton ab, solange sich das Flugzeug im Steigflug befindet und immer schneller steigt. Bestimmen Sie, in welchem Zeitraum der Ton zu hören ist.
     loesung: |

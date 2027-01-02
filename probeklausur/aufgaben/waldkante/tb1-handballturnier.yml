@@ -1,7 +1,6 @@
 id: waldkante-tb1-handballturnier
 kurz: Handballturnier
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   Bei einem Handballturnier spielen vier Teams. In der Hinrunde spielt jedes Team einmal gegen jedes andere. In der Matrix $H$ stehen die Ergebnisse der Hinrunde. Die Zeilen gehören zu den Teams 1 bis 4, die Spalten der Reihe nach zur Anzahl der Siege, der Unentschieden und der Niederlagen.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 3
+    afb: I
     text: |
       Geben Sie die Dimension von $H$ und die Bedeutung von $h_{12}$ an. Erklären Sie, warum die Summe der Einträge in jeder Zeile gleich ist.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Jedes Team hat drei Spiele gemacht, jedes davon endet mit Sieg, Unentschieden oder Niederlage. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 2
+    afb: I
     text: |
       In der Rückrunde spielt wieder jedes Team gegen jedes andere. Die Ergebnisse sind $R=\begin{pmatrix} 2 & 0 & 1 \\ 1 & 1 & 1 \\ 2 & 1 & 0 \\ 0 & 0 & 3 \end{pmatrix}$. Bestimmen Sie die Matrix für das gesamte Turnier und geben Sie an, welche Teams dieselbe Bilanz haben.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Team 1 und Team 3 haben dieselbe Bilanz: 3 Siege, 2 Unentschieden, 1 Niederlage. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 4
+    afb: II
     text: |
       Für einen Sieg gibt es 2 Punkte, für ein Unentschieden 1 Punkt und für eine Niederlage 0 Punkte. Zur Diskussion steht eine zweite Regel mit 3 Punkten für einen Sieg, sonst bleibt alles gleich. Berechnen Sie mit einem einzigen Matrizenprodukt die Punkte aller Teams nach der Hinrunde für beide Regeln. Vergleichen Sie, wer jeweils vorn liegt.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       Nach der zweiten Regel liegt Team 2 mit 6 Punkten allein vorn. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie $\begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}\cdot H$ und geben Sie die Bedeutung des Ergebnisses an. Erklären Sie, warum der erste und der dritte Eintrag gleich sein müssen.
     loesung: |

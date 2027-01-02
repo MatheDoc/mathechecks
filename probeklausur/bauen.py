@@ -32,13 +32,22 @@ AEHNLICH = 15  # Strafe für zwei Aufgaben mit fast gleichem Gedankengang (`aehn
 GROSS_B = 12  # Aufgaben in Teil B sollen mindestens so viele Punkte haben, sonst wirkt die Klausur wie eine Sammlung
 
 
+AFB = {"I": 1, "II": 2, "III": 3}
+
+
+def schwere(aufgabe):
+    """Mittlerer Anforderungsbereich, nach Punkten gewichtet (1 bis 3); bestimmt die Reihenfolge innerhalb des Teils."""
+    teile = aufgabe["teilaufgaben"]
+    return sum(AFB[t["afb"]] * t["punkte"] for t in teile) / sum(t["punkte"] for t in teile)
+
+
 def lade(fassung):
     aufgaben = []
     for pfad in sorted((HIER / "aufgaben" / fassung).glob("*.yml")):
         a = yaml.safe_load(pfad.read_text(encoding="utf-8"))
         a["ordner"] = pfad.parent
         aufgaben.append(a)
-    return sorted(aufgaben, key=lambda a: (a["teil"], a.get("firma", True) is True, a["anspruch"]))
+    return sorted(aufgaben, key=lambda a: (a["teil"], a.get("firma", True) is True, round(schwere(a), 2)))
 
 
 def kuerze(aufgabe, gewaehlt):
@@ -214,6 +223,8 @@ def pruefe(aufgaben):
         for i, t in enumerate(a["teilaufgaben"], 1):
             ort = f"{a['id']} Teil {i}"
             fehler += [f"{ort}: unbekannter Check {c}" for c in t["checks"] if c not in bekannt]
+            if t.get("afb") not in AFB:
+                fehler.append(f"{ort}: afb fehlt oder ist nicht I, II oder III")
             summe = sum(int(n) for n in re.findall(r"\((\d+) P\)", t["loesung"]))
             if summe != t["punkte"]:
                 fehler.append(f"{ort}: Teilpunkte {summe}, angegeben {t['punkte']}")

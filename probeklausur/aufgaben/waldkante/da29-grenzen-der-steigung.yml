@@ -1,13 +1,13 @@
 id: waldkante-da29-grenzen-der-steigung
 kurz: Grenzen der Steigung
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=-\frac{1}{3}x^3+2x^2+2x$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
     punkte: 4
+    afb: II
     text: |
       Zeigen Sie, dass der Graph von $f$ an keiner Stelle steiler als mit der Steigung $6$ ansteigt.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: $f'(x)=-(x-2)^2+6\le6$
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
     punkte: 2
+    afb: II
     text: |
       Begründen Sie, dass die Steigung des Graphen von $f$ keinen kleinsten Wert hat.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-zb4-pfandautomat
 kurz: Pfandautomat
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Ein Pfandautomat erkennt eine Flasche beim ersten Einlegen mit einer Wahrscheinlichkeit von 88 %. Erkennt er sie nicht, gibt er sie zurück und man versucht es erneut. Beim zweiten Einlegen wird sie mit einer Wahrscheinlichkeit von 55 % erkannt, beim dritten mit 30 %. Danach gibt man auf.
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass eine Flasche spätestens beim dritten Einlegen erkannt wird.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Auch richtig: $0{,}88+0{,}12\cdot0{,}55+0{,}12\cdot0{,}45\cdot0{,}3=0{,}9622$ (Ansatz zwei Punkte, Ergebnis ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       In einer Woche werden 5000 Flaschen gebracht. Bestimmen Sie, wie viele davon voraussichtlich mehr als einmal eingelegt und am Ende doch noch erkannt werden.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Auch richtig: $0{,}12-0{,}12\cdot0{,}45\cdot0{,}7=0{,}0822$ und $5000\cdot0{,}0822=411$ (Ansatz, Anteil und Ergebnis je ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__05]
     punkte: 3
+    afb: II
     text: |
       Ein neuer Automat soll jede Flasche bei jedem Einlegen mit derselben Wahrscheinlichkeit $p$ erkennen. Bestimmen Sie $p$ so, dass 99,9 % der Flaschen spätestens beim dritten Einlegen erkannt werden.
     loesung: |

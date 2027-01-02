@@ -1,13 +1,13 @@
 id: waldkante-nb4-krankmeldungen
 kurz: Krankmeldungen
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Während einer Erkältungswelle hat eine Schule neun Tage lang gezählt, wie viele Jugendliche krankgemeldet waren. Eine quadratische Regression ergab $f(t)=-1{,}5t^2+18t+10$. Dabei ist $t$ der Tag der Zählung, also $t=1$ am ersten Tag und $t=9$ am letzten Tag.
 teilaufgaben:
   - checks: [analysis__regression__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie, an welchen Tagen nach dem Modell mehr als 55 Jugendliche krankgemeldet waren.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Der Graph ist eine nach unten geöffnete Parabel, dazwischen liegen die Werte über 55. Das sind der 4. bis 8. Tag. (1 P)
   - checks: [analysis__regression__03]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie, an welchem Tag nach dem Modell die meisten Jugendlichen krankgemeldet waren und wie viele es waren.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Auch richtig: mit dem Scheitelpunkt oder durch Ablesen am Graphen des Rechners.
   - checks: [analysis__regression__03]
     punkte: 3
+    afb: II
     text: |
       Beurteilen Sie, ob sich die Funktion für den 11. und für den 14. Tag eignet.
     loesung: |

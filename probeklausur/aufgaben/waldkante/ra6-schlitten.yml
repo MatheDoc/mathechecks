@@ -1,7 +1,6 @@
 id: waldkante-ra6-schlitten
 kurz: Schlitten
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH stellt neben vielen anderen Betrieben Schlitten her. Das Diagramm zeigt für den gesamten Markt die Nachfragefunktion $p_N$, die Angebotsfunktion $p_A$ und das Marktgleichgewicht $P$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Drei Flächen sind mit I, II und III bezeichnet.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__03]
     punkte: 3
+    afb: II
     text: |
       Erläutern Sie für jede der drei Flächen, was sie im Sachzusammenhang bedeutet.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       III ist die Angebotsbereitschaft: Diesen Betrag hätten die Hersteller für die 30 ME insgesamt mindestens verlangt. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__03]
     punkte: 2
+    afb: I
     text: |
       Geben Sie für die Flächen I und II jeweils einen Term an, mit dem sich ihr Inhalt berechnen lässt.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       II: $30\cdot20-\int_0^{30}p_A(x)\,dx$ (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__03, analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: III
     text: |
       Durch neue Maschinen können alle Hersteller ihren Preis pro ME bei jeder Menge um denselben Betrag senken. Untersuchen Sie, wie sich dadurch das Marktgleichgewicht und die Konsumentenrente verändern.
     loesung: |

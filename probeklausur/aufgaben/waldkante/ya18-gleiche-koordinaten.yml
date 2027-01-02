@@ -1,13 +1,13 @@
 id: waldkante-ya18-gleiche-koordinaten
 kurz: Gleiche Koordinaten
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben ist die lineare Funktion $f(x)=-0{,}25x+10$.
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__06]
     punkte: 2
+    afb: II
     text: |
       Auf dem Graphen von $f$ gibt es genau einen Punkt, dessen $x$- und $y$-Koordinate gleich sind. Bestimmen Sie diesen Punkt.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $10=1{,}25x$, also $x=8$. Der Punkt ist $(8\mid8)$. (1 P)
   - checks: [analysis__lineare-funktionen__06]
     punkte: 3
+    afb: I
     text: |
       Untersuchen Sie, ob die Punkte $P(-12\mid14)$ und $Q(20\mid4)$ auf derselben Seite des Graphen liegen.
     loesung: |

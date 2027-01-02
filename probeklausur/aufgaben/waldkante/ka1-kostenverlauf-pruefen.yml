@@ -1,12 +1,12 @@
 id: waldkante-ka1-kostenverlauf-pruefen
 kurz: Wanderrucksack
 teil: A
-anspruch: 2
 einleitung: |
   Die Waldkante GmbH sucht eine Funktion, die die Kosten des Wanderrucksacks „Fernweg“ beschreibt. Der Kostenverlauf soll ertragsgesetzlich sein.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 5
+    afb: II
     text: |
       Untersuchen Sie, ob $K_1(x)=x^3-6x^2+15x+40$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Der Graph von $K_1'$ ist nach oben geöffnet, also ist $K_1'(x)>0$ und $K_1$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 5
+    afb: II
     text: |
       Begründen Sie jeweils, warum die Funktion nicht geeignet ist.
 
@@ -41,6 +42,7 @@ teilaufgaben:
       Auch richtig: zwei Werte vergleichen, z. B. $K_3(1)=57$ und $K_3(5)=25$ (zwei Werte und Folgerung, insgesamt drei Punkte).
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 3
+    afb: II
     text: |
       Für $K_4(x)=x^3-9x^2+27x+30$ gilt $K_4'(3)=0$. Eine Mitarbeiterin sagt: „Also steigen die Kosten nicht durchgehend, und $K_4$ ist nicht ertragsgesetzlich.“ Beurteilen Sie diese Aussage.
     loesung: |

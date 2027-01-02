@@ -1,7 +1,6 @@
 id: waldkante-ma3-lager-und-auftrag
 kurz: Mützen
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Zwei Mützen, $E_1$ und $E_2$, werden aus den Rohstoffen $R_1$ (Wolle), $R_2$ (Fleece) und $R_3$ (Garn) gefertigt. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe insgesamt für je 1 ME der Mützen benötigt werden.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 4
+    afb: I
     text: |
       Ein Sportgeschäft bestellt 30 ME von $E_1$ und 15 ME von $E_2$. Im Lager liegen 100 ME von $R_1$, 130 ME von $R_2$ und 70 ME von $R_3$. Prüfen Sie, ob der Vorrat ausreicht, und geben Sie gegebenenfalls an, was nachbestellt werden muss.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Es müssen 5 ME von $R_1$ nachbestellt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 4
+    afb: I
     text: |
       Vor einem Umzug des Lagers sollen genau 90 ME von $R_1$ und genau 100 ME von $R_2$ verbraucht werden. $R_3$ ist ausreichend vorhanden. Bestimmen Sie, wie viele ME der beiden Mützen dafür hergestellt werden müssen.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $y=90-78=12$: Es müssen 26 ME von $E_1$ und 12 ME von $E_2$ hergestellt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 4
+    afb: III
     text: |
       Für die Wintersaison sollen $E_1$ und $E_2$ im Verhältnis $1:3$ hergestellt werden. Dafür stehen 140 ME von $R_1$, 210 ME von $R_2$ und 140 ME von $R_3$ bereit. Bestimmen Sie, wie viele ME der beiden Mützen höchstens hergestellt werden können.
     loesung: |

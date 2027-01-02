@@ -1,7 +1,6 @@
 id: waldkante-fb27-sparziel
 kurz: Sparziel
 teil: B
-anspruch: 3
 firma: kurz
 aehnlich: [waldkante-fb9-leasing-und-ruecklagen, waldkante-fb24-sparen-und-entnehmen]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Das Geld soll in 9 Jahren bereitstehen. Jeweils am Jahresende wird derselbe Betrag eingezahlt. Berechnen Sie diesen Betrag.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $r=\frac{500\,000\cdot0{,}028}{1{,}028^9-1}\approx49\,619{,}41$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Jeweils am Jahresanfang werden 60 000 € eingezahlt. Ermitteln Sie, am Ende welches Jahres das Guthaben erstmals mindestens 500 000 € beträgt.
     loesung: |
@@ -29,6 +30,7 @@ teilaufgaben:
       Auch richtig: Guthaben Jahr für Jahr berechnen, am Ende des 7. Jahres etwa $469\,768{,}53$ €, am Ende des 8. Jahres etwa $544\,602{,}05$ €.
   - checks: [finanzmathematik__rentenrechnung__01]
     punkte: 3
+    afb: III
     text: |
       Jemand behauptet: „Wenn man bei gleicher Rate doppelt so lange einzahlt, ist das Guthaben am Ende mehr als doppelt so hoch.“ Beurteilen Sie diese Aussage.
     loesung: |

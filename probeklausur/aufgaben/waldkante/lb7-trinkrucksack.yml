@@ -1,7 +1,6 @@
 id: waldkante-lb7-trinkrucksack
 kurz: Trinkrucksack
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-lb6-faltkajak]
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 2
+    afb: I
     text: |
       Der Trinkrucksack wird vom Markt genommen, sobald der Absatz auf null gesunken ist. Berechnen Sie diesen Zeitpunkt.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       Die Lösungen sind $t=-1$ und $t=10$. Nur $t=10$ liegt nach der Markteinführung: Der Trinkrucksack wird nach 10 Monaten vom Markt genommen. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.
 
@@ -40,6 +41,7 @@ teilaufgaben:
       Auch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: I
     text: |
       Wenn der Absatz am stärksten zurückgeht, soll eine Rabattaktion starten. Bestimmen Sie diesen Zeitpunkt und die Änderungsrate des Absatzes zu diesem Zeitpunkt.
     loesung: |
@@ -54,6 +56,7 @@ teilaufgaben:
       Auch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: I
     text: |
       Für die Produktionsplanung wird der gesamte Verkaufszeitraum betrachtet. Berechnen Sie den Gesamtabsatz bis zum Marktaustritt und den durchschnittlichen monatlichen Absatz.
     loesung: |
@@ -64,6 +67,7 @@ teilaufgaben:
       Durchschnittlicher Absatz: $\frac{96{,}05}{10}\approx9{,}61$ ME/Monat (1 P)
   - checks: [analysis__produktlebenszyklus__03, analysis__produktlebenszyklus__05]
     punkte: 4
+    afb: III
     text: |
       Solange der Trinkrucksack verkauft wird, kostet die Ausstellungsfläche 30 GE pro Monat. Jede verkaufte ME bringt vor Abzug dieser Kosten 5 GE ein. Der Verkauf könnte auch vor dem Marktaustritt enden. Bestimmen Sie den günstigsten Zeitpunkt dafür und berechnen Sie, wie viele GE dadurch gegenüber dem Verkauf bis zum Marktaustritt gewonnen werden.
     loesung: |

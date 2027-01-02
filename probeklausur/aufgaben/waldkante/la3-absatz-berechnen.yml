@@ -1,7 +1,6 @@
 id: waldkante-la3-absatz-berechnen
 kurz: Picknickdecke
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Der monatliche Absatz der Picknickdecke „Sonntag“ wird beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie den Absatz bei der Markteinführung und untersuchen Sie, wie sich der Absatz langfristig entwickelt.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Langfristig wird fast nichts mehr verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 5
+    afb: I
     text: |
       Die Werbung soll enden, sobald der Absatz seinen höchsten Wert erreicht hat. Berechnen Sie diesen Zeitpunkt und geben Sie den höchsten Absatz exakt an.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       $a(2)=16e^{-0{,}5}$: Er beträgt $16e^{-0{,}5}$ ME/Monat. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 2
+    afb: I
     text: |
       Untersuchen Sie, ob der Absatz nach diesem Modell irgendwann genau null ist.
     loesung: |

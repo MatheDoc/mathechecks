@@ -1,7 +1,6 @@
 id: waldkante-a7-monopol-kurz
 kurz: Regenplane
 teil: A
-anspruch: 2
 einleitung: |
   Die Regenplane „Wolkenbruch“ hat eine besondere Beschichtung, die nur die Waldkante GmbH herstellen kann (Angebotsmonopol). Es gilt
   $$p(x)=-4x+90 \qquad\text{und}\qquad G(x)=-x^3+3x^2+72x-60.$$
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie den gewinnmaximalen Preis und den maximalen Gewinn.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $G(6)=-216+108+432-60=264$, der maximale Gewinn beträgt 264 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
+    afb: II
     text: |
       Um mehr Kundschaft zu gewinnen, wird die Regenplane eine Zeit lang für 62 GE/ME statt zum gewinnmaximalen Preis angeboten. Berechnen Sie, auf wie viel Gewinn die Waldkante GmbH dadurch verzichtet.
     loesung: |

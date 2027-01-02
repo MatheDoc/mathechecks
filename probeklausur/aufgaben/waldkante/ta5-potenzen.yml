@@ -1,13 +1,13 @@
 id: waldkante-ta5-potenzen
 kurz: Potenzen einer Matrix
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist die Matrix $M=\begin{pmatrix} 1 & -1 \\ 2 & -1 \end{pmatrix}$. $E$ ist die $2\times2$-Einheitsmatrix.
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Zeigen Sie, dass $M^2=-E$ gilt.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $M^2=\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}=-E$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: III
     text: |
       Es gilt $M^2=-E$. Bestimmen Sie damit $M^4$ und $M^{101}$.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       $M^{101}=M^{100}\cdot M=M=\begin{pmatrix} 1 & -1 \\ 2 & -1 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03, lineare-algebra__matrizenrechnung__04]
     punkte: 2
+    afb: II
     text: |
       Es gilt $M^2=-E$. Begründen Sie damit, dass $-M$ die Inverse von $M$ ist.
     loesung: |

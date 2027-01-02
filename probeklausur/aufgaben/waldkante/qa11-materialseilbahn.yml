@@ -1,13 +1,13 @@
 id: waldkante-qa11-materialseilbahn
 kurz: Materialseilbahn
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Eine kleine Seilbahn bringt Material einen Hang hinauf. Das Seil wird annähernd durch $f(x)=0{,}1x^2-0{,}5x+4{,}5$ beschrieben, der Hang durch $h(x)=0{,}5x+1$, jeweils für $0\le x\le10$. Eine Einheit entspricht 4 Metern.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__07]
     punkte: 2
+    afb: II
     text: |
       An den Stellen $x=0$ und $x=10$ ist das Seil an senkrechten Stützen befestigt, die auf dem Hang stehen. Berechnen Sie, wie viele Meter hoch die beiden Stützen sind.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $f(10)-h(10)=9{,}5-6=3{,}5$: Auch die zweite Stütze ist 14 m hoch. (1 P)
   - checks: [analysis__quadratische-funktionen__12]
     punkte: 4
+    afb: III
     text: |
       Bestimmen Sie die Stelle, an der der senkrechte Abstand zwischen Seil und Hang am kleinsten ist, und geben Sie diesen Abstand in Metern an.
     loesung: |

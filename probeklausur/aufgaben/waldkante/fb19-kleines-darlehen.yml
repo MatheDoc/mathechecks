@@ -1,7 +1,6 @@
 id: waldkante-fb19-kleines-darlehen
 kurz: Kleines Darlehen
 teil: B
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-fb13-auszug-tilgungsplan]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__01, finanzmathematik__tilgungsrechnung__03]
     punkte: 5
+    afb: I
     text: |
       Stellen Sie den vollständigen Tilgungsplan auf. Passen Sie die letzte Annuität so an, dass die Restschuld am Ende 0 € beträgt.
     loesung: |
@@ -35,6 +35,7 @@ teilaufgaben:
       Auch richtig: Abweichungen von wenigen Cent durch anderes Runden
   - checks: [finanzmathematik__tilgungsrechnung__01]
     punkte: 2
+    afb: II
     text: |
       Im vollständigen Tilgungsplan dieses Darlehens werden alle Werte der Spalte „Tilgung“ addiert. Geben Sie an, welcher Betrag sich ergeben muss, und begründen Sie Ihre Antwort.
     loesung: |
@@ -43,6 +44,7 @@ teilaufgaben:
       Mit den Tilgungen wird genau die Darlehenssumme zurückgezahlt, die Zinsen kommen dazu. (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__01]
     punkte: 2
+    afb: II
     text: |
       Im Tilgungsplan dieses Darlehens weicht die letzte Annuität um wenige Cent von den anderen ab. Erklären Sie, woran das liegt.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-qa6-formen
 kurz: Formen umwandeln
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=2x^2-24x+40$.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 4
+    afb: I
     text: |
       Bringen Sie $f$ in die Scheitelpunktform. Begründen Sie, ob der Scheitelpunkt der höchste oder der tiefste Punkt des Graphen ist.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: $x_S=-\frac{-24}{2\cdot2}=6$ und $f(6)=-32$ berechnen (Stelle, Wert und Scheitelpunktform je ein Punkt).
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die faktorisierte Form von $f$.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Auch richtig: Nullstellen aus der Scheitelpunktform $2(x-6)^2-32=0$ berechnen (Ansatz und Nullstellen je ein Punkt).
   - checks: [analysis__quadratische-funktionen__07]
     punkte: 2
+    afb: I
     text: |
       Prüfen Sie, ob der Punkt $P(4\mid-23)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.
     loesung: |

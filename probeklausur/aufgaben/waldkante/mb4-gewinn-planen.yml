@@ -1,7 +1,6 @@
 id: waldkante-mb4-gewinn-planen
 kurz: Kochtopf
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Kochtöpfe für Campingkocher werden in drei Größen $E_1$, $E_2$ und $E_3$ hergestellt. Die Tabelle zeigt die monatlichen Mengen in Mengeneinheiten (ME) sowie die variablen Stückkosten und die Verkaufspreise in Geldeinheiten je ME (GE/ME). Die Fixkosten betragen 2 600 GE im Monat.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 4
+    afb: I
     text: |
       Für den Monatsbericht werden zwei Kennzahlen benötigt. Berechnen Sie den gesamten Deckungsbeitrag und den Gewinn im Monat.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $3\,920-2\,600=1\,320$: Der Gewinn beträgt 1 320 GE. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 4
+    afb: II
     text: |
       Ein Konkurrent bietet Töpfe in der Größe $E_2$ günstiger an. Die Waldkante GmbH möchte deshalb nur den Preis von $E_2$ senken und bei gleichen Mengen noch mindestens 900 GE Gewinn im Monat erzielen. Bestimmen Sie den niedrigsten möglichen Preis für $E_2$.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       $p\ge103$: Der Preis kann bis auf 103 GE/ME gesenkt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 4
+    afb: III
     text: |
       Ein Rohstoff wird teurer. Für 1 ME von $E_1$ werden 2 ME, für 1 ME von $E_2$ 3 ME und für 1 ME von $E_3$ 1 ME dieses Rohstoffs benötigt. Mengen und Preise der Kochtöpfe bleiben gleich. Ermitteln Sie, um wie viele GE/ME der Rohstoff höchstens teurer werden darf, damit kein Verlust entsteht.
     loesung: |

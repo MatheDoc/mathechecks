@@ -1,13 +1,13 @@
 id: waldkante-a6-polypol-kurz
 kurz: Hängematte
 teil: A
-anspruch: 2
 einleitung: |
   Die Hängematte „Siesta“ wird im Angebotspolypol verkauft. Für die Gewinnfunktion gilt
   $$G(x)=-x^3+9x^2+21x-50.$$
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die gewinnmaximale Menge.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Wegen $G^{\prime\prime}(7)=-24<0$ ist der Gewinn bei 7 ME maximal. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 2
+    afb: III
     text: |
       Die Waldkante GmbH verkauft bereits die gewinnmaximale Menge. Ein Campingplatz möchte zusätzlich Hängematten zum Marktpreis von 60 GE/ME kaufen. Beurteilen Sie, ob sich dieser Auftrag für das Unternehmen lohnt.
     loesung: |

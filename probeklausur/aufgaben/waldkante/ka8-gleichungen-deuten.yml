@@ -1,7 +1,6 @@
 id: waldkante-ka8-gleichungen-deuten
 kurz: Gaskartusche
 teil: A
-anspruch: 4
 einleitung: |
   Für die Gaskartusche „Flämmchen“ ist die Gleichung der ertragsgesetzlichen Kostenfunktion $K$ nicht bekannt. Bekannt sind nur diese Gleichungen zur Stückkostenfunktion $k$ und zur variablen Stückkostenfunktion $k_v$:
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 4
+    afb: I
     text: |
       Geben Sie an, was die ersten vier Gleichungen jeweils über die Kosten der Gaskartusche aussagen.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $k(16)=15$: Die langfristige Preisuntergrenze beträgt 15 GE/ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die Fixkosten.
     loesung: |
@@ -31,6 +32,7 @@ teilaufgaben:
       Fixkosten: $8\cdot16=128$ GE (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 2
+    afb: II
     text: |
       Geben Sie die Grenzkosten bei 16 ME an und begründen Sie Ihre Angabe.
     loesung: |

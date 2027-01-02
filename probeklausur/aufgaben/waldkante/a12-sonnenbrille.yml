@@ -1,13 +1,13 @@
 id: waldkante-a12-sonnenbrille
 kurz: Sonnenbrille
 teil: A
-anspruch: 3
 einleitung: |
   Die Sonnenbrille „Gletscherblick“ wird im Angebotspolypol verkauft. Für die Gewinnfunktion gilt
   $$G(x)=-(x+4)\cdot(x-2)\cdot(x-10).$$
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 3
+    afb: I
     text: |
       Geben Sie an, bei welchen Mengen die Waldkante GmbH Gewinn erzielt, und bestimmen Sie die Fixkosten.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $G(0)=-4\cdot(-2)\cdot(-10)=-80$, die Fixkosten betragen also 80 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 3
+    afb: III
     text: |
       Ein Mitarbeiter behauptet: „Der Gewinn ist genau in der Mitte zwischen Gewinnschwelle und Gewinngrenze am größten.“ Untersuchen Sie, ob das für die Sonnenbrille stimmt.
     loesung: |

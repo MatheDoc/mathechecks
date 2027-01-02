@@ -1,7 +1,6 @@
 id: waldkante-b7-campingbesteck
 kurz: Campingbesteck
 teil: B
-anspruch: 3
 aehnlich: [waldkante-b1-polypol-rechnen]
 fest: true
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Gewinnfunktion $G$.
 
@@ -23,6 +23,7 @@ teilaufgaben:
       $G(x)=E(x)-K(x)=-0{,}05x^3+1{,}5x^2+6x-120$ (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie, mit welchen Mengen die Waldkante GmbH zurzeit Gewinn erzielen kann.
     loesung: |
@@ -33,6 +34,7 @@ teilaufgaben:
       Dazwischen ist der Gewinn positiv, z. B. $G(10)=40$. Die Gewinngrenze liegt über der Kapazitätsgrenze. Gewinn entsteht also bei mehr als etwa 8,08 ME bis zu den möglichen 16 ME. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 5
+    afb: III
     text: |
       Die Waldkante GmbH könnte eine weitere Maschine mieten. Dann wären bis zu 24 ME im Monat möglich, die Fixkosten würden aber um 45 GE im Monat steigen. Untersuchen Sie, ob sich die Maschine lohnt.
 
@@ -49,6 +51,7 @@ teilaufgaben:
       Mit Maschine sind es $G(21{,}83)-45\approx205{,}65-45=160{,}65$ GE, also etwa 5,45 GE mehr. Die Maschine lohnt sich knapp. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 2
+    afb: II
     text: |
       Der Werkstattleiter sagt: „Wenn wir die Maschine mieten, müssen wir auch die vollen 24 ME herstellen, sonst lohnt sie sich nicht.“ Beurteilen Sie diese Aussage.
     loesung: |
@@ -58,6 +61,7 @@ teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     optional: true
     punkte: 3
+    afb: II
     text: |
       Die Maschine wird nicht gemietet, hergestellt werden 16 ME. Der Marktpreis $p$ kann sich in den nächsten Monaten ändern. Ermitteln Sie, für welche Werte von $p$ die Waldkante GmbH dabei keinen Verlust macht.
     loesung: |

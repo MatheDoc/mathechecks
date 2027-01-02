@@ -1,7 +1,6 @@
 id: waldkante-yb8-zahlungsdienst
 kurz: Zahlungsdienst
 teil: B
-anspruch: 2
 fest: true
 firma: kurz
 aehnlich: [waldkante-yb5-logos-sticken, waldkante-yb11-zwei-akkus]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__09]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Gleichung der Kostenfunktion $K_A$ und geben Sie die Bedeutung der beiden Zahlen in der Gleichung an.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       Die Grundgebühr beträgt 78 € im Monat. (1 P)
   - checks: [analysis__lineare-funktionen__09]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Kosten für 2 500 Bestellungen und die Anzahl der Bestellungen, bei der 600 € anfallen.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $0{,}3x+78=600$ ergibt $x=1\,740$, also bei 1 740 Bestellungen. (1 P)
   - checks: [analysis__lineare-funktionen__10]
     punkte: 3
+    afb: I
     text: |
       Dienst B verlangt 204 € im Monat und 0,18 € je Bestellung. Bestimmen Sie, ab wie vielen Bestellungen im Monat Dienst B günstiger ist.
     loesung: |
@@ -42,6 +44,7 @@ teilaufgaben:
       Die Kosten von Dienst B steigen langsamer, also ist er ab 1 051 Bestellungen günstiger. (1 P)
   - checks: [analysis__lineare-funktionen__10]
     punkte: 3
+    afb: II
     text: |
       Die Waldkante GmbH rechnet im nächsten Jahr mit neun Monaten zu je 800 Bestellungen und drei Monaten zu je 2 600 Bestellungen. Sie muss sich für das ganze Jahr auf einen Dienst festlegen. Untersuchen Sie, welcher Dienst insgesamt weniger kostet.
     loesung: |
@@ -54,6 +57,7 @@ teilaufgaben:
       Auch richtig: mit insgesamt 15 000 Bestellungen und zwölf Grundgebühren, Dienst A: $0{,}3\cdot15\,000+12\cdot78=5\,436$, Dienst B: $0{,}18\cdot15\,000+12\cdot204=5\,148$
   - checks: [analysis__lineare-funktionen__10]
     punkte: 3
+    afb: II
     optional: true
     text: |
       Dienst A möchte bei 1 800 Bestellungen im Monat genauso viel kosten wie Dienst B und dafür nur den Preis je Bestellung senken. Berechnen Sie den neuen Preis je Bestellung.

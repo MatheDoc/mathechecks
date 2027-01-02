@@ -1,13 +1,13 @@
 id: waldkante-fb4-zinseszinsformel
 kurz: Zinseszinsformel
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.
 teilaufgaben:
   - checks: [finanzmathematik__zinseszinsrechnung__01]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie das Endkapital für $K_0=36\,000$ €, $p=3{,}4$ und $n=9$.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $K_9\approx48\,639{,}30$ € (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__01]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie das Startkapital für $K_7=52\,000$ € und $p=2{,}6$.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       $K_0\approx43\,448{,}20$ € (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__01]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie den Zinssatz, bei dem aus 18 000 € in 12 Jahren 25 000 € werden.
     loesung: |
@@ -32,6 +34,7 @@ teilaufgaben:
       $q=\sqrt[12]{\frac{25\,000}{18\,000}}\approx1{,}0278$, der Zinssatz beträgt etwa 2,78 %. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__01]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie, wie lange es bei einem Zinssatz von 4,5 % dauert, bis sich ein Kapital verdreifacht. Runden Sie auf ganze Jahre. Begründen Sie, dass diese Zeit nicht vom Startkapital abhängt.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-mb8-fahrradkorb
 kurz: Fahrradkorb
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-mb5-ausverkauf, waldkante-mb7-kochset]
@@ -18,6 +17,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01, lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Rohstoff-Endprodukt-Matrix $RE$ und geben Sie die Bedeutung des Eintrags in der ersten Zeile und zweiten Spalte im Sachzusammenhang an.
 
@@ -30,6 +30,7 @@ teilaufgaben:
       Für 1 ME von $E_2$ werden insgesamt 7 ME von $R_1$ benötigt. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03, lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
+    afb: II
     text: |
       Im Lager liegen noch 373 ME von $R_1$, 176 ME von $R_2$ und 183 ME von $R_3$. Das Lager soll vollständig geräumt werden. Bestimmen Sie die Mengen von $E_1$, $E_2$ und $E_3$ in Abhängigkeit von der Menge $t$ des Modells $E_4$.
 
@@ -42,6 +43,7 @@ teilaufgaben:
       Also werden $46-2t$ ME von $E_1$, $30-t$ ME von $E_2$ und $5+t$ ME von $E_3$ hergestellt. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 6
+    afb: II
     text: |
       Ermitteln Sie den größtmöglichen Deckungsbeitrag, wenn das Lager vollständig geräumt wird.
 
@@ -60,6 +62,7 @@ teilaufgaben:
       Der Deckungsbeitrag steigt mit $t$, also ist er bei $t=23$ am größten: $DB(23)=1\,885$ GE. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 3
+    afb: II
     text: |
       Ein Großkunde würde alle Fahrradkörbe abnehmen, verlangt aber von $E_1$ doppelt so viele ME wie von $E_3$. Das Lager soll auch dabei vollständig geräumt werden. Bestimmen Sie die Mengen der vier Modelle.
     loesung: |
@@ -70,6 +73,7 @@ teilaufgaben:
       Hergestellt werden 28 ME von $E_1$, 21 ME von $E_2$, 14 ME von $E_3$ und 9 ME von $E_4$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
+    afb: II
     text: |
       Die Waldkante GmbH ist auch mit einem Deckungsbeitrag von mindestens 1 800 GE zufrieden, wenn das Lager vollständig geräumt wird. Bestimmen Sie, wie viele ME von $E_4$ dafür hergestellt werden können.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-rb7-packraft
 kurz: Packraft
 teil: B
-anspruch: 4
 fest: true
 firma: kurz
 aehnlich: [waldkante-rb4-einweggrill]
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie das Marktgleichgewicht ohne Zuschuss.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       $p_G\approx79{,}58$ GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Beschreiben Sie, wie der Zuschuss den Graphen der Angebotsfunktion und das Marktgleichgewicht verändert.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       und der Gleichgewichtspreis sinkt. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 4
+    afb: III
     text: |
       Der Staat möchte erreichen, dass im Marktgleichgewicht 27 ME verkauft werden. Bestimmen Sie den nötigen Zuschuss pro ME und den Betrag, den der Staat dafür insgesamt zahlt.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       Der Staat zahlt $27\cdot25{,}53\approx689$ GE. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Der Zuschuss wird auf 20 GE pro ME festgelegt. Ein Politiker sagt: „Dadurch werden Packrafts für die Kundinnen und Kunden um 20 GE/ME billiger.“ Prüfen Sie diese Aussage.
     loesung: |
@@ -58,6 +61,7 @@ teilaufgaben:
       Auch richtig: den Preis $79{,}58-20=59{,}58$ GE/ME testen. Nachgefragt würden etwa 30,27 ME (1 Punkt), angeboten mit Zuschuss nur etwa 23,04 ME (1 Punkt). Also ist das nicht der neue Gleichgewichtspreis, die Aussage ist falsch (1 Punkt).
   - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie, um wie viele GE die Konsumentenrente durch den Zuschuss von 20 GE pro ME steigt.
     loesung: |

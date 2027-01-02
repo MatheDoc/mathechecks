@@ -1,13 +1,13 @@
 id: waldkante-sa1-zwei-unbekannte
 kurz: Zwei Unbekannte
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   In dieser Aufgabe geht es um lineare Gleichungssysteme mit den Unbekannten $x$ und $y$.
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__01]
     punkte: 3
+    afb: I
     text: |
       Lösen Sie das Gleichungssystem.
 
@@ -27,6 +27,7 @@ teilaufgaben:
       Auch richtig: mit dem Additions- oder Gleichsetzungsverfahren.
   - checks: [lineare-algebra__lineare-gleichungssysteme__01]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie die Zahlen $a$ und $b$ so, dass $x=2$ und $y=-1$ das Gleichungssystem löst.
 
@@ -42,6 +43,7 @@ teilaufgaben:
       Einsetzen in die zweite Gleichung: $8-b=6$, also $b=2$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 2
+    afb: II
     text: |
       Begründen Sie, dass das Gleichungssystem keine Lösung hat.
 

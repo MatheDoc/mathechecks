@@ -1,7 +1,6 @@
 id: waldkante-eb2-reparaturauftraege
 kurz: Reparaturaufträge
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH hat 640 Reparaturaufträge für jeweils einen Artikel ausgewertet. Die Tabelle zeigt, wie viele es für Zelte, Rucksäcke und Jacken gab und wie viele davon auf Garantie waren, also kostenlos. Andere Artikel wurden nicht repariert.
@@ -18,6 +17,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
 
@@ -31,6 +31,7 @@ teilaufgaben:
       $\frac{70}{640}\approx0{,}1094$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: I
     text: |
       Beschreiben Sie $P(\overline{Z}\cap G)$ im Sachzusammenhang und berechnen Sie den Wert.
     loesung: |
@@ -41,6 +42,7 @@ teilaufgaben:
       $\frac{52}{640}\approx0{,}0813$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: I
     text: |
       Betrachtet wird die Wahrscheinlichkeit, dass weder ein Zelt repariert wird noch die Reparatur auf Garantie ist. Geben Sie diese Wahrscheinlichkeit in symbolischer Schreibweise an und berechnen Sie sie.
     loesung: |
@@ -51,6 +53,7 @@ teilaufgaben:
       $\frac{186+90}{640}=\frac{276}{640}\approx0{,}4313$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: II
     text: |
       Im nächsten Jahr rechnet das Unternehmen mit 900 Reparaturaufträgen. Schätzen Sie, wie viele davon auf Garantie sein werden, und nennen Sie eine Voraussetzung für diese Schätzung.
     loesung: |

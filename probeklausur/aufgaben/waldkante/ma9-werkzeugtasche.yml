@@ -1,7 +1,6 @@
 id: waldkante-ma9-werkzeugtasche
 kurz: Werkzeugtasche
 teil: A
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-ma3-lager-und-auftrag]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: I
     text: |
       Zeigen Sie, dass der Lagerbestand für die Bestellung ausreicht.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       $70\le72$, $90\le95$ und $40\le45$: Der Lagerbestand reicht aus. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 2
+    afb: I
     text: |
       Der Baumarkt ändert die Bestellung: Er nimmt von $E_1$ 5 ME weniger und dafür von $E_2$ 5 ME mehr. Untersuchen Sie, ob der Lagerbestand auch für die geänderte Bestellung ausreicht.
     loesung: |

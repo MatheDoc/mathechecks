@@ -1,13 +1,13 @@
 id: waldkante-xa4-entenangeln
 kurz: Entenangeln
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Auf einem Stadtteilfest kostet einmal Entenangeln 2 €. Unter jeder Ente steht, wie viel Geld ausgezahlt wird. $X$ ist der Gewinn der angelnden Person in €, also Auszahlung minus Einsatz.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__04]
     punkte: 4
+    afb: II
     text: |
       Für $X$ ist diese Verteilung geplant:
 
@@ -29,6 +29,7 @@ teilaufgaben:
       Ausgezahlt werden $13+2=15$, also 15 €. (1 P)
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 3
+    afb: II
     text: |
       Der Veranstalter beschriftet die Enten so, dass $E(X)=-0{,}3$ gilt. Deuten Sie diesen Wert für die angelnden Personen und für den Veranstalter. Geben Sie an, welchen Gewinn der Veranstalter bei 400 Spielen erwarten kann.
     loesung: |
@@ -39,6 +40,7 @@ teilaufgaben:
       Bei 400 Spielen kann er $400\cdot0{,}3=120$, also etwa 120 € Gewinn erwarten. (1 P)
   - checks: [stochastik__zufallsgroessen__02]
     punkte: 2
+    afb: III
     text: |
       Der Einsatz und alle Auszahlungen werden verdoppelt, die Wahrscheinlichkeiten bleiben gleich. Erläutern Sie, wie sich dadurch der Erwartungswert und die Standardabweichung von $X$ ändern.
     loesung: |

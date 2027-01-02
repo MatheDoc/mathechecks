@@ -1,13 +1,13 @@
 id: waldkante-ta3-rechnen-mit-matrizen
 kurz: Rechnen mit Matrizen
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Gegeben sind die Matrizen $A=\begin{pmatrix} 1 & 4 \\ 0 & -2 \end{pmatrix}$ und $B=\begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix}$.
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie $3\cdot A-2\cdot B$.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $3\cdot A-2\cdot B=\begin{pmatrix} -3 & 10 \\ -4 & -8 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie die Matrix $X$, für die $2\cdot X+A=B$ gilt.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       $X=\begin{pmatrix} 1 & -1{,}5 \\ 1 & 1{,}5 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 3
+    afb: II
     text: |
       Untersuchen Sie, ob es Zahlen $r$ und $s$ gibt, für die $r\cdot A+s\cdot B=\begin{pmatrix} -1 & 7 \\ -2 & -5 \end{pmatrix}$ gilt.
     loesung: |

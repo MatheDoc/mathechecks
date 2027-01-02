@@ -1,13 +1,13 @@
 id: waldkante-wb1-spamfilter
 kurz: Spamfilter
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Von den E-Mails, die in einem Postfach eingehen, sind 30 % unerwünschte Werbung ($W$). Ein Filter verschiebt E-Mails in den Spamordner ($S$). Er verschiebt 96,5 % der Werbemails, aber irrtümlich auch 1,2 % der anderen E-Mails.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: I
     text: |
       Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Auch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}3$, $0{,}7$, $P(S)=0{,}2979$ und $P(\overline{S})=0{,}7021$ (Angaben, innere Felder und Ränder je ein Punkt).
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: II
     text: |
       Eine E-Mail liegt im Spamordner. Berechnen Sie die Wahrscheinlichkeit, dass sie dort irrtümlich gelandet ist.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $P_S(\overline{W})\approx0{,}0282$, also etwa 2,8 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: II
     text: |
       Der Anbieter wirbt damit, dass der Filter mehr als 98 % aller E-Mails richtig einordnet. Prüfen Sie, ob das für dieses Postfach stimmt.
     loesung: |

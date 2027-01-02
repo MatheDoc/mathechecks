@@ -1,7 +1,6 @@
 id: waldkante-fb24-sparen-und-entnehmen
 kurz: Sparen und entnehmen
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-fb2-sparplan, waldkante-fb10-wartung]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie das Guthaben am Ende des 8. Jahres.
 
@@ -20,6 +20,7 @@ teilaufgaben:
       $R_8\approx400\,155{,}12$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__05, finanzmathematik__rentenrechnung__02]
     punkte: 3
+    afb: II
     text: |
       Danach sollen 12 Jahre lang jeweils am Jahresende gleich hohe Beträge entnommen werden, bis das Konto leer ist. Berechnen Sie die Höhe einer Entnahme.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Auch richtig: mit dem Kontrollwert 400 000 € etwa $40\,184{,}83$ €
   - checks: [finanzmathematik__rentenrechnung__05]
     punkte: 4
+    afb: III
     text: |
       Stattdessen werden ab dem 9. Jahr jeweils am Jahresende 52 000 € entnommen, solange das Guthaben dafür reicht. Ermitteln Sie, wie viel Geld unmittelbar nach der letzten vollen Entnahme noch auf dem Konto ist.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       Auch richtig: das Guthaben Jahr für Jahr berechnen, bis es für eine volle Entnahme nicht mehr reicht. Mit dem Kontrollwert 400 000 € bleiben etwa $44\,306{,}56$ € übrig.
   - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Das Unternehmen könnte auch 8 Jahre lang jeweils am Jahresanfang einzahlen. Berechnen Sie, welcher jährliche Betrag dann für dasselbe Guthaben am Ende des 8. Jahres genügt.
     loesung: |

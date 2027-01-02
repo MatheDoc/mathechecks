@@ -1,7 +1,6 @@
 id: waldkante-a1-polypol-ablesen
 kurz: Faltstuhl
 teil: A
-anspruch: 1
 einleitung: |
   Der Faltstuhl „Rastplatz“ konkurriert mit vielen ähnlichen Modellen anderer Hersteller (Angebotspolypol). Vom „Rastplatz“ kann die Waldkante GmbH höchstens 16 ME herstellen. Das Diagramm zeigt die Erlösfunktion $E$, die Kostenfunktion $K$ und die Gewinnfunktion $G$.
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie den Marktpreis (in GE/ME) und die Fixkosten.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       Die Fixkosten sind der $y$-Achsenabschnitt von $K$: $K_f=140$ GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 2
+    afb: I
     text: |
       Geben Sie an, bei welchen Mengen die Waldkante GmbH mit dem Faltstuhl Gewinn erzielt.
     loesung: |
@@ -25,6 +26,7 @@ teilaufgaben:
       Gewinn wird bei Mengen zwischen 5 ME und 14 ME erzielt. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
     punkte: 3
+    afb: II
     text: |
       Der Vertriebsleiter möchte die vollen 16 ME herstellen und verkaufen, weil der Erlös dann am größten ist. Beurteilen Sie diesen Vorschlag und empfehlen Sie eine Menge.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-na2-gletscher
 kurz: Gletscher
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Die Länge eines Gletschers wurde von 2010 bis 2025 jedes Jahr gemessen. Aus den Messwerten ergibt sich die Regressionsgerade $L(t)=-0{,}04t+6{,}4$. Dabei ist $t$ die Zeit in Jahren seit 2010 und $L(t)$ die Länge in km.
 teilaufgaben:
   - checks: [analysis__regression__03]
     punkte: 2
+    afb: II
     text: |
       Erläutern Sie die Bedeutung der Zahlen $-0{,}04$ und $6{,}4$ für den Gletscher.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Zu Beginn der Messungen, im Jahr 2010, war er nach dem Modell etwa 6,4 km lang. (1 P)
   - checks: [analysis__regression__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie, in welchem Jahr der Gletscher nach dem Modell noch 5,6 km lang ist.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       $t=20$, das ist im Jahr 2030. (1 P)
   - checks: [analysis__regression__03]
     punkte: 3
+    afb: II
     text: |
       Beurteilen Sie, ob sich mit der Regressionsgeraden vorhersagen lässt, wann der Gletscher ganz verschwunden ist.
     loesung: |

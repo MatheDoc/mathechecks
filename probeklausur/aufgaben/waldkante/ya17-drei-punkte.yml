@@ -1,7 +1,6 @@
 id: waldkante-ya17-drei-punkte
 kurz: Drei Punkte, eine Gerade
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ya5-gerade-durch-zwei-punkte]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__05]
     punkte: 3
+    afb: I
     text: |
       Eine Gerade verläuft durch die Punkte $A(-4\mid-3)$ und $B(4\mid7)$. Bestimmen Sie ihre Gleichung.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       $y=1{,}25x+2$ (1 P)
   - checks: [analysis__lineare-funktionen__05]
     punkte: 2
+    afb: II
     text: |
       Die Punkte $P(1\mid4)$, $Q(5\mid c)$ und $R(9\mid-2)$ liegen auf einer Geraden. Bestimmen Sie $c$.
     loesung: |

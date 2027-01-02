@@ -1,7 +1,6 @@
 id: waldkante-eb11-sportverein
 kurz: Sportverein
 teil: B
-anspruch: 2
 firma: false
 aehnlich: [waldkante-eb4-solaranlage-und-waermepumpe, waldkante-ea16-schwimmkurs]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass das Mitglied weder jede Woche trainiert noch ein Ehrenamt hat.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Auch richtig: $P(T\cup E)=0{,}485+0{,}269=0{,}754$ (zwei Punkte für diesen Schritt)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: I
     text: |
       Betrachtet wird die Wahrscheinlichkeit, dass höchstens eines von beidem zutrifft. Geben Sie diese Wahrscheinlichkeit in symbolischer Schreibweise an und berechnen Sie sie.
     loesung: |
@@ -29,6 +30,7 @@ teilaufgaben:
       $1-(0{,}642-0{,}485)=1-0{,}157=0{,}843$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 4
+    afb: III
     text: |
       In einem anderen Verein trainieren 71 % der Mitglieder jede Woche und 38 % haben ein Ehrenamt. Begründen Sie, dass dort auf mindestens 9 % der Mitglieder beides zutrifft. Bestimmen Sie außerdem, wie groß der Anteil der Mitglieder höchstens sein kann, auf die keines von beidem zutrifft.
     loesung: |

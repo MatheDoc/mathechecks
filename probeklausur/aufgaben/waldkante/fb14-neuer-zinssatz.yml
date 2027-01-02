@@ -1,13 +1,13 @@
 id: waldkante-fb14-neuer-zinssatz
 kurz: Neuer Zinssatz
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH nimmt für ihr neues Werk ein Annuitätendarlehen über 900 000 € mit einer Laufzeit von 12 Jahren auf. Der Zinssatz beträgt in den ersten 5 Jahren 3,2 %, danach 4,4 %. Die Annuität beträgt zunächst 91 498,71 €. Damit wäre das Darlehen bei einem gleichbleibenden Zinssatz von 3,2 % nach 12 Jahren getilgt.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__06]
     punkte: 5
+    afb: II
     text: |
       Nach 5 Jahren wird die Annuität an den neuen Zinssatz angepasst. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie, um wie viel Euro die jährliche Zahlung dadurch steigt.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Die jährliche Zahlung steigt um etwa $4\,165{,}69$ €. (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__07]
     punkte: 4
+    afb: III
     text: |
       Das Unternehmen möchte auch nach dem Zinssatzwechsel die ursprüngliche Annuität zahlen und trotzdem nach insgesamt 12 Jahren schuldenfrei sein. Berechnen Sie, welche Sondertilgung dafür am Ende des 5. Jahres nötig ist.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-fb13-auszug-tilgungsplan
 kurz: Auszug aus dem Tilgungsplan
 teil: B
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Waldkante GmbH hat für den Bau eines neuen Werks Annuitätendarlehen aufgenommen. In Tilgungsplänen sind alle Beträge in € angegeben.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__05]
     punkte: 5
+    afb: II
     text: |
       Von einem Tilgungsplan ist nur ein Auszug bekannt. Der Zinssatz beträgt 4,5 %.
 
@@ -40,6 +40,7 @@ teilaufgaben:
       $$
   - checks: [finanzmathematik__tilgungsrechnung__05]
     punkte: 2
+    afb: II
     text: |
       Bei einem Darlehen beträgt der Zinssatz 4,5 % und die Annuität 30 000 €. Am Ende des 6. Jahres beträgt die Restschuld 179 000 €. Berechnen Sie die Restschuld am Anfang des 6. Jahres.
     loesung: |
@@ -48,6 +49,7 @@ teilaufgaben:
       $RK_5=\frac{209\,000}{1{,}045}=200\,000$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__01, finanzmathematik__tilgungsrechnung__03]
     punkte: 4
+    afb: I
     text: |
       Ein Darlehen über 94 000 € wird bei einem Zinssatz von 5 % in 3 Jahren getilgt. Die Annuität beträgt 34 517,61 €. Stellen Sie den vollständigen Tilgungsplan auf. Passen Sie die letzte Annuität so an, dass die Restschuld am Ende 0 € beträgt.
     loesung: |

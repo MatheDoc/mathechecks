@@ -1,13 +1,13 @@
 id: waldkante-ha5-zeltverleih
 kurz: Zeltverleih
 teil: A
-anspruch: 4
 firma: kurz
 einleitung: |
   Die Waldkante GmbH überlegt, Zelte auch zu verleihen. Der Verleih lohnt sich nur, wenn mehr als 15 % der Kundinnen und Kunden Interesse haben. Der Aufbau ist teuer. Deshalb soll das Unternehmen den Verleih möglichst nicht einführen, wenn das Interesse dafür nicht ausreicht. Vor der Entscheidung wird eine Zufallsstichprobe befragt und ein Hypothesentest durchgeführt.
 teilaufgaben:
   - checks: [stochastik__hypothesentests__02]
     punkte: 3
+    afb: III
     text: |
       Begründen Sie, welche Nullhypothese die Waldkante GmbH wählen sollte.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       Deshalb $H_0\colon p\leq0{,}15$ (und $H_1\colon p>0{,}15$): Der Verleih wird nur eingeführt, wenn das Ergebnis deutlich dafür spricht. (1 P)
   - checks: [stochastik__hypothesentests__03]
     punkte: 4
+    afb: II
     text: |
       Die Tabelle zeigt für verschiedene Stichprobenumfänge $n$, ab wie vielen Interessierten der Verleih eingeführt würde. Dazu ist angegeben, mit welcher Wahrscheinlichkeit er eingeführt wird, obwohl nur 15 % Interesse haben, und mit welcher Wahrscheinlichkeit er nicht eingeführt wird, obwohl 25 % Interesse haben.
 

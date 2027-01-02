@@ -1,7 +1,6 @@
 id: waldkante-ea6-markierte-flaechen
 kurz: Markierte Flächen
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Die drei Venn-Diagramme gehören zu denselben Ereignissen $A$ und $B$. In jedem Diagramm ist eine Fläche grau markiert. Ihr Inhalt steht für eine Wahrscheinlichkeit, das ganze Rechteck hat den Inhalt 1. Die Zeichnungen sind nicht maßstabsgetreu.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: I
     text: |
       Geben Sie für jedes Diagramm an, welche Wahrscheinlichkeit durch den Inhalt der markierten Fläche dargestellt wird.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       III: $P(A\cap B)+P(\overline{A}\cap\overline{B})$, auch richtig: $P\big((A\cap B)\cup(\overline{A}\cap\overline{B})\big)$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: II
     text: |
       Die markierte Fläche in Diagramm I hat den Inhalt $0{,}25$, die in Diagramm II den Inhalt $0{,}7$. Außerdem gilt $P(B)=0{,}4$. Bestimmen Sie $P(A\cap B)$ und $P(A)$.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $P(A)=0{,}15+0{,}3=0{,}45$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
     punkte: 3
+    afb: II
     text: |
       In einem anderen Venn-Diagramm liegt der Kreis von $C$ ganz im Kreis von $D$. Vereinfachen Sie $C\cap D$ und $C\cup D$ und nennen Sie zwei passende Ereignisse beim Werfen eines Würfels.
     loesung: |

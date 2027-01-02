@@ -1,13 +1,13 @@
 id: waldkante-fa1-finanzplan
 kurz: Finanzplan
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH plant den Bau eines neuen Werks und bereitet die Finanzierung vor.
 teilaufgaben:
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 2
+    afb: II
     text: |
       Ein Teil des Geldes ist bereits angelegt. Das Guthaben am Ende der Laufzeit wird mit $250\,000\cdot1{,}025^3\cdot1{,}035^5$ berechnet. Beschreiben Sie diese Geldanlage.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Danach wird das Guthaben 5 Jahre lang zu 3,5 % verzinst. (1 P)
   - checks: [finanzmathematik__rentenrechnung__03]
     punkte: 2
+    afb: II
     text: |
       Auf ein Konto wird zehn Jahre lang jährlich derselbe Betrag eingezahlt. Der Zinssatz beträgt 2 %. Begründen Sie, dass das Guthaben am Ende des zehnten Jahres um 2 % höher ist, wenn jeweils am Jahresanfang statt am Jahresende eingezahlt wird.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       Auch richtig: Vergleich der Formeln, $\overline{R}_n=R_n\cdot q$ mit $q=1{,}02$
   - checks: [finanzmathematik__tilgungsrechnung__05]
     punkte: 4
+    afb: I
     text: |
       Für die Maschinen soll ein Annuitätendarlehen aufgenommen werden. Vom Tilgungsplan sind nur einige Werte bekannt (Beträge in €).
 
@@ -56,6 +58,7 @@ teilaufgaben:
       $$
   - checks: [finanzmathematik__tilgungsrechnung__01]
     punkte: 2
+    afb: II
     text: |
       Bei einem Annuitätendarlehen wird jedes Jahr derselbe Betrag gezahlt. Erläutern Sie, warum die Schulden trotzdem von Jahr zu Jahr schneller sinken.
     loesung: |

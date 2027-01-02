@@ -1,7 +1,6 @@
 id: waldkante-fb25-endwert-und-barwert
 kurz: Endwert und Barwert
 teil: B
-anspruch: 3
 firma: False
 aehnlich: [waldkante-fb7-rentenformeln]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__01]
     punkte: 2
+    afb: I
     text: |
       Eine nachschüssige Rente hat 10 Raten. Bei einem Zinssatz von 3 % beträgt ihr Endwert 57 000 €. Berechnen Sie die Rate.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $r=\frac{57\,000\cdot0{,}03}{1{,}03^{10}-1}\approx4\,972{,}14$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Eine vorschüssige Rente hat 12 Raten von je 3 200 €. Der Zinssatz beträgt 2,5 %. Berechnen Sie den Barwert.
     loesung: |
@@ -25,6 +26,7 @@ teilaufgaben:
       $\overline{R}_0\approx33\,645{,}47$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__02]
     punkte: 3
+    afb: III
     text: |
       Eine nachschüssige Rente hat bei einem Zinssatz von 4 % einen Barwert von 40 000 € und einen Endwert von 59 209,77 €. Bestimmen Sie die Laufzeit.
     loesung: |
@@ -35,6 +37,7 @@ teilaufgaben:
       $n=10$, die Laufzeit beträgt 10 Jahre. (1 P)
   - checks: [finanzmathematik__rentenrechnung__02]
     punkte: 2
+    afb: II
     text: |
       Jemand behauptet: „Bei gleicher Rate, gleicher Laufzeit und einem Zinssatz von 4 % ist der Barwert einer vorschüssigen Rente um 4 % höher als der Barwert einer nachschüssigen Rente.“ Begründen Sie, dass das stimmt.
     loesung: |

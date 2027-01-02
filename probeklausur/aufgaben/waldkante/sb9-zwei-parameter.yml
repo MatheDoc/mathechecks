@@ -1,7 +1,6 @@
 id: waldkante-sb9-zwei-parameter
 kurz: Zwei Parameter
 teil: B
-anspruch: 4
 firma: false
 aehnlich: [waldkante-sb5-parameter-mit-hilfsmitteln]
 einleitung: |
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 4
+    afb: III
     text: |
       Untersuchen Sie, für welche Werte von $a$ und $b$ es keine, genau eine oder unendlich viele Lösungen gibt.
     loesung: |
@@ -31,6 +31,7 @@ teilaufgaben:
       Auch richtig: mit dem Rangkriterium und $(a-2)\cdot x_3=b-3$ als letzter Zeile der Stufenform.
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie alle Zahlen $x_1$, $x_2$ und $x_3$, die die ersten beiden Gleichungen erfüllen.
     loesung: |
@@ -41,6 +42,7 @@ teilaufgaben:
       $\vec x=\begin{pmatrix} -3 \\ 2 \\ 0 \end{pmatrix}+t\cdot\begin{pmatrix} 7 \\ -3 \\ 1 \end{pmatrix}$ mit $t\in\mathbb{R}$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 2
+    afb: III
     text: |
       Nun ist $a=4$. Jemand sagt: „Wird $b$ um 2 größer, wird $x_3$ um 1 größer.“ Prüfen Sie diese Aussage.
     loesung: |

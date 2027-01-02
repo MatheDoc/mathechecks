@@ -1,7 +1,6 @@
 id: waldkante-ra3-angelrute
 kurz: Angelrute
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH möchte Angelruten verkaufen und untersucht den Markt. Für alle Hersteller und alle Kundinnen und Kunden zusammen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie das Marktgleichgewicht.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $p_G=p_N(4)=-32+68=36$ GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 4
+    afb: II
     text: |
       Durch ein Gesetz wird der Preis auf 60 GE/ME festgelegt. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.
     loesung: |

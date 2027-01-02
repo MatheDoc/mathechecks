@@ -1,13 +1,13 @@
 id: waldkante-qb13-tabelle-und-nullstellen
 kurz: Tabelle und Nullstellen
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   In dieser Aufgabe geht es um verschiedene quadratische Funktionen.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Nullstellen von $f$ mit $f(x)=0{,}6x^2-4{,}2x+3{,}9$. Runden Sie auf zwei Nachkommastellen.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $x_1\approx1{,}10$, $x_2\approx5{,}90$ (1 P)
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 4
+    afb: II
     text: |
       Die Wertetabelle gehört zu einer quadratischen Funktion $g$. Bestimmen Sie die Gleichung von $g$ in Scheitelpunktform und in faktorisierter Form.
       $$\begin{array}{c|cccccc}
@@ -34,6 +35,7 @@ teilaufgaben:
       Nullstellen $-2$ und $6$: $g(x)=-0{,}3(x+2)(x-6)$ (1 P)
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 3
+    afb: II
     text: |
       Für eine Zahl $c$ ist $h(x)=0{,}8x^2-5{,}6x+c$. Bestimmen Sie $c$ so, dass der kleinste Funktionswert von $h$ genau $2$ ist.
     loesung: |

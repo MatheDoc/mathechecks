@@ -1,7 +1,6 @@
 id: waldkante-zb5-haustiere
 kurz: Garten und Haustier
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   In einer Gemeinde werden alle Haushalte befragt, ob sie einen Garten haben ($G$) und ob sie ein Haustier haben ($H$). Das Baumdiagramm zeigt das Ergebnis.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__01]
     punkte: 3
+    afb: I
     text: |
       Erläutern Sie den Wert $0{,}27$ im Baumdiagramm im Sachzusammenhang. Berechnen Sie außerdem $P(\overline{G}\cap H)$ und erläutern Sie auch diesen Wert.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Etwa 16,7 % aller Haushalte haben keinen Garten, aber ein Haustier. (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
 
@@ -34,6 +35,7 @@ teilaufgaben:
       $P(E_2)=0{,}133+0{,}1674=0{,}3004$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 2
+    afb: II
     text: |
       Beschreiben Sie ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit mit $1-0{,}62\cdot0{,}73$ berechnet wird.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-fb12-maschinendarlehen
 kurz: Maschinendarlehen
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH nimmt für die Maschinen in ihrem neuen Werk ein Annuitätendarlehen über 650 000 € auf. Der Zinssatz beträgt 3,5 %, die Laufzeit 10 Jahre und die jährliche Annuität 78 156,89 €.
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__03]
     punkte: 4
+    afb: II
     text: |
       Berechnen Sie die Zinsen und die Tilgung im 7. Jahr.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Tilgung: $78\,156{,}89-10\,047{,}68=68\,109{,}21$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Angenommen, das Unternehmen zahlt in den ersten 9 Jahren jeweils nur 78 000 €. Im 10. Jahr wird der gesamte Rest gezahlt. Berechnen Sie die letzte Zahlung.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Im letzten Jahr werden die Restschuld und die Zinsen darauf gezahlt: $77\,140{,}61\cdot1{,}035\approx79\,840{,}53$ € (1 P)
   - checks: [finanzmathematik__tilgungsrechnung__04]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie, wie viel Zinsen das Unternehmen bei einer Annuität von 78 156,89 € während der gesamten Laufzeit zahlt.
     loesung: |
@@ -40,6 +42,7 @@ teilaufgaben:
       Abweichungen von wenigen Cent entstehen, weil die Annuität gerundet ist.
   - checks: [finanzmathematik__tilgungsrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Angenommen, das Unternehmen zahlt jedes Jahr 100 000 €. Bestimmen Sie, in welchem Jahr das Darlehen dann vollständig getilgt ist.
     loesung: |

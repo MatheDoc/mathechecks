@@ -1,7 +1,6 @@
 id: waldkante-ta2-wanderhuetten
 kurz: Wanderhütten
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Zwischen drei Berghütten gibt es Wanderwege. Der Eintrag $w_{ij}$ der Matrix $W$ gibt an, wie viele Minuten man von Hütte $i$ zu Hütte $j$ geht.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 2
+    afb: II
     text: |
       Geben Sie die Bedeutung von $w_{31}$ an. Erklären Sie auch, warum $w_{13}$ und $w_{31}$ verschieden sein können.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $w_{13}$ gehört zum selben Weg in der Gegenrichtung. Bergauf dauert er länger als bergab. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 2
+    afb: II
     text: |
       Eine Gruppe startet an Hütte 1, besucht beide anderen Hütten und kehrt zu Hütte 1 zurück. Entscheiden Sie, in welcher Reihenfolge sie am schnellsten ist.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       Über Hütte 3, dann Hütte 2: $w_{13}+w_{32}+w_{21}=110+55+50=215$ Minuten, also ist diese Reihenfolge schneller. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 3
+    afb: II
     text: |
       Mit schwerem Gepäck dauert jeder Weg 20 % länger. Außerdem macht die Gruppe auf jedem Weg eine Pause von 10 Minuten. Die Pausen stehen in der Matrix
 

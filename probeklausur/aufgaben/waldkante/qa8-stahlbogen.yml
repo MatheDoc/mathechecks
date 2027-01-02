@@ -1,7 +1,6 @@
 id: waldkante-qa8-stahlbogen
 kurz: Stahlbogen
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Über dem Eingang eines Freizeitparks steht ein Stahlbogen. Seine Form wird beschrieben durch
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__11]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Höhe des Bogens und seine Breite am Boden.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Der Bogen ist am Boden 12 m breit. (1 P)
   - checks: [analysis__quadratische-funktionen__11]
     punkte: 3
+    afb: II
     text: |
       In 5 m Höhe soll ein waagerechtes Banner von einer Seite des Bogens zur anderen gespannt werden. Berechnen Sie, wie lang es sein muss.
     loesung: |

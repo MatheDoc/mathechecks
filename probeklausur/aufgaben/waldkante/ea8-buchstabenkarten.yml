@@ -1,7 +1,6 @@
 id: waldkante-ea8-buchstabenkarten
 kurz: Buchstabenkarten
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ea1-kofferschloss]
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 3
+    afb: II
     text: |
       Geben Sie die Ereignisse mithilfe von $S$ und $T$ in symbolischer Schreibweise an.
 
@@ -29,6 +29,7 @@ teilaufgaben:
       Zu 3: Es fehlt nur A, also $\overline{S\cap T}$, auch richtig: $\overline{S}\cup\overline{T}$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: II
     text: |
       Jemand sagt: „$S$ und $\lbrace\text{B},\text{D},\text{F}\rbrace$ können nicht zugleich eintreten. Also ist $\lbrace\text{B},\text{D},\text{F}\rbrace$ das Gegenereignis von $S$.“ Beurteilen Sie diese Aussage.
     loesung: |

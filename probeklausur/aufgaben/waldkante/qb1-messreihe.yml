@@ -1,7 +1,6 @@
 id: waldkante-qb1-messreihe
 kurz: Messreihe
 teil: B
-anspruch: 1
 firma: false
 einleitung: |
   Ein kleiner Wagen rollt eine Rampe hinunter. Gemessen wird der Weg $s(t)$ in Metern, den er $t$ Sekunden nach dem Loslassen zurückgelegt hat.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__01]
     punkte: 3
+    afb: II
     text: |
       Weisen Sie nach, dass die Messwerte zu einem quadratischen Zusammenhang passen, aber nicht zu einem linearen.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Auch richtig: Für $t\neq0$ hat $\frac{s(t)}{t^2}$ immer den Wert $0{,}3$, $\frac{s(t)}{t}$ ist dagegen nicht konstant (beide Quotienten und die Folgerung je ein Punkt).
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie die Zahl $a$ so, dass $s(t)=at^2$ zu allen Messwerten passt, und berechnen Sie den Weg nach 2,5 Sekunden.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $s(2{,}5)=0{,}3\cdot6{,}25=1{,}875$: Nach 2,5 Sekunden sind es 1,875 m. (1 P)
   - checks: [analysis__quadratische-funktionen__04, analysis__quadratische-funktionen__07]
     punkte: 2
+    afb: I
     text: |
       Auf einer steileren Rampe gilt $s(t)=0{,}45t^2$. Diese Rampe ist 6 m lang. Berechnen Sie, wie lange der Wagen für die ganze Rampe braucht.
     loesung: |

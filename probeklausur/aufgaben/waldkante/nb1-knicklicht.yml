@@ -1,7 +1,6 @@
 id: waldkante-nb1-knicklicht
 kurz: Knicklicht
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Ein Knicklicht leuchtet nach dem Knicken von selbst und wird mit der Zeit dunkler. Die Tabelle zeigt die gemessene Helligkeit.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__regression__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie durch Regression eine quadratische Funktion $q$ und eine exponentielle Funktion $h$, die die Helligkeit beschreiben. Geben Sie jeweils das Bestimmtheitsmaß an.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       Auch richtig: $h(t)\approx83{,}66\cdot0{,}853^t$. Je nach Rechenverfahren des Rechners weicht der Faktor $83{,}66$ etwas ab.
   - checks: [analysis__regression__03, analysis__regression__04]
     punkte: 3
+    afb: II
     text: |
       Entscheiden Sie mithilfe von Prognosen für $t=8$ und $t=10$, ob die quadratische oder die exponentielle Regressionsfunktion besser geeignet ist, die Helligkeit auch nach mehr als 5 Stunden zu beschreiben.
     loesung: |
@@ -39,6 +40,7 @@ teilaufgaben:
       Auch richtig: kleine Abweichungen durch Rundung oder ein anderes Rechenverfahren, zum Beispiel $h(8)\approx23{,}4$ und $h(10)\approx17{,}0$.
   - checks: [analysis__regression__03]
     punkte: 3
+    afb: I
     text: |
       Ein anderes Knicklicht hat nach $t$ Stunden die Helligkeit $k(t)=90\cdot e^{-0{,}2t}$ in Lux. Berechnen Sie, nach welcher Zeit die Helligkeit auf 10 Lux gesunken ist.
     loesung: |

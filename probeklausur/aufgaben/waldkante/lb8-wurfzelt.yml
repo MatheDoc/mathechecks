@@ -1,7 +1,6 @@
 id: waldkante-lb8-wurfzelt
 kurz: Wurfzelt
 teil: B
-anspruch: 2
 fest: true
 firma: kurz
 aehnlich: [waldkante-lb3-nachfolger]
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: I
     text: |
       Das Lager muss für den höchsten monatlichen Absatz ausreichen. Berechnen Sie für die Prognose mit Werbung, wann der Absatz am höchsten ist und wie hoch er dann ist.
     loesung: |
@@ -28,6 +28,7 @@ teilaufgaben:
       Auch richtig: den Hochpunkt des Graphen von $g$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie mithilfe der beiden Prognosen, wie viele ME durch die Werbung im ersten Jahr zusätzlich verkauft werden.
 
@@ -42,6 +43,7 @@ teilaufgaben:
       Auch richtig: $\int_0^{12}(g(t)-f(t))\,dt=\int_0^{12}3t\cdot e^{-0{,}2t}\,dt\approx51{,}87$
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: III
     text: |
       Die Werbung kostet einmalig 135 GE. Jede zusätzlich verkaufte ME bringt vor Abzug der Werbekosten 3 GE ein. Untersuchen Sie, ob die Werbekosten im ersten Jahr wieder hereinkommen, und bestimmen Sie gegebenenfalls, nach wie vielen Monaten das der Fall ist.
     loesung: |
@@ -54,6 +56,7 @@ teilaufgaben:
       Auch richtig: gleich diese Gleichung lösen. Wegen $10{,}11<12$ kommen die Kosten im ersten Jahr wieder herein.
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     optional: true
     text: |
       Die Waldkante GmbH hat für das Wurfzelt geworben. In den ersten 3 Monaten wurden insgesamt 29 ME verkauft. Untersuchen Sie, welche der beiden Prognosen besser dazu passt.

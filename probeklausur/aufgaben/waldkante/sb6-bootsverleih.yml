@@ -1,13 +1,13 @@
 id: waldkante-sb6-bootsverleih
 kurz: Bootsverleih
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Eine Gruppe von 34 Personen mietet 12 Boote. Es gibt Kajaks für eine Person, Kanus für drei Personen und Ruderboote für vier Personen. Alle Plätze sollen besetzt sein. $x_1$, $x_2$ und $x_3$ sind die Anzahlen der Kajaks, der Kanus und der Ruderboote.
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 4
+    afb: II
     text: |
       Stellen Sie ein Gleichungssystem auf und bestimmen Sie alle Lösungen des Gleichungssystems in Abhängigkeit von $x_3=t$.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $x_1=12-(11-1{,}5t)-t=1+0{,}5t$ mit $t\in\mathbb{R}$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie alle Möglichkeiten, wie viele Kajaks, Kanus und Ruderboote die Gruppe mieten kann. Es müssen nicht alle drei Bootsarten vorkommen.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Auch richtig: durch systematisches Probieren, wenn begründet ist, dass es keine weiteren Möglichkeiten gibt.
   - checks: [lineare-algebra__lineare-gleichungssysteme__04]
     punkte: 3
+    afb: II
     text: |
       Jemand schlägt vor: „Wir nehmen so viele Kajaks, dass ihre doppelte Anzahl um 4 größer ist als die Anzahl der Ruderboote.“ Untersuchen Sie mit dem Rangkriterium, ob das möglich ist.
     loesung: |

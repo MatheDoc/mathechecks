@@ -1,7 +1,6 @@
 id: waldkante-rb5-kletterseil
 kurz: Kletterseil
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Klettern wird immer beliebter. Davon profitieren alle Hersteller von Kletterseilen, auch die Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_{N,w}$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02, analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Erläutern Sie, welche Bedeutung $w$ für den Markt hat, und begründen Sie, warum $w$ größer als 12 sein muss.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Nur wenn der Höchstpreis darüber liegt, werden überhaupt Seile verkauft. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie den Wert von $w$, bei dem der Gleichgewichtspreis 28 GE/ME beträgt.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $w\approx206{,}9$ (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__06]
     punkte: 5
+    afb: II
     text: |
       Der Wert von $w$ steigt von 100 auf 150, also um 50 %. Untersuchen Sie, ob auch die Produzentenrente um 50 % steigt.
     loesung: |

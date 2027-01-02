@@ -1,13 +1,13 @@
 id: waldkante-tb4-inverse-mit-parameter
 kurz: Inverse mit Parameter
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Für jede reelle Zahl $t$ ist die Matrix $A_t=\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & t \\ 1 & 0 & 2 \end{pmatrix}$ gegeben.
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__05]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie die Inverse von $A_{-2}$, also für $t=-2$.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $A_{-2}^{-1}=\begin{pmatrix} -1 & 2 & 2 \\ 1 & -1 & -1 \\ 0{,}5 & -1 & -0{,}5 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__05]
     punkte: 4
+    afb: II
     text: |
       Untersuchen Sie, für welche Werte von $t$ die Matrix $A_t$ eine Inverse hat.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       Auch richtig: über die Determinante $2+2t$ (Determinante 2 P, Folgerung 2 P).
   - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__06]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie den Vektor $\vec x$, für den $A_0\cdot\vec x=\begin{pmatrix} 4 \\ 3 \\ 6 \end{pmatrix}$ gilt.
     loesung: |

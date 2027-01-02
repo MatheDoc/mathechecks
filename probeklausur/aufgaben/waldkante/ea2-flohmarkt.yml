@@ -1,7 +1,6 @@
 id: waldkante-ea2-flohmarkt
 kurz: Flohmarkt
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Auf einem Flohmarkt wird ein Stand zufällig ausgewählt. Betrachtet werden die Ereignisse
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: I
     text: |
       Beschreiben Sie im Sachzusammenhang, welche Wahrscheinlichkeiten durch $P(\overline{K})$, $P(K\cap\overline{S})$ und $P(K\cup S)$ angegeben werden.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $P(K\cup S)$: Wahrscheinlichkeit, dass dort Kleidung oder Spielzeug verkauft wird, möglicherweise auch beides (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 3
+    afb: I
     text: |
       Geben Sie die Wahrscheinlichkeiten in symbolischer Schreibweise an.
 
@@ -38,6 +39,7 @@ teilaufgaben:
       Auch richtig: $1-P(K\cup S)$ zu 1, $1-P(K\cap S)$ zu 2 und $P(K\cup S)-P(K\cap S)$ oder $P\big((K\cap\overline{S})\cup(\overline{K}\cap S)\big)$ zu 3
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 2
+    afb: II
     text: |
       Jemand behauptet: „$P(K)+P(S)$ ist die Wahrscheinlichkeit, dass an dem Stand mindestens eines von beiden verkauft wird.“ Beurteilen Sie diese Aussage.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       Die Aussage stimmt also nur, wenn es keinen Stand gibt, an dem beides verkauft wird. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
     punkte: 2
+    afb: III
     text: |
       Ordnen Sie $P(K)$, $P(K\cup S)$ und $P(K\cap S)$ der Größe nach und begründen Sie die Reihenfolge ohne Rechnung.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-kb7-schwimmbrille
 kurz: Schwimmbrille
 teil: B
-anspruch: 2
 fest: true
 einleitung: |
   Die Waldkante GmbH nimmt die Schwimmbrille „Seepferdchen“ neu ins Programm. Die Kosten sollen durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 4
+    afb: II
     text: |
       Prüfen Sie, ob die Funktion einen ertragsgesetzlichen Kostenverlauf beschreibt.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Wegen des positiven Leitkoeffizienten ist $K'(x)>0$ und $K$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 4
+    afb: I
     text: |
       Zur Einführung soll die Schwimmbrille für kurze Zeit besonders billig verkauft werden. Berechnen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze.
 
@@ -38,6 +39,7 @@ teilaufgaben:
       $k_v(20)=8-16+14=6$. Die kurzfristige Preisuntergrenze beträgt 6 GE/ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 4
+    afb: I
     optional: true
     text: |
       Nach der Einführung soll der Preis alle Kosten decken. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.
@@ -51,6 +53,7 @@ teilaufgaben:
       $k(25)=12{,}5-20+14+5=11{,}5$. Die langfristige Preisuntergrenze beträgt 11,50 GE/ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 4
+    afb: II
     text: |
       In einem Monat liegen sonst keine Bestellungen vor. Ein Schwimmbad möchte einmalig 24 ME abnehmen und bietet 9 GE/ME. Entscheiden Sie, ob die Waldkante GmbH den Auftrag annehmen sollte, und berechnen Sie, welchen Gewinn oder Verlust sie dann macht.
     loesung: |

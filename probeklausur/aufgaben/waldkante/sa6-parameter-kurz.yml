@@ -1,13 +1,13 @@
 id: waldkante-sa6-parameter-kurz
 kurz: Parameter in der letzten Zeile
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   In dieser Aufgabe enthalten die Gleichungssysteme neben den Unbekannten noch andere Zahlen, die nicht festgelegt sind.
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 3
+    afb: II
     text: |
       Untersuchen Sie, wie viele Lösungen das Gleichungssystem mit der folgenden erweiterten Koeffizientenmatrix je nach Wert von $r$ hat.
 
@@ -22,6 +22,7 @@ teilaufgaben:
       $r\ne2$: Man darf durch $3r-6=3(r-2)$ teilen und erhält $x_3=\frac13$, es gibt genau eine Lösung. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 4
+    afb: II
     text: |
       Die letzte Zeile der Stufenform eines Gleichungssystems mit drei Unbekannten lautet $(r^2-3r)\cdot x_3=r$. In den beiden Zeilen darüber stehen auf der Diagonale Einsen. Untersuchen Sie, für welche Werte von $r$ es keine, genau eine oder unendlich viele Lösungen gibt.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Für alle anderen Werte von $r$ gibt es genau eine Lösung. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Zahlen $a$ und $b$ so, dass das Gleichungssystem unendlich viele Lösungen hat.
 

@@ -1,13 +1,13 @@
 id: waldkante-fb10-wartung
 kurz: Wartung
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH baut ein neues Werk. Für die Wartung der Gebäude und Maschinen wird Geld zu 3 % pro Jahr angelegt.
 teilaufgaben:
   - checks: [finanzmathematik__rentenrechnung__05]
     punkte: 2
+    afb: I
     text: |
       Zu Beginn werden 140 000 € angelegt. Jeweils am Jahresende werden 11 500 € für die Wartung der Maschinen entnommen. Berechnen Sie, wie viel Geld nach 9 Jahren noch vorhanden ist.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $E_9\approx182\,668{,}25-116\,829{,}72=65\,838{,}53$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__05]
     punkte: 2
+    afb: II
     text: |
       140 000 € sollen angelegt und durch gleich hohe Entnahmen am Jahresende in genau 12 Jahren aufgebraucht werden. Berechnen Sie, wie viel jedes Jahr entnommen werden kann.
     loesung: |
@@ -24,6 +25,7 @@ teilaufgaben:
       $r\approx\frac{140\,000}{9{,}954004}\approx14\,064{,}69$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__05]
     punkte: 3
+    afb: II
     text: |
       Für die Gebäude sollen 10 Jahre lang jeweils am Jahresanfang 9 000 € entnommen werden. Am Ende des 10. Jahres sollen noch 50 000 € für ein neues Dach übrig sein. Berechnen Sie, welcher Betrag dafür heute angelegt werden muss.
     loesung: |
@@ -34,6 +36,7 @@ teilaufgaben:
       $K_0\approx116\,279{,}68$ € (1 P)
   - checks: [finanzmathematik__rentenrechnung__06]
     punkte: 2
+    afb: II
     text: |
       Eine Wartungsfirma übernimmt alle Arbeiten der nächsten 6 Jahre für 100 000 €, die sofort zu zahlen sind. Stattdessen sind auch 6 gleich hohe Jahreszahlungen möglich, die erste ebenfalls sofort. Berechnen Sie, wie hoch eine Zahlung sein muss, damit beide Möglichkeiten bei einem Zinssatz von 3 % gleichwertig sind.
     loesung: |

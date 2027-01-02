@@ -1,7 +1,6 @@
 id: waldkante-ya24-treffen-unterwegs
 kurz: Treffen unterwegs
 teil: A
-anspruch: 2
 firma: false
 aehnlich: [waldkante-ya9-wettlauf]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__10]
     punkte: 4
+    afb: II
     text: |
       Beide fahren gleichzeitig los. Bestimmen Sie, nach welcher Zeit und wie weit von $P$ entfernt sie sich treffen.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Auch richtig: Beide kommen sich in jeder Stunde 40 km näher: $60:40=1{,}5$ Stunden. Jonas ist dann $1{,}5\cdot15=22{,}5$ km gefahren (40 km je Stunde zwei Punkte, Zeit und Entfernung je ein Punkt).
   - checks: [analysis__lineare-funktionen__10]
     punkte: 2
+    afb: II
     text: |
       An einem anderen Tag möchten sich beide genau in der Mitte des Weges treffen. Berechnen Sie, wie viele Minuten später Selma dafür losfahren muss als Jonas.
     loesung: |

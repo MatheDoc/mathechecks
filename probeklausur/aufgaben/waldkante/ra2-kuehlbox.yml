@@ -1,7 +1,6 @@
 id: waldkante-ra2-kuehlbox
 kurz: Kühlbox
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH ist einer von vielen Herstellern von Kühlboxen. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__04]
     punkte: 4
+    afb: II
     text: |
       Berechnen Sie die Konsumentenrente und erläutern Sie ihre Bedeutung im Sachzusammenhang.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       So viel sparen die Kundinnen und Kunden insgesamt, weil manche von ihnen auch mehr als 20 GE/ME bezahlt hätten. (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__03, analysis__marktgleichgewicht-vertiefung__04]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie $\int_0^5 p_A(x)\,dx$ und erläutern Sie, was dieser Wert über die Hersteller aussagt.
     loesung: |

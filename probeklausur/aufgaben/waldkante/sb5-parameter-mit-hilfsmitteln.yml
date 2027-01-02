@@ -1,7 +1,6 @@
 id: waldkante-sb5-parameter-mit-hilfsmitteln
 kurz: Ein System, viele Fälle
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Gegeben ist das folgende Gleichungssystem mit einer reellen Zahl $r$.
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 4
+    afb: II
     text: |
       Zeigen Sie, dass das Gleichungssystem für jeden Wert von $r$ lösbar ist, und geben Sie an, wann es genau eine Lösung gibt.
     loesung: |
@@ -28,6 +28,7 @@ teilaufgaben:
       $r\ne5$: $x_2=0$, es gibt genau eine Lösung. Also ist das System immer lösbar. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie alle Lösungen für $r=5$.
     loesung: |
@@ -38,6 +39,7 @@ teilaufgaben:
       $\vec x=\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}+t\cdot\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$ mit $t\in\mathbb{R}$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 4
+    afb: III
     text: |
       Auf der rechten Seite der zweiten Gleichung wird $7$ durch $8$ ersetzt. Bestimmen Sie den Wert von $r$, für den das neue Gleichungssystem keine Lösung hat, und den Wert von $r$, für den $x_2=0{,}5$ ist.
     loesung: |

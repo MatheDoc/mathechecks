@@ -1,13 +1,13 @@
 id: waldkante-da27-groesster-wert-im-intervall
 kurz: Größter Wert im Intervall
 teil: A
-anspruch: 4
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=x^3-9x^2+24x$. Es gilt $f(x)-20=(x-2)^2(x-5)$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
     punkte: 5
+    afb: III
     text: |
       Bestimmen Sie alle Zahlen $b>0$, für die 20 der größte Funktionswert von $f$ auf dem Intervall $[0;b]$ ist.
     loesung: |

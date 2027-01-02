@@ -1,12 +1,12 @@
 id: waldkante-a14-kletterhelm
 kurz: Kletterhelm
 teil: A
-anspruch: 3
 einleitung: |
   Der Kletterhelm „Steinschlag“ misst, wie stark ein Aufprall war. Diese Technik bietet nur die Waldkante GmbH an (Angebotsmonopol). Für den Helm gilt der Cournotsche Punkt $C(6\mid42)$.
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 2
+    afb: II
     text: |
       Der maximale Gewinn beträgt 92 GE. Bestimmen Sie, wie hoch die Kosten bei der gewinnmaximalen Menge sind.
     loesung: |
@@ -15,6 +15,7 @@ teilaufgaben:
       Kosten: $252-92=160$ GE (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
+    afb: III
     text: |
       Die Vertriebsleiterin möchte nicht 6 ME, sondern die erlösmaximale Menge verkaufen. Die Kosten steigen mit jeder zusätzlichen ME. Begründen Sie ohne Rechnung, dass die erlösmaximale Menge größer als 6 ME ist.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-la16-restbestand
 kurz: Restbestand
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH stellt einen Grillrost nicht mehr her, verkauft aber noch den Restbestand von 24 Mengeneinheiten (ME). Der monatliche Absatz wird beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Zeigen Sie, dass vom Ende der Produktion bis zum Zeitpunkt $z$ insgesamt $24-24e^{-0{,}5z}$ ME verkauft werden. Eine Stammfunktion von $a$ ist $A(t)=-24e^{-0{,}5t}$.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Wegen $e^0=1$ ergibt das $24-24e^{-0{,}5z}$. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: III
     text: |
       Jemand sagt: „Nach diesem Modell ist der Restbestand nie ganz verkauft.“ Beurteilen Sie diese Aussage.
     loesung: |

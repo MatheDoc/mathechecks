@@ -1,7 +1,6 @@
 id: waldkante-sb1-proviant
 kurz: Proviantmischung
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Für eine Wanderung wird eine Mischung aus Nüssen, Rosinen und Haferflocken zusammengestellt, insgesamt 500 g. $x_1$, $x_2$ und $x_3$ sind die Mengen von Nüssen, Rosinen und Haferflocken, jeweils in 100 g. Die Tabelle zeigt, was 100 g der Zutaten enthalten.
@@ -16,6 +15,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__02]
     punkte: 4
+    afb: II
     text: |
       Die Mischung soll 2 175 kcal und 62,5 g Eiweiß enthalten. Berechnen Sie, wie viel Gramm von jeder Zutat gebraucht werden.
     loesung: |
@@ -28,6 +28,7 @@ teilaufgaben:
       Gebraucht werden 200 g Nüsse, 150 g Rosinen und 150 g Haferflocken. (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 4
+    afb: II
     text: |
       Jetzt soll die Mischung 2 100 kcal enthalten, das Eiweiß spielt keine Rolle. Bestimmen Sie alle Lösungen des zugehörigen Gleichungssystems.
     loesung: |
@@ -40,6 +41,7 @@ teilaufgaben:
       $x_2=5-t-\left(2-\frac16t\right)=3-\frac56t$ mit $t\in\mathbb{R}$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 4
+    afb: II
     text: |
       In einer anderen Mischung von 500 g hängen die Mengen der Zutaten so zusammen:
 

@@ -1,7 +1,6 @@
 id: waldkante-va7-muenzwurf
 kurz: Münzwurf
 teil: A
-anspruch: 4
 firma: false
 einleitung: |
   Eine Münze wird 64-mal geworfen. $X$ ist die Anzahl der Würfe mit „Kopf“ und binomialverteilt mit $p=0{,}5$. Die Tabelle zeigt gerundete Werte von $P(X\leq k)$.
@@ -15,6 +14,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__09]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht.
     loesung: |
@@ -27,6 +27,7 @@ teilaufgaben:
       $\approx0{,}870-0{,}130=0{,}740$ (1 P)
   - checks: [stochastik__binomialverteilung__09]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie die Wahrscheinlichkeit, dass $X$ um mehr als 25 % vom Erwartungswert abweicht.
     loesung: |

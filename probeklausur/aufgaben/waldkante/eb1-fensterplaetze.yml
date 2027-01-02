@@ -1,7 +1,6 @@
 id: waldkante-eb1-fensterplaetze
 kurz: Fensterplätze
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Ein kleines Flugzeug hat zehn Reihen mit je vier Sitzen: A, B, C und D. Die Sitze A und D sind Fensterplätze. Beim Einchecken wird ein Sitz zufällig zugeteilt, alle Sitze sind gleich wahrscheinlich. 7C ist der Sitz C in Reihe 7. Betrachtet werden die Ereignisse
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: I
     text: |
       Geben Sie die beiden Ereignisse in aufzählender Mengenschreibweise an.
 
@@ -23,6 +23,7 @@ teilaufgaben:
       Zu 2: $\lbrace\text{1B},\text{1C}\rbrace$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: I
     text: |
       Beschreiben Sie das Ereignis $\overline{V}\cap F$ in Worten und geben Sie die Anzahl der Ergebnisse an.
     loesung: |
@@ -31,6 +32,7 @@ teilaufgaben:
       Dazu gehören $7\cdot2=14$ Ergebnisse. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie $P(V\cup F)$.
     loesung: |
@@ -41,6 +43,7 @@ teilaufgaben:
       Auch richtig für die Anzahl: $12+20-6=26$
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Ein längeres Flugzeug hat ebenfalls vier Sitze je Reihe. Die Wahrscheinlichkeit für einen Sitz in den ersten drei Reihen soll dort kleiner als 0,2 sein. Bestimmen Sie, wie viele Reihen es mindestens haben muss.
     loesung: |

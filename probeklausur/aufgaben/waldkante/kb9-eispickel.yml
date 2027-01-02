@@ -1,12 +1,12 @@
 id: waldkante-kb9-eispickel
 kurz: Eispickel
 teil: B
-anspruch: 2
 einleitung: |
   Für den Eispickel „Gletscherzahn“ werden verschiedene Kostenfunktionen untersucht. Gesucht ist ein ertragsgesetzlicher Verlauf.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 4
+    afb: II
     text: |
       Eine Auszubildende schlägt $K(x)=0{,}01x^3-0{,}6x^2+10x+90$ vor. Untersuchen Sie, ob diese Funktion einen ertragsgesetzlichen Kostenverlauf beschreibt.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Auch richtig: zwei Werte vergleichen, z. B. $K(10)=140$ und $K(20)=130$ (Werte zwei Punkte, Folgerung zwei Punkte).
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 4
+    afb: III
     text: |
       In einem zweiten Vorschlag ist der Leitkoeffizient noch offen:
 
@@ -37,6 +38,7 @@ teilaufgaben:
       Er darf nicht positiv sein: $0{,}04\leq\frac{10}{3}a$, also $a\geq0{,}012$. Für diese Werte ist der Kostenverlauf ertragsgesetzlich. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 4
+    afb: III
     text: |
       Bei einem dritten Vorschlag kommt der Parameter $t$ zweimal vor:
 

@@ -1,7 +1,6 @@
 id: waldkante-mb5-ausverkauf
 kurz: Reisekissen
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Das Reisekissen „Wolke“ bekommt einen Nachfolger. Die restlichen Rohstoffe sollen vollständig zu den vier Modellen $E_1$ bis $E_4$ verarbeitet werden. Alle Möglichkeiten dafür beschreibt der Produktionsvektor
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie alle Werte von $t$, die im Sachzusammenhang sinnvoll sind.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Insgesamt gilt $0\le t\le20$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 4
+    afb: II
     text: |
       Die Geschäftsführung möchte mit den Restbeständen möglichst viel verdienen. Ermitteln Sie den größtmöglichen Deckungsbeitrag und die zugehörigen Mengen.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       Dafür werden 60 ME von $E_1$, 0 ME von $E_2$, 25 ME von $E_3$ und 20 ME von $E_4$ hergestellt. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 3
+    afb: II
     text: |
       Ein Hotel möchte insgesamt genau 110 ME der Kissen kaufen, und zwar von allen vier Modellen. Die Rohstoffe sollen dabei vollständig verbraucht werden. Bestimmen Sie die Mengen der vier Modelle.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       $\vec m(15)=\begin{pmatrix} 50 \\ 15 \\ 30 \\ 15 \end{pmatrix}$, also 50 ME von $E_1$, 15 ME von $E_2$, 30 ME von $E_3$ und 15 ME von $E_4$ (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 4
+    afb: II
     text: |
       Für die Fertigung sind variable Kosten von genau 2 910 GE eingeplant. Bestimmen Sie die Mengen, die zu diesen Kosten hergestellt werden können.
     loesung: |

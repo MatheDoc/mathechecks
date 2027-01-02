@@ -1,7 +1,6 @@
 id: waldkante-ra13-trillerpfeife
 kurz: Trillerpfeife
 teil: A
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH bietet neben vielen anderen Herstellern Trillerpfeifen an. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__04]
     punkte: 4
+    afb: II
     text: |
       Berechnen Sie die Produzentenrente und erläutern Sie, was sie für die Hersteller bedeutet.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       Auch richtig: $\int_0^{10}\left(30-p_A(x)\right)dx=\left[10x-0{,}2x^2-0{,}02x^3\right]_0^{10}=60$
   - checks: [analysis__marktgleichgewicht-vertiefung__04]
     punkte: 1
+    afb: I
     text: |
       Geben Sie einen Term an, mit dem sich die Konsumentenrente berechnen lässt.
     loesung: |

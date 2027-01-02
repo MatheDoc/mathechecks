@@ -1,7 +1,6 @@
 id: waldkante-sa9-rechenweg
 kurz: Rechenweg mit Fehler
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Jemand löst das Gleichungssystem
@@ -23,6 +22,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__01]
     punkte: 3
+    afb: II
     text: |
       Geben Sie an, in welcher Zeile ein Fehler steckt, erklären Sie ihn und bestimmen Sie die richtige Lösung.
     loesung: |
@@ -35,6 +35,7 @@ teilaufgaben:
       Auch richtig: $2\cdot\mathrm{I}-\mathrm{II}$ ergibt $x+8y=-5$, damit weiterrechnen oder ein anderes Verfahren verwenden.
   - checks: [lineare-algebra__lineare-gleichungssysteme__01]
     punkte: 2
+    afb: II
     text: |
       Als Probe wird nur die erste Gleichung verwendet: $3\cdot(-5)+2\cdot11=7$. Erläutern Sie, warum diese Probe nicht ausreicht, und prüfen Sie $x=-5$ und $y=11$ vollständig.
     loesung: |

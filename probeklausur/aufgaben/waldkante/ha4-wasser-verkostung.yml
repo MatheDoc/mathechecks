@@ -1,7 +1,6 @@
 id: waldkante-ha4-wasser-verkostung
 kurz: Wasser-Verkostung
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Ben behauptet, dass er Leitungswasser und Mineralwasser am Geschmack unterscheiden kann. In einem Versuch bekommt er achtmal ein Glas und soll jeweils angeben, welches Wasser darin ist. Vor jedem Glas entscheidet ein Münzwurf, welches Wasser eingeschenkt wird. $X$ ist die Anzahl der richtigen Antworten. Wenn Ben nur rät, ist $X$ binomialverteilt mit $n=8$ und $p=0{,}5$. Das Histogramm zeigt diese Verteilung.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__hypothesentests__02]
     punkte: 4
+    afb: II
     text: |
       Bens Behauptung soll ab einer bestimmten Anzahl richtiger Antworten anerkannt werden. Wenn er nur rät, darf das höchstens mit einer Wahrscheinlichkeit von 5 % passieren. Ermitteln Sie mithilfe des Histogramms, wie viele richtige Antworten mindestens verlangt werden müssen.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Es müssen mindestens 7 richtige Antworten verlangt werden. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 2
+    afb: II
     text: |
       Angenommen, Ben beantwortet alle acht Gläser richtig. Erläutern Sie, warum damit trotzdem nicht bewiesen ist, dass er den Unterschied schmeckt.
     loesung: |

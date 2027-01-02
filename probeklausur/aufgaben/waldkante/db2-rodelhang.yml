@@ -1,7 +1,6 @@
 id: waldkante-db2-rodelhang
 kurz: Rodelhang
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Ein Rodelhang wird im Querschnitt beschrieben durch
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
     punkte: 4
+    afb: II
     text: |
       Für Kinder ist der Hang nur freigegeben, wenn das Gefälle nirgends größer als 40 % ist. Prüfen Sie, ob das der Fall ist.
     loesung: |
@@ -26,6 +26,7 @@ teilaufgaben:
       Das größte Gefälle beträgt 36 %. Der Hang ist für Kinder freigegeben. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie, in welchem Abschnitt der Hang rechtsgekrümmt und in welchem er linksgekrümmt ist. Beschreiben Sie, was das für das Gefälle während der Abfahrt bedeutet.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       In der ersten Hälfte wird der Hang immer steiler, in der zweiten immer flacher. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
     punkte: 3
+    afb: III
     text: |
       Jemand rechnet:
       $$\begin{align*}
@@ -51,6 +53,7 @@ teilaufgaben:
       Dazwischen ist der Hang steiler. Die Differenz ist die waagerechte Länge dieses Abschnitts, also 25 m. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__04]
     punkte: 4
+    afb: II
     text: |
       Bei einem Umbau soll der Hang nur bis $x=40$ so bleiben. Ab dort soll er ohne Knick geradlinig weitergehen, bis die Höhe 0 m erreicht ist. Berechnen Sie, an welcher Stelle der umgebaute Hang endet.
     loesung: |

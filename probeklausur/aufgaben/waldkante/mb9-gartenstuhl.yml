@@ -1,7 +1,6 @@
 id: waldkante-mb9-gartenstuhl
 kurz: Gartenstuhl
 teil: B
-anspruch: 2
 fest: true
 firma: kurz
 aehnlich: [waldkante-mb1-diagramm-und-rezept, waldkante-mb2-auftrag-gewinn]
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01, lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 3
+    afb: I
     text: |
       Stellen Sie die Matrizen zu den beiden Produktionsstufen auf und berechnen Sie daraus die Rohstoff-Endprodukt-Matrix $RE$.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       $RE=RZ\cdot ZE=\begin{pmatrix} 10 & 12 & 16 \\ 5 & 13 & 9 \\ 9 & 22 & 16 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: II
     text: |
       Ein Hotel bestellt 30 ME von $E_1$, 20 ME von $E_2$ und 25 ME von $E_3$. Fehlende Rohstoffe gibt es nur in Paketen zu je 50 ME. Ermitteln Sie, wie viele Pakete von welchem Rohstoff bestellt werden müssen.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       Bestellt werden müssen 1 Paket von $R_1$ und 3 Pakete von $R_3$. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 4
+    afb: III
     text: |
       Ein Café möchte nur $E_1$ und $E_3$, und zwar im Verhältnis $2:1$. Ermitteln Sie, wie viele ME davon höchstens hergestellt werden können, wenn keine Rohstoffe nachbestellt werden.
     loesung: |
@@ -48,6 +50,7 @@ teilaufgaben:
       Höchstens 50 ME von $E_1$ und 25 ME von $E_3$ können hergestellt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 6
+    afb: II
     text: |
       Die Tabelle enthält Kosten in GE/ME, jeweils in der angegebenen Reihenfolge.
 

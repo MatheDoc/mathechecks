@@ -1,13 +1,13 @@
 id: waldkante-da31-wendetangente-gegeben
 kurz: Wendetangente gegeben
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Der Graph einer ganzrationalen Funktion $f$ dritten Grades hat den Wendepunkt $W(0\mid1)$. Die Tangente in diesem Punkt hat die Gleichung $y=-3x+1$. Außerdem verläuft der Graph durch den Punkt $P(2\mid-1)$.
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
     punkte: 5
+    afb: II
     text: |
       Bestimmen Sie eine Gleichung von $f$.
     loesung: |

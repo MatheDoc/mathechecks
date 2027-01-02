@@ -1,7 +1,6 @@
 id: waldkante-db9-wendetangente
 kurz: Wendetangente
 teil: B
-anspruch: 3
 aehnlich: [waldkante-db4-kurvenuntersuchung]
 fest: true
 firma: false
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__07]
     punkte: 5
+    afb: I
     text: |
       Bestimmen Sie die Koordinaten und die Art der Extrempunkte des Graphen von $f$. Runden Sie auf zwei Nachkommastellen.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $f^{\prime\prime}(x_2)\approx2{,}16>0$ und $f(x_2)\approx-0{,}09$: Tiefpunkt $T(4{,}30\mid-0{,}09)$ (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Koordinaten des Wendepunkts.
 
@@ -36,6 +37,7 @@ teilaufgaben:
       $f(2{,}5)=2{,}25$, der Wendepunkt ist $W(2{,}5\mid2{,}25)$. (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie eine Gleichung der Tangente im Wendepunkt.
 
@@ -48,6 +50,7 @@ teilaufgaben:
       $y=-1{,}95x+7{,}125$ (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__04]
     punkte: 3
+    afb: III
     text: |
       Jemand behauptet: „Eine Tangente berührt den Graphen nur, sie kann ihn im Berührpunkt nicht durchqueren.“ Untersuchen Sie mithilfe der Tangente im Wendepunkt, ob das stimmt.
     loesung: |

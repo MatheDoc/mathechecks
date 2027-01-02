@@ -1,7 +1,6 @@
 id: waldkante-ya21-sanduhr
 kurz: Sanduhr
 teil: A
-anspruch: 1
 firma: false
 aehnlich: [waldkante-ya8-aufzug]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__09]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Gleichung einer linearen Funktion $f$, die die Sandmenge im oberen Teil in g nach $t$ Minuten beschreibt.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       $f(t)=-12t+120$ (1 P)
   - checks: [analysis__lineare-funktionen__09]
     punkte: 2
+    afb: II
     text: |
       Die Sanduhr gehört zu einem Spiel, bei dem man für jede Runde 10 Minuten Zeit hat. Untersuchen Sie, ob sie dafür geeignet ist.
     loesung: |

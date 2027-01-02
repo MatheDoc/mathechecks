@@ -71,8 +71,8 @@ Ablauf:
 
 Stand 2027-01-01. Nicht ohne Rückfrage umsetzen:
 
-- **Sichtung durch den Fachautor** (2027-01-01): 25 Urteile ausgewertet (8-mal „passt“, 11-mal „eher schwer“, 6-mal „zu schwer“), Regeln unter „Aus der Sichtung“, die 25 Aufgaben sind danach überarbeitet. **Offen:** den übrigen Bestand je Lernbereich nach diesen Regeln durchsehen (auch `anspruch` neu einstufen), erst danach neue Aufgaben schreiben: Standardaufgaben zuerst für Hypothesentests, Grundlagen des Marktgleichgewichts und Finanzmathematik. Seite der Sichtung (nur lokal): `_pilot/sichtung/sichtung.html`.
-- **Anforderungsbereiche** (Idee des Fachautors 2027-01-01): jeder Teilaufgabe AFB I, II oder III zuordnen und damit die Klausuren ausgewogen zusammenstellen. Noch nicht begonnen. Vorschlag: bei der Durchsicht des Bestands gleich mit eintragen, weil dabei ohnehin jede Aufgabe gelesen wird; Richtwerte stehen unter „Niveau“ und „Orientierung an den Originalen“.
+- **Sichtung durch den Fachautor** (2027-01-01): 25 Urteile ausgewertet (8-mal „passt“, 11-mal „eher schwer“, 6-mal „zu schwer“), Regeln unter „Aus der Sichtung“, die 25 Aufgaben sind danach überarbeitet. Der übrige Bestand bleibt (2027-01-02): nichts löschen, schwere Aufgaben nicht umbauen. Nur Teilaufgaben mit zu vielen Fragen aufteilen oder kürzen. **Offen, beim Lesen des ganzen Bestands gefunden:** `b2` d, `b4` c, `da20` a, `db10` c, `eb11` c, `eb7` b, `eb8` a, `eb9` d, `fb15` a, `fb17` a, `fb4` d, `fb6` c, `gb3` a, `gb5` a, `ha2` b, `lb7` e, `lb9` c, `nb5` a, `qa9` b, `qb12` c, `ra11` a, `rb2` a, `sa9` a, `sb7` a, `sb7` b, `sb8` a, `tb1` a, `tb1` d, `tb5` c, `tb8` a, `tb8` d, `vb7` d, `wb10` c, `yb7` a.
+- **Anforderungsbereiche** (2027-01-02): jede Teilaufgabe hat ein Feld `afb`, `anspruch` ist entfallen (siehe „Anforderungsbereiche“). **Offen:** leichte Teilaufgaben ergänzen, wo sie fehlen (Spalte „ohne leichte Teilaufgabe“ im Bedarf; nicht bei Checks, die von sich aus mehr verlangen); danach die Auswahl im Browser auf eine ausgewogene Mischung achten lassen und die Anteile anzeigen.
 - **Reihenfolge ändern:** Idee, ganze Aufgaben innerhalb eines Teils mit Pfeilen zu verschieben. Noch nicht entschieden.
 - **Breite Auswahl:** Bei sehr vielen gewählten Checks fallen ganze Lernbereiche weg. Idee: jeden gewählten Lernbereich möglichst einmal berücksichtigen.
 - **Neuer Haken verwirft Handänderungen** (ausgetauschte, entfernte, hinzugefügte Aufgaben). Der Fachautor lässt das vorerst so.
@@ -121,7 +121,6 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 | Feld | Bedeutung |
 |---|---|
 | `teil` | `A` ohne, `B` mit Hilfsmitteln |
-| `anspruch` | 1 bis 5, wie schwer die Aufgabe für Lernende ist (nicht, wie lang), 1 = leicht; bestimmt die Reihenfolge innerhalb des Teils |
 | `firma` | `false` bei Aufgaben ohne die Firma der Fassung (innermathematisch oder eigener Kontext), `kurz` bei Aufgaben mit Firma, aber ohne ME und GE (Stochastik); sonst weglassen |
 | `kurz` | Kurztitel für die Übersicht in der Oberfläche |
 | `einleitung` | nur, was jede Teilaufgabe braucht |
@@ -129,8 +128,19 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 | `aehnlich` | Kennungen von Aufgaben mit fast gleichem Gedankengang. Die Auswahl stellt sie möglichst nicht zusammen, von Hand lassen sie sich weiter kombinieren. Eintrag in einer der beiden Dateien genügt |
 | `teilaufgaben` → `optional` | nur bei `fest`: darf entfallen, nichts Späteres braucht sie |
 | `teilaufgaben` → `checks` | Teilaufgabe erscheint nur, wenn alle gewählt sind |
+| `teilaufgaben` → `afb` | Anforderungsbereich `I`, `II` oder `III` (siehe unten). Der mit Punkten gewichtete Mittelwert bestimmt die Reihenfolge innerhalb des Teils |
 | `teilaufgaben` → `ersatz` | tritt an die Stelle der entfallenen Teilaufgabe, wenn ihr Ergebnis später gebraucht wird |
 | `teilaufgaben` → `loesung` | Teilpunkte als `(1 P)` am Schritt, Summe gleich `punkte`. Bilder als eigener Absatz mit `\ ` am Ende, dann ohne Nummer und Unterschrift |
+
+## Anforderungsbereiche
+
+Jede Teilaufgabe hat genau einen Bereich. Lesart des Fachautors: I = leicht, II = mittel, III = schwer. Hauptmaßstab sind die amtlichen Zuordnungen in den Erwartungshorizonten (Abfrage: `AFB` in `muster-pruefungen/abitur/pruefungen-md/`).
+
+- **I: bekanntes Verfahren direkt anwenden.** Alle Werte stehen da, der Weg ist sofort klar, auch bei 4 bis 5 Punkten: Nullstellen, Extrempunkte oder stärkste Zunahme einer gegebenen Funktion, gewinnmaximale Menge, kurzfristige Preisuntergrenze, einfache Binomialwahrscheinlichkeiten, Vier-Felder-Tafel aus gegebenen Werten, ein Matrixprodukt.
+- **II: Zusammenhänge herstellen.** Geübte Verfahren auswählen, verbinden oder auf einen Text übertragen: Funktionsgleichung aus Bedingungen, Entscheidungsregel, einfache Umkehraufgaben, Ergebnis berechnen und deuten, zwei berechnete Angebote vergleichen.
+- **III: selbst einen Weg finden, verallgemeinern, beurteilen.** Zwischenziel ohne Hinweis finden, Parameterbereich über eine selbst gefundene Bedingung, $n$ oder $p$ zu einer vorgegebenen Wahrscheinlichkeit, allgemein begründen, Gegenbeispiel, eigene Zielfunktion.
+- **Nicht entscheidend:** Operator, Punkte und Rechenlänge. Ein Kontrollergebnis senkt den Bereich. Bei mehreren Bereichen zählt der mit den meisten Punkten, bei Gleichstand der höhere.
+- **Originale zum Vergleich** (1 403 Teilaufgaben, nach Punkten): Grundkurs 30/49/22, Leistungskurs 25/46/29. Gleichartige Aufgaben sind auch amtlich verschieden eingestuft. In zwei Blindtests mit je 90 Originalen traf der Maßstab 51 und 48 genau, je 89 auf höchstens eine Stufe: Der einzelne Wert ist ein Anhalt, verlässlicher ist die Mischung.
 
 ## Bauen
 
@@ -161,7 +171,7 @@ Urteile des Fachautors vom 2027-01-01, gehen bei Widersprüchen den Regeln weite
 Schwierigkeit:
 
 - **Standard zuerst:** je Check und Teil mindestens zwei Standardaufgaben, wie sie im Training vorkommen. Vorbilder: `gb1`, `fb24`, `la14`, `qa16`, `za11`, für das erhöhte Niveau `kb6`.
-- **Sehr schwere Aufgaben dürfen bleiben**, ohne eigenes Kennzeichen: Wer sie nicht möchte, tauscht sie in der Klausur aus. Es sollen aber wenige sein. Sie bekommen `anspruch` 4 oder 5.
+- **Sehr schwere Aufgaben dürfen bleiben**, ohne eigenes Kennzeichen: Wer sie nicht möchte, tauscht sie in der Klausur aus. Es sollen aber wenige sein.
 - **Ist nur eine Teilaufgabe zu schwer**, wird sie vereinfacht oder ersetzt.
 
 Aufbau und Punkte:

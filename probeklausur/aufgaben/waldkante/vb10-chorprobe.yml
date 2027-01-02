@@ -1,7 +1,6 @@
 id: waldkante-vb10-chorprobe
 kurz: Chorprobe
 teil: B
-anspruch: 3
 firma: false
 aehnlich: [waldkante-va9-erkaeltungszeit]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__01]
     punkte: 4
+    afb: II
     text: |
       Später stellt sich heraus:
 
@@ -27,6 +27,7 @@ teilaufgaben:
       Hier ist sie bei den Jüngeren größer als bei den Älteren. (1 P)
   - checks: [stochastik__binomialverteilung__02]
     punkte: 2
+    afb: I
     text: |
       Im Folgenden gilt wieder die ursprüngliche Annahme. Beschreiben Sie das Ereignis, dessen Wahrscheinlichkeit mit dem Term
       $$\sum_{k=0}^{3}\binom{40}{k}\cdot0{,}12^k\cdot0{,}88^{40-k}$$
@@ -37,6 +38,7 @@ teilaufgaben:
       $P(X\leq3)\approx0{,}2768$ (1 P)
   - checks: [stochastik__binomialverteilung__02]
     punkte: 3
+    afb: II
     text: |
       Auch hier gilt die ursprüngliche Annahme. Geben Sie einen Term für die Wahrscheinlichkeit an, dass alle 8 Bässe da sind und von den übrigen Mitgliedern genau 4 fehlen. Berechnen Sie diese Wahrscheinlichkeit.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-mb7-kochset
 kurz: Kochset
 teil: B
-anspruch: 3
 aehnlich: [waldkante-mb2-auftrag-gewinn, waldkante-ma4-lager-raeumen, waldkante-mb5-ausverkauf]
 fest: true
 firma: kurz
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Matrix, die den Rohstoffbedarf für je 1 ME der Kochsets angibt.
 
@@ -22,6 +22,7 @@ teilaufgaben:
       $=\begin{pmatrix} 7 & 9 & 10 \\ 17 & 19 & 20 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
     punkte: 3
+    afb: I
     text: |
       Ein Händler bestellt 50 ME von $E_1$, 40 ME von $E_2$ und 30 ME von $E_3$. Im Lager liegen 1 500 ME von $R_1$ und 2 100 ME von $R_2$. Untersuchen Sie, ob der Vorrat reicht, und geben Sie an, was gegebenenfalls nachbestellt werden muss.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Von $R_2$ fehlen $2\,210-2\,100=110$ ME, sie müssen nachbestellt werden. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
     punkte: 5
+    afb: I
     text: |
       Die Tabelle enthält die Kosten und Preise in Geldeinheiten je ME (GE/ME), jeweils in der angegebenen Reihenfolge. Für die Bestellung fallen Fixkosten von 3 200 GE an.
 
@@ -55,6 +57,7 @@ teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     optional: true
     punkte: 5
+    afb: III
     text: |
       Später sind noch 490 ME von $R_1$ und 1 070 ME von $R_2$ übrig. Sie sollen vollständig zu Kochsets verarbeitet werden. Alle Möglichkeiten dafür beschreibt der Produktionsvektor
 

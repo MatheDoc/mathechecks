@@ -1,7 +1,6 @@
 id: waldkante-yb10-dreieck-aus-geraden
 kurz: Dreieck aus Geraden
 teil: B
-anspruch: 2
 firma: false
 aehnlich: [waldkante-yb3-zwei-wege]
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__05]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie die Gleichung der Geraden, auf der die Seite $AB$ liegt.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $6=0{,}7\cdot6+b$, also $b=1{,}8$ und $y=0{,}7x+1{,}8$ (1 P)
   - checks: [analysis__lineare-funktionen__08]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Koordinaten der Ecke $C$.
     loesung: |
@@ -25,6 +26,7 @@ teilaufgaben:
       $g(1)=8$, also $C(1\mid8)$ (1 P)
   - checks: [analysis__lineare-funktionen__07]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie alle $x$, für die die Gerade $g$ unterhalb und die Gerade $h$ oberhalb der $x$-Achse verläuft.
     loesung: |
@@ -35,6 +37,7 @@ teilaufgaben:
       Beides zugleich gilt für $x<-3{,}44$ (gerundet). (1 P)
   - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__07]
     punkte: 3
+    afb: III
     text: |
       Die $x$-Achse schneidet bei der Ecke $A$ ein kleines Dreieck ab. Berechnen Sie seinen Flächeninhalt.
     loesung: |

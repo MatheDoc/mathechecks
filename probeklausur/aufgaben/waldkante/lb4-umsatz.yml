@@ -1,7 +1,6 @@
 id: waldkante-lb4-umsatz
 kurz: Zeltdach
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Der jährliche Umsatz mit dem Zeltdach „Himmelweit“ wird beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie, wann der jährliche Umsatz am höchsten ist und wie hoch er dann ist.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       $u(4)\approx7{,}25$: Er beträgt dann etwa 7,25 GE/Jahr. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 5
+    afb: I
     text: |
       Die Geschäftsführung möchte wissen, wann sich der Umsatz besonders schnell verändert. Berechnen Sie, wann der Umsatz am stärksten steigt und wann er am stärksten zurückgeht.
     loesung: |
@@ -40,6 +41,7 @@ teilaufgaben:
       Er geht nach etwa 6,83 Jahren am stärksten zurück ($u'(6{,}83)\approx-0{,}48<0$). (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: II
     text: |
       Sobald der Umsatz nach seinem höchsten Wert wieder auf 5 GE/Jahr gesunken ist, soll das Zeltdach überarbeitet werden. Bestimmen Sie diesen Zeitpunkt.
     loesung: |
@@ -50,6 +52,7 @@ teilaufgaben:
       Bei $t_1$ steigt der Umsatz noch. Gesucht ist $t_2$: Das Zeltdach soll nach etwa 10 Jahren überarbeitet werden. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 2
+    afb: III
     text: |
       Begründen Sie, dass der jährliche Umsatz nach diesem Modell nie unter 4 GE/Jahr sinkt.
     loesung: |

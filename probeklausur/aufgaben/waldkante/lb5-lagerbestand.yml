@@ -1,7 +1,6 @@
 id: waldkante-lb5-lagerbestand
 kurz: Regenponcho
 teil: B
-anspruch: 4
 fest: true
 firma: kurz
 einleitung: |
@@ -13,6 +12,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie, wie viele ME in den 15 Monaten insgesamt verkauft werden.
 
@@ -23,6 +23,7 @@ teilaufgaben:
       $\approx126{,}56$: Insgesamt werden etwa 126,56 ME verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: I
     text: |
       Reste sollen am Ende im Werksverkauf angeboten werden. Berechnen Sie, wie viele ME nach 15 Monaten übrig sind.
     loesung: |
@@ -31,6 +32,7 @@ teilaufgaben:
       $135-126{,}56=8{,}44$: Es sind etwa 8,44 ME übrig. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: II
     optional: true
     text: |
       Zeitweise wird mehr verkauft als hergestellt. Bestimmen Sie diesen Zeitraum.
@@ -42,6 +44,7 @@ teilaufgaben:
       Dazwischen ist der Absatz größer als 9, zum Beispiel $a(10)=15$. Etwa 5,67 Monate bis 13,31 Monate nach der Markteinführung wird also mehr verkauft als hergestellt. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     optional: true
     text: |
       Am Ende des 13. Monats möchte ein Händler zusätzlich 5 ME aus dem Lager kaufen. Prüfen Sie, ob der Vorrat dafür reicht.

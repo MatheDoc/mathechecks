@@ -1,7 +1,6 @@
 id: waldkante-b3-monopol-parameter
 kurz: Leichtzelt
 teil: B
-anspruch: 5
 aehnlich: [waldkante-a4-polypol-parameter, waldkante-b10-wanderhose, waldkante-a16-gummistiefel]
 einleitung: |
   Nur die Waldkante GmbH bietet ein Zelt ohne Gestänge an, das ultraleichte Modell „Hauch“ (Angebotsmonopol). Die Kosten hängen vom Stoffpreis ab. Er geht als Parameter $a$ (in GE/ME) mit $15\le a\le45$ in die Kostenfunktion ein:
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 4
+    afb: I
     text: |
       Zurzeit beträgt der Stoffpreis 30 GE/ME. Berechnen Sie die gewinnmaximale Menge und den maximalen Gewinn.
     loesung: |
@@ -23,6 +23,7 @@ teilaufgaben:
       Die gewinnmaximale Menge beträgt etwa 13,49 ME, der maximale Gewinn $G_{30}(13{,}49)\approx447{,}51$ GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 5
+    afb: II
     text: |
       Die Waldkante GmbH möchte 14 ME herstellen und verkaufen. Berechnen Sie den Wert von $a$, für den diese Menge gewinnmaximal ist, und geben Sie den zugehörigen Preis an.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       $p(14)=62$, der Preis beträgt 62 GE/ME. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
+    afb: II
     text: |
       Es werden 12 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $a$ der Gewinn mindestens 400 GE beträgt.
     loesung: |
@@ -47,6 +49,7 @@ teilaufgaben:
       Mit wachsendem $a$ sinkt der Gewinn, im gegebenen Bereich gilt also $15\le a\le33{,}2$. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
+    afb: III
     text: |
       Der Einkauf rechnet mit steigenden Stoffpreisen. Untersuchen Sie, wie sich die gewinnmaximale Menge dadurch verändert.
     loesung: |

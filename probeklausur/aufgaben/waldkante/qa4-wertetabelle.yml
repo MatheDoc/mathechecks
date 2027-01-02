@@ -1,7 +1,6 @@
 id: waldkante-qa4-wertetabelle
 kurz: Wertetabelle
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Die Wertetabelle gehört zu einer quadratischen Funktion $f$. Zwei Werte fehlen.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die fehlenden Werte, ohne die Gleichung von $f$ aufzustellen. Erläutern Sie Ihr Vorgehen.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $f(5)=3+10=13$ (1 P)
   - checks: [analysis__quadratische-funktionen__04]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Gleichung von $f$ in Scheitelpunktform.
     loesung: |

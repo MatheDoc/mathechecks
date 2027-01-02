@@ -1,13 +1,13 @@
 id: waldkante-xb4-dachzelte
 kurz: Dachzelte zur Miete
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH vermietet Dachzelte für 1, 2, 3, 5 oder 7 Tage. $X$ ist die Mietdauer in Tagen.
 teilaufgaben:
   - checks: [stochastik__zufallsgroessen__05]
     punkte: 4
+    afb: II
     text: |
       Für die Hauptsaison ist diese Verteilung bekannt:
 
@@ -29,6 +29,7 @@ teilaufgaben:
       $x=0{,}45-0{,}25=0{,}2$ (1 P)
   - checks: [stochastik__zufallsgroessen__03]
     punkte: 2
+    afb: II
     text: |
       Eine Miete kostet einmalig 40 € und zusätzlich 25 € pro Tag. In der Hauptsaison gilt $E(X)=3{,}7$. Berechnen Sie, welche Einnahmen die Firma bei 90 Vermietungen erwarten kann.
     loesung: |
@@ -37,6 +38,7 @@ teilaufgaben:
       Bei 90 Vermietungen: $90\cdot132{,}5=11\,925$, also etwa 11 925 € (1 P)
   - checks: [stochastik__zufallsgroessen__05]
     punkte: 5
+    afb: II
     text: |
       In der Nebensaison wird nur für 1, 2 oder 7 Tage gemietet, im Mittel für 2,2 Tage. Eine Mietdauer von zwei Tagen ist dabei doppelt so wahrscheinlich wie eine von einem Tag. Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$ in der Nebensaison.
     loesung: |

@@ -1,13 +1,13 @@
 id: waldkante-qa20-bilderrahmen
 kurz: Bilderrahmen
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Ein Bild ist 30 cm breit und 50 cm hoch. Es bekommt einen Rahmen, der auf allen vier Seiten gleich breit ist und außen an das Bild anschließt.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 5
+    afb: II
     text: |
       Bild und Rahmen bedecken zusammen eine Fläche von 2 400 cm². Berechnen Sie, wie breit der Rahmen ist.
     loesung: |

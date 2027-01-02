@@ -1,13 +1,13 @@
 id: waldkante-fb1-ruecklage
 kurz: Rücklage
 teil: B
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Waldkante GmbH plant den Bau eines neuen Werks und legt dafür Geld an. Die Zinsen bleiben jeweils auf dem Konto.
 teilaufgaben:
   - checks: [finanzmathematik__zinseszinsrechnung__02]
     punkte: 2
+    afb: I
     text: |
       Vor 6 Jahren hat das Unternehmen 340 000 € angelegt. Heute beträgt das Guthaben 411 900 €. Berechnen Sie den Zinssatz.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       $q=\sqrt[6]{\frac{411\,900}{340\,000}}\approx1{,}0325$, der Zinssatz beträgt etwa 3,25 %. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__02]
     punkte: 3
+    afb: I
     text: |
       450 000 € werden zu 2,8 % angelegt. Bestimmen Sie, nach wie vielen vollen Jahren das Guthaben erstmals höher als 600 000 € ist.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       Das Guthaben ist erstmals nach 11 Jahren höher als 600 000 €. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__03]
     punkte: 2
+    afb: II
     text: |
       Die Bank bietet eine Anlage über 9 Jahre an: In den ersten 4 Jahren beträgt der Zinssatz 2,2 %, danach 3,6 %. Am Ende sollen 800 000 € zur Verfügung stehen. Berechnen Sie, welcher Betrag dafür heute angelegt werden muss.
     loesung: |
@@ -34,6 +36,7 @@ teilaufgaben:
       Heutiger Betrag: $\frac{670\,333{,}94}{1{,}022^4}\approx614\,451{,}53$ € (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__04]
     punkte: 3
+    afb: II
     text: |
       Für das Grundstück bietet der Verkäufer zwei Zahlungsweisen an.
 
@@ -49,6 +52,7 @@ teilaufgaben:
       Das ist mehr als 530 000 €. Für die Waldkante GmbH als Käuferin ist Angebot A günstiger. (1 P)
   - checks: [finanzmathematik__zinseszinsrechnung__04]
     punkte: 2
+    afb: II
     text: |
       Für ein zusätzliches Grundstück sind entweder 96 000 € sofort oder 100 000 € in 2 Jahren zu zahlen. Bestimmen Sie, bei welchem Zinssatz beide Zahlungen gleichwertig sind.
     loesung: |

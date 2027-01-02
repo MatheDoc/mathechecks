@@ -1,12 +1,12 @@
 id: waldkante-ka15-rettungsdecke
 kurz: Rettungsdecke
 teil: A
-anspruch: 3
 einleitung: |
   Die variablen Stückkosten $k_v$ der Rettungsdecke „Goldfolie“ werden durch eine quadratische Funktion beschrieben. Das Betriebsminimum liegt bei 5 ME, die kurzfristige Preisuntergrenze beträgt 10 GE/ME. Bei 7 ME betragen die variablen Stückkosten 14 GE/ME. Die Fixkosten betragen 60 GE. Der Kostenverlauf ist ertragsgesetzlich.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie die Gleichung der Kostenfunktion $K$.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Auch richtig: Ansatz $K(x)=ax^3+bx^2+cx+60$ mit $10a+b=0$, $25a+5b+c=10$ und $49a+7b+c=14$ (Ansatz mit Fixkosten, Gleichungen, Lösung und Gleichung von $K$ je ein Punkt).
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie eine weitere Menge, bei der die variablen Stückkosten 14 GE/ME betragen.
     loesung: |

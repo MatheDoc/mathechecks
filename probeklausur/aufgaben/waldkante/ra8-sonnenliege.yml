@@ -1,7 +1,6 @@
 id: waldkante-ra8-sonnenliege
 kurz: Sonnenliege
 teil: A
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Waldkante GmbH ist einer von vielen Herstellern von Sonnenliegen. Das Diagramm zeigt für den gesamten Markt die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__01]
     punkte: 3
+    afb: I
     text: |
       Geben Sie den Höchstpreis, die Sättigungsmenge und das Marktgleichgewicht an.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Marktgleichgewicht: 10 ME zu 25 GE/ME (1 P)
   - checks: [analysis__marktgleichgewicht-vertiefung__01, analysis__marktgleichgewicht-vertiefung__02]
     punkte: 2
+    afb: I
     text: |
       Der Preis wird gesetzlich auf genau 45 GE/ME festgelegt. Untersuchen Sie mithilfe des Diagramms, welche Marktsituation dadurch entsteht, und geben Sie den Überschuss an.
     loesung: |

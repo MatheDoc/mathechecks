@@ -1,13 +1,13 @@
 id: waldkante-ta1-bildungsvorschriften
 kurz: Bildungsvorschriften
 teil: A
-anspruch: 1
 firma: false
 einleitung: |
   Eine Matrix lässt sich durch eine Vorschrift für ihre Einträge festlegen. Dabei steht $i$ für die Zeile und $j$ für die Spalte.
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 2
+    afb: I
     text: |
       Die $2\times3$-Matrix $A=(a_{ij})$ hat die Einträge $a_{ij}=4i-j^2$. Bestimmen Sie $A$.
     loesung: |
@@ -16,6 +16,7 @@ teilaufgaben:
       Zweite Zeile: $a_{21}=8-1=7$, $a_{22}=8-4=4$, $a_{23}=8-9=-1$, also $A=\begin{pmatrix} 3 & 0 & -5 \\ 7 & 4 & -1 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 3
+    afb: I
     text: |
       Die $3\times3$-Matrix $B=(b_{ij})$ hat die Einträge
 
@@ -32,6 +33,7 @@ teilaufgaben:
       Unterhalb: $b_{21}=-2$, $b_{31}=-3$, $b_{32}=-3$, also $B=\begin{pmatrix} 1 & 5 & 7 \\ -2 & 1 & 8 \\ -3 & -3 & 1 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 3
+    afb: II
     text: |
       $C=(c_{ij})$ ist eine $10\times10$-Matrix mit $c_{ij}=(i-j)^2$. Berechnen Sie $c_{29}$, also den Eintrag in Zeile 2 und Spalte 9, und begründen Sie, dass $C$ genau zehn Nullen enthält.
     loesung: |

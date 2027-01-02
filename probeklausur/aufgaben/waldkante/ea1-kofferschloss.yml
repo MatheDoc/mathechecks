@@ -1,7 +1,6 @@
 id: waldkante-ea1-kofferschloss
 kurz: Kofferschloss
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Ein Kofferschloss hat zwei Rädchen mit den Ziffern 1, 2 und 3. Beide Rädchen werden zufällig verdreht, alle neun Einstellungen sind gleich wahrscheinlich. Das Ergebnis $31$ bedeutet: Das linke Rädchen zeigt 3, das rechte 1. Betrachtet werden die Ereignisse
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: I
     text: |
       Geben Sie $A$ und $B$ in aufzählender Mengenschreibweise an.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       $B=\lbrace 11,13,22,31,33\rbrace$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: I
     text: |
       Beschreiben Sie das Ereignis $\overline{A}\cap\overline{B}$ in Worten und geben Sie alle zugehörigen Ergebnisse an.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $\overline{A}\cap\overline{B}=\lbrace 12,21\rbrace$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie $P(A\cup B)$.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       $P(A\cup B)=\frac79$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 3
+    afb: III
     text: |
       Für ein weiteres Ereignis $C$ gilt: $A\cap C=\lbrace 33\rbrace$, $B\cap C=\lbrace 33\rbrace$ und $A\cup B\cup C=\Omega$. Bestimmen Sie $C$.
     loesung: |

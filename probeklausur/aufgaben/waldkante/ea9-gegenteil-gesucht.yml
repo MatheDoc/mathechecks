@@ -1,7 +1,6 @@
 id: waldkante-ea9-gegenteil-gesucht
 kurz: Gegenteil gesucht
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Drei Würfel werden geworfen. Zu drei Ereignissen hat jemand das Gegenereignis aufgeschrieben, jedes Mal falsch:
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 2
+    afb: II
     text: |
       Geben Sie für $A$ und für $C$ jeweils drei gewürfelte Zahlen an, bei denen weder das Ereignis noch das falsche Gegenereignis eintritt.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       Zu $C$: zum Beispiel 5, 3 und 2, also die Summe 10 (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
     punkte: 3
+    afb: I
     text: |
       Geben Sie zu $A$, $B$ und $C$ das richtige Gegenereignis in Worten an.
     loesung: |

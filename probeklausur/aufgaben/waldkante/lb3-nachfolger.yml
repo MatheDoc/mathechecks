@@ -1,7 +1,6 @@
 id: waldkante-lb3-nachfolger
 kurz: Nachfolgemodell
 teil: B
-anspruch: 4
 firma: kurz
 einleitung: |
   Das Taschenmesser „Kerbe“ verkauft sich immer schlechter. Deshalb bringt die Waldkante GmbH das Nachfolgemodell „Kerbe Plus“ heraus, verkauft das alte Modell aber weiter. Der monatliche Absatz wird beschrieben durch
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie, ab wann sich das neue Modell besser verkauft als das alte.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Für $t>2{,}4$ ist $5t>12$. Nach 2,4 Monaten verkauft sich das neue Modell besser. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 4
+    afb: II
     text: |
       Beide Modelle werden auf derselben Maschine hergestellt. Berechnen Sie, wann der gemeinsame Absatz beider Modelle am höchsten ist und wie hoch er dann ist.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       $s(1{,}6)\approx13{,}41$: Er beträgt dann etwa 13,41 ME/Monat. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
+    afb: II
     text: |
       Untersuchen Sie, von welchem Modell im ersten Jahr nach der Einführung des neuen Modells insgesamt mehr verkauft wird und wie groß der Unterschied ist.
     loesung: |
@@ -46,6 +48,7 @@ teilaufgaben:
       Vom neuen Modell werden etwa 18,46 ME mehr verkauft. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 2
+    afb: II
     text: |
       Erläutern Sie, was $\int_3^{12}(n(t)-a(t))\,dt$ im Sachzusammenhang angibt.
     loesung: |

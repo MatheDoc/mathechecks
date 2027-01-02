@@ -1,13 +1,13 @@
 id: waldkante-kb8-strandmuschel
 kurz: Strandmuschel
 teil: B
-anspruch: 3
 fest: true
 einleitung: |
   Für die Strandmuschel „Windstille“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion $K$ dritten Grades. Aus der Buchhaltung ist bekannt: Die Fixkosten betragen 80 GE. Die Gesamtkosten betragen 200 GE bei 10 ME und 560 GE bei 30 ME. Bei 12 ME geht der degressive in den progressiven Kostenanstieg über.
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
     punkte: 6
+    afb: II
     text: |
       Bestimmen Sie die Gleichung der Kostenfunktion.
 
@@ -26,6 +26,7 @@ teilaufgaben:
       $K(x)=0{,}05x^3-1{,}8x^2+25x+80$ (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 4
+    afb: I
     text: |
       Die Strandmuschel soll auf Dauer angeboten werden. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.
     loesung: |
@@ -38,6 +39,7 @@ teilaufgaben:
       $k(20)=20-36+25+4=13$. Die langfristige Preisuntergrenze beträgt 13 GE/ME. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
     punkte: 4
+    afb: II
     text: |
       Die Waldkante GmbH denkt über eine größere Halle nach. Die Fixkosten würden dadurch auf 150 GE steigen, die variablen Kosten blieben gleich. Der Marktpreis beträgt dauerhaft 15 GE/ME. Untersuchen Sie, ob sich die Strandmuschel mit der größeren Halle auf Dauer ohne Verlust verkaufen lässt.
     loesung: |

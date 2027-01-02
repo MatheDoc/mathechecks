@@ -1,13 +1,13 @@
 id: waldkante-ya7-schnitt-zweier-geraden
 kurz: Schnitt zweier Geraden
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben sind die linearen Funktionen $f(x)=0{,}5x-5$ und $g(x)=-1{,}5x+7$.
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__08]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie den Schnittpunkt der Graphen und geben Sie an, für welche $x$ der Graph von $f$ oberhalb des Graphen von $g$ verläuft.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $f$ hat die größere Steigung, der Graph verläuft also für $x>6$ oberhalb. (1 P)
   - checks: [analysis__lineare-funktionen__08]
     punkte: 3
+    afb: II
     text: |
       Die Graphen von $f$ und $g$ schließen mit der $y$-Achse ein Dreieck ein. Berechnen Sie den Flächeninhalt.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $A=\frac12\cdot12\cdot6=36$ (1 P)
   - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__08]
     punkte: 4
+    afb: I
     text: |
       Eine weitere Gerade verläuft parallel zum Graphen von $f$ und durch den Punkt $P(-4\mid1)$. Bestimmen Sie ihre Gleichung und ihren Schnittpunkt mit dem Graphen von $g$.
     loesung: |

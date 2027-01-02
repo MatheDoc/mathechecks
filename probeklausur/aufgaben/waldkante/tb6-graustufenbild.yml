@@ -1,7 +1,6 @@
 id: waldkante-tb6-graustufenbild
 kurz: Graustufenbild
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Ein digitales Graustufenbild besteht aus kleinen Quadraten, den Pixeln. Es lässt sich als Matrix speichern: Jeder Eintrag gibt die Helligkeit eines Pixels an, von 0 (schwarz) bis 255 (weiß). Die Matrix $B$ gehört zu einem Bildausschnitt mit $3\times3$ Pixeln.
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__01]
     punkte: 3
+    afb: II
     text: |
       Ein anderes Bild hat 4 Zeilen und 6 Spalten. Für die Helligkeit in Zeile $i$ und Spalte $j$ gilt $v_{ij}=30i+20j$. Bestimmen Sie die Helligkeit des dunkelsten und des hellsten Pixels und geben Sie an, wo die beiden im Bild liegen. Begründen Sie.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Hellstes Pixel: $v_{46}=120+120=240$, unten rechts (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02]
     punkte: 2
+    afb: II
     text: |
       Beim Negativ eines Bildes wird aus jeder Helligkeit $h$ die Helligkeit $255-h$. $J$ ist die $3\times3$-Matrix, in der jeder Eintrag 1 ist. Geben Sie einen Term mit $J$ und $B$ für das Negativ des Bildausschnitts an und berechnen Sie es.
     loesung: |
@@ -30,6 +31,7 @@ teilaufgaben:
       $255\cdot J-B=\begin{pmatrix} 55 & 135 & 215 \\ 95 & 175 & 255 \\ 15 & 155 & 195 \end{pmatrix}$ (1 P)
   - checks: [lineare-algebra__matrizenrechnung__03]
     punkte: 4
+    afb: II
     text: |
       Gegeben ist $S=\begin{pmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}$. Berechnen Sie $B\cdot S$ und beschreiben Sie, was mit dem Bild geschieht. Untersuchen Sie auch, was bei $S\cdot B$ geschieht.
     loesung: |

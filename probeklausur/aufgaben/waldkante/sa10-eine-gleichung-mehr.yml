@@ -1,7 +1,6 @@
 id: waldkante-sa10-eine-gleichung-mehr
 kurz: Eine Gleichung mehr
 teil: A
-anspruch: 3
 firma: false
 einleitung: |
   Ein lineares Gleichungssystem mit den Unbekannten $x_1$, $x_2$ und $x_3$ hat die Lösungen
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__lineare-gleichungssysteme__03]
     punkte: 2
+    afb: II
     text: |
       Bestimmen Sie die Lösung, bei der $x_1$ und $x_2$ gleich groß sind.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $x_1=3$, $x_2=3$, $x_3=2$ (1 P)
   - checks: [lineare-algebra__lineare-gleichungssysteme__05]
     punkte: 3
+    afb: III
     text: |
       Zu dem Gleichungssystem kommt die Gleichung $x_1+x_2+a\cdot x_3=8$ mit einer reellen Zahl $a$ hinzu. Untersuchen Sie, wie viele Lösungen das neue Gleichungssystem je nach Wert von $a$ hat.
     loesung: |

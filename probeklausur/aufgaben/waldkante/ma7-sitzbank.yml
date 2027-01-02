@@ -1,7 +1,6 @@
 id: waldkante-ma7-sitzbank
 kurz: Sitzbank
 teil: A
-anspruch: 1
 firma: kurz
 einleitung: |
   Die Waldkante GmbH stellt eine Sitzbank in den Größen $E_1$ und $E_2$ her. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$ und $Z_2$, daraus dann die Sitzbänke. Alle Mengen sind in Mengeneinheiten (ME) angegeben. Die Rohstoff-Zwischenprodukt-Matrix $RZ$ und die Zwischenprodukt-Endprodukt-Matrix $ZE$ sind richtig:
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
     punkte: 3
+    afb: II
     text: |
       Geben Sie die beiden Fehler im Diagramm an und berichtigen Sie sie.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Am Pfeil von $Z_2$ nach $E_1$ muss 3 statt 5 stehen. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
     punkte: 2
+    afb: I
     text: |
       Geben Sie an, was die 0 in $RZ$ bei $R_2$ und $Z_2$ und was die 4 in $ZE$ im Sachzusammenhang bedeutet.
     loesung: |

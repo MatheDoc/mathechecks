@@ -1,7 +1,6 @@
 id: waldkante-da21-wendepunkt-in-der-mitte
 kurz: Wendepunkt in der Mitte
 teil: A
-anspruch: 2
 aehnlich: [waldkante-da6-extrempunkte, waldkante-da20-anzahl-der-loesungen]
 firma: false
 einleitung: |
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__07]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie die Koordinaten und die Art der Extrempunkte des Graphen von $f$.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       $f^{\prime\prime}(5)=6>0$ und $f(5)=125-300+225-50=0$: Tiefpunkt $T(5\mid0)$ (1 P)
   - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
     punkte: 4
+    afb: I
     text: |
       Zeigen Sie, dass der Punkt $W(4\mid2)$ ein Wendepunkt des Graphen von $f$ ist und dass es keinen weiteren Wendepunkt gibt.
     loesung: |

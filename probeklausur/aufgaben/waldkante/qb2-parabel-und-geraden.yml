@@ -1,13 +1,13 @@
 id: waldkante-qb2-parabel-und-geraden
 kurz: Scheitelpunkt und Schnittpunkte
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=0{,}4x^2-1{,}2x-4$. Ihr Graph ist eine Parabel.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie den Scheitelpunkt und geben Sie $f$ in Scheitelpunktform an.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Auch richtig: quadratische Ergänzung.
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die Schnittpunkte der Parabel mit der Geraden $g$ mit $g(x)=0{,}8x+2$. Runden Sie auf zwei Nachkommastellen.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       $S_1(-2{,}11\mid0{,}31)$ und $S_2(7{,}11\mid7{,}69)$ (1 P)
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 3
+    afb: I
     text: |
       Eine zweite Parabel ist der Graph der Funktion $h$ mit $h(x)=-0{,}1x^2+0{,}8x-6$. Berechnen Sie alle gemeinsamen Punkte der beiden Parabeln.
     loesung: |

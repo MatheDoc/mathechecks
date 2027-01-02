@@ -1,7 +1,6 @@
 id: waldkante-a4-polypol-parameter
 kurz: Schlafsack
 teil: A
-anspruch: 4
 einleitung: |
   Der Schlafsack „Murmeltier“ wird im Angebotspolypol verkauft. Seine Kosten hängen davon ab, wie stark die vorhandenen Nähautomaten eingesetzt werden. Das beschreibt der Parameter $a$ mit $6\le a\le 9$; je größer $a$ ist, desto mehr Arbeitsschritte übernehmen die Automaten. Es gilt
   $$K_a(x)=x^3-ax^2+33x+30.$$
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
+    afb: I
     text: |
       Zurzeit werden die Automaten so wenig wie möglich eingesetzt ($a=6$). Berechnen Sie, um wie viel die Kosten für 4 ME sinken, wenn sie stattdessen so stark wie möglich eingesetzt werden.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Auch richtig: Nur der Summand $-ax^2$ ändert sich, also sinken die Kosten um $(9-6)\cdot4^2=48$ GE.
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 4
+    afb: II
     text: |
       Die gewinnmaximale Menge soll 6 ME betragen. Berechnen Sie den zugehörigen Wert von $a$.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Wegen $G_8^{\prime\prime}(6)=-36+16=-20<0$ liegt ein Maximum vor. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 2
+    afb: II
     text: |
       Ermitteln Sie, für welche Werte von $a$ der Gewinn mit 3 ME mindestens 42 GE beträgt.
     loesung: |

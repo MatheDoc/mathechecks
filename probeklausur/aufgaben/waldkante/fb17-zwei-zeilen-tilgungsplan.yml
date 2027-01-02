@@ -1,7 +1,6 @@
 id: waldkante-fb17-zwei-zeilen-tilgungsplan
 kurz: Zwei Zeilen Tilgungsplan
 teil: B
-anspruch: 3
 fest: true
 firma: kurz
 aehnlich: [waldkante-fb13-auszug-tilgungsplan]
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__02]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie die Annuität, den Zinssatz und die Restschuld am Anfang des 4. Jahres.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       Auch richtig für den Zinssatz: Im 5. Jahr fallen $42\,000-31\,500=10\,500$ € Zinsen an, also 1 500 € weniger, weil 30 000 € getilgt wurden. $\frac{1\,500}{30\,000}=0{,}05$. Der Punkt für den Zinssatz setzt eine Begründung voraus.
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 3
+    afb: III
     text: |
       Berechnen Sie die Darlehenssumme.
     loesung: |
@@ -36,6 +37,7 @@ teilaufgaben:
       Auch richtig: $240\,000=K_0\cdot1{,}05^3-\frac{42\,000\cdot(1{,}05^3-1)}{0{,}05}$ nach $K_0$ auflösen. Kleine Abweichungen entstehen durch das Runden.
   - checks: [finanzmathematik__tilgungsrechnung__02]
     punkte: 3
+    afb: II
     text: |
       Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.
     loesung: |
@@ -48,6 +50,7 @@ teilaufgaben:
       Auch richtig: $42\,000=30\,000\cdot1{,}05^m$ ergibt $m\approx6{,}90$. Ab dem 4. Jahr sind also 7 Zahlungen nötig, das führt ebenfalls zum 10. Jahr.
   - checks: [finanzmathematik__tilgungsrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Im letzten Jahr wird nur noch der Rest gezahlt. Berechnen Sie diese Zahlung.
     loesung: |

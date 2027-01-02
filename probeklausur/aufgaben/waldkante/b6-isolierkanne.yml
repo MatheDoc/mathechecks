@@ -1,7 +1,6 @@
 id: waldkante-b6-isolierkanne
 kurz: Isolierkanne
 teil: B
-anspruch: 3
 aehnlich: [waldkante-b8-luftbett, waldkante-a6-polypol-kurz]
 fest: true
 einleitung: |
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 4
+    afb: II
     text: |
       Bestimmen Sie die Preis-Absatz-Funktion $p$ und die Gewinnfunktion $G$.
 
@@ -24,6 +24,7 @@ teilaufgaben:
       $G(x)=E(x)-K(x)=-0{,}1x^3-3x^2+135x-200$ (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie, bei welchen Mengen die Waldkante GmbH Gewinn erzielt.
     loesung: |
@@ -34,6 +35,7 @@ teilaufgaben:
       Dazwischen ist der Gewinn positiv, z. B. $G(10)=750$. Gewinn entsteht bei Mengen von etwa 1,54 ME bis etwa 23,60 ME. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 5
+    afb: I
     text: |
       Ermitteln Sie den Preis, den die Waldkante GmbH für einen möglichst großen Gewinn verlangen sollte, und den zugehörigen Gewinn.
 
@@ -50,6 +52,7 @@ teilaufgaben:
       $G(13{,}45)\approx829{,}73$: Der Gewinn beträgt dann etwa 829,73 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
+    afb: III
     text: |
       Die Waldkante GmbH stellt die gewinnmaximale Menge her und verkauft sie. Eine Hotelkette im Ausland möchte zusätzlich 3 ME kaufen, will aber nur 45 GE/ME bezahlen. Der Verkauf im Inland ändert sich dadurch nicht. Ein Mitarbeiter sagt: „Das ist nicht einmal die Hälfte unseres Preises, aber wir sollten trotzdem zusagen.“ Beurteilen Sie diese Aussage.
     loesung: |

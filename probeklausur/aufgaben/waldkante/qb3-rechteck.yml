@@ -1,7 +1,6 @@
 id: waldkante-qb3-rechteck
 kurz: Rechteck unter einer Geraden
 teil: B
-anspruch: 3
 firma: false
 einleitung: |
   Im ersten Quadranten liegt ein Punkt $P$ auf der Geraden $g$ mit $g(x)=-0{,}8x+6$. Der Ursprung und $P$ sind gegenüberliegende Eckpunkte eines Rechtecks, dessen Seiten parallel zu den Achsen verlaufen. Das Diagramm zeigt ein Beispiel.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__12]
     punkte: 6
+    afb: III
     text: |
       Bestimmen Sie $P$ so, dass der Flächeninhalt des Rechtecks am größten ist, und geben Sie den größten Flächeninhalt an.
     loesung: |
@@ -28,6 +28,7 @@ teilaufgaben:
       Auch richtig: $x_S$ als Mitte der Nullstellen $0$ und $7{,}5$ oder das Maximum von $A$ mit dem Rechner bestimmen (Begründung und Stelle je ein Punkt).
   - checks: [analysis__quadratische-funktionen__12]
     punkte: 3
+    afb: II
     text: |
       Nun liegt $P$ auf der Geraden $h$ mit $h(x)=-0{,}5x+4{,}5$. Untersuchen Sie, ob es hier Rechtecke mit dem Flächeninhalt $10$ gibt, und geben Sie gegebenenfalls die zugehörigen Punkte $P$ an.
     loesung: |

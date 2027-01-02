@@ -1,7 +1,6 @@
 id: waldkante-eb8-sektkorken
 kurz: Sektkorken
 teil: B
-anspruch: 2
 fest: true
 firma: false
 aehnlich: [waldkante-ea4-walnussschale]
@@ -17,6 +16,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die vier relativen Häufigkeiten und beschreiben Sie, wie sie sich entwickeln. Geben Sie einen Schätzwert für die Wahrscheinlichkeit an, dass der Korken auf der Seite landet.
 
@@ -31,6 +31,7 @@ teilaufgaben:
       Am verlässlichsten ist der Wert nach den meisten Würfen: $0{,}724$ (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: II
     text: |
       Jemand vermutet, dass sich der Korken im Lauf des Versuchs abgenutzt hat und deshalb seltener auf der Seite landet. Vergleichen Sie dazu die relative Häufigkeit in den ersten 500 Würfen mit der in den letzten 500 Würfen und beurteilen Sie die Vermutung.
     loesung: |
@@ -41,6 +42,7 @@ teilaufgaben:
       Die relative Häufigkeit ist zwar etwas kleiner, der Unterschied kann aber Zufall sein. Die Daten belegen die Vermutung nicht. (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
     punkte: 2
+    afb: I
     text: |
       Bei den 1 000 Würfen landete der Korken 195-mal auf dem dicken Ende. Schätzen Sie die Wahrscheinlichkeit, dass er auf dem dünnen Ende landet, und geben Sie an, wie oft das bei 3 000 Würfen ungefähr zu erwarten ist.
 
@@ -51,6 +53,7 @@ teilaufgaben:
       $3\,000\cdot0{,}081=243$, also ungefähr 243-mal (1 P)
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 3
+    afb: II
     text: |
       Auf einem Schulfest kostet ein Wurf 2 €. Landet der Korken auf dem dicken Ende, werden 5 € ausgezahlt, auf dem dünnen Ende 12 €, auf der Seite nichts. Untersuchen Sie mithilfe der 1 000 Würfe aus dem Versuch, ob die Schule mit diesem Spiel auf lange Sicht Geld einnimmt.
     loesung: |
@@ -65,6 +68,7 @@ teilaufgaben:
       Ergänzung: Der Betrag ist so klein, dass das Ergebnis unsicher ist, denn die Wahrscheinlichkeiten sind nur geschätzt.
   - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
     punkte: 2
+    afb: II
     optional: true
     text: |
       Es wird noch 1 000-mal geworfen. Berechnen Sie, wie oft der Korken dabei auf der Seite landen müsste, damit die relative Häufigkeit nach allen 2 000 Würfen genau 0,7 beträgt.

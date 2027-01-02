@@ -1,12 +1,12 @@
 id: waldkante-a13-waescheleine
 kurz: Wäscheleine
 teil: A
-anspruch: 1
 einleitung: |
   Die Wäscheleine „Brise“ hält die Kleidung ohne Klammern fest. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin (Angebotsmonopol). Der Höchstpreis beträgt 80 GE/ME, die Sättigungsmenge 20 ME. Der Zusammenhang zwischen Menge und Preis ist linear.
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Erlösfunktion $E$.
     loesung: |
@@ -17,6 +17,7 @@ teilaufgaben:
       $E(x)=p(x)\cdot x=-4x^2+80x$ (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 2
+    afb: II
     text: |
       Die variablen Kosten werden beschrieben durch $K_v(x)=x^3-7x^2+25x$. Die Herstellung von 2 ME kostet insgesamt 85 GE. Bestimmen Sie die Kostenfunktion $K$.
     loesung: |

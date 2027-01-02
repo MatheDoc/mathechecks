@@ -1,13 +1,13 @@
 id: waldkante-qb5-werte-und-nullstellen
 kurz: Werte und Nullstellen
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Gegeben ist die Funktion $f$ mit $f(x)=-0{,}3x^2+1{,}5x+2{,}4$.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 3
+    afb: I
     text: |
       Berechnen Sie die Nullstellen von $f$. Runden Sie auf zwei Nachkommastellen.
     loesung: |
@@ -18,6 +18,7 @@ teilaufgaben:
       $x_1\approx-1{,}27$, $x_2\approx6{,}27$ (1 P)
   - checks: [analysis__quadratische-funktionen__07]
     punkte: 2
+    afb: I
     text: |
       Untersuchen Sie, ob der Punkt $Q(-2\mid-1{,}5)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.
     loesung: |
@@ -26,6 +27,7 @@ teilaufgaben:
       Wegen $-1{,}5>-1{,}8$ liegt $Q$ oberhalb des Graphen. (1 P)
   - checks: [analysis__quadratische-funktionen__07]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie alle Stellen, an denen $f$ den Wert $3{,}6$ annimmt.
     loesung: |
@@ -36,6 +38,7 @@ teilaufgaben:
       $x_{1,2}=2{,}5\pm\sqrt{2{,}25}=2{,}5\pm1{,}5$, also $x_1=1$ und $x_2=4$ (1 P)
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 3
+    afb: II
     text: |
       Der Graph wird nach unten verschoben, bis die Funktion nur noch eine Nullstelle hat. Berechnen Sie, um wie viele Einheiten er dafür verschoben werden muss.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-za2-parkhaus
 kurz: Parkhaus
 teil: A
-anspruch: 2
 firma: false
 einleitung: |
   In einem Parkhaus wird ausgewertet, wer kurz parkt ($K$, höchstens zwei Stunden) und wer mit Karte zahlt ($Z$). 80 % der Autos parken kurz. Bei 56 % aller Autos wird kurz geparkt und mit Karte gezahlt, bei 6 % aller Autos wird länger geparkt und mit Karte gezahlt.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__mehrstufige-zufallsexperimente__02]
     punkte: 4
+    afb: I
     text: |
       Ergänzen Sie im Baumdiagramm alle fehlenden Wahrscheinlichkeiten an den Ästen und an den Pfadenden.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       $P(K\cap\overline{Z})=0{,}8\cdot0{,}3=0{,}24$ und $P(\overline{K}\cap\overline{Z})=0{,}2\cdot0{,}7=0{,}14$ (1 P)
   - checks: [stochastik__mehrstufige-zufallsexperimente__04]
     punkte: 2
+    afb: I
     text: |
       Bestimmen Sie, bei welchem Anteil aller Autos nicht mit Karte gezahlt wird.
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Auch richtig: $(0{,}8-0{,}56)+(0{,}2-0{,}06)=0{,}24+0{,}14=0{,}38$ (Ansatz und Ergebnis je ein Punkt).
   - checks: [stochastik__mehrstufige-zufallsexperimente__02]
     punkte: 2
+    afb: I
     text: |
       An einem Samstag parken 500 Autos im Parkhaus. Bestimmen Sie, wie viele Autos voraussichtlich kurz parken und nicht mit Karte zahlen.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-b1-polypol-rechnen
 kurz: Kuppelzelt
 teil: B
-anspruch: 3
 einleitung: |
   Das Kuppelzelt „Lichtung“ wird zum Marktpreis von 22 GE/ME verkauft (Angebotspolypol). Die Kapazitätsgrenze liegt bei 30 ME. Für die Kosten und den Gewinn gilt
   $$\begin{align*}
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 4
+    afb: I
     text: |
       Ermitteln Sie die Menge, bei der die Kosten am langsamsten steigen, und erläutern Sie, wie sich die Kosten vor und nach dieser Menge entwickeln.
     loesung: |
@@ -25,6 +25,7 @@ teilaufgaben:
       Auch richtig: das Minimum von $K'$ mit dem Rechner bestimmen (Ansatz, Stelle und Begründung je ein Punkt).
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 3
+    afb: I
     text: |
       Bestimmen Sie die Mengen, bei denen mit dem Kuppelzelt Gewinn erzielt wird.
     loesung: |
@@ -35,6 +36,7 @@ teilaufgaben:
       Dazwischen ist z. B. $G(10)=80>0$. Gewinn wird also bei Mengen zwischen etwa 5,08 ME (Gewinnschwelle) und 27,50 ME (Gewinngrenze) erzielt; beide liegen unter der Kapazitätsgrenze. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 4
+    afb: I
     text: |
       Berechnen Sie die gewinnmaximale Menge und den maximalen Gewinn.
     loesung: |
@@ -47,6 +49,7 @@ teilaufgaben:
       $G(18{,}52)\approx163{,}62$. Der maximale Gewinn beträgt etwa 163,62 GE bei 18,52 ME; diese Menge liegt unter der Kapazitätsgrenze. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 3
+    afb: II
     text: |
       Nach einem Maschinenschaden können vorübergehend höchstens 15 ME hergestellt werden. Untersuchen Sie, welche Menge die Waldkante GmbH in dieser Zeit herstellen sollte.
     loesung: |
@@ -57,6 +60,7 @@ teilaufgaben:
       Es sollten die möglichen 15 ME hergestellt werden, der Gewinn beträgt dann $G(15)=146{,}25$ GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 3
+    afb: I
     text: |
       Im nächsten Jahr sinkt der Marktpreis auf 20 GE/ME, und die Fixkosten steigen um 15 GE. Die übrigen Kosten bleiben gleich. Stellen Sie die Gewinnfunktion $G_{neu}$ für das nächste Jahr auf.
     loesung: |

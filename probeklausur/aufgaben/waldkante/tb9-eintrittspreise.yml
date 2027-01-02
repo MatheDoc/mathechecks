@@ -1,7 +1,6 @@
 id: waldkante-tb9-eintrittspreise
 kurz: Eintrittspreise
 teil: B
-anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-tb7-kletterhalle, waldkante-tb2-verkauf-in-drei-laeden, waldkante-sb8-skipaesse]
@@ -14,6 +13,7 @@ einleitung: |
 teilaufgaben:
   - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__06]
     punkte: 4
+    afb: I
     text: |
       Bestimmen Sie $N^{-1}$ und berechnen Sie damit die drei Eintrittspreise, die zu diesen Angaben gehören.
 
@@ -28,6 +28,7 @@ teilaufgaben:
       Erwachsene zahlen 12 €, Jugendliche 8 € und Kinder 5 €. (1 P)
   - checks: [lineare-algebra__matrizenrechnung__02, lineare-algebra__matrizenrechnung__03]
     punkte: 4
+    afb: II
     text: |
       Zwei Vorschläge liegen vor: Alle Preise steigen um 10 %, oder alle Preise steigen um 1 €. Untersuchen Sie, welcher Vorschlag bei gleichen Besucherzahlen an den drei Tagen jeweils mehr eingebracht hätte.
     loesung: |
@@ -42,6 +43,7 @@ teilaufgaben:
       Auch richtig: die neuen Einnahmen $\begin{pmatrix} 1\,540 \\ 605 \\ 902 \end{pmatrix}$ (1 Punkt) und $\begin{pmatrix} 1\,580 \\ 620 \\ 930 \end{pmatrix}$ (Ansatz und Ergebnis je 1 Punkt) berechnen und vergleichen (1 Punkt).
   - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__03]
     punkte: 3
+    afb: II
     text: |
       Später stellt sich heraus, dass für Tag 3 versehentlich 20 € zu wenig notiert wurden. Ermitteln Sie, wie sich die berechneten Preise durch die Korrektur ändern.
     loesung: |
@@ -54,6 +56,7 @@ teilaufgaben:
       Auch richtig: $N^{-1}\cdot\begin{pmatrix} 1\,400 \\ 550 \\ 840 \end{pmatrix}$ ansetzen (1 Punkt), die neuen Preise 14 €, 6 € und 5 € berechnen (1 Punkt) und die Änderungen angeben (1 Punkt).
   - checks: [lineare-algebra__matrizenrechnung__05]
     punkte: 2
+    afb: II
     optional: true
     text: |
       An Tag 4 kamen 70 Erwachsene, 70 Jugendliche und 110 Kinder. Begründen Sie, dass sich die Preise aus den Besucherzahlen und Einnahmen der Tage 1, 2 und 4 nicht eindeutig berechnen lassen.

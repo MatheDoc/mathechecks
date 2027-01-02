@@ -1,13 +1,13 @@
 id: waldkante-wb6-werbewege
 kurz: Zwei Werbewege
 teil: B
-anspruch: 3
 firma: kurz
 einleitung: |
   Die Waldkante GmbH wirbt in einer Zeitschrift und in einem Podcast. Eine zufällig ausgewählte Person aus der Zielgruppe wird mit einer Wahrscheinlichkeit von 35 % durch die Zeitschrift erreicht ($Z$) und mit einer Wahrscheinlichkeit von 8,4 % durch beide Werbewege. $C$ ist das Ereignis, dass sie durch den Podcast erreicht wird. $Z$ und $C$ sind stochastisch unabhängig.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 4
+    afb: II
     text: |
       Stellen Sie die Situation in einem vollständigen Baumdiagramm dar.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Pfadenden: $P(Z\cap C)=0{,}084$, $P(Z\cap\overline{C})=0{,}266$, $P(\overline{Z}\cap C)=0{,}156$ und $P(\overline{Z}\cap\overline{C})=0{,}494$ (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 4
+    afb: II
     text: |
       Ein Jahr später werden 35 % der Zielgruppe durch die Zeitschrift, 30 % durch den Podcast und 54,5 % durch mindestens einen der beiden Werbewege erreicht. Untersuchen Sie, ob $Z$ und $C$ auch dann stochastisch unabhängig sind.
     loesung: |

@@ -1,7 +1,6 @@
 id: waldkante-kb3-kennzahlen-parameter
 kurz: Schneeschuhe
 teil: B
-anspruch: 4
 einleitung: |
   Die Kosten der Schneeschuhe „Eisvogel“ hängen davon ab, wie gut das Team eingearbeitet ist. Das beschreibt der Parameter $a$ mit $1\leq a\leq3$: Je besser das Team eingearbeitet ist, desto größer ist $a$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
 
@@ -9,6 +8,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 3
+    afb: II
     text: |
       Bestimmen Sie in Abhängigkeit von $a$, bei welcher Menge der degressive in den progressiven Kostenanstieg übergeht, und geben Sie an, wie sich diese Menge ändert, wenn $a$ größer wird.
     loesung: |
@@ -19,6 +19,7 @@ teilaufgaben:
       Je größer $a$ ist, desto größer ist die Menge, bei der die Kosten beginnen, progressiv zu steigen. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
+    afb: II
     text: |
       Zurzeit gilt $a=2$. Durch eine Schulung des Teams könnte $a$ auf 2,4 steigen. Berechnen Sie, um wie viel GE/ME die kurzfristige Preisuntergrenze dadurch sinken würde.
     loesung: |
@@ -31,6 +32,7 @@ teilaufgaben:
       Die kurzfristige Preisuntergrenze würde um 4,40 GE/ME sinken. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
+    afb: II
     text: |
       Für die nächste Saison sind 15 ME geplant. Damit die Stückkosten dann am niedrigsten sind, soll das Betriebsoptimum bei 15 ME liegen. Bestimmen Sie den passenden Wert von $a$ und die zugehörige langfristige Preisuntergrenze.
     loesung: |

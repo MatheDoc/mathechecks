@@ -1,7 +1,6 @@
 id: waldkante-wb3-halbmarathon
 kurz: Halbmarathon
 teil: B
-anspruch: 2
 firma: false
 einleitung: |
   Nach einem Halbmarathon werden die Teilnehmenden befragt, ob sie nach einem Trainingsplan trainiert haben ($T$). Außerdem ist bekannt, wer weniger als zwei Stunden gebraucht hat ($U$). Das Baumdiagramm zeigt das Ergebnis.
@@ -10,6 +9,7 @@ einleitung: |
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__01, stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 4
+    afb: II
     text: |
       Berechnen Sie $P(T\cap\overline{U})$ und $P_U(T)$ und erläutern Sie beide Werte im Sachzusammenhang.
     loesung: |
@@ -22,6 +22,7 @@ teilaufgaben:
       Von denen, die weniger als zwei Stunden gebraucht haben, haben etwa 79,6 % nach einem Plan trainiert. (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 2
+    afb: I
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person nach einem Plan trainiert oder weniger als zwei Stunden gebraucht hat (oder beides).
     loesung: |
@@ -32,6 +33,7 @@ teilaufgaben:
       Auch richtig: $1-P(\overline{T}\cap\overline{U})=1-0{,}36\cdot0{,}75=0{,}73$ oder $P(T)+P(U)-P(T\cap U)=0{,}64+0{,}442-0{,}352=0{,}73$
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
+    afb: II
     text: |
       Eine Zeitschrift schreibt: „Die Umfrage beweist: Ein Trainingsplan macht schneller.“ Untersuchen Sie, ob $T$ und $U$ stochastisch abhängig sind, und beurteilen Sie damit die Aussage der Zeitschrift.
     loesung: |

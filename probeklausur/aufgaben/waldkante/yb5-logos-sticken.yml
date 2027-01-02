@@ -1,13 +1,13 @@
 id: waldkante-yb5-logos-sticken
 kurz: Logos sticken
 teil: B
-anspruch: 2
 firma: kurz
 einleitung: |
   Die Waldkante GmbH möchte Jacken mit ihrem Logo besticken. Eine Stickerei verlangt 4,10 € je Logo. Eine eigene Stickmaschine kostet 1 680 €, dann fallen noch 1,30 € je Logo für Garn und Strom an.
 teilaufgaben:
   - checks: [analysis__lineare-funktionen__10]
     punkte: 4
+    afb: I
     text: |
       Geben Sie für beide Möglichkeiten eine Funktion an, die die Kosten in Abhängigkeit von der Anzahl $x$ der Logos beschreibt, und berechnen Sie, ab welcher Anzahl sich die eigene Maschine lohnt.
     loesung: |
@@ -20,6 +20,7 @@ teilaufgaben:
       Bei 600 Logos sind die Kosten gleich. Die Kosten der Stickerei steigen schneller, also lohnt sich die Maschine ab 601 Logos. (1 P)
   - checks: [analysis__lineare-funktionen__10]
     punkte: 2
+    afb: II
     text: |
       Es werden 900 Logos gebraucht. Berechnen Sie, wie viel die Maschine höchstens kosten darf, damit sie nicht teurer ist als die Stickerei.
     loesung: |
@@ -28,6 +29,7 @@ teilaufgaben:
       $3\,690-1\,170=2\,520$, die Maschine darf höchstens 2 520 € kosten. (1 P)
   - checks: [analysis__lineare-funktionen__09]
     punkte: 2
+    afb: II
     text: |
       Der Wert einer Stickmaschine nimmt jedes Jahr um denselben Betrag ab. Neu kostet sie 1 680 €, nach 6 Jahren ist sie noch 420 € wert. Berechnen Sie, nach wie vielen Jahren sie nur noch halb so viel wert ist wie zu Beginn.
     loesung: |

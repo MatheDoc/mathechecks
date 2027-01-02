@@ -1,7 +1,6 @@
 id: waldkante-la9-zweite-verkaufswelle
 kurz: Zweite Verkaufswelle
 teil: A
-anspruch: 2
 firma: kurz
 aehnlich: [waldkante-la2-ableitung-deuten]
 einleitung: |
@@ -11,6 +10,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__02]
     punkte: 3
+    afb: II
     text: |
       Geben Sie an, in welchen Zeiträumen der Absatz steigt. Bestimmen Sie außerdem mit Begründung die beiden Zeitpunkte, zu denen der Graph von $a$ einen Hochpunkt hat.
     loesung: |
@@ -21,6 +21,7 @@ teilaufgaben:
       Dort wechselt $a'$ das Vorzeichen von $+$ nach $-$. (1 P)
   - checks: [analysis__produktlebenszyklus__02]
     punkte: 2
+    afb: II
     text: |
       Als der Absatz am stärksten zurückging, begann eine Werbeaktion. Bestimmen Sie, wann das war und wie viele Monate es danach noch dauerte, bis der Absatz wieder stieg.
     loesung: |

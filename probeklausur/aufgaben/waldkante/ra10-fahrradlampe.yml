@@ -1,7 +1,6 @@
 id: waldkante-ra10-fahrradlampe
 kurz: Fahrradlampe
 teil: A
-anspruch: 3
 firma: kurz
 einleitung: |
   Viele Betriebe stellen Fahrradlampen her, auch die Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
@@ -12,6 +11,7 @@ einleitung: |
 teilaufgaben:
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 3
+    afb: II
     text: |
       Berechnen Sie die exakte Gleichgewichtsmenge und den Gleichgewichtspreis.
     loesung: |
@@ -24,6 +24,7 @@ teilaufgaben:
       Auch richtig: $x_G=5\ln(3)$. Der Preis lässt sich auch mit $p_N$ bestimmen: $\frac{90}{3}=30$.
   - checks: [analysis__marktgleichgewicht-vertiefung__02]
     punkte: 2
+    afb: II
     text: |
       Jemand sagt: „Mit $p_N$ lässt sich nicht ausrechnen, wie viele ME nachgefragt werden, wenn die Lampen verschenkt werden.“ Beurteilen Sie diese Aussage.
     loesung: |
